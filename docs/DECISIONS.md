@@ -110,18 +110,18 @@
 ## Open Questions (Needs User Input)
 
 ### Character Art Details
-- [ ] Mohamed: hair style/color, facial features, outfit, body type details? (For AI image generation)
-- [ ] Tasbeeh: hair style/color (hijab?), facial features, outfit, body type details? (For AI image generation)
+- [x] Mohamed: hair style/color, facial features, outfit, body type details? (`docs/art/ART_PROMPTS.md` + `MOHAMMED_master_sheet.jfif`)
+- [x] Tasbeeh: hair style/color (hijab?), facial features, outfit, body type details? (`docs/art/ART_PROMPTS.md` + `TASBEEH_master_sheet.jfif`)
 - [ ] Welcome envelope first message: what should the default text be for testing?
-- [ ] Any specific pastel colors or art style tweaks to "Starry Twilight"?
+- [x] Any specific pastel colors or art style tweaks to "Starry Twilight"? (Locked in `docs/art/ART_PROMPTS.md` + master sheets)
 
 ### Supabase Project Details
-- [ ] Ready to create/have Supabase project? URL + anon key to be inserted into `.env`
-- [ ] PostgreSQL locale preference (UTF-8 for Arabic support)?
+- [x] Ready to create/have Supabase project? URL + anon key inserted into `.env` (gitignored)
+- [ ] PostgreSQL locale preference (UTF-8 for Arabic support — default on Supabase, verify on Day 1)
 
 ### GitHub Private Repo
-- [ ] Creating before Day 1 or after environment setup?
-- [ ] GitHub org or personal account?
+- [x] Creating before Day 1 or after environment setup? (`https://github.com/Mohamedmtod/us.git` private repo created & linked)
+- [x] GitHub org or personal account? (Personal account `Mohamedmtod`)
 
 ### iOS Credentials (Day 10)
 - [ ] Apple ID ready (free tier)?

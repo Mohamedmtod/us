@@ -7,17 +7,17 @@
 ## From Pre-Day Setup → Day 1
 
 ### Completed by Orchestrator
-✓ All documentation (CLAUDE.md, AGENTS.md, docs/*, CONTRACTS.md, DECISIONS.md)  
-✓ Project structure (directories, git init, initial commit)  
-✓ SETUP_GUIDE verified against actual SDK versions  
-✓ .gitignore (secrets protected)  
+✓ All documentation (`CLAUDE.md`, `AGENTS.md`, `docs/*`, `docs/art/ART_PROMPTS.md`, `CONTRACTS.md`, `DECISIONS.md`)  
+✓ Character master sheets (`docs/art/MOHAMMED_master_sheet.jfif`, `docs/art/TASBEEH_master_sheet.jfif`)  
+✓ Project structure (directories, git init, GitHub remote `https://github.com/Mohamedmtod/us.git` on `main`)  
+✓ `SETUP_GUIDE.md` verified against actual SDK versions; `flutter doctor` clean ("No issues found!")  
+✓ `adb` added to User PATH (`F:\Android\Sdk\platform-tools`, v1.0.41) & Emulator AVD confirmed (`Pixel_8_Edited_API_36`)  
+✓ `.gitignore` (secrets protected) + `.env` created locally by user (never read or committed)  
 
-### Awaiting User Input (Blocking Day 1 Start)
-- [ ] Supabase project URL + anon key (for `.env`)
-- [ ] GitHub repo URL ready (optional pre-Day 1, required by Day 1)
-- [ ] Android Emulator AVD or device connected
-- [ ] Character art details (Mohamed/Tasbeeh features)
-- [ ] Welcome envelope default message
+### Remaining / Optional Notes for Day 1 Start
+- [ ] Verify `.env` Supabase URL + anon key work against live Supabase during Day 1 setup
+- [ ] Physical Android device not connected yet (use `Pixel_8_Edited_API_36` emulator for initial setup; connect phone via USB for 2-device testing)
+- [ ] Welcome envelope default message (non-blocking until Day 4; use a warm default for testing if not provided)
 
 ### Day 1 Agent Responsibilities
 

@@ -120,7 +120,10 @@ F:\dev\us\
 │   ├── PLAN_10_DAYS.md    ← Daily scope + QA_SCENARIOS
 │   ├── ARCHITECTURE.md    ← Layers, routing, state mgmt
 │   ├── CONTRACTS.md       ← Frozen enums, tables, keys (READ FIRST)
-│   ├── ART_PROMPTS.md     ← Character generation prompts
+│   ├── art/
+│   │   ├── ART_PROMPTS.md     ← Character generation prompts
+│   │   ├── MOHAMMED_master_sheet.jfif
+│   │   └── TASBEEH_master_sheet.jfif
 │   ├── SETUP_GUIDE.md     ← Device setup, Secrets Audit, Zero-Cost rules
 │   ├── DECISIONS.md       ← 12 ADRs, approved decisions
 ├── progress/

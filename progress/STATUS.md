@@ -5,9 +5,9 @@
 ---
 
 ## Current Day
-- **Day:** Setup / Pre-Day-1
-- **Status:** 🟡 In Progress (Environment Setup)
-- **Active Agent:** Main Orchestrator (setting up docs & infrastructure)
+- **Day:** Setup / Pre-Day-1 Complete → Ready for Day 1
+- **Status:** 🟢 Ready for Day 1
+- **Active Agent:** Main Orchestrator (handing off to backend-agent + flutter-agent)
 
 ---
 
@@ -15,7 +15,7 @@
 
 | Day | Status | Agent | Notes |
 |---|---|---|---|
-| Pre-Day | 🟡 In Progress | Orchestrator | Environment structure, docs, git setup |
+| Pre-Day | ✅ Done | Orchestrator | Environment structure, docs, `.env`, GitHub remote, character sheets |
 | Day 1 | ⏳ Pending | backend-agent + flutter-agent | Foundation, Auth, Pairing, Supabase migrations |
 | Day 2 | ⏳ Pending | flutter-agent | 3D Status System, Realtime |
 | Day 3 | ⏳ Pending | native-widgets-agent | Character Renderer, Asset Sync |
@@ -32,11 +32,11 @@
 ## Blockers & Open Questions
 
 ### Must Resolve Before Day 1
-- [ ] Supabase project created (URL + anon key ready for `.env`)
-- [ ] GitHub private repo created (optional, but needed by Day 1)
-- [ ] Android Emulator AVD created OR real Android device ready
-- [ ] Character art details (Mohamed/Tasbeeh features) for `docs/ART_PROMPTS.md`
-- [ ] Welcome envelope default message (for testing)
+- [x] Supabase project created (`.env` present locally; contents not read per `.claude/settings.json`, connection will be verified on Day 1)
+- [x] GitHub private repo created & linked (`https://github.com/Mohamedmtod/us.git` on `main`)
+- [x] Android Emulator AVD created (`Pixel_8_Edited_API_36` verified via `emulator -list-avds`; no physical Android device currently attached via USB)
+- [x] Character art details & master sheets ready (`docs/art/ART_PROMPTS.md`, `docs/art/MOHAMMED_master_sheet.jfif`, `docs/art/TASBEEH_master_sheet.jfif`)
+- [ ] Welcome envelope default message (optional for testing — can use a default string on Day 4 if not specified)
 
 ### Deferred (Will Resolve on Days as Noted)
 - [ ] Firebase Service Account JSON (Day 8)
@@ -55,38 +55,37 @@
 ✓ docs/SETUP_GUIDE.md (Device & credential setup)  
 ✓ progress/STATUS.md (This file)  
 ✓ progress/HANDOFF.md (Placeholder for Day 1)  
-✓ docs/ARCHITECTURE.md, docs/PLAN_10_DAYS.md (16 QA scenarios), docs/ART_PROMPTS.md  
-✓ .claude/agents/ (backend, flutter, native_widgets, qa — written)  
-✓ .claude/settings.json (permissions; .env reads denied)  
-✓ .env.example (Template)  
-✓ .gitignore (Secrets excluded)  
-✓ git init + initial local commit (no remote yet)  
+✓ docs/ARCHITECTURE.md, docs/PLAN_10_DAYS.md (16 QA scenarios), docs/art/ART_PROMPTS.md  
+✓ Character master sheets: `docs/art/MOHAMMED_master_sheet.jfif`, `docs/art/TASBEEH_master_sheet.jfif`  
+✓ `.claude/agents/` (backend, flutter, native_widgets, qa — written)  
+✓ `.claude/settings.json` (permissions; `.env` reads denied)  
+✓ `.env.example` (Template) & `.env` (created locally by user, gitignored)  
+✓ `.gitignore` (Secrets excluded)  
+✓ Android licenses accepted & `flutter doctor` clean ("No issues found!")  
+✓ `adb` added to User PATH (`F:\Android\Sdk\platform-tools`, v1.0.41 / 36.0.2)  
+✓ Android Emulator AVD confirmed (`Pixel_8_Edited_API_36`)  
+✓ GitHub private repo linked (`origin` → `https://github.com/Mohamedmtod/us.git`, branch `main`)  
 
 ## Not Done Yet (Honest)
-- `.env` not created (needs Supabase URL + anon key from user)
-- Android licenses not accepted yet; `adb` not on PATH; no AVD/device
-- Supabase CLI not installed (use `npx supabase`)
-- No GitHub remote; Flutter project not created (Day 1)
+- `.env` Supabase URL/anon key validity not tested against live Supabase yet (Day 1 gate; `.env` not readable by agent per `.claude/settings.json`)
+- No physical Android device currently attached (`adb devices` empty — emulator `Pixel_8_Edited_API_36` is available, real phone still needed for 2-device Realtime/Push testing)
+- Welcome envelope default message not yet specified by user (non-blocking until Day 4)
+- Scene PNGs (22 individual character/together scenes from `docs/art/ART_PROMPTS.md`) not generated yet (needed by Day 3 / Day 10; placeholders used on Day 3 if not generated)
+- Supabase CLI not installed globally (use `npx supabase`, or install locally if slow on first download)
+- Flutter project not created yet (Day 1 scope)
 - `progress/reports/` exists but is empty (git does not track empty dirs)
 
 ---
 
 ## Next Steps
 
-1. **User Input Needed:**
-   - Supabase project URL + anon key
-   - GitHub repo URL (if creating before Day 1)
-   - Character art details & welcome message
-   - Android Emulator/device ready?
+1. **Optional / Remaining User Input:**
+   - Welcome envelope default message (can wait until Day 4)
+   - Connect physical Android phone via USB (with USB debugging) when testing on real hardware, or boot `Pixel_8_Edited_API_36`
 
-2. **Environment Verification:**
-   - Run `flutter doctor` (should show no `!` after licenses accepted)
-   - Verify `adb devices` (Android device listed)
-   - Verify `.env` file created with Supabase credentials
-
-3. **Day 1 Kickoff:**
-   - `flutter create` new project (or use existing structure)
-   - Supabase migrations + RLS policies
+2. **Day 1 Kickoff:**
+   - `flutter create` new project
+   - Supabase migrations + RLS policies (verify `.env` connection)
    - Auth implementation
    - Profile & pairing flows
 
@@ -99,4 +98,4 @@
 
 ---
 
-**Status:** 🟡 Ready for Day 1 pending user inputs
+**Status:** 🟢 Ready for Day 1

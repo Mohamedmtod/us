@@ -171,7 +171,8 @@ F:\dev\us\
 │   ├── PLAN_10_DAYS.md
 │   ├── ARCHITECTURE.md
 │   ├── CONTRACTS.md
-│   ├── ART_PROMPTS.md
+│   ├── art/
+│   │   └── ART_PROMPTS.md
 │   ├── SETUP_GUIDE.md ← You are here
 │   ├── DECISIONS.md
 ├── progress/
