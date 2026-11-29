@@ -1,0 +1,377 @@
+# CONTRACTS.md — Frozen Shared Contracts
+
+**Locked on Day 1.** Any changes require a new ADR in `docs/DECISIONS.md` + approval before code changes.
+
+---
+
+## 1. Activity IDs & Defaults
+
+| ID | English | Arabic | Default Expiry |
+|---|---|---|---|
+| `studying` | Studying | بذاكر | 2 hours |
+| `at_work` | At Work | في العمل | 4 hours |
+| `working` | Working on something | بشتغل على حاجة | 2 hours |
+| `break` | Taking a Break | باخد استراحة | 30 minutes |
+| `sleeping` | Sleeping | نايم | 8 hours |
+| `relaxing` | Relaxing | مسترخي | Until changed (Safe Default) |
+
+---
+
+## 2. Mood IDs
+
+| ID | English | Arabic |
+|---|---|---|
+| `normal` | Normal | عادي |
+| `happy` | Happy | مبسوط |
+| `calm` | Calm | هادي |
+| `sad` | Sad | حزين |
+| `upset` | Upset | متضايق |
+| `missing_you` | Missing You | وحشتني |
+
+---
+
+## 3. Availability IDs
+
+| ID | English | Arabic |
+|---|---|---|
+| `available` | Available | متاح |
+| `reply_later` | Reply Later | هرد بعدين |
+| `do_not_disturb` | Do Not Disturb | مش عايز إزعاج |
+
+---
+
+## 4. Database Tables & Columns (RLS enforced on all)
+
+### profiles
+```sql
+id UUID PK
+display_name TEXT NOT NULL
+avatar_type TEXT NOT NULL (enum: 'boy', 'girl')
+birth_date DATE NULL (nullable, editable from Settings)
+hide_activity BOOLEAN DEFAULT false
+reduce_motion BOOLEAN DEFAULT false
+created_at TIMESTAMPTZ
+```
+
+### couples
+```sql
+id UUID PK
+member_one UUID NOT NULL (fk: profiles.id)
+member_two UUID NULL (fk: profiles.id)
+invite_code TEXT UNIQUE (single-use, expiring)
+invite_expires_at TIMESTAMPTZ
+welcome_message TEXT NULL (member_one's message to member_two)
+member_two_welcome_seen_at TIMESTAMPTZ NULL (tracks first-open envelope)
+created_at TIMESTAMPTZ
+```
+
+### user_statuses
+```sql
+user_id UUID PK (fk: profiles.id)
+couple_id UUID NOT NULL (fk: couples.id)
+activity_id TEXT NOT NULL (fk: activity enum)
+mood_id TEXT NOT NULL (fk: mood enum)
+availability_id TEXT NOT NULL (fk: availability enum)
+note TEXT NULL (optional activity note)
+activity_expires_at TIMESTAMPTZ NULL (computed expiry)
+updated_at TIMESTAMPTZ
+```
+
+### messages
+```sql
+id UUID PK
+couple_id UUID NOT NULL (fk: couples.id)
+sender_id UUID NOT NULL (fk: profiles.id)
+content TEXT NOT NULL (max 200 chars)
+created_at TIMESTAMPTZ
+```
+
+### interactions
+```sql
+id UUID PK
+couple_id UUID NOT NULL (fk: couples.id)
+sender_id UUID NOT NULL (fk: profiles.id)
+receiver_id UUID NOT NULL (fk: profiles.id)
+interaction_type TEXT NOT NULL (enum: 'hug', 'kiss', 'cheer_up', 'im_here', 'thinking_of_you', 'good_night')
+created_at TIMESTAMPTZ
+viewed_at TIMESTAMPTZ NULL (tracks full-screen takeover viewed once)
+```
+
+### sweet_jar_notes
+```sql
+id UUID PK
+couple_id UUID NOT NULL (fk: couples.id)
+author_id UUID NOT NULL (fk: profiles.id)
+category TEXT NOT NULL DEFAULT 'general' (enum: 'general', 'miss_me', 'sad', 'studying', 'morning')
+content TEXT NOT NULL
+created_at TIMESTAMPTZ
+updated_at TIMESTAMPTZ
+```
+
+### notification_preferences
+```sql
+user_id UUID PK (fk: profiles.id)
+notes_enabled BOOLEAN DEFAULT true
+interactions_enabled BOOLEAN DEFAULT true
+status_notifications_enabled BOOLEAN DEFAULT false
+updated_at TIMESTAMPTZ
+```
+
+### device_tokens
+```sql
+id UUID PK
+user_id UUID NOT NULL (fk: profiles.id)
+platform TEXT NOT NULL (enum: 'android', 'ios')
+token TEXT NOT NULL (FCM or APNs token)
+updated_at TIMESTAMPTZ
+```
+
+---
+
+## 5. Riverpod Provider Shapes (Type Hints)
+
+```dart
+// Auth State
+final authProvider = StateNotifierProvider<AuthNotifier, User?>(...)
+
+// Current Couple
+final currentCoupleProvider = FutureProvider<Couple>(...) // read-only
+
+// Current User Statuses (3 dimensions, independent)
+final userStatusProvider = StateNotifierProvider<UserStatusNotifier, UserStatus>(...)
+
+// Partner Statuses (Realtime synced)
+final partnerStatusProvider = StreamProvider<UserStatus>(...)
+
+// All Interactions (Realtime)
+final interactionsProvider = StreamProvider<List<Interaction>>(...)
+
+// Sweet Jar Notes (Realtime)
+final sweetJarProvider = StateNotifierProvider<SweetJarNotifier, List<SweetJarNote>>(...)
+
+// Character Scene (computed from activity + mood + fallback)
+final characterSceneProvider = Provider<String>(...) // returns filename
+
+// Notification Preferences
+final notificationPrefsProvider = StateNotifierProvider<NotificationPrefsNotifier, NotificationPrefs>(...)
+
+// Device Tokens
+final deviceTokenProvider = FutureProvider<String>(...) // returns FCM/APNs token
+```
+
+---
+
+## 6. Widget Payload Keys (Shared across Flutter, iOS, Android)
+
+Exact keys sent to `home_widget`:
+
+```
+my_name
+my_avatar_type
+my_activity
+my_mood
+my_availability
+my_scene_key
+my_activity_expires_at
+
+partner_name
+partner_avatar_type
+partner_activity
+partner_mood
+partner_availability
+partner_scene_key
+partner_activity_expires_at
+
+last_sync_at
+```
+
+---
+
+## 7. Character Asset Naming
+
+### Scene Files
+```
+{avatar_type}_{activity_id}_{mood_id}.png  (Tier 1 — exact)
+{avatar_type}_{activity_id}_normal.png     (Tier 2 — activity default)
+{avatar_type}_base.png                     (Tier 3 — always fallback)
+together_{activity_id}.png                 (Optional — together scenes)
+```
+
+### Sizes
+- Flutter: `512x512` PNGs
+- iOS Widget: `256x256` PNGs (into `ios/BetweenUsWidget/Assets.xcassets/`)
+- Android Widget: `256x256` PNGs (into `android/app/src/main/res/drawable-nodpi/`)
+
+### Availability Badge (Separate UI)
+Rendered as a small `12x12` or `16x16` indicator dot/pill, NOT part of the character art.
+
+---
+
+## 8. L10n (Localization) Keys & Namespacing
+
+### UI Strings (via `intl` + ARB)
+
+Namespace: `app_messages`
+
+```
+// Status Activity Labels
+activity_studying
+activity_at_work
+activity_working
+activity_break
+activity_sleeping
+activity_relaxing
+
+// Status Mood Labels
+mood_normal
+mood_happy
+mood_calm
+mood_sad
+mood_upset
+mood_missing_you
+
+// Status Availability Labels
+availability_available
+availability_reply_later
+availability_do_not_disturb
+
+// Quick Presets
+preset_sleeping_label (داخل أنام)
+preset_studying_label (بذاكر)
+preset_work_label (في العمل)
+preset_free_label (فاضيلك)
+
+// Interactions
+interaction_hug
+interaction_kiss
+interaction_cheer_up
+interaction_im_here
+interaction_thinking_of_you
+interaction_good_night
+
+// Buttons & UI
+button_send
+button_reply
+button_reply_back
+button_edit
+button_delete
+
+// Error messages (generic, never blaming)
+error_offline
+error_sync_failed
+
+// Time labels
+time_now (لسه دلوقتي)
+time_minutes_ago (من X دقايق)
+time_stale_indicator (Updated a while ago)
+```
+
+---
+
+## 9. Routing (go_router paths)
+
+```
+/
+  /splash
+  /auth
+    /login
+    /signup
+  /onboarding
+    /display_name
+    /character_select
+  /pairing
+    /create
+    /join
+  /home
+  /settings
+  /profile
+  /notifications
+  /sweet_jar
+  /interaction_detail/:id
+```
+
+---
+
+## 10. Interaction Types
+
+```
+'hug'
+'kiss'
+'cheer_up'
+'im_here'
+'thinking_of_you'
+'good_night'
+```
+
+---
+
+## 11. Sweet Jar Categories
+
+```
+'general'
+'miss_me'
+'sad'
+'studying'
+'morning'
+```
+
+---
+
+## 12. Color Palette — "Starry Twilight" Theme
+
+### Primary Colors
+- **Primary Lavender:** `#9681D9` (Tasbeeh + buttons)
+- **Deep Twilight Purple:** `#463181` (Light mode headings + backgrounds)
+- **Midnight Navy:** `#082674` (Night ambience + Dark mode base)
+- **Royal Blue:** `#3365CA` (Mohamed + secondary interactions)
+- **Calm Teal:** `#2C7B91` (Available status + UI balance)
+- **Deep Pine Teal:** `#0F4456` (Dark mode surfaces + widget night)
+
+### Modes
+- **Dark (Default):** Gradient `#082674` → `#0F4456`, semi-transparent surfaces, text `#F5F3FF`, buttons `#9681D9`
+- **Light:** Pastel background `#F6F4FC`, white cards `#FFFFFF`, text `#1B1438` / `#463181`, buttons `#9681D9` + `#2C7B91`
+
+### Character Halos
+- **Tasbeeh:** Gradients `#9681D9` / `#463181`
+- **Mohamed:** Gradients `#3365CA` / `#2C7B91` / `#082674`
+- **Sync Magic:** Gradient `#2C7B91` → `#9681D9`
+
+---
+
+## 13. Font (Arabic)
+
+Primary: **Tajawal** (or **Cairo** as fallback)
+
+---
+
+## 14. Animations & Timings
+
+- **Breathing:** scale `1.00` → `1.02`, duration `3s`, repeat infinite
+- **Squish:** `Curves.elasticOut`, duration `400ms`
+- **Lottie Overlays:** 2s duration (hug/kiss/cheer_up full-screen)
+- **Hold-to-Send Ripple:** escalating haptic, 300ms–500ms hold threshold
+- **Day/Night Gradient Transition:** gentle 2s transition on time change
+
+---
+
+## 15. ADRs (For Reference)
+
+See `docs/DECISIONS.md` for all 9 ADRs (ADR-ENV-01 to ADR-ENV-09).
+
+---
+
+## 16. Secure RPC Signatures (Supabase SQL)
+
+```sql
+create_couple(member_one_id UUID, welcome_message TEXT) → couples.id
+generate_invite_code(couple_id UUID) → invite_code TEXT
+redeem_invite_code(invite_code TEXT, member_two_id UUID) → couples.id
+unpair_couple(couple_id UUID) → void
+delete_user_account(user_id UUID) → void
+```
+
+All use `SECURITY DEFINER` with explicit `SET search_path = public`.
+
+---
+
+**NO CHANGES TO THIS FILE WITHOUT ADR + APPROVAL.**

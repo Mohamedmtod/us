@@ -1,0 +1,60 @@
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Flutter
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.swp
+*.swo
+*~
+.vscode/
+
+# Android
+*.jks
+*.keystore
+local.properties
+android/.gradle
+android/app/debug
+android/app/release
+android/.android
+android/gradle
+
+# iOS
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Runner/GeneratedPluginRegistrant.*
+ios/BetweenUsWidget.xcodeproj/xcuserdata/
+ios/Pods/
+Podfile.lock
+
+# IDE
+.vscode/
+.idea/
+*.iml
+.DS_Store
+
+# Secrets & Credentials
+*.p8
+service-account*.json
+secrets/
+credentials.json
+google-services.json
+
+# Art & Design
+art-source/
+design_archive/source/
+*.psd
+*.ai
+*.sketch
+
+# Misc
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
