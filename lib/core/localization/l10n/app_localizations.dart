@@ -1,0 +1,632 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Between Us'**
+  String get appTitle;
+
+  /// No description provided for @appSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A little world for two'**
+  String get appSubtitle;
+
+  /// No description provided for @activity_studying.
+  ///
+  /// In en, this message translates to:
+  /// **'Studying'**
+  String get activity_studying;
+
+  /// No description provided for @activity_at_work.
+  ///
+  /// In en, this message translates to:
+  /// **'At Work'**
+  String get activity_at_work;
+
+  /// No description provided for @activity_working.
+  ///
+  /// In en, this message translates to:
+  /// **'Working on something'**
+  String get activity_working;
+
+  /// No description provided for @activity_break.
+  ///
+  /// In en, this message translates to:
+  /// **'Taking a Break'**
+  String get activity_break;
+
+  /// No description provided for @activity_sleeping.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeping'**
+  String get activity_sleeping;
+
+  /// No description provided for @activity_relaxing.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxing'**
+  String get activity_relaxing;
+
+  /// No description provided for @mood_normal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get mood_normal;
+
+  /// No description provided for @mood_happy.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy'**
+  String get mood_happy;
+
+  /// No description provided for @mood_calm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get mood_calm;
+
+  /// No description provided for @mood_sad.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get mood_sad;
+
+  /// No description provided for @mood_upset.
+  ///
+  /// In en, this message translates to:
+  /// **'Upset'**
+  String get mood_upset;
+
+  /// No description provided for @mood_missing_you.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing You'**
+  String get mood_missing_you;
+
+  /// No description provided for @availability_available.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availability_available;
+
+  /// No description provided for @availability_reply_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply Later'**
+  String get availability_reply_later;
+
+  /// No description provided for @availability_do_not_disturb.
+  ///
+  /// In en, this message translates to:
+  /// **'Do Not Disturb'**
+  String get availability_do_not_disturb;
+
+  /// No description provided for @preset_sleeping_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Going to sleep'**
+  String get preset_sleeping_label;
+
+  /// No description provided for @preset_studying_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Studying'**
+  String get preset_studying_label;
+
+  /// No description provided for @preset_work_label.
+  ///
+  /// In en, this message translates to:
+  /// **'At work'**
+  String get preset_work_label;
+
+  /// No description provided for @preset_free_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Free for you'**
+  String get preset_free_label;
+
+  /// No description provided for @interaction_hug.
+  ///
+  /// In en, this message translates to:
+  /// **'Hug'**
+  String get interaction_hug;
+
+  /// No description provided for @interaction_kiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiss'**
+  String get interaction_kiss;
+
+  /// No description provided for @interaction_cheer_up.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer Up'**
+  String get interaction_cheer_up;
+
+  /// No description provided for @interaction_im_here.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m Here'**
+  String get interaction_im_here;
+
+  /// No description provided for @interaction_thinking_of_you.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking of You'**
+  String get interaction_thinking_of_you;
+
+  /// No description provided for @interaction_good_night.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Night'**
+  String get interaction_good_night;
+
+  /// No description provided for @button_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get button_send;
+
+  /// No description provided for @button_reply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply'**
+  String get button_reply;
+
+  /// No description provided for @button_reply_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Back'**
+  String get button_reply_back;
+
+  /// No description provided for @button_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get button_edit;
+
+  /// No description provided for @button_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get button_delete;
+
+  /// No description provided for @error_offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline right now'**
+  String get error_offline;
+
+  /// No description provided for @error_sync_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sync just yet, will retry gently'**
+  String get error_sync_failed;
+
+  /// No description provided for @time_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get time_now;
+
+  /// No description provided for @time_minutes_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}m ago'**
+  String time_minutes_ago(int count);
+
+  /// No description provided for @time_stale_indicator.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated a while ago'**
+  String get time_stale_indicator;
+
+  /// No description provided for @authLoginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get authLoginTitle;
+
+  /// No description provided for @authSignupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Your Space'**
+  String get authSignupTitle;
+
+  /// No description provided for @authEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmailLabel;
+
+  /// No description provided for @authPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPasswordLabel;
+
+  /// No description provided for @authLoginButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get authLoginButton;
+
+  /// No description provided for @authSignupButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get authSignupButton;
+
+  /// No description provided for @authSwitchToSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? Create an account'**
+  String get authSwitchToSignup;
+
+  /// No description provided for @authSwitchToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? Sign in'**
+  String get authSwitchToLogin;
+
+  /// No description provided for @authEmailConfirmNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account, then sign in.'**
+  String get authEmailConfirmNotice;
+
+  /// No description provided for @onboardingNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What should your partner call you?'**
+  String get onboardingNameTitle;
+
+  /// No description provided for @onboardingNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your display name'**
+  String get onboardingNameHint;
+
+  /// No description provided for @onboardingBirthDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth date (optional)'**
+  String get onboardingBirthDateLabel;
+
+  /// No description provided for @onboardingBirthDatePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose date'**
+  String get onboardingBirthDatePick;
+
+  /// No description provided for @onboardingBirthDateClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingBirthDateClear;
+
+  /// No description provided for @onboardingContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get onboardingContinue;
+
+  /// No description provided for @onboardingCharacterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your character'**
+  String get onboardingCharacterTitle;
+
+  /// No description provided for @characterBoyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mohamed (Boy)'**
+  String get characterBoyLabel;
+
+  /// No description provided for @characterGirlLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasbeeh (Girl)'**
+  String get characterGirlLabel;
+
+  /// No description provided for @pairingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Together'**
+  String get pairingTitle;
+
+  /// No description provided for @pairingCreateTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Space'**
+  String get pairingCreateTab;
+
+  /// No description provided for @pairingJoinTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Partner'**
+  String get pairingJoinTab;
+
+  /// No description provided for @pairingWelcomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional welcome message for your partner...'**
+  String get pairingWelcomeHint;
+
+  /// No description provided for @pairingCreateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Couple & Get Code'**
+  String get pairingCreateButton;
+
+  /// No description provided for @pairingCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Invite Code'**
+  String get pairingCodeLabel;
+
+  /// No description provided for @pairingCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Single-use · Expires in 24 hours'**
+  String get pairingCodeHint;
+
+  /// No description provided for @pairingCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Code'**
+  String get pairingCopyCode;
+
+  /// No description provided for @pairingCodeCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite code copied'**
+  String get pairingCodeCopied;
+
+  /// No description provided for @pairingRegenerateCode.
+  ///
+  /// In en, this message translates to:
+  /// **'New Code'**
+  String get pairingRegenerateCode;
+
+  /// No description provided for @pairingWaitingPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to enter the code...'**
+  String get pairingWaitingPartner;
+
+  /// No description provided for @pairingRefreshStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Check if joined'**
+  String get pairingRefreshStatus;
+
+  /// No description provided for @pairingEnterCodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 8-character invite code'**
+  String get pairingEnterCodeHint;
+
+  /// No description provided for @pairingJoinButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Couple'**
+  String get pairingJoinButton;
+
+  /// No description provided for @homeDay1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Shared Space'**
+  String get homeDay1Title;
+
+  /// No description provided for @homePairedWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected with {name}'**
+  String homePairedWith(String name);
+
+  /// No description provided for @homeWaitingPartnerCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your partner to join'**
+  String get homeWaitingPartnerCard;
+
+  /// No description provided for @homeDay1Banner.
+  ///
+  /// In en, this message translates to:
+  /// **'Day 1 Foundation Ready · Live status & widgets arrive next'**
+  String get homeDay1Banner;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get settingsProfile;
+
+  /// No description provided for @settingsUnpair.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpair Couple'**
+  String get settingsUnpair;
+
+  /// No description provided for @settingsUnpairConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpair from this couple? Both of you will be free to pair again.'**
+  String get settingsUnpairConfirm;
+
+  /// No description provided for @settingsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get settingsDeleteAccount;
+
+  /// No description provided for @settingsDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account and all data permanently?'**
+  String get settingsDeleteConfirm;
+
+  /// No description provided for @settingsSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Out'**
+  String get settingsSignOut;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

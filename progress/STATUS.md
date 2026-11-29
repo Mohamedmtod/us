@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Pre-Day 1
+**Last Updated:** Day 1 Complete
 
 ---
 
 ## Current Day
-- **Day:** Setup / Pre-Day-1 Complete → Ready for Day 1
-- **Status:** 🟢 Ready for Day 1
-- **Active Agent:** Main Orchestrator (handing off to backend-agent + flutter-agent)
+- **Day:** Day 1 Complete → Ready for Day 2
+- **Status:** 🟡 Day 1 Landed (Emulator & 2-account confirmed E2E unverified — see blockers)
+- **Active Agent:** Main Orchestrator (handing off to Day 2 `flutter-agent`)
 
 ---
 
@@ -16,8 +16,8 @@
 | Day | Status | Agent | Notes |
 |---|---|---|---|
 | Pre-Day | ✅ Done | Orchestrator | Environment structure, docs, `.env`, GitHub remote, character sheets |
-| Day 1 | ⏳ Pending | backend-agent + flutter-agent | Foundation, Auth, Pairing, Supabase migrations |
-| Day 2 | ⏳ Pending | flutter-agent | 3D Status System, Realtime |
+| Day 1 | ✅ Done (⚠️ QA partial) | backend-agent + flutter-agent + qa-agent | Flutter scaffold, 3 Supabase migrations pushed, Auth/Profile/Pairing/CharacterRenderer, 12 tests + APK pass; Emulator blocked by C: disk space (0.47 GB) & Auth email confirm |
+| Day 2 | ⏳ Next | flutter-agent | 3D Status System, Realtime |
 | Day 3 | ⏳ Pending | native-widgets-agent | Character Renderer, Asset Sync |
 | Day 4 | ⏳ Pending | flutter-agent | Communication, First-Open Envelope |
 | Day 5 | ⏳ Pending | native-widgets-agent | iOS/Android Widgets |
@@ -67,27 +67,26 @@
 ✓ GitHub private repo linked (`origin` → `https://github.com/Mohamedmtod/us.git`, branch `main`)  
 
 ## Not Done Yet (Honest)
-- `.env` Supabase URL/anon key validity not tested against live Supabase yet (Day 1 gate; `.env` not readable by agent per `.claude/settings.json`)
-- No physical Android device currently attached (`adb devices` empty — emulator `Pixel_8_Edited_API_36` is available, real phone still needed for 2-device Realtime/Push testing)
+- **Android Emulator runtime unverified:** `C:` drive has only `0.47 GB` free (`Pixel_8_Edited_API_36` aborted on disk-space check) and no physical Android phone is connected via USB (`adb devices` empty)
+- **2-account live pairing E2E unverified:** Supabase Cloud Auth has "Confirm email" enabled (`signUp` returns `session == null` until confirmed)
+- **`.env` `SUPABASE_URL`:** Contained `/rest/v1/` path suffix (`EnvConfig` normalizes to origin, recommend user clean `.env` to bare project URL)
 - Welcome envelope default message not yet specified by user (non-blocking until Day 4)
-- Scene PNGs (22 individual character/together scenes from `docs/art/ART_PROMPTS.md`) not generated yet (needed by Day 3 / Day 10; placeholders used on Day 3 if not generated)
-- Supabase CLI not installed globally (use `npx supabase`, or install locally if slow on first download)
-- Flutter project not created yet (Day 1 scope)
+- Scene PNGs (22 individual character/together scenes from `docs/art/ART_PROMPTS.md`) not generated yet (Day 1 uses `boy_base.png` / `girl_base.png` placeholders)
 - `progress/reports/` exists but is empty (git does not track empty dirs)
 
 ---
 
 ## Next Steps
 
-1. **Optional / Remaining User Input:**
-   - Welcome envelope default message (can wait until Day 4)
-   - Connect physical Android phone via USB (with USB debugging) when testing on real hardware, or boot `Pixel_8_Edited_API_36`
+1. **Before Live 2-Account Device Testing (User Action):**
+   - Free space on `C:` (or move `.android/avd` to `E:`/`F:`) so `Pixel_8_Edited_API_36` can boot, OR connect physical Android phone via USB
+   - Optionally disable "Confirm email" in Supabase Dashboard (Auth → Providers → Email) for faster dev testing, or test with 2 real confirmed emails
+   - Trim `/rest/v1/` from `SUPABASE_URL` in `.env`
 
-2. **Day 1 Kickoff:**
-   - `flutter create` new project
-   - Supabase migrations + RLS policies (verify `.env` connection)
-   - Auth implementation
-   - Profile & pairing flows
+2. **Day 2 Kickoff (`flutter-agent`):**
+   - Home screen 3D status UI (Activity, Mood, Availability independent selectors + 4 Quick Presets)
+   - Partial-update persistence + Computed Lazy Expiration + offline caching
+   - Supabase Realtime subscription for partner status
 
 ---
 
@@ -98,4 +97,4 @@
 
 ---
 
-**Status:** 🟢 Ready for Day 1
+**Status:** 🟡 Day 1 Complete (APK + DB + 12 tests pass; Emulator & 2-account live pairing pending host disk / email confirm)

@@ -1,0 +1,61 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+import '../../core/errors/exceptions.dart';
+
+class AuthRepository {
+  AuthRepository(this._client);
+
+  final SupabaseClient _client;
+
+  User? get currentUser => _client.auth.currentUser;
+
+  Stream<AuthState> get onAuthStateChange => _client.auth.onAuthStateChange;
+
+  Future<AuthResponse> signUp({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      return await _client.auth.signUp(
+        email: email.trim(),
+        password: password,
+      );
+    } on AuthException catch (e) {
+      throw AuthFailureException(e.message);
+    }
+  }
+
+  Future<AuthResponse> signIn({
+    required String email,
+    required String password,
+  }) async {
+    try {
+      return await _client.auth.signInWithPassword(
+        email: email.trim(),
+        password: password,
+      );
+    } on AuthException catch (e) {
+      throw AuthFailureException(e.message);
+    }
+  }
+
+  Future<void> signOut() async {
+    await _client.auth.signOut();
+  }
+
+  Future<void> deleteAccount() async {
+    final user = _client.auth.currentUser;
+    if (user == null) {
+      throw AuthFailureException('No active user session');
+    }
+    try {
+      await _client.rpc(
+        'delete_user_account',
+        params: {'user_id': user.id},
+      );
+      await _client.auth.signOut();
+    } on PostgrestException catch (e) {
+      throw AuthFailureException(e.message);
+    }
+  }
+}

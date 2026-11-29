@@ -1,0 +1,210 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/localization/l10n/app_localizations.dart';
+import '../../../core/theme/colors.dart';
+import '../../../data/models/user_model.dart';
+import '../../../providers/auth_provider.dart';
+import '../../characters/presentation/character_renderer.dart';
+import 'onboarding_state.dart';
+
+class CharacterSelectScreen extends ConsumerStatefulWidget {
+  const CharacterSelectScreen({super.key});
+
+  @override
+  ConsumerState<CharacterSelectScreen> createState() =>
+      _CharacterSelectScreenState();
+}
+
+class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
+  AvatarType _selected = AvatarType.boy;
+  bool _isSaving = false;
+  String? _error;
+
+  Future<void> _saveProfile() async {
+    final user = ref.read(authProvider);
+    if (user == null) {
+      context.go('/auth/login');
+      return;
+    }
+
+    final draft = ref.read(onboardingDraftProvider);
+    final displayName = draft.displayName.trim();
+    if (displayName.isEmpty) {
+      context.go('/onboarding/display_name');
+      return;
+    }
+
+    setState(() {
+      _isSaving = true;
+      _error = null;
+    });
+
+    try {
+      await ref.read(profileRepositoryProvider).upsertProfile(
+            UserProfile(
+              id: user.id,
+              displayName: displayName,
+              avatarType: _selected,
+              birthDate: draft.birthDate,
+            ),
+          );
+      if (!mounted) return;
+      ref.invalidate(currentProfileProvider);
+      context.go('/pairing/create');
+    } catch (e) {
+      setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
+    return Scaffold(
+      appBar: AppBar(
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => context.go('/onboarding/display_name'),
+        ),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
+          ),
+        ),
+        child: SafeArea(
+          child: Center(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(24),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 460),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.onboardingCharacterTitle,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context)
+                          .textTheme
+                          .headlineSmall
+                          ?.copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 24),
+                    RadioGroup<AvatarType>(
+                      groupValue: _selected,
+                      onChanged: (value) {
+                        if (value != null) setState(() => _selected = value);
+                      },
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: _CharacterCard(
+                              avatarType: AvatarType.boy,
+                              label: l10n.characterBoyLabel,
+                              selected: _selected == AvatarType.boy,
+                              onTap: () =>
+                                  setState(() => _selected = AvatarType.boy),
+                            ),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: _CharacterCard(
+                              avatarType: AvatarType.girl,
+                              label: l10n.characterGirlLabel,
+                              selected: _selected == AvatarType.girl,
+                              onTap: () =>
+                                  setState(() => _selected = AvatarType.girl),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    if (_error != null) ...[
+                      const SizedBox(height: 16),
+                      Text(
+                        _error!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.amberAccent),
+                      ),
+                    ],
+                    const SizedBox(height: 28),
+                    FilledButton(
+                      onPressed: _isSaving ? null : _saveProfile,
+                      child: _isSaving
+                          ? const SizedBox(
+                              height: 22,
+                              width: 22,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : Text(l10n.onboardingContinue),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CharacterCard extends StatelessWidget {
+  const _CharacterCard({
+    required this.avatarType,
+    required this.label,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final AvatarType avatarType;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final borderColor = selected
+        ? AppColors.primaryLavender
+        : AppColors.primaryLavender.withValues(alpha: 0.25);
+
+    return GestureDetector(
+      onTap: onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 200),
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+        decoration: BoxDecoration(
+          color: AppColors.deepPineTeal.withValues(alpha: selected ? 0.95 : 0.55),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: borderColor, width: selected ? 2.4 : 1),
+        ),
+        child: Column(
+          children: [
+            CharacterRenderer(avatarType: avatarType, size: 112),
+            const SizedBox(height: 12),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Radio<AvatarType>(value: avatarType),
+                Flexible(
+                  child: Text(
+                    label,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

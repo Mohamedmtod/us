@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/localization/l10n/app_localizations.dart';
+import '../../../core/theme/colors.dart';
+import '../../../providers/auth_provider.dart';
+import '../../../providers/couple_provider.dart';
+
+class SplashScreen extends ConsumerStatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends ConsumerState<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _routeUser());
+  }
+
+  Future<void> _routeUser() async {
+    final user = ref.read(authProvider);
+    if (!mounted) return;
+    if (user == null) {
+      context.go('/auth/login');
+      return;
+    }
+
+    try {
+      final profile = await ref.read(currentProfileProvider.future);
+      if (!mounted) return;
+      if (profile == null) {
+        context.go('/onboarding/display_name');
+        return;
+      }
+
+      final couple = await ref.read(currentCoupleProvider.future);
+      if (!mounted) return;
+      if (couple == null || !couple.isPaired) {
+        context.go('/pairing/create');
+        return;
+      }
+
+      context.go('/home');
+    } catch (_) {
+      if (!mounted) return;
+      context.go('/auth/login');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
+          ),
+        ),
+        child: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(
+                Icons.favorite_rounded,
+                size: 56,
+                color: AppColors.primaryLavender,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                l10n.appTitle,
+                style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.darkText,
+                    ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.appSubtitle,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AppColors.darkText.withValues(alpha: 0.78),
+                    ),
+              ),
+              const SizedBox(height: 28),
+              const CircularProgressIndicator(
+                color: AppColors.primaryLavender,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

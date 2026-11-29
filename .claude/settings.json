@@ -9,7 +9,11 @@
       "Bash(git add:*)",
       "Bash(git commit:*)",
       "Bash(git tag:*)",
-      "Bash(npx supabase:*)",
+      "Bash(npx supabase db push:*)",
+      "Bash(npx supabase migration:*)",
+      "Bash(npx supabase functions deploy:*)",
+      "Bash(npx supabase status:*)",
+      "Bash(npx supabase projects:*)",
       "Bash(adb:*)"
     ],
     "deny": [
@@ -18,7 +22,9 @@
       "Read(./**/service-account*.json)",
       "Bash(rm -rf:*)",
       "Bash(git push --force:*)",
-      "Bash(git reset --hard:*)"
+      "Bash(git reset --hard:*)",
+      "Bash(supabase db reset:*)",
+      "Bash(npx supabase db reset:*)"
     ]
   }
 }

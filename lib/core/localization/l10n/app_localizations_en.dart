@@ -1,0 +1,270 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'Between Us';
+
+  @override
+  String get appSubtitle => 'A little world for two';
+
+  @override
+  String get activity_studying => 'Studying';
+
+  @override
+  String get activity_at_work => 'At Work';
+
+  @override
+  String get activity_working => 'Working on something';
+
+  @override
+  String get activity_break => 'Taking a Break';
+
+  @override
+  String get activity_sleeping => 'Sleeping';
+
+  @override
+  String get activity_relaxing => 'Relaxing';
+
+  @override
+  String get mood_normal => 'Normal';
+
+  @override
+  String get mood_happy => 'Happy';
+
+  @override
+  String get mood_calm => 'Calm';
+
+  @override
+  String get mood_sad => 'Sad';
+
+  @override
+  String get mood_upset => 'Upset';
+
+  @override
+  String get mood_missing_you => 'Missing You';
+
+  @override
+  String get availability_available => 'Available';
+
+  @override
+  String get availability_reply_later => 'Reply Later';
+
+  @override
+  String get availability_do_not_disturb => 'Do Not Disturb';
+
+  @override
+  String get preset_sleeping_label => 'Going to sleep';
+
+  @override
+  String get preset_studying_label => 'Studying';
+
+  @override
+  String get preset_work_label => 'At work';
+
+  @override
+  String get preset_free_label => 'Free for you';
+
+  @override
+  String get interaction_hug => 'Hug';
+
+  @override
+  String get interaction_kiss => 'Kiss';
+
+  @override
+  String get interaction_cheer_up => 'Cheer Up';
+
+  @override
+  String get interaction_im_here => 'I\'m Here';
+
+  @override
+  String get interaction_thinking_of_you => 'Thinking of You';
+
+  @override
+  String get interaction_good_night => 'Good Night';
+
+  @override
+  String get button_send => 'Send';
+
+  @override
+  String get button_reply => 'Reply';
+
+  @override
+  String get button_reply_back => 'Send Back';
+
+  @override
+  String get button_edit => 'Edit';
+
+  @override
+  String get button_delete => 'Delete';
+
+  @override
+  String get error_offline => 'You\'re offline right now';
+
+  @override
+  String get error_sync_failed => 'Couldn\'t sync just yet, will retry gently';
+
+  @override
+  String get time_now => 'Just now';
+
+  @override
+  String time_minutes_ago(int count) {
+    return '${count}m ago';
+  }
+
+  @override
+  String get time_stale_indicator => 'Updated a while ago';
+
+  @override
+  String get authLoginTitle => 'Welcome Back';
+
+  @override
+  String get authSignupTitle => 'Create Your Space';
+
+  @override
+  String get authEmailLabel => 'Email';
+
+  @override
+  String get authPasswordLabel => 'Password';
+
+  @override
+  String get authLoginButton => 'Sign In';
+
+  @override
+  String get authSignupButton => 'Create Account';
+
+  @override
+  String get authSwitchToSignup => 'New here? Create an account';
+
+  @override
+  String get authSwitchToLogin => 'Already have an account? Sign in';
+
+  @override
+  String get authEmailConfirmNotice =>
+      'Check your email to confirm your account, then sign in.';
+
+  @override
+  String get onboardingNameTitle => 'What should your partner call you?';
+
+  @override
+  String get onboardingNameHint => 'Your display name';
+
+  @override
+  String get onboardingBirthDateLabel => 'Birth date (optional)';
+
+  @override
+  String get onboardingBirthDatePick => 'Choose date';
+
+  @override
+  String get onboardingBirthDateClear => 'Skip';
+
+  @override
+  String get onboardingContinue => 'Continue';
+
+  @override
+  String get onboardingCharacterTitle => 'Choose your character';
+
+  @override
+  String get characterBoyLabel => 'Mohamed (Boy)';
+
+  @override
+  String get characterGirlLabel => 'Tasbeeh (Girl)';
+
+  @override
+  String get pairingTitle => 'Connect Together';
+
+  @override
+  String get pairingCreateTab => 'Create Space';
+
+  @override
+  String get pairingJoinTab => 'Join Partner';
+
+  @override
+  String get pairingWelcomeHint =>
+      'Optional welcome message for your partner...';
+
+  @override
+  String get pairingCreateButton => 'Create Couple & Get Code';
+
+  @override
+  String get pairingCodeLabel => 'Your Invite Code';
+
+  @override
+  String get pairingCodeHint => 'Single-use · Expires in 24 hours';
+
+  @override
+  String get pairingCopyCode => 'Copy Code';
+
+  @override
+  String get pairingCodeCopied => 'Invite code copied';
+
+  @override
+  String get pairingRegenerateCode => 'New Code';
+
+  @override
+  String get pairingWaitingPartner =>
+      'Waiting for your partner to enter the code...';
+
+  @override
+  String get pairingRefreshStatus => 'Check if joined';
+
+  @override
+  String get pairingEnterCodeHint => 'Enter 8-character invite code';
+
+  @override
+  String get pairingJoinButton => 'Join Couple';
+
+  @override
+  String get homeDay1Title => 'Your Shared Space';
+
+  @override
+  String homePairedWith(String name) {
+    return 'Connected with $name';
+  }
+
+  @override
+  String get homeWaitingPartnerCard => 'Waiting for your partner to join';
+
+  @override
+  String get homeDay1Banner =>
+      'Day 1 Foundation Ready · Live status & widgets arrive next';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsProfile => 'Profile';
+
+  @override
+  String get settingsUnpair => 'Unpair Couple';
+
+  @override
+  String get settingsUnpairConfirm =>
+      'Unpair from this couple? Both of you will be free to pair again.';
+
+  @override
+  String get settingsDeleteAccount => 'Delete Account';
+
+  @override
+  String get settingsDeleteConfirm =>
+      'Delete your account and all data permanently?';
+
+  @override
+  String get settingsSignOut => 'Sign Out';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+}

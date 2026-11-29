@@ -1,0 +1,268 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'بينّا';
+
+  @override
+  String get appSubtitle => 'عالم صغير ليكم انتو الاتنين';
+
+  @override
+  String get activity_studying => 'بذاكر';
+
+  @override
+  String get activity_at_work => 'في العمل';
+
+  @override
+  String get activity_working => 'بشتغل على حاجة';
+
+  @override
+  String get activity_break => 'باخد استراحة';
+
+  @override
+  String get activity_sleeping => 'نايم';
+
+  @override
+  String get activity_relaxing => 'مسترخي';
+
+  @override
+  String get mood_normal => 'عادي';
+
+  @override
+  String get mood_happy => 'مبسوط';
+
+  @override
+  String get mood_calm => 'هادي';
+
+  @override
+  String get mood_sad => 'حزين';
+
+  @override
+  String get mood_upset => 'متضايق';
+
+  @override
+  String get mood_missing_you => 'وحشتني';
+
+  @override
+  String get availability_available => 'متاح';
+
+  @override
+  String get availability_reply_later => 'هرد بعدين';
+
+  @override
+  String get availability_do_not_disturb => 'مش عايز إزعاج';
+
+  @override
+  String get preset_sleeping_label => 'داخل أنام';
+
+  @override
+  String get preset_studying_label => 'بذاكر';
+
+  @override
+  String get preset_work_label => 'في العمل';
+
+  @override
+  String get preset_free_label => 'فاضيلك';
+
+  @override
+  String get interaction_hug => 'حضن';
+
+  @override
+  String get interaction_kiss => 'بوسة';
+
+  @override
+  String get interaction_cheer_up => 'فرفش';
+
+  @override
+  String get interaction_im_here => 'أنا هنا جنبك';
+
+  @override
+  String get interaction_thinking_of_you => 'بفكر فيك';
+
+  @override
+  String get interaction_good_night => 'تصبح على خير';
+
+  @override
+  String get button_send => 'ابعت';
+
+  @override
+  String get button_reply => 'رد';
+
+  @override
+  String get button_reply_back => 'ردّها';
+
+  @override
+  String get button_edit => 'تعديل';
+
+  @override
+  String get button_delete => 'حذف';
+
+  @override
+  String get error_offline => 'مفيش اتصال بالإنترنت دلوقتي';
+
+  @override
+  String get error_sync_failed => 'التحديث متزامنش لسه، هنجرب تاني بهدوء';
+
+  @override
+  String get time_now => 'لسه دلوقتي';
+
+  @override
+  String time_minutes_ago(int count) {
+    return 'من $count دقايق';
+  }
+
+  @override
+  String get time_stale_indicator => 'متحدّث من شوية';
+
+  @override
+  String get authLoginTitle => 'أهلاً بيك تاني';
+
+  @override
+  String get authSignupTitle => 'اعمل مساحتكم الخاصة';
+
+  @override
+  String get authEmailLabel => 'البريد الإلكتروني';
+
+  @override
+  String get authPasswordLabel => 'كلمة المرور';
+
+  @override
+  String get authLoginButton => 'تسجيل الدخول';
+
+  @override
+  String get authSignupButton => 'إنشاء حساب';
+
+  @override
+  String get authSwitchToSignup => 'أول مرة هنا؟ اعمل حساب';
+
+  @override
+  String get authSwitchToLogin => 'عندك حساب بالفعل؟ سجل دخول';
+
+  @override
+  String get authEmailConfirmNotice =>
+      'افتح إيميلك لتأكيد الحساب وبعدها سجل دخول.';
+
+  @override
+  String get onboardingNameTitle => 'تحب شريكك يناديك بإيه؟';
+
+  @override
+  String get onboardingNameHint => 'اسمك الظاهر';
+
+  @override
+  String get onboardingBirthDateLabel => 'تاريخ الميلاد (اختياري)';
+
+  @override
+  String get onboardingBirthDatePick => 'اختيار التاريخ';
+
+  @override
+  String get onboardingBirthDateClear => 'تخطي';
+
+  @override
+  String get onboardingContinue => 'متابعة';
+
+  @override
+  String get onboardingCharacterTitle => 'اختار شخصيتك';
+
+  @override
+  String get characterBoyLabel => 'محمد (شاب)';
+
+  @override
+  String get characterGirlLabel => 'تسبيح (بنت)';
+
+  @override
+  String get pairingTitle => 'اربطوا حساباتكم';
+
+  @override
+  String get pairingCreateTab => 'إنشاء مساحة';
+
+  @override
+  String get pairingJoinTab => 'انضمام بكود';
+
+  @override
+  String get pairingWelcomeHint => 'رسالة ترحيب اختيارية لشريكك...';
+
+  @override
+  String get pairingCreateButton => 'إنشاء كود الدعوة';
+
+  @override
+  String get pairingCodeLabel => 'كود الدعوة';
+
+  @override
+  String get pairingCodeHint => 'يُستخدم مرة واحدة · صالح لمدة 24 ساعة';
+
+  @override
+  String get pairingCopyCode => 'نسخ الكود';
+
+  @override
+  String get pairingCodeCopied => 'تم نسخ كود الدعوة';
+
+  @override
+  String get pairingRegenerateCode => 'كود جديد';
+
+  @override
+  String get pairingWaitingPartner => 'في انتظار شريكك يدخل الكود...';
+
+  @override
+  String get pairingRefreshStatus => 'تحديث الحالة';
+
+  @override
+  String get pairingEnterCodeHint => 'اكتب كود الدعوة (8 حروف)';
+
+  @override
+  String get pairingJoinButton => 'انضمام';
+
+  @override
+  String get homeDay1Title => 'مساحتكم المشتركة';
+
+  @override
+  String homePairedWith(String name) {
+    return 'مربوط مع $name';
+  }
+
+  @override
+  String get homeWaitingPartnerCard => 'في انتظار انضمام شريكك';
+
+  @override
+  String get homeDay1Banner =>
+      'أساس اليوم 1 جاهز · الحالات المباشرة والودجت جايين في الأيام الجاية';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsProfile => 'الملف الشخصي';
+
+  @override
+  String get settingsUnpair => 'فك الربط';
+
+  @override
+  String get settingsUnpairConfirm =>
+      'متأكد إنك عايز تفك الربط؟ تقدروا تربطوا تاني بعدين.';
+
+  @override
+  String get settingsDeleteAccount => 'حذف الحساب';
+
+  @override
+  String get settingsDeleteConfirm =>
+      'متأكد إنك عايز تحذف حسابك وبياناتك نهائياً؟';
+
+  @override
+  String get settingsSignOut => 'تسجيل الخروج';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get save => 'حفظ';
+}

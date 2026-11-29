@@ -58,3 +58,7 @@ design_archive/source/
 Thumbs.db
 *.log
 node_modules/
+
+# Supabase local temp
+supabase/.temp/
+supabase/.branches/

@@ -1,0 +1,315 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/errors/exceptions.dart';
+import '../../../core/localization/l10n/app_localizations.dart';
+import '../../../core/theme/colors.dart';
+import '../../../data/models/couple_model.dart';
+import '../../../providers/auth_provider.dart';
+import '../../../providers/couple_provider.dart';
+
+class PairingScreen extends ConsumerStatefulWidget {
+  const PairingScreen({super.key, this.initialJoinTab = false});
+
+  final bool initialJoinTab;
+
+  @override
+  ConsumerState<PairingScreen> createState() => _PairingScreenState();
+}
+
+class _PairingScreenState extends ConsumerState<PairingScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabController;
+  final _welcomeController = TextEditingController();
+  final _codeController = TextEditingController();
+  bool _isBusy = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(
+      length: 2,
+      vsync: this,
+      initialIndex: widget.initialJoinTab ? 1 : 0,
+    );
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    _welcomeController.dispose();
+    _codeController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _createCouple() async {
+    setState(() {
+      _isBusy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(coupleRepositoryProvider).createCouple(
+            welcomeMessage: _welcomeController.text,
+          );
+      ref.invalidate(currentCoupleProvider);
+    } on CoupleException catch (e) {
+      setState(() => _error = e.message);
+    } catch (e) {
+      setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  Future<void> _regenerateCode(Couple couple) async {
+    setState(() {
+      _isBusy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(coupleRepositoryProvider).generateInviteCode(couple.id);
+      ref.invalidate(currentCoupleProvider);
+    } on CoupleException catch (e) {
+      setState(() => _error = e.message);
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  Future<void> _refreshStatus() async {
+    ref.invalidate(currentCoupleProvider);
+    final updated = await ref.read(currentCoupleProvider.future);
+    if (!mounted) return;
+    if (updated != null && updated.isPaired) {
+      context.go('/home');
+    }
+  }
+
+  Future<void> _redeemCode() async {
+    final code = _codeController.text.trim();
+    if (code.isEmpty) return;
+    setState(() {
+      _isBusy = true;
+      _error = null;
+    });
+    try {
+      await ref.read(coupleRepositoryProvider).redeemInviteCode(code);
+      ref.invalidate(currentCoupleProvider);
+      if (mounted) context.go('/home');
+    } on CoupleException catch (e) {
+      setState(() => _error = e.message);
+    } catch (e) {
+      setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _isBusy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final coupleAsync = ref.watch(currentCoupleProvider);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.pairingTitle),
+        actions: [
+          IconButton(
+            tooltip: l10n.settingsSignOut,
+            icon: const Icon(Icons.logout),
+            onPressed: () async {
+              await ref.read(authProvider.notifier).signOut();
+              if (context.mounted) context.go('/auth/login');
+            },
+          ),
+        ],
+        bottom: TabBar(
+          controller: _tabController,
+          tabs: [
+            Tab(text: l10n.pairingCreateTab),
+            Tab(text: l10n.pairingJoinTab),
+          ],
+        ),
+      ),
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
+          ),
+        ),
+        child: coupleAsync.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(child: Text(e.toString())),
+          data: (couple) {
+            if (couple != null && couple.isPaired) {
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (mounted) context.go('/home');
+              });
+            }
+
+            return TabBarView(
+              controller: _tabController,
+              children: [
+                _buildCreateTab(l10n, couple),
+                _buildJoinTab(l10n),
+              ],
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCreateTab(AppLocalizations l10n, Couple? couple) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: couple == null
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  TextField(
+                    controller: _welcomeController,
+                    maxLines: 3,
+                    decoration: InputDecoration(
+                      labelText: l10n.pairingWelcomeHint,
+                    ),
+                  ),
+                  if (_error != null) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      _error!,
+                      style: const TextStyle(color: Colors.amberAccent),
+                    ),
+                  ],
+                  const SizedBox(height: 20),
+                  FilledButton(
+                    onPressed: _isBusy ? null : _createCouple,
+                    child: Text(l10n.pairingCreateButton),
+                  ),
+                ],
+              )
+            : Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Text(
+                        l10n.pairingCodeLabel,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      const SizedBox(height: 12),
+                      SelectableText(
+                        couple.inviteCode ?? '--------',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context)
+                            .textTheme
+                            .headlineMedium
+                            ?.copyWith(
+                              letterSpacing: 4,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.primaryLavender,
+                            ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.pairingCodeHint,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed: couple.inviteCode == null
+                                  ? null
+                                  : () async {
+                                      await Clipboard.setData(
+                                        ClipboardData(
+                                          text: couple.inviteCode!,
+                                        ),
+                                      );
+                                      if (!mounted) return;
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: Text(l10n.pairingCodeCopied),
+                                        ),
+                                      );
+                                    },
+                              icon: const Icon(Icons.copy),
+                              label: Text(l10n.pairingCopyCode),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: OutlinedButton.icon(
+                              onPressed:
+                                  _isBusy ? null : () => _regenerateCode(couple),
+                              icon: const Icon(Icons.refresh),
+                              label: Text(l10n.pairingRegenerateCode),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 18),
+                      Text(
+                        l10n.pairingWaitingPartner,
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 12),
+                      FilledButton(
+                        onPressed: _isBusy ? null : _refreshStatus,
+                        child: Text(l10n.pairingRefreshStatus),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+      ),
+    );
+  }
+
+  Widget _buildJoinTab(AppLocalizations l10n) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 440),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              controller: _codeController,
+              textCapitalization: TextCapitalization.characters,
+              decoration: InputDecoration(
+                labelText: l10n.pairingEnterCodeHint,
+                prefixIcon: const Icon(Icons.key_outlined),
+              ),
+            ),
+            if (_error != null) ...[
+              const SizedBox(height: 12),
+              Text(
+                _error!,
+                style: const TextStyle(color: Colors.amberAccent),
+              ),
+            ],
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: _isBusy ? null : _redeemCode,
+              child: Text(l10n.pairingJoinButton),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
