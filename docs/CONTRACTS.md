@@ -356,7 +356,7 @@ Primary: **Tajawal** (or **Cairo** as fallback)
 
 ## 15. ADRs (For Reference)
 
-See `docs/DECISIONS.md` for all 9 ADRs (ADR-ENV-01 to ADR-ENV-09).
+See `docs/DECISIONS.md` for all ADRs (ADR-ENV-01 to ADR-ENV-12).
 
 ---
 

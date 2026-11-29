@@ -55,10 +55,19 @@
 ✓ docs/SETUP_GUIDE.md (Device & credential setup)  
 ✓ progress/STATUS.md (This file)  
 ✓ progress/HANDOFF.md (Placeholder for Day 1)  
-✓ .claude/agents/ (Placeholder; will fill on Day 1)  
+✓ docs/ARCHITECTURE.md, docs/PLAN_10_DAYS.md (16 QA scenarios), docs/ART_PROMPTS.md  
+✓ .claude/agents/ (backend, flutter, native_widgets, qa — written)  
+✓ .claude/settings.json (permissions; .env reads denied)  
 ✓ .env.example (Template)  
 ✓ .gitignore (Secrets excluded)  
-✓ git init + initial commit  
+✓ git init + initial local commit (no remote yet)  
+
+## Not Done Yet (Honest)
+- `.env` not created (needs Supabase URL + anon key from user)
+- Android licenses not accepted yet; `adb` not on PATH; no AVD/device
+- Supabase CLI not installed (use `npx supabase`)
+- No GitHub remote; Flutter project not created (Day 1)
+- `progress/reports/` exists but is empty (git does not track empty dirs)
 
 ---
 

@@ -8,7 +8,7 @@
 
 1. **This file** (you are here): rules, ownership, protocol.
 2. **[docs/CONTRACTS.md](docs/CONTRACTS.md)**: frozen shared contracts (enums, tables, routes, l10n keys, Riverpod shapes).
-3. **[docs/DECISIONS.md](docs/DECISIONS.md)**: 9 ADRs, approved decisions, open questions.
+3. **[docs/DECISIONS.md](docs/DECISIONS.md)**: 12 ADRs (ADR-ENV-01..12), approved decisions, open questions.
 4. **[progress/STATUS.md](progress/STATUS.md)**: today's work, blockers, agent.
 5. **[docs/PLAN_10_DAYS.md](docs/PLAN_10_DAYS.md)**: scope for today's day.
 6. **Your agent prompt** (`.claude/agents/{backend,flutter,native_widgets,qa}.md`): your mission.
@@ -94,7 +94,7 @@
 
 ---
 
-## 9 Approved ADRs (In docs/DECISIONS.md)
+## Key ADRs (full list of 12 in docs/DECISIONS.md)
 
 | ADR | Title | Impact |
 |---|---|---|
@@ -122,7 +122,7 @@ F:\dev\us\
 │   ├── CONTRACTS.md       ← Frozen enums, tables, keys (READ FIRST)
 │   ├── ART_PROMPTS.md     ← Character generation prompts
 │   ├── SETUP_GUIDE.md     ← Device setup, Secrets Audit, Zero-Cost rules
-│   ├── DECISIONS.md       ← 9 ADRs, approved decisions
+│   ├── DECISIONS.md       ← 12 ADRs, approved decisions
 ├── progress/
 │   ├── STATUS.md          ← Today: day #, agent, blockers
 │   ├── day-NN.md          ← Daily report (files, QA, honesty)

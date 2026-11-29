@@ -18,7 +18,7 @@
 2. **Flutter Foundation:**
    - `flutter create between_us` (or use existing project structure)
    - Configure `supabase_flutter`, `go_router`, `flutter_riverpod`
-   - Implement Auth (Firebase or Supabase Auth)
+   - Implement Auth (Supabase Auth only)
    - Create Profile creation flow (display_name input)
    - Create Character selection screen (boy/girl radio buttons)
    - Implement Couple pairing flow (create or join with invite code)

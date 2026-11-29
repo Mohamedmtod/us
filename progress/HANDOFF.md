@@ -33,7 +33,7 @@
 #### flutter-agent
 - **Scope:** Auth, Profile creation, Character selection, Couple pairing UI/flow
 - **Deliverables:**
-  - Firebase Auth (or Supabase Auth) integrated
+  - Supabase Auth integrated (no Firebase Auth; Firebase is FCM-only, Day 8)
   - Profile creation screen + display name input
   - Character selection (boy/girl radio buttons)
   - Couple pairing flow (create or join with invite code)
