@@ -14,6 +14,8 @@ import 'package:between_us/features/home/presentation/home_screen.dart';
 import 'package:between_us/providers/auth_provider.dart';
 import 'package:between_us/providers/character_scene_provider.dart';
 import 'package:between_us/providers/couple_provider.dart';
+import 'package:between_us/providers/interactions_provider.dart';
+import 'package:between_us/providers/messages_provider.dart';
 import 'package:between_us/providers/partner_status_provider.dart';
 import 'package:between_us/providers/user_status_provider.dart';
 import 'package:flutter/material.dart';
@@ -106,6 +108,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          currentUserIdProvider.overrideWithValue('u1'),
+          messagesProvider.overrideWith((ref) => Stream.value(const [])),
+          interactionsProvider.overrideWith((ref) => Stream.value(const [])),
           currentProfileProvider.overrideWith((ref) async => myProfile),
           partnerProfileProvider.overrideWith((ref) async => partnerProfile),
           currentCoupleProvider.overrideWith((ref) async => couple),
@@ -144,7 +149,10 @@ void main() {
 
     await tester.drag(find.byType(ListView), const Offset(0, -300));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('حزين'));
     await tester.tap(find.text('حزين'));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView), const Offset(0, 400));
     await tester.pumpAndSettle();
     expect(find.text('مسترخي · حزين'), findsOneWidget);
   });
@@ -172,6 +180,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          currentUserIdProvider.overrideWithValue('u1'),
+          messagesProvider.overrideWith((ref) => Stream.value(const [])),
+          interactionsProvider.overrideWith((ref) => Stream.value(const [])),
           currentProfileProvider.overrideWith((ref) async => myProfile),
           partnerProfileProvider.overrideWith((ref) async => partnerProfile),
           currentCoupleProvider.overrideWith((ref) async => couple),
@@ -243,6 +254,9 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          currentUserIdProvider.overrideWithValue('u1'),
+          messagesProvider.overrideWith((ref) => Stream.value(const [])),
+          interactionsProvider.overrideWith((ref) => Stream.value(const [])),
           currentProfileProvider.overrideWith((ref) async => myProfile),
           partnerProfileProvider.overrideWith((ref) async => partnerProfile),
           currentCoupleProvider.overrideWith((ref) async => couple),

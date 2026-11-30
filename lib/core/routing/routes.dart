@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,7 +5,9 @@ import '../../features/authentication/presentation/login_screen.dart';
 import '../../features/authentication/presentation/signup_screen.dart';
 import '../../features/authentication/presentation/splash_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
+import '../../features/interactions/presentation/interaction_detail_screen.dart';
 import '../../features/pairing/presentation/pairing_screen.dart';
+import '../../features/pairing/presentation/welcome_envelope_screen.dart';
 import '../../features/profile/presentation/character_select_screen.dart';
 import '../../features/profile/presentation/display_name_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
@@ -53,6 +54,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const HomeScreen(),
       ),
       GoRoute(
+        path: '/welcome_envelope',
+        builder: (_, state) => WelcomeEnvelopeScreen(
+          isReplay: state.uri.queryParameters['replay'] == '1',
+        ),
+      ),
+      GoRoute(
         path: '/settings',
         builder: (_, _) => const SettingsScreen(),
       ),
@@ -70,8 +77,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/interaction_detail/:id',
-        builder: (_, state) => const Scaffold(
-          body: Center(child: Text('Interaction detail')),
+        builder: (_, state) => InteractionDetailScreen(
+          interactionId: state.pathParameters['id'] ?? '',
         ),
       ),
     ],

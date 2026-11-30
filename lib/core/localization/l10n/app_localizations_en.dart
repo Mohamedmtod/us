@@ -297,4 +297,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String time_hours_ago(int count) {
     return '${count}h ago';
   }
+
+  @override
+  String get welcomeEnvelopeTitle => 'A Note Waiting For You';
+
+  @override
+  String get welcomeEnvelopeTapToOpen => 'Tap to open the envelope';
+
+  @override
+  String get welcomeEnvelopeEnterSpace => 'Enter Our Space';
+
+  @override
+  String get welcomeEnvelopeDefaultMessage => 'وجودك هنا مخلّي كل حاجة أحلى 🤍';
+
+  @override
+  String get settingsReplayWelcome => 'Replay Welcome Envelope';
+
+  @override
+  String get notesSectionTitle => 'Little Notes';
+
+  @override
+  String get notesInputHint => 'Write a warm little note (max 200 chars)...';
+
+  @override
+  String get notesEmpty => 'No little notes yet. Send the first warm note.';
+
+  @override
+  String get notesQuickPick1 => 'Thinking of you 🤍';
+
+  @override
+  String get notesQuickPick2 => 'Hope your day is gentle';
+
+  @override
+  String get notesQuickPick3 => 'Drink some water 💧';
+
+  @override
+  String get notesQuickPick4 => 'Missing your smile';
+
+  @override
+  String get notesRateLimitError =>
+      'Wait a few seconds before sending another note';
+
+  @override
+  String get interactionsSectionTitle => 'Send a Gesture';
+
+  @override
+  String interactionsIncomingTitle(String gesture) {
+    return 'Sent you $gesture';
+  }
+
+  @override
+  String get interactionRateLimitError =>
+      'Wait a few seconds before sending the same gesture again';
+
+  @override
+  String get interactionDetailTitle => 'Shared Moment';
 }

@@ -95,4 +95,16 @@ class CoupleRepository {
       throw CoupleException(e.message);
     }
   }
+
+  Future<DateTime> markWelcomeSeen(String coupleId) async {
+    try {
+      final res = await _client.rpc(
+        'mark_welcome_seen',
+        params: {'couple_id': coupleId},
+      );
+      return DateTime.parse(res as String).toUtc();
+    } on PostgrestException catch (e) {
+      throw CoupleException(e.message);
+    }
+  }
 }

@@ -91,5 +91,22 @@
   "statusAvailabilityTitle": "الاستعداد للرد",
   "statusOfflinePending": "محفوظ محلياً · هيتزامن أول ما النت يرجع",
   "statusPartnerEmpty": "لسه مفيش حالة متشاركة",
-  "time_hours_ago": "من {count} ساعات"
+  "time_hours_ago": "من {count} ساعات",
+  "welcomeEnvelopeTitle": "رسالة مستنياك",
+  "welcomeEnvelopeTapToOpen": "اضغط لفتح الظرف",
+  "welcomeEnvelopeEnterSpace": "ادخل مساحتكم",
+  "welcomeEnvelopeDefaultMessage": "وجودك هنا مخلّي كل حاجة أحلى 🤍",
+  "settingsReplayWelcome": "إعادة عرض ظرف الترحيب",
+  "notesSectionTitle": "رسايل صغيرة",
+  "notesInputHint": "اكتب كلمة لطيفة (بحد أقصى 200 حرف)...",
+  "notesEmpty": "مفيش رسايل صغيرة لسه. ابعت أول كلمة دافية.",
+  "notesQuickPick1": "وحشتني 🤍",
+  "notesQuickPick2": "ربنا يهون يومك",
+  "notesQuickPick3": "اشرب مية 💧",
+  "notesQuickPick4": "مبسوط إنك في حياتي",
+  "notesRateLimitError": "استنى كام ثانية قبل ما تبعت رسالة تانية",
+  "interactionsSectionTitle": "ابعت إحساس",
+  "interactionsIncomingTitle": "بعتلك {gesture}",
+  "interactionRateLimitError": "استنى كام ثانية قبل ما تبعت نفس الإحساس تاني",
+  "interactionDetailTitle": "لحظة بينكم"
 }

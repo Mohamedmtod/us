@@ -82,6 +82,19 @@ class SettingsScreen extends ConsumerWidget {
                                 : const Locale('ar');
                       },
                     ),
+                    if (couple != null && couple.isPaired) ...[
+                      const Divider(height: 1),
+                      ListTile(
+                        leading: const ExcludeSemantics(
+                          child: Icon(Icons.mark_email_read_outlined),
+                        ),
+                        title: Text(l10n.settingsReplayWelcome),
+                        trailing: const ExcludeSemantics(
+                          child: Icon(Icons.chevron_right),
+                        ),
+                        onTap: () => context.push('/welcome_envelope?replay=1'),
+                      ),
+                    ],
                   ],
                 ),
               ),

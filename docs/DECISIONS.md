@@ -107,6 +107,17 @@
 
 ---
 
+### ADR-ENV-13: Supporting Routes, L10n Keys, Providers & DB Helpers (Days 4–7)
+**Status:** Approved  
+**Scope:** Days 4–7 implementation support without altering any frozen enum IDs, 8 table schemas, 15 widget payload keys, or the 5 core couple/account RPC signatures.  
+**Additions:**
+- **Supporting Routes:** `/welcome_envelope` (with `replay` query parameter) for the First-Open Surprise flow.
+- **Supporting L10n Keys:** Communication, Welcome Envelope, Sweet Jar, Sync Magic, and Settings replay/toggle strings under `app_messages_*.arb`.
+- **Supporting Providers:** `messagesProvider`, `welcomeEnvelopeSeenProvider`, `togetherModeEnabledProvider`, `widgetSyncProvider`, and `dayNightAmbienceProvider`.
+- **Supporting DB RPCs:** `mark_welcome_seen(couple_id UUID)`, `get_partner_status()`, and `upsert_my_status(...)` (`SECURITY DEFINER SET search_path = public`), plus 10-second rate-limit triggers on `messages` and `interactions`.
+
+---
+
 ## Open Questions (Needs User Input)
 
 ### Character Art Details
@@ -148,6 +159,7 @@
 | ADR-ENV-10 | Zero-Cost Enforcement | ✓ | Approved & Active |
 | ADR-ENV-11 | Device Reality | ✓ | Approved & Active |
 | ADR-ENV-12 | .env & Dart Defines | ✓ | Approved & Active |
+| ADR-ENV-13 | Supporting Routes, L10n, Providers & DB Helpers (Days 4–7) | ✓ | Approved & Active |
 
 ---
 

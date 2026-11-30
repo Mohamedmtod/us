@@ -294,4 +294,58 @@ class AppLocalizationsAr extends AppLocalizations {
   String time_hours_ago(int count) {
     return 'من $count ساعات';
   }
+
+  @override
+  String get welcomeEnvelopeTitle => 'رسالة مستنياك';
+
+  @override
+  String get welcomeEnvelopeTapToOpen => 'اضغط لفتح الظرف';
+
+  @override
+  String get welcomeEnvelopeEnterSpace => 'ادخل مساحتكم';
+
+  @override
+  String get welcomeEnvelopeDefaultMessage => 'وجودك هنا مخلّي كل حاجة أحلى 🤍';
+
+  @override
+  String get settingsReplayWelcome => 'إعادة عرض ظرف الترحيب';
+
+  @override
+  String get notesSectionTitle => 'رسايل صغيرة';
+
+  @override
+  String get notesInputHint => 'اكتب كلمة لطيفة (بحد أقصى 200 حرف)...';
+
+  @override
+  String get notesEmpty => 'مفيش رسايل صغيرة لسه. ابعت أول كلمة دافية.';
+
+  @override
+  String get notesQuickPick1 => 'وحشتني 🤍';
+
+  @override
+  String get notesQuickPick2 => 'ربنا يهون يومك';
+
+  @override
+  String get notesQuickPick3 => 'اشرب مية 💧';
+
+  @override
+  String get notesQuickPick4 => 'مبسوط إنك في حياتي';
+
+  @override
+  String get notesRateLimitError => 'استنى كام ثانية قبل ما تبعت رسالة تانية';
+
+  @override
+  String get interactionsSectionTitle => 'ابعت إحساس';
+
+  @override
+  String interactionsIncomingTitle(String gesture) {
+    return 'بعتلك $gesture';
+  }
+
+  @override
+  String get interactionRateLimitError =>
+      'استنى كام ثانية قبل ما تبعت نفس الإحساس تاني';
+
+  @override
+  String get interactionDetailTitle => 'لحظة بينكم';
 }

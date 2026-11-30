@@ -14,11 +14,15 @@ import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/character_scene_provider.dart';
 import '../../../providers/couple_provider.dart';
+import '../../../providers/interactions_provider.dart';
+import '../../../providers/messages_provider.dart';
 import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
 import '../../../shared/widgets/availability_badge.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
+import '../../interactions/presentation/interactions_section.dart';
+import '../../messages/presentation/little_notes_section.dart';
 import 'widgets/status_selectors.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -109,6 +113,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   .syncFromServerOrFlushPending();
               ref.invalidate(partnerStatusProvider);
               ref.invalidate(partnerProfileProvider);
+              ref.invalidate(interactionsProvider);
+              ref.invalidate(messagesProvider);
             },
             child: ListView(
               padding: const EdgeInsets.all(20),
@@ -328,6 +334,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
                 ),
+                const SizedBox(height: 16),
+                InteractionsSection(now: _now),
+                const SizedBox(height: 16),
+                LittleNotesSection(now: _now),
               ],
             ),
           ),

@@ -66,6 +66,10 @@ final authProvider = StateNotifierProvider<AuthNotifier, User?>(
   (ref) => AuthNotifier(ref.watch(authRepositoryProvider)),
 );
 
+final currentUserIdProvider = Provider<String?>(
+  (ref) => ref.watch(authProvider)?.id,
+);
+
 final currentProfileProvider = FutureProvider<UserProfile?>((ref) async {
   final user = ref.watch(authProvider);
   if (user == null) return null;

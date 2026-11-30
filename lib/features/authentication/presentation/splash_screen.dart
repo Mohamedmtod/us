@@ -7,6 +7,7 @@ import '../../../core/theme/colors.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
+import '../../pairing/presentation/welcome_envelope_screen.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -42,6 +43,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       if (!mounted) return;
       if (couple == null || !couple.isPaired) {
         context.go('/pairing/create');
+        return;
+      }
+
+      if (shouldShowFirstOpenEnvelope(couple: couple, currentUserId: user.id)) {
+        context.go('/welcome_envelope');
         return;
       }
 

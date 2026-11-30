@@ -1,0 +1,241 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../core/constants/interaction_types.dart';
+import '../../../core/errors/exceptions.dart';
+import '../../../core/localization/l10n/app_localizations.dart';
+import '../../../core/theme/colors.dart';
+import '../../../core/utils/timestamp_formatter.dart';
+import '../../../data/models/interaction_model.dart';
+import '../../../providers/auth_provider.dart';
+import '../../../providers/couple_provider.dart';
+import '../../../providers/interactions_provider.dart';
+import '../../../shared/widgets/inline_error_banner.dart';
+
+String localizedInteraction(AppLocalizations l10n, InteractionType type) {
+  switch (type) {
+    case InteractionType.hug:
+      return '${l10n.interaction_hug} 🫂';
+    case InteractionType.kiss:
+      return '${l10n.interaction_kiss} 💋';
+    case InteractionType.cheerUp:
+      return '${l10n.interaction_cheer_up} ✨';
+    case InteractionType.imHere:
+      return '${l10n.interaction_im_here} 🤍';
+    case InteractionType.thinkingOfYou:
+      return '${l10n.interaction_thinking_of_you} 💭';
+    case InteractionType.goodNight:
+      return '${l10n.interaction_good_night} 🌙';
+  }
+}
+
+class InteractionsSection extends ConsumerStatefulWidget {
+  const InteractionsSection({
+    super.key,
+    required this.now,
+  });
+
+  final DateTime now;
+
+  @override
+  ConsumerState<InteractionsSection> createState() =>
+      _InteractionsSectionState();
+}
+
+class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
+  bool _isSending = false;
+  String? _error;
+
+  Future<void> _send(InteractionType type) async {
+    final userId = ref.read(currentUserIdProvider);
+    final couple = ref.read(currentCoupleProvider).valueOrNull;
+    if (userId == null || couple == null || !couple.isPaired) return;
+    final receiverId = couple.partnerIdFor(userId);
+    if (receiverId == null) return;
+
+    HapticFeedback.mediumImpact();
+    setState(() {
+      _isSending = true;
+      _error = null;
+    });
+
+    try {
+      await ref.read(interactionsRepositoryProvider).sendInteraction(
+            coupleId: couple.id,
+            receiverId: receiverId,
+            type: type,
+          );
+      ref.invalidate(interactionsProvider);
+    } on CoupleException catch (e) {
+      if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
+      final msg = e.message.toLowerCase().contains('rate limit')
+          ? l10n.interactionRateLimitError
+          : e.message;
+      setState(() => _error = msg);
+    } catch (e) {
+      if (mounted) setState(() => _error = e.toString());
+    } finally {
+      if (mounted) setState(() => _isSending = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final userId = ref.watch(currentUserIdProvider);
+    ref.watch(currentCoupleProvider);
+    final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
+    final interactions = ref.watch(interactionsProvider).valueOrNull ?? const [];
+
+    CoupleInteraction? latestIncoming;
+    if (userId != null) {
+      for (final item in interactions) {
+        if (item.receiverId == userId) {
+          latestIncoming = item;
+          break;
+        }
+      }
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (latestIncoming != null)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: _IncomingInteractionBanner(
+              interaction: latestIncoming,
+              partnerName: partnerProfile?.displayName ?? '...',
+              now: widget.now,
+              onSendBack: () => _send(latestIncoming!.interactionType),
+              onTapDetail: () async {
+                final id = latestIncoming!.id;
+                if (latestIncoming.viewedAt == null) {
+                  try {
+                    await ref
+                        .read(interactionsRepositoryProvider)
+                        .markViewed(id);
+                  } catch (_) {}
+                }
+                if (context.mounted) {
+                  context.push('/interaction_detail/$id');
+                }
+              },
+            ),
+          ),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.interactionsSectionTitle,
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: InteractionType.values.map((type) {
+                    return ActionChip(
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      label: Text(localizedInteraction(l10n, type)),
+                      onPressed: _isSending ? null : () => _send(type),
+                    );
+                  }).toList(),
+                ),
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  InlineErrorBanner(message: _error!),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _IncomingInteractionBanner extends StatelessWidget {
+  const _IncomingInteractionBanner({
+    required this.interaction,
+    required this.partnerName,
+    required this.now,
+    required this.onSendBack,
+    required this.onTapDetail,
+  });
+
+  final CoupleInteraction interaction;
+  final String partnerName;
+  final DateTime now;
+  final VoidCallback onSendBack;
+  final VoidCallback onTapDetail;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    final label = localizedInteraction(l10n, interaction.interactionType);
+    final relativeTime = TimestampFormatter.formatRelative(
+      updatedAt: interaction.createdAt,
+      nowLabel: l10n.time_now,
+      minutesAgo: l10n.time_minutes_ago,
+      hoursAgo: l10n.time_hours_ago,
+      staleLabel: l10n.time_stale_indicator,
+      now: now,
+    );
+
+    return Card(
+      child: InkWell(
+        onTap: onTapDetail,
+        borderRadius: BorderRadius.circular(20),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          child: Row(
+            children: [
+              const ExcludeSemantics(
+                child: Icon(
+                  Icons.favorite_rounded,
+                  color: AppColors.primaryLavender,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '$partnerName · ${l10n.interactionsIncomingTitle(label)}',
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      relativeTime,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: scheme.onSurfaceVariant,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                onPressed: onSendBack,
+                child: Text('${l10n.button_reply_back} 🤍'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

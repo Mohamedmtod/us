@@ -649,6 +649,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count}h ago'**
   String time_hours_ago(int count);
+
+  /// No description provided for @welcomeEnvelopeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A Note Waiting For You'**
+  String get welcomeEnvelopeTitle;
+
+  /// No description provided for @welcomeEnvelopeTapToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open the envelope'**
+  String get welcomeEnvelopeTapToOpen;
+
+  /// No description provided for @welcomeEnvelopeEnterSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Our Space'**
+  String get welcomeEnvelopeEnterSpace;
+
+  /// No description provided for @welcomeEnvelopeDefaultMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'وجودك هنا مخلّي كل حاجة أحلى 🤍'**
+  String get welcomeEnvelopeDefaultMessage;
+
+  /// No description provided for @settingsReplayWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay Welcome Envelope'**
+  String get settingsReplayWelcome;
+
+  /// No description provided for @notesSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Little Notes'**
+  String get notesSectionTitle;
+
+  /// No description provided for @notesInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a warm little note (max 200 chars)...'**
+  String get notesInputHint;
+
+  /// No description provided for @notesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No little notes yet. Send the first warm note.'**
+  String get notesEmpty;
+
+  /// No description provided for @notesQuickPick1.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking of you 🤍'**
+  String get notesQuickPick1;
+
+  /// No description provided for @notesQuickPick2.
+  ///
+  /// In en, this message translates to:
+  /// **'Hope your day is gentle'**
+  String get notesQuickPick2;
+
+  /// No description provided for @notesQuickPick3.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink some water 💧'**
+  String get notesQuickPick3;
+
+  /// No description provided for @notesQuickPick4.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing your smile'**
+  String get notesQuickPick4;
+
+  /// No description provided for @notesRateLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few seconds before sending another note'**
+  String get notesRateLimitError;
+
+  /// No description provided for @interactionsSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a Gesture'**
+  String get interactionsSectionTitle;
+
+  /// No description provided for @interactionsIncomingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent you {gesture}'**
+  String interactionsIncomingTitle(String gesture);
+
+  /// No description provided for @interactionRateLimitError.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few seconds before sending the same gesture again'**
+  String get interactionRateLimitError;
+
+  /// No description provided for @interactionDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared Moment'**
+  String get interactionDetailTitle;
 }
 
 class _AppLocalizationsDelegate

@@ -157,6 +157,10 @@ final notificationPrefsProvider = StateNotifierProvider<NotificationPrefsNotifie
 
 // Device Tokens
 final deviceTokenProvider = FutureProvider<String>(...) // returns FCM/APNs token
+
+// Supporting Providers (ADR-ENV-13)
+final messagesProvider = StreamProvider<List<LittleNote>>(...)
+final togetherModeEnabledProvider = StateProvider<bool>(...)
 ```
 
 ---
@@ -283,6 +287,7 @@ time_stale_indicator (Updated a while ago)
     /create
     /join
   /home
+  /welcome_envelope
   /settings
   /profile
   /notifications
@@ -368,6 +373,10 @@ generate_invite_code(couple_id UUID) → invite_code TEXT
 redeem_invite_code(invite_code TEXT, member_two_id UUID) → couples.id
 unpair_couple(couple_id UUID) → void
 delete_user_account(user_id UUID) → void
+-- Supporting RPCs (ADR-ENV-13):
+get_partner_status() → TABLE(...)
+upsert_my_status(...) → user_statuses
+mark_welcome_seen(couple_id UUID) → TIMESTAMPTZ
 ```
 
 All use `SECURITY DEFINER` with explicit `SET search_path = public`.

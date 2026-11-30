@@ -11,6 +11,7 @@ import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
+import 'welcome_envelope_screen.dart';
 
 class PairingScreen extends ConsumerStatefulWidget {
   const PairingScreen({super.key, this.initialJoinTab = false});
@@ -98,9 +99,16 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
       _error = null;
     });
     try {
-      await ref.read(coupleRepositoryProvider).redeemInviteCode(code);
+      final joined =
+          await ref.read(coupleRepositoryProvider).redeemInviteCode(code);
       ref.invalidate(currentCoupleProvider);
-      if (mounted) context.go('/home');
+      final userId = ref.read(authProvider)?.id;
+      if (!mounted) return;
+      if (shouldShowFirstOpenEnvelope(couple: joined, currentUserId: userId)) {
+        context.go('/welcome_envelope');
+      } else {
+        context.go('/home');
+      }
     } on CoupleException catch (e) {
       setState(() => _error = e.message);
     } catch (e) {

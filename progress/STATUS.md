@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 3 Complete
+**Last Updated:** Day 4 Complete
 
 ---
 
 ## Current Day
-- **Day:** Day 3 Complete → Ready for Day 4
-- **Status:** 🟢 Day 3 Landed (22 scenes synced across Flutter/iOS/Android, 3-tier fallback + Together Mode, 27 tests + APK pass)
-- **Active Agent:** Main Orchestrator (handing off to Day 4 `flutter-agent`)
+- **Day:** Day 4 Complete → Ready for Day 5
+- **Status:** 🟢 Day 4 Landed (Welcome Envelope, Little Notes, 6 Interactions + Reply Back, 10s rate limits, 33 unit/widget + live Supabase E2E + APK pass)
+- **Active Agent:** Main Orchestrator (handing off to Day 5 `native-widgets-agent`)
 
 ---
 
@@ -19,8 +19,8 @@
 | Day 1 | ✅ Done | backend-agent + flutter-agent + qa-agent | Flutter scaffold, 3 migrations pushed, Auth/Profile/Pairing, live 2-account E2E verified (`day-01-done`) |
 | Day 2 | ✅ Done | backend-agent + flutter-agent + qa-agent | ADR-ENV-07 DB redaction migration pushed, 3D Status, 4 Quick Presets, Realtime, Lazy Expiration, Offline sync, `RMX2170` APK launch verified |
 | Day 3 | ✅ Done | native-widgets-agent + flutter-agent + qa-agent | `manifest.json` (22 scenes), `tool/sync_character_assets.dart`, 512x512 Flutter + 256x256 iOS/Android sync, `CharacterRenderer` 3-tier fallback + Together Mode, 27 tests + APK pass (`day-03-done`) |
-| Day 4 | ⏳ Next | flutter-agent | Communication, First-Open Envelope, Little Notes, Interactions |
-| Day 5 | ⏳ Pending | native-widgets-agent | iOS/Android Widgets |
+| Day 4 | ✅ Done | backend-agent + flutter-agent + qa-agent | Welcome Envelope (`member_two` guard), Little Notes (200 chars, quick picks, Realtime), 6 Interactions + Reply Back, 10s rate limits, 33 tests + live E2E + APK pass (`day-04-done`) |
+| Day 5 | ⏳ Next | native-widgets-agent | iOS WidgetKit + Android AppWidget (`home_widget`, 15 keys) |
 | Day 6 | ⏳ Pending | flutter-agent | Animations, Ambience |
 | Day 7 | ⏳ Pending | flutter-agent | Sweet Jar, Sync Magic |
 | Day 8 | ⏳ Pending | flutter-agent | Notifications, Privacy |
@@ -46,11 +46,11 @@
 
 ---
 
-## Next Steps (Day 4 — `flutter-agent`)
-1. Follow `.agents/skills/ui-ux-pro-max/SKILL.md` (`--stack flutter`, `--domain ux`, `--domain color`) alongside `CONTRACTS.md` Starry Twilight tokens
-2. Implement First-Open Surprise animated welcome envelope (`couples.welcome_message`, `member_two_welcome_seen_at`, replay in Settings)
-3. Implement Little Notes (`messages`, max 200 chars, quick suggestions, Realtime) + 6 Predefined Interactions (`interactions`, haptics, 1-Tap "Send Back", `viewed_at`)
+## Next Steps (Day 5 — `native-widgets-agent`)
+1. Add `home_widget` and sync the 15 locked payload keys on status change, Realtime, and app resume
+2. Build Android Kotlin AppWidget (Small & Medium, `drawable-nodpi`, local expiry, deep link, expiration scheduling)
+3. Build complete iOS WidgetKit SwiftUI source (App Group, TimelineProvider, Small/Medium, local expiry, deep link — marked unverified on Windows)
 
 ---
 
-**Status:** 🟢 Ready for Day 4 (`flutter-agent`)
+**Status:** 🟢 Ready for Day 5 (`native-widgets-agent`)
