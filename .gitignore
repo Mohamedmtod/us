@@ -58,6 +58,7 @@ design_archive/source/
 Thumbs.db
 *.log
 node_modules/
+__pycache__/
 
 # Supabase local temp
 supabase/.temp/

@@ -16,6 +16,7 @@ import '../../../providers/couple_provider.dart';
 import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
 import '../../../shared/widgets/availability_badge.dart';
+import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
 import 'widgets/status_selectors.dart';
 
@@ -59,6 +60,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
     final myProfile = ref.watch(currentProfileProvider).valueOrNull;
     final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
@@ -87,14 +89,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ],
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
-          ),
-        ),
+      body: StarryBackdrop(
         child: SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
@@ -111,18 +106,25 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 if (myStatusState.isOffline || myStatusState.hasPendingSync)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
-                    child: Card(
-                      color: AppColors.deepTwilightPurple.withValues(alpha: 0.7),
-                      child: ListTile(
-                        dense: true,
-                        leading: const Icon(
-                          Icons.cloud_off_rounded,
-                          color: Colors.amberAccent,
-                        ),
-                        title: Text(
-                          myStatusState.hasPendingSync
-                              ? l10n.statusOfflinePending
-                              : l10n.error_offline,
+                    child: Semantics(
+                      liveRegion: true,
+                      child: Card(
+                        color: AppColors.deepTwilightPurple
+                            .withValues(alpha: 0.78),
+                        child: ListTile(
+                          dense: true,
+                          leading: const ExcludeSemantics(
+                            child: Icon(
+                              Icons.cloud_off_rounded,
+                              color: AppColors.lightLavenderText,
+                            ),
+                          ),
+                          title: Text(
+                            myStatusState.hasPendingSync
+                                ? l10n.statusOfflinePending
+                                : l10n.error_offline,
+                            style: const TextStyle(color: AppColors.darkText),
+                          ),
                         ),
                       ),
                     ),
@@ -157,11 +159,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                             ),
                             const Padding(
-                              padding: EdgeInsets.only(top: 44),
-                              child: Icon(
-                                Icons.favorite_rounded,
-                                color: AppColors.primaryLavender,
-                                size: 26,
+                              padding: EdgeInsets.only(top: 40),
+                              child: ExcludeSemantics(
+                                child: Icon(
+                                  Icons.favorite_rounded,
+                                  color: AppColors.primaryLavender,
+                                  size: 24,
+                                ),
                               ),
                             ),
                             Expanded(
@@ -197,9 +201,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               : (couple?.isPaired == true
                                   ? l10n.homeDay1Title
                                   : l10n.homeWaitingPartnerCard),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                                color: AppColors.darkText.withValues(alpha: 0.78),
-                              ),
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: scheme.onSurfaceVariant,
+                                  ),
                         ),
                       ],
                     ),
@@ -299,6 +304,7 @@ class _CharacterStatusColumn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
     final stale = TimestampFormatter.isStale(updatedAt, now: now);
     final relativeTime = updatedAt == null
         ? null
@@ -313,11 +319,13 @@ class _CharacterStatusColumn extends StatelessWidget {
 
     return Column(
       children: [
-        CharacterRenderer(
-          avatarType: avatarType,
-          activity: activity,
-          mood: mood,
-          size: 98,
+        ExcludeSemantics(
+          child: CharacterRenderer(
+            avatarType: avatarType,
+            activity: activity,
+            mood: mood,
+            size: 92,
+          ),
         ),
         const SizedBox(height: 8),
         Text(
@@ -346,7 +354,8 @@ class _CharacterStatusColumn extends StatelessWidget {
             relativeTime,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.darkText.withValues(alpha: stale ? 0.48 : 0.7),
+                  color: scheme.onSurfaceVariant
+                      .withValues(alpha: stale ? 0.78 : 0.95),
                 ),
           ),
         ],

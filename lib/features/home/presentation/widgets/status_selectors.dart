@@ -74,6 +74,8 @@ class QuickPresetsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,15 +97,22 @@ class QuickPresetsBar extends StatelessWidget {
               return Padding(
                 padding: const EdgeInsetsDirectional.only(end: 8),
                 child: ActionChip(
+                  materialTapTargetSize: MaterialTapTargetSize.padded,
                   backgroundColor: isActive
                       ? AppColors.primaryLavender.withValues(alpha: 0.35)
-                      : AppColors.deepPineTeal.withValues(alpha: 0.8),
+                      : (isDark
+                          ? AppColors.deepPineTeal.withValues(alpha: 0.85)
+                          : scheme.surface),
                   side: BorderSide(
                     color: isActive
                         ? AppColors.primaryLavender
-                        : AppColors.primaryLavender.withValues(alpha: 0.3),
+                        : scheme.outline.withValues(alpha: 0.35),
+                    width: isActive ? 1.5 : 1,
                   ),
-                  label: Text(localizedPreset(l10n, preset)),
+                  label: Text(
+                    localizedPreset(l10n, preset),
+                    style: TextStyle(color: scheme.onSurface),
+                  ),
                   onPressed: () => onSelectPreset(preset),
                 ),
               );
@@ -133,6 +142,9 @@ class DimensionChipSelector<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -149,14 +161,24 @@ class DimensionChipSelector<T> extends StatelessWidget {
           children: items.map((item) {
             final selected = item == selectedItem;
             return ChoiceChip(
-              label: Text(labelBuilder(item)),
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              label: Text(
+                labelBuilder(item),
+                style: TextStyle(
+                  color: scheme.onSurface,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                ),
+              ),
               selected: selected,
               selectedColor: AppColors.primaryLavender.withValues(alpha: 0.35),
-              backgroundColor: AppColors.midnightNavy.withValues(alpha: 0.55),
+              backgroundColor: isDark
+                  ? AppColors.midnightNavy.withValues(alpha: 0.62)
+                  : scheme.surface,
               side: BorderSide(
                 color: selected
                     ? AppColors.primaryLavender
-                    : AppColors.primaryLavender.withValues(alpha: 0.25),
+                    : scheme.outline.withValues(alpha: 0.3),
+                width: selected ? 1.5 : 1,
               ),
               onSelected: (_) => onSelected(item),
             );

@@ -6,6 +6,7 @@ import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/colors.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
+import '../../../shared/widgets/starry_backdrop.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -54,37 +55,32 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
-          ),
-        ),
+      body: StarryBackdrop(
         child: Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                Icons.favorite_rounded,
-                size: 56,
-                color: AppColors.primaryLavender,
+              const ExcludeSemantics(
+                child: Icon(
+                  Icons.favorite_rounded,
+                  size: 56,
+                  color: AppColors.primaryLavender,
+                ),
               ),
               const SizedBox(height: 16),
               Text(
                 l10n.appTitle,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: AppColors.darkText,
                     ),
               ),
               const SizedBox(height: 8),
               Text(
                 l10n.appSubtitle,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.darkText.withValues(alpha: 0.78),
+                      color: scheme.onSurfaceVariant,
                     ),
               ),
               const SizedBox(height: 28),

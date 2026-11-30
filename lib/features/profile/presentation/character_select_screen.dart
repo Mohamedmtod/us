@@ -6,6 +6,8 @@ import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/colors.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
+import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
 import 'onboarding_state.dart';
 
@@ -67,18 +69,12 @@ class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.go('/onboarding/display_name'),
         ),
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
-          ),
-        ),
+      body: StarryBackdrop(
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -128,11 +124,7 @@ class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 16),
-                      Text(
-                        _error!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.amberAccent),
-                      ),
+                      InlineErrorBanner(message: _error!),
                     ],
                     const SizedBox(height: 28),
                     FilledButton(
@@ -171,38 +163,51 @@ class _CharacterCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
     final borderColor = selected
         ? AppColors.primaryLavender
-        : AppColors.primaryLavender.withValues(alpha: 0.25);
+        : scheme.outline.withValues(alpha: 0.3);
 
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
-        decoration: BoxDecoration(
-          color: AppColors.deepPineTeal.withValues(alpha: selected ? 0.95 : 0.55),
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: label,
+      child: Material(
+        color: scheme.surface.withValues(alpha: selected ? 0.96 : 0.65),
+        borderRadius: BorderRadius.circular(20),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
           borderRadius: BorderRadius.circular(20),
-          border: Border.all(color: borderColor, width: selected ? 2.4 : 1),
-        ),
-        child: Column(
-          children: [
-            CharacterRenderer(avatarType: avatarType, size: 112),
-            const SizedBox(height: 12),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: borderColor, width: selected ? 2.4 : 1),
+            ),
+            child: Column(
               children: [
-                Radio<AvatarType>(value: avatarType),
-                Flexible(
-                  child: Text(
-                    label,
-                    style: const TextStyle(fontWeight: FontWeight.w600),
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                ExcludeSemantics(
+                  child: CharacterRenderer(avatarType: avatarType, size: 112),
+                ),
+                const SizedBox(height: 12),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Radio<AvatarType>(value: avatarType),
+                    Flexible(
+                      child: Text(
+                        label,
+                        style: const TextStyle(fontWeight: FontWeight.w600),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );

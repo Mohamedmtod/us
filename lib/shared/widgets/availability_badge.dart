@@ -29,37 +29,49 @@ class AvailabilityBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final badgeBg = isDark
+        ? AppColors.midnightNavy.withValues(alpha: 0.72)
+        : AppColors.lightBackground;
+
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: compact ? 8 : 10,
-        vertical: compact ? 3 : 5,
+        vertical: compact ? 4 : 6,
       ),
       decoration: BoxDecoration(
-        color: AppColors.midnightNavy.withValues(alpha: 0.6),
+        color: badgeBg,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: _dotColor.withValues(alpha: 0.65),
+          color: _dotColor.withValues(alpha: 0.75),
           width: 1,
         ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: compact ? 8 : 10,
-            height: compact ? 8 : 10,
-            decoration: BoxDecoration(
-              color: _dotColor,
-              shape: BoxShape.circle,
+          ExcludeSemantics(
+            child: Container(
+              width: compact ? 8 : 10,
+              height: compact ? 8 : 10,
+              decoration: BoxDecoration(
+                color: _dotColor,
+                shape: BoxShape.circle,
+              ),
             ),
           ),
           const SizedBox(width: 6),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: AppColors.darkText,
-                  fontWeight: FontWeight.w600,
-                ),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
           ),
         ],
       ),

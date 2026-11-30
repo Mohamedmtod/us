@@ -146,4 +146,61 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('مسترخي · حزين'), findsOneWidget);
   });
+
+  testWidgets('HomeScreen fits 375px phone in Light mode without overflow', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    const myProfile = UserProfile(
+      id: 'u1',
+      displayName: 'Mohamed',
+      avatarType: AvatarType.boy,
+    );
+    const partnerProfile = UserProfile(
+      id: 'u2',
+      displayName: 'Tasbeeh',
+      avatarType: AvatarType.girl,
+    );
+    const couple = Couple(id: 'c1', memberOne: 'u1', memberTwo: 'u2');
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          currentProfileProvider.overrideWith((ref) async => myProfile),
+          partnerProfileProvider.overrideWith((ref) async => partnerProfile),
+          currentCoupleProvider.overrideWith((ref) async => couple),
+          partnerStatusProvider.overrideWith((ref) => Stream.value(null)),
+          userStatusProvider.overrideWith(
+            (ref) => UserStatusNotifier(
+              repo: _StubStatusRepository(),
+              storage: LocalStatusStorage(),
+              userId: 'u1',
+              coupleId: 'c1',
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.light(),
+          locale: const Locale('en'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mohamed'), findsOneWidget);
+    expect(find.text('Tasbeeh'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

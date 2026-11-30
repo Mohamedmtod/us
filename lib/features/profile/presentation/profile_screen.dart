@@ -3,10 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
+import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -90,101 +90,106 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsProfile)),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
-          ),
-        ),
-        child: profileAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text(e.toString())),
-          data: (profile) {
-            if (profile == null) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            _syncFromProfile(profile);
-            final activeAvatar = _avatarType ?? profile.avatarType;
+      body: StarryBackdrop(
+        child: SafeArea(
+          child: profileAsync.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: Text(e.toString())),
+            data: (profile) {
+              if (profile == null) {
+                return const Center(child: CircularProgressIndicator());
+              }
+              _syncFromProfile(profile);
+              final activeAvatar = _avatarType ?? profile.avatarType;
 
-            return ListView(
-              padding: const EdgeInsets.all(24),
-              children: [
-                Center(
-                  child: CharacterRenderer(avatarType: activeAvatar, size: 120),
-                ),
-                const SizedBox(height: 20),
-                TextField(
-                  controller: _nameController,
-                  decoration: InputDecoration(labelText: l10n.onboardingNameHint),
-                ),
-                const SizedBox(height: 16),
-                SegmentedButton<AvatarType>(
-                  segments: [
-                    ButtonSegment(
-                      value: AvatarType.boy,
-                      label: Text(l10n.characterBoyLabel),
-                    ),
-                    ButtonSegment(
-                      value: AvatarType.girl,
-                      label: Text(l10n.characterGirlLabel),
-                    ),
-                  ],
-                  selected: {activeAvatar},
-                  onSelectionChanged: (s) =>
-                      setState(() => _avatarType = s.first),
-                ),
-                const SizedBox(height: 16),
-                Card(
-                  child: ListTile(
-                    leading: const Icon(Icons.cake_outlined),
-                    title: Text(l10n.onboardingBirthDateLabel),
-                    subtitle: _birthDate != null
-                        ? Text(
-                            _birthDate!.toIso8601String().split('T').first,
-                          )
-                        : null,
-                    trailing: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        if (_birthDate != null)
-                          IconButton(
-                            onPressed: () => setState(() => _birthDate = null),
-                            icon: const Icon(Icons.close),
-                          ),
-                        TextButton(
-                          onPressed: () async {
-                            final picked = await showDatePicker(
-                              context: context,
-                              initialDate: _birthDate ?? DateTime(2000, 1, 1),
-                              firstDate: DateTime(1950),
-                              lastDate: DateTime.now(),
-                            );
-                            if (picked != null) {
-                              setState(() => _birthDate = picked);
-                            }
-                          },
-                          child: Text(l10n.onboardingBirthDatePick),
-                        ),
-                      ],
+              return ListView(
+                padding: const EdgeInsets.all(24),
+                children: [
+                  Center(
+                    child: CharacterRenderer(
+                      avatarType: activeAvatar,
+                      size: 120,
                     ),
                   ),
-                ),
-                const SizedBox(height: 24),
-                FilledButton(
-                  onPressed: _isSaving ? null : () => _save(profile),
-                  child: Text(l10n.save),
-                ),
-                const SizedBox(height: 20),
-                OutlinedButton.icon(
-                  onPressed: _deleteAccount,
-                  icon: const Icon(Icons.delete_forever_outlined),
-                  label: Text(l10n.settingsDeleteAccount),
-                ),
-              ],
-            );
-          },
+                  const SizedBox(height: 20),
+                  TextField(
+                    controller: _nameController,
+                    decoration:
+                        InputDecoration(labelText: l10n.onboardingNameHint),
+                  ),
+                  const SizedBox(height: 16),
+                  SegmentedButton<AvatarType>(
+                    segments: [
+                      ButtonSegment(
+                        value: AvatarType.boy,
+                        label: Text(l10n.characterBoyLabel),
+                      ),
+                      ButtonSegment(
+                        value: AvatarType.girl,
+                        label: Text(l10n.characterGirlLabel),
+                      ),
+                    ],
+                    selected: {activeAvatar},
+                    onSelectionChanged: (s) =>
+                        setState(() => _avatarType = s.first),
+                  ),
+                  const SizedBox(height: 16),
+                  Card(
+                    child: ListTile(
+                      leading: const ExcludeSemantics(
+                        child: Icon(Icons.cake_outlined),
+                      ),
+                      title: Text(l10n.onboardingBirthDateLabel),
+                      subtitle: _birthDate != null
+                          ? Text(
+                              _birthDate!.toIso8601String().split('T').first,
+                            )
+                          : null,
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (_birthDate != null)
+                            IconButton(
+                              tooltip: l10n.onboardingBirthDateClear,
+                              onPressed: () =>
+                                  setState(() => _birthDate = null),
+                              icon: const Icon(Icons.close),
+                            ),
+                          TextButton(
+                            onPressed: () async {
+                              final picked = await showDatePicker(
+                                context: context,
+                                initialDate: _birthDate ?? DateTime(2000, 1, 1),
+                                firstDate: DateTime(1950),
+                                lastDate: DateTime.now(),
+                              );
+                              if (picked != null) {
+                                setState(() => _birthDate = picked);
+                              }
+                            },
+                            child: Text(l10n.onboardingBirthDatePick),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 24),
+                  FilledButton(
+                    onPressed: _isSaving ? null : () => _save(profile),
+                    child: Text(l10n.save),
+                  ),
+                  const SizedBox(height: 20),
+                  OutlinedButton.icon(
+                    onPressed: _deleteAccount,
+                    icon: const ExcludeSemantics(
+                      child: Icon(Icons.delete_forever_outlined),
+                    ),
+                    label: Text(l10n.settingsDeleteAccount),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

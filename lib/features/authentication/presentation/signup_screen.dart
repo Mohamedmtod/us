@@ -6,6 +6,8 @@ import '../../../core/errors/exceptions.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/colors.dart';
 import '../../../providers/auth_provider.dart';
+import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_backdrop.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
   const SignupScreen({super.key});
@@ -19,6 +21,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isLoading = false;
+  bool _obscurePassword = true;
   String? _statusMessage;
 
   @override
@@ -64,14 +67,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
-          ),
-        ),
+      body: StarryBackdrop(
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -81,10 +77,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Icon(
-                      Icons.favorite_border_rounded,
-                      size: 48,
-                      color: AppColors.primaryLavender,
+                    const ExcludeSemantics(
+                      child: Icon(
+                        Icons.favorite_border_rounded,
+                        size: 48,
+                        color: AppColors.primaryLavender,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Text(
@@ -96,45 +94,65 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 28),
-                    Form(
-                      key: _formKey,
-                      child: Column(
-                        children: [
-                          TextFormField(
-                            controller: _emailController,
-                            keyboardType: TextInputType.emailAddress,
-                            decoration: InputDecoration(
-                              labelText: l10n.authEmailLabel,
-                              prefixIcon: const Icon(Icons.email_outlined),
+                    AutofillGroup(
+                      child: Form(
+                        key: _formKey,
+                        child: Column(
+                          children: [
+                            TextFormField(
+                              controller: _emailController,
+                              keyboardType: TextInputType.emailAddress,
+                              textInputAction: TextInputAction.next,
+                              autofillHints: const [AutofillHints.email],
+                              decoration: InputDecoration(
+                                labelText: l10n.authEmailLabel,
+                                prefixIcon: const ExcludeSemantics(
+                                  child: Icon(Icons.email_outlined),
+                                ),
+                              ),
+                              validator: (v) =>
+                                  (v == null || !v.contains('@'))
+                                      ? l10n.authEmailLabel
+                                      : null,
                             ),
-                            validator: (v) =>
-                                (v == null || !v.contains('@'))
-                                    ? l10n.authEmailLabel
-                                    : null,
-                          ),
-                          const SizedBox(height: 14),
-                          TextFormField(
-                            controller: _passwordController,
-                            obscureText: true,
-                            decoration: InputDecoration(
-                              labelText: l10n.authPasswordLabel,
-                              prefixIcon: const Icon(Icons.lock_outline),
+                            const SizedBox(height: 14),
+                            TextFormField(
+                              controller: _passwordController,
+                              obscureText: _obscurePassword,
+                              textInputAction: TextInputAction.done,
+                              autofillHints: const [AutofillHints.newPassword],
+                              onFieldSubmitted: (_) =>
+                                  _isLoading ? null : _submit(),
+                              decoration: InputDecoration(
+                                labelText: l10n.authPasswordLabel,
+                                prefixIcon: const ExcludeSemantics(
+                                  child: Icon(Icons.lock_outline),
+                                ),
+                                suffixIcon: IconButton(
+                                  tooltip: _obscurePassword
+                                      ? 'Show password'
+                                      : 'Hide password',
+                                  onPressed: () => setState(
+                                    () => _obscurePassword = !_obscurePassword,
+                                  ),
+                                  icon: Icon(
+                                    _obscurePassword
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                  ),
+                                ),
+                              ),
+                              validator: (v) => (v == null || v.length < 6)
+                                  ? '${l10n.authPasswordLabel} (6+)'
+                                  : null,
                             ),
-                            validator: (v) =>
-                                (v == null || v.length < 6)
-                                    ? '${l10n.authPasswordLabel} (6+)'
-                                    : null,
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                     if (_statusMessage != null) ...[
                       const SizedBox(height: 14),
-                      Text(
-                        _statusMessage!,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.amberAccent),
-                      ),
+                      InlineErrorBanner(message: _statusMessage!),
                     ],
                     const SizedBox(height: 22),
                     FilledButton(

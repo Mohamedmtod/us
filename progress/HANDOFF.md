@@ -21,7 +21,9 @@
 ✓ Verification: `flutter analyze` clean, 18 unit/widget tests pass, 3 live Supabase tests pass (incl. Realtime & ADR-ENV-07), `app-debug.apk` built & installed on `RMX2170`.
 
 ### Notes & Constraints for Day 3 (`native-widgets-agent`)
+- **UI/UX & Color Standard (`ui-ux-pro-max`):** All UI/UX components, color contrast (>=4.5:1), touch targets (>=48dp Android / >=44pt iOS), Light/Dark parity, and accessibility (`Semantics`, `ExcludeSemantics`) must follow `.agents/skills/ui-ux-pro-max/SKILL.md` (`--stack flutter`, `--stack swiftui`, `--domain ux`, `--domain color`) alongside `CONTRACTS.md` Starry Twilight tokens (`AppColors`, `StarryBackdrop`).
 - **Host disk space:** `C:` drive has `0.37 GB` free. If `flutter test` fails with `errno = 112` on `C:\...\Temp`, run commands with `$env:TEMP = "F:\dev\us\build\.tmp"; $env:TMP = "F:\dev\us\build\.tmp"` (and clean up afterward).
+- **UI/UX & Colors Standard:** Always consult `.agents/skills/ui-ux-pro-max/SKILL.md` (`--stack flutter` / `--stack swiftui` / `--domain ux`) alongside `docs/CONTRACTS.md` Starry Twilight palette for all upcoming UI & widget work.
 - **CharacterRenderer & Resolver already stubbed cleanly:**
   - `lib/providers/character_scene_provider.dart` (`CharacterSceneResolver`) implements Tier 1 `{avatar}_{activity}_{mood}.png`, Tier 2 `{avatar}_{activity}_normal.png`, Tier 3 `{avatar}_base.png`.
   - `lib/features/characters/presentation/character_renderer.dart` loads `AssetManifest` and resolves with fallback to `boy_base.png` / `girl_base.png` placeholders.

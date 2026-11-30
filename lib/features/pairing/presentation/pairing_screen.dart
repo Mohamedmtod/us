@@ -9,6 +9,8 @@ import '../../../core/theme/colors.dart';
 import '../../../data/models/couple_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
+import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_backdrop.dart';
 
 class PairingScreen extends ConsumerStatefulWidget {
   const PairingScreen({super.key, this.initialJoinTab = false});
@@ -134,38 +136,34 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
           ],
         ),
       ),
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
-          ),
-        ),
-        child: coupleAsync.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(child: Text(e.toString())),
-          data: (couple) {
-            if (couple != null && couple.isPaired) {
-              WidgetsBinding.instance.addPostFrameCallback((_) {
-                if (mounted) context.go('/home');
-              });
-            }
+      body: StarryBackdrop(
+        child: SafeArea(
+          child: coupleAsync.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, _) => Center(child: Text(e.toString())),
+            data: (couple) {
+              if (couple != null && couple.isPaired) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted) context.go('/home');
+                });
+              }
 
-            return TabBarView(
-              controller: _tabController,
-              children: [
-                _buildCreateTab(l10n, couple),
-                _buildJoinTab(l10n),
-              ],
-            );
-          },
+              return TabBarView(
+                controller: _tabController,
+                children: [
+                  _buildCreateTab(l10n, couple),
+                  _buildJoinTab(l10n),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );
   }
 
   Widget _buildCreateTab(AppLocalizations l10n, Couple? couple) {
+    final scheme = Theme.of(context).colorScheme;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: ConstrainedBox(
@@ -183,10 +181,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                   ),
                   if (_error != null) ...[
                     const SizedBox(height: 12),
-                    Text(
-                      _error!,
-                      style: const TextStyle(color: Colors.amberAccent),
-                    ),
+                    InlineErrorBanner(message: _error!),
                   ],
                   const SizedBox(height: 20),
                   FilledButton(
@@ -216,14 +211,19 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                             ?.copyWith(
                               letterSpacing: 4,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.primaryLavender,
+                              color: Theme.of(context).brightness ==
+                                      Brightness.dark
+                                  ? AppColors.lightLavenderText
+                                  : AppColors.deepTwilightPurple,
                             ),
                       ),
                       const SizedBox(height: 8),
                       Text(
                         l10n.pairingCodeHint,
                         textAlign: TextAlign.center,
-                        style: Theme.of(context).textTheme.bodySmall,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
                       ),
                       const SizedBox(height: 16),
                       Row(
@@ -246,7 +246,9 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                                         ),
                                       );
                                     },
-                              icon: const Icon(Icons.copy),
+                              icon: const ExcludeSemantics(
+                                child: Icon(Icons.copy, size: 18),
+                              ),
                               label: Text(l10n.pairingCopyCode),
                             ),
                           ),
@@ -255,7 +257,9 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                             child: OutlinedButton.icon(
                               onPressed:
                                   _isBusy ? null : () => _regenerateCode(couple),
-                              icon: const Icon(Icons.refresh),
+                              icon: const ExcludeSemantics(
+                                child: Icon(Icons.refresh, size: 18),
+                              ),
                               label: Text(l10n.pairingRegenerateCode),
                             ),
                           ),
@@ -292,15 +296,14 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
               textCapitalization: TextCapitalization.characters,
               decoration: InputDecoration(
                 labelText: l10n.pairingEnterCodeHint,
-                prefixIcon: const Icon(Icons.key_outlined),
+                prefixIcon: const ExcludeSemantics(
+                  child: Icon(Icons.key_outlined),
+                ),
               ),
             ),
             if (_error != null) ...[
               const SizedBox(height: 12),
-              Text(
-                _error!,
-                style: const TextStyle(color: Colors.amberAccent),
-              ),
+              InlineErrorBanner(message: _error!),
             ],
             const SizedBox(height: 20),
             FilledButton(

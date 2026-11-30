@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../shared/widgets/starry_backdrop.dart';
 import 'onboarding_state.dart';
 
 class DisplayNameScreen extends ConsumerStatefulWidget {
@@ -59,14 +59,7 @@ class _DisplayNameScreenState extends ConsumerState<DisplayNameScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [AppColors.midnightNavy, AppColors.deepPineTeal],
-          ),
-        ),
+      body: StarryBackdrop(
         child: SafeArea(
           child: Center(
             child: SingleChildScrollView(
@@ -90,19 +83,23 @@ class _DisplayNameScreenState extends ConsumerState<DisplayNameScreen> {
                       TextFormField(
                         controller: _nameController,
                         textInputAction: TextInputAction.done,
+                        onFieldSubmitted: (_) => _next(),
                         decoration: InputDecoration(
                           labelText: l10n.onboardingNameHint,
-                          prefixIcon: const Icon(Icons.person_outline),
+                          prefixIcon: const ExcludeSemantics(
+                            child: Icon(Icons.person_outline),
+                          ),
                         ),
-                        validator: (v) =>
-                            (v == null || v.trim().isEmpty)
-                                ? l10n.onboardingNameHint
-                                : null,
+                        validator: (v) => (v == null || v.trim().isEmpty)
+                            ? l10n.onboardingNameHint
+                            : null,
                       ),
                       const SizedBox(height: 16),
                       Card(
                         child: ListTile(
-                          leading: const Icon(Icons.cake_outlined),
+                          leading: const ExcludeSemantics(
+                            child: Icon(Icons.cake_outlined),
+                          ),
                           title: Text(l10n.onboardingBirthDateLabel),
                           subtitle: _birthDate != null
                               ? Text(
