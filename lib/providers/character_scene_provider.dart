@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/constants/activity_ids.dart';
 import '../core/constants/mood_ids.dart';
+import '../data/models/status_model.dart';
 import '../data/models/user_model.dart';
 
 /// Deterministic 3-tier character asset resolver matching `docs/CONTRACTS.md`.
@@ -45,9 +46,25 @@ class CharacterSceneResolver {
     }
     return candidates.last;
   }
+
+  static String expectedSceneKey({
+    required AvatarType avatarType,
+    required UserStatus? status,
+    DateTime? now,
+  }) {
+    final activity = status?.effectiveActivityAt(now) ?? ActivityId.relaxing;
+    final mood = status?.moodId ?? MoodId.normal;
+    return '${avatarType.id}_${activity.id}_${mood.id}';
+  }
 }
 
-/// Day 1 placeholder provider matching `CONTRACTS.md` section 5 signature.
-final characterSceneProvider = Provider.family<String, AvatarType>(
-  (ref, avatarType) => CharacterSceneResolver.baseAsset(avatarType),
+/// Day 2 computed scene filename provider (uses lazy expiration locally).
+final characterSceneProvider = Provider.family<String, ({AvatarType avatar, UserStatus? status})>(
+  (ref, input) {
+    final key = CharacterSceneResolver.expectedSceneKey(
+      avatarType: input.avatar,
+      status: input.status,
+    );
+    return '${CharacterSceneResolver.assetPrefix}$key.png';
+  },
 );

@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+
+import '../../core/constants/availability_ids.dart';
+import '../../core/theme/colors.dart';
+
+/// Availability badge rendered separately from character art (`CONTRACTS.md` section 7).
+class AvailabilityBadge extends StatelessWidget {
+  const AvailabilityBadge({
+    super.key,
+    required this.availability,
+    required this.label,
+    this.compact = false,
+  });
+
+  final AvailabilityId availability;
+  final String label;
+  final bool compact;
+
+  Color get _dotColor {
+    switch (availability) {
+      case AvailabilityId.available:
+        return AppColors.calmTeal;
+      case AvailabilityId.replyLater:
+        return Colors.amberAccent;
+      case AvailabilityId.doNotDisturb:
+        return const Color(0xFFE07A8D);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.symmetric(
+        horizontal: compact ? 8 : 10,
+        vertical: compact ? 3 : 5,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.midnightNavy.withValues(alpha: 0.6),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(
+          color: _dotColor.withValues(alpha: 0.65),
+          width: 1,
+        ),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: compact ? 8 : 10,
+            height: compact ? 8 : 10,
+            decoration: BoxDecoration(
+              color: _dotColor,
+              shape: BoxShape.circle,
+            ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: AppColors.darkText,
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
+}

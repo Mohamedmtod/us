@@ -82,5 +82,14 @@
   "settingsDeleteConfirm": "متأكد إنك عايز تحذف حسابك وبياناتك نهائياً؟",
   "settingsSignOut": "تسجيل الخروج",
   "cancel": "إلغاء",
-  "save": "حفظ"
+  "save": "حفظ",
+  "statusMySectionTitle": "حالتك دلوقتي",
+  "statusPartnerSectionTitle": "حالة شريكك",
+  "statusQuickPresetsTitle": "اختصارات سريعة",
+  "statusActivityTitle": "بتعمل إيه",
+  "statusMoodTitle": "المود",
+  "statusAvailabilityTitle": "الاستعداد للرد",
+  "statusOfflinePending": "محفوظ محلياً · هيتزامن أول ما النت يرجع",
+  "statusPartnerEmpty": "لسه مفيش حالة متشاركة",
+  "time_hours_ago": "من {count} ساعات"
 }

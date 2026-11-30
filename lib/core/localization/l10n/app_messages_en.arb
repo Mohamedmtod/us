@@ -96,5 +96,21 @@
   "settingsDeleteConfirm": "Delete your account and all data permanently?",
   "settingsSignOut": "Sign Out",
   "cancel": "Cancel",
-  "save": "Save"
+  "save": "Save",
+  "statusMySectionTitle": "Your Status",
+  "statusPartnerSectionTitle": "Partner Status",
+  "statusQuickPresetsTitle": "Quick Presets",
+  "statusActivityTitle": "Activity",
+  "statusMoodTitle": "Mood",
+  "statusAvailabilityTitle": "Availability",
+  "statusOfflinePending": "Saved offline · will sync when back online",
+  "statusPartnerEmpty": "No status shared yet",
+  "time_hours_ago": "{count}h ago",
+  "@time_hours_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

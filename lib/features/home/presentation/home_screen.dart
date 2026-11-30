@@ -1,23 +1,80 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/activity_ids.dart';
+import '../../../core/constants/availability_ids.dart';
+import '../../../core/constants/mood_ids.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/colors.dart';
+import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
+import '../../../providers/partner_status_provider.dart';
+import '../../../providers/user_status_provider.dart';
+import '../../../shared/widgets/availability_badge.dart';
 import '../../characters/presentation/character_renderer.dart';
+import 'widgets/status_selectors.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  Timer? _expirationTicker;
+  late final AppLifecycleListener _lifecycleListener;
+  DateTime _now = DateTime.now().toUtc();
+
+  @override
+  void initState() {
+    super.initState();
+    _expirationTicker = Timer.periodic(const Duration(minutes: 1), (_) {
+      if (mounted) {
+        setState(() => _now = DateTime.now().toUtc());
+      }
+    });
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () {
+        if (!mounted) return;
+        setState(() => _now = DateTime.now().toUtc());
+        ref.read(userStatusProvider.notifier).syncFromServerOrFlushPending();
+        ref.invalidate(partnerStatusProvider);
+      },
+    );
+  }
+
+  @override
+  void dispose() {
+    _expirationTicker?.cancel();
+    _lifecycleListener.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final myProfile = ref.watch(currentProfileProvider).valueOrNull;
     final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
+    final myStatusState = ref.watch(userStatusProvider);
+    final partnerStatus = ref.watch(partnerStatusProvider).valueOrNull;
+
+    final myStatus = myStatusState.status;
+    final myActivity = myStatus?.effectiveActivityAt(_now) ?? ActivityId.relaxing;
+    final myMood = myStatus?.moodId ?? MoodId.normal;
+    final myAvailability = myStatus?.availabilityId ?? AvailabilityId.available;
+
+    final partnerActivity =
+        partnerStatus?.effectiveActivityAt(_now) ?? ActivityId.relaxing;
+    final partnerMood = partnerStatus?.moodId ?? MoodId.normal;
+    final partnerAvailability =
+        partnerStatus?.availabilityId ?? AvailabilityId.available;
 
     return Scaffold(
       appBar: AppBar(
@@ -41,67 +98,168 @@ class HomeScreen extends ConsumerWidget {
         child: SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
-              ref.invalidate(currentProfileProvider);
-              ref.invalidate(currentCoupleProvider);
+              setState(() => _now = DateTime.now().toUtc());
+              await ref
+                  .read(userStatusProvider.notifier)
+                  .syncFromServerOrFlushPending();
+              ref.invalidate(partnerStatusProvider);
               ref.invalidate(partnerProfileProvider);
             },
             child: ListView(
-              padding: const EdgeInsets.all(24),
+              padding: const EdgeInsets.all(20),
               children: [
+                if (myStatusState.isOffline || myStatusState.hasPendingSync)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: Card(
+                      color: AppColors.deepTwilightPurple.withValues(alpha: 0.7),
+                      child: ListTile(
+                        dense: true,
+                        leading: const Icon(
+                          Icons.cloud_off_rounded,
+                          color: Colors.amberAccent,
+                        ),
+                        title: Text(
+                          myStatusState.hasPendingSync
+                              ? l10n.statusOfflinePending
+                              : l10n.error_offline,
+                        ),
+                      ),
+                    ),
+                  ),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      vertical: 24,
-                      horizontal: 16,
+                      vertical: 20,
+                      horizontal: 14,
                     ),
                     child: Column(
                       children: [
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _CharacterSlot(
-                              name: myProfile?.displayName ?? '...',
-                              avatarType:
-                                  myProfile?.avatarType ?? AvatarType.boy,
+                            Expanded(
+                              child: _CharacterStatusColumn(
+                                name: myProfile?.displayName ?? '...',
+                                avatarType:
+                                    myProfile?.avatarType ?? AvatarType.boy,
+                                activity: myActivity,
+                                mood: myMood,
+                                availability: myAvailability,
+                                activityLabel:
+                                    localizedActivity(l10n, myActivity),
+                                moodLabel: localizedMood(l10n, myMood),
+                                availabilityLabel:
+                                    localizedAvailability(l10n, myAvailability),
+                                updatedAt: myStatus?.updatedAt,
+                                now: _now,
+                              ),
                             ),
-                            const Icon(
-                              Icons.favorite_rounded,
-                              color: AppColors.primaryLavender,
-                              size: 28,
+                            const Padding(
+                              padding: EdgeInsets.only(top: 44),
+                              child: Icon(
+                                Icons.favorite_rounded,
+                                color: AppColors.primaryLavender,
+                                size: 26,
+                              ),
                             ),
-                            _CharacterSlot(
-                              name: partnerProfile?.displayName ?? '...',
-                              avatarType: partnerProfile?.avatarType ??
-                                  (myProfile?.avatarType == AvatarType.boy
-                                      ? AvatarType.girl
-                                      : AvatarType.boy),
+                            Expanded(
+                              child: _CharacterStatusColumn(
+                                name: partnerProfile?.displayName ?? '...',
+                                avatarType: partnerProfile?.avatarType ??
+                                    (myProfile?.avatarType == AvatarType.boy
+                                        ? AvatarType.girl
+                                        : AvatarType.boy),
+                                activity: partnerActivity,
+                                mood: partnerMood,
+                                availability: partnerAvailability,
+                                activityLabel: partnerStatus == null
+                                    ? l10n.statusPartnerEmpty
+                                    : localizedActivity(l10n, partnerActivity),
+                                moodLabel: partnerStatus == null
+                                    ? ''
+                                    : localizedMood(l10n, partnerMood),
+                                availabilityLabel: localizedAvailability(
+                                  l10n,
+                                  partnerAvailability,
+                                ),
+                                updatedAt: partnerStatus?.updatedAt,
+                                now: _now,
+                              ),
                             ),
                           ],
                         ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 12),
                         Text(
                           partnerProfile != null
                               ? l10n.homePairedWith(partnerProfile.displayName)
                               : (couple?.isPaired == true
                                   ? l10n.homeDay1Title
                                   : l10n.homeWaitingPartnerCard),
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w600),
+                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                color: AppColors.darkText.withValues(alpha: 0.78),
+                              ),
                         ),
                       ],
                     ),
                   ),
                 ),
                 const SizedBox(height: 16),
+                QuickPresetsBar(
+                  activeActivity: myActivity,
+                  activeMood: myMood,
+                  activeAvailability: myAvailability,
+                  onSelectPreset: (preset) =>
+                      ref.read(userStatusProvider.notifier).applyPreset(preset),
+                ),
+                const SizedBox(height: 16),
                 Card(
-                  child: ListTile(
-                    leading: const Icon(
-                      Icons.auto_awesome,
-                      color: AppColors.primaryLavender,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.statusMySectionTitle,
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 14),
+                        DimensionChipSelector<ActivityId>(
+                          title: l10n.statusActivityTitle,
+                          items: ActivityId.values,
+                          selectedItem: myActivity,
+                          labelBuilder: (item) => localizedActivity(l10n, item),
+                          onSelected: (activity) => ref
+                              .read(userStatusProvider.notifier)
+                              .updateActivity(activity),
+                        ),
+                        const SizedBox(height: 16),
+                        DimensionChipSelector<MoodId>(
+                          title: l10n.statusMoodTitle,
+                          items: MoodId.values,
+                          selectedItem: myMood,
+                          labelBuilder: (item) => localizedMood(l10n, item),
+                          onSelected: (mood) => ref
+                              .read(userStatusProvider.notifier)
+                              .updateMood(mood),
+                        ),
+                        const SizedBox(height: 16),
+                        DimensionChipSelector<AvailabilityId>(
+                          title: l10n.statusAvailabilityTitle,
+                          items: AvailabilityId.values,
+                          selectedItem: myAvailability,
+                          labelBuilder: (item) =>
+                              localizedAvailability(l10n, item),
+                          onSelected: (availability) => ref
+                              .read(userStatusProvider.notifier)
+                              .updateAvailability(availability),
+                        ),
+                      ],
                     ),
-                    title: Text(l10n.homeDay1Banner),
                   ),
                 ),
               ],
@@ -113,28 +271,85 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _CharacterSlot extends StatelessWidget {
-  const _CharacterSlot({
+class _CharacterStatusColumn extends StatelessWidget {
+  const _CharacterStatusColumn({
     required this.name,
     required this.avatarType,
+    required this.activity,
+    required this.mood,
+    required this.availability,
+    required this.activityLabel,
+    required this.moodLabel,
+    required this.availabilityLabel,
+    required this.updatedAt,
+    required this.now,
   });
 
   final String name;
   final AvatarType avatarType;
+  final ActivityId activity;
+  final MoodId mood;
+  final AvailabilityId availability;
+  final String activityLabel;
+  final String moodLabel;
+  final String availabilityLabel;
+  final DateTime? updatedAt;
+  final DateTime now;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final stale = TimestampFormatter.isStale(updatedAt, now: now);
+    final relativeTime = updatedAt == null
+        ? null
+        : TimestampFormatter.formatRelative(
+            updatedAt: updatedAt,
+            nowLabel: l10n.time_now,
+            minutesAgo: l10n.time_minutes_ago,
+            hoursAgo: l10n.time_hours_ago,
+            staleLabel: l10n.time_stale_indicator,
+            now: now,
+          );
+
     return Column(
       children: [
-        CharacterRenderer(avatarType: avatarType, size: 110),
-        const SizedBox(height: 10),
+        CharacterRenderer(
+          avatarType: avatarType,
+          activity: activity,
+          mood: mood,
+          size: 98,
+        ),
+        const SizedBox(height: 8),
         Text(
           name,
           style: Theme.of(context)
               .textTheme
               .titleSmall
               ?.copyWith(fontWeight: FontWeight.bold),
+          overflow: TextOverflow.ellipsis,
         ),
+        const SizedBox(height: 6),
+        AvailabilityBadge(
+          availability: availability,
+          label: availabilityLabel,
+          compact: true,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          moodLabel.isEmpty ? activityLabel : '$activityLabel · $moodLabel',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+        if (relativeTime != null) ...[
+          const SizedBox(height: 4),
+          Text(
+            relativeTime,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: AppColors.darkText.withValues(alpha: stale ? 0.48 : 0.7),
+                ),
+          ),
+        ],
       ],
     );
   }

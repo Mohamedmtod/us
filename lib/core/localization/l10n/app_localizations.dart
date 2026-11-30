@@ -595,6 +595,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @statusMySectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Status'**
+  String get statusMySectionTitle;
+
+  /// No description provided for @statusPartnerSectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner Status'**
+  String get statusPartnerSectionTitle;
+
+  /// No description provided for @statusQuickPresetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick Presets'**
+  String get statusQuickPresetsTitle;
+
+  /// No description provided for @statusActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get statusActivityTitle;
+
+  /// No description provided for @statusMoodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get statusMoodTitle;
+
+  /// No description provided for @statusAvailabilityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Availability'**
+  String get statusAvailabilityTitle;
+
+  /// No description provided for @statusOfflinePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline · will sync when back online'**
+  String get statusOfflinePending;
+
+  /// No description provided for @statusPartnerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No status shared yet'**
+  String get statusPartnerEmpty;
+
+  /// No description provided for @time_hours_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}h ago'**
+  String time_hours_ago(int count);
 }
 
 class _AppLocalizationsDelegate

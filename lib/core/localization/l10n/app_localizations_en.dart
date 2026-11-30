@@ -267,4 +267,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get statusMySectionTitle => 'Your Status';
+
+  @override
+  String get statusPartnerSectionTitle => 'Partner Status';
+
+  @override
+  String get statusQuickPresetsTitle => 'Quick Presets';
+
+  @override
+  String get statusActivityTitle => 'Activity';
+
+  @override
+  String get statusMoodTitle => 'Mood';
+
+  @override
+  String get statusAvailabilityTitle => 'Availability';
+
+  @override
+  String get statusOfflinePending =>
+      'Saved offline · will sync when back online';
+
+  @override
+  String get statusPartnerEmpty => 'No status shared yet';
+
+  @override
+  String time_hours_ago(int count) {
+    return '${count}h ago';
+  }
 }

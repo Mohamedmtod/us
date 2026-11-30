@@ -265,4 +265,33 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get save => 'حفظ';
+
+  @override
+  String get statusMySectionTitle => 'حالتك دلوقتي';
+
+  @override
+  String get statusPartnerSectionTitle => 'حالة شريكك';
+
+  @override
+  String get statusQuickPresetsTitle => 'اختصارات سريعة';
+
+  @override
+  String get statusActivityTitle => 'بتعمل إيه';
+
+  @override
+  String get statusMoodTitle => 'المود';
+
+  @override
+  String get statusAvailabilityTitle => 'الاستعداد للرد';
+
+  @override
+  String get statusOfflinePending => 'محفوظ محلياً · هيتزامن أول ما النت يرجع';
+
+  @override
+  String get statusPartnerEmpty => 'لسه مفيش حالة متشاركة';
+
+  @override
+  String time_hours_ago(int count) {
+    return 'من $count ساعات';
+  }
 }
