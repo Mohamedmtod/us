@@ -372,4 +372,60 @@ class AppLocalizationsAr extends AppLocalizations {
   String takeoverReceivedBanner(String name, String gesture) {
     return '$name بعتلك $gesture';
   }
+
+  @override
+  String get sweetJarTitle => 'برطمان السعادة';
+
+  @override
+  String get sweetJarDrawButton => 'اسحب رسالة ✨';
+
+  @override
+  String get sweetJarDrawAgainButton => 'اسحب رسالة تانية';
+
+  @override
+  String get sweetJarAddButton => 'أضف رسالة';
+
+  @override
+  String get sweetJarEditTitle => 'تعديل الرسالة';
+
+  @override
+  String get sweetJarInputHint =>
+      'سيب رسالة دافية تفتحوها بعدين (بحد أقصى 200 حرف)...';
+
+  @override
+  String get sweetJarEmpty => 'برطمان السعادة مستني أول رسالة حلوة منكم.';
+
+  @override
+  String get sweetJarEmptyCategory => 'مفيش رسايل في التصنيف ده لسه.';
+
+  @override
+  String get sweetJarAllCategories => 'الكل';
+
+  @override
+  String get sweetJarCategoryGeneral => 'عام 💛';
+
+  @override
+  String get sweetJarCategoryMissMe => 'لما توحشني 🤍';
+
+  @override
+  String get sweetJarCategorySad => 'لما تضايق 🫂';
+
+  @override
+  String get sweetJarCategoryStudying => 'للمذاكرة 📚';
+
+  @override
+  String get sweetJarCategoryMorning => 'الصباح ☀️';
+
+  @override
+  String get sweetJarDeleteConfirm => 'تحذف الرسالة دي من برطمان السعادة؟';
+
+  @override
+  String get syncMagicLabel => 'نفس الإحساس دلوقتي 🤍';
+
+  @override
+  String get settingsTogetherMode => 'وضع مع بعض (Together)';
+
+  @override
+  String get settingsTogetherModeSubtitle =>
+      'دمج الشخصيتين في مشهد واحد لما تعملوا نفس النشاط';
 }

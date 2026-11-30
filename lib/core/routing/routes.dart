@@ -12,6 +12,7 @@ import '../../features/profile/presentation/character_select_screen.dart';
 import '../../features/profile/presentation/display_name_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/profile/presentation/settings_screen.dart';
+import '../../features/sweet_jar/presentation/sweet_jar_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -73,7 +74,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/sweet_jar',
-        builder: (_, _) => const HomeScreen(),
+        builder: (_, _) => const SweetJarScreen(),
       ),
       GoRoute(
         path: '/interaction_detail/:id',

@@ -793,6 +793,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} sent you {gesture}'**
   String takeoverReceivedBanner(String name, String gesture);
+
+  /// No description provided for @sweetJarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweet Jar'**
+  String get sweetJarTitle;
+
+  /// No description provided for @sweetJarDrawButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw a Note ✨'**
+  String get sweetJarDrawButton;
+
+  /// No description provided for @sweetJarDrawAgainButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw Another'**
+  String get sweetJarDrawAgainButton;
+
+  /// No description provided for @sweetJarAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Note'**
+  String get sweetJarAddButton;
+
+  /// No description provided for @sweetJarEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Note'**
+  String get sweetJarEditTitle;
+
+  /// No description provided for @sweetJarInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a warm note for later (max 200 chars)...'**
+  String get sweetJarInputHint;
+
+  /// No description provided for @sweetJarEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Sweet Jar is waiting for the first note.'**
+  String get sweetJarEmpty;
+
+  /// No description provided for @sweetJarEmptyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No notes in this category yet.'**
+  String get sweetJarEmptyCategory;
+
+  /// No description provided for @sweetJarAllCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get sweetJarAllCategories;
+
+  /// No description provided for @sweetJarCategoryGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General 💛'**
+  String get sweetJarCategoryGeneral;
+
+  /// No description provided for @sweetJarCategoryMissMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss Me 🤍'**
+  String get sweetJarCategoryMissMe;
+
+  /// No description provided for @sweetJarCategorySad.
+  ///
+  /// In en, this message translates to:
+  /// **'When Sad 🫂'**
+  String get sweetJarCategorySad;
+
+  /// No description provided for @sweetJarCategoryStudying.
+  ///
+  /// In en, this message translates to:
+  /// **'Studying 📚'**
+  String get sweetJarCategoryStudying;
+
+  /// No description provided for @sweetJarCategoryMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning ☀️'**
+  String get sweetJarCategoryMorning;
+
+  /// No description provided for @sweetJarDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this note from your Sweet Jar?'**
+  String get sweetJarDeleteConfirm;
+
+  /// No description provided for @syncMagicLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'In sync right now 🤍'**
+  String get syncMagicLabel;
+
+  /// No description provided for @settingsTogetherMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Together Mode'**
+  String get settingsTogetherMode;
+
+  /// No description provided for @settingsTogetherModeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Combine your characters into a shared scene when doing the same activity'**
+  String get settingsTogetherModeSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -376,4 +376,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String takeoverReceivedBanner(String name, String gesture) {
     return '$name sent you $gesture';
   }
+
+  @override
+  String get sweetJarTitle => 'Sweet Jar';
+
+  @override
+  String get sweetJarDrawButton => 'Draw a Note ✨';
+
+  @override
+  String get sweetJarDrawAgainButton => 'Draw Another';
+
+  @override
+  String get sweetJarAddButton => 'Add Note';
+
+  @override
+  String get sweetJarEditTitle => 'Edit Note';
+
+  @override
+  String get sweetJarInputHint =>
+      'Leave a warm note for later (max 200 chars)...';
+
+  @override
+  String get sweetJarEmpty => 'Your Sweet Jar is waiting for the first note.';
+
+  @override
+  String get sweetJarEmptyCategory => 'No notes in this category yet.';
+
+  @override
+  String get sweetJarAllCategories => 'All';
+
+  @override
+  String get sweetJarCategoryGeneral => 'General 💛';
+
+  @override
+  String get sweetJarCategoryMissMe => 'Miss Me 🤍';
+
+  @override
+  String get sweetJarCategorySad => 'When Sad 🫂';
+
+  @override
+  String get sweetJarCategoryStudying => 'Studying 📚';
+
+  @override
+  String get sweetJarCategoryMorning => 'Morning ☀️';
+
+  @override
+  String get sweetJarDeleteConfirm => 'Delete this note from your Sweet Jar?';
+
+  @override
+  String get syncMagicLabel => 'In sync right now 🤍';
+
+  @override
+  String get settingsTogetherMode => 'Together Mode';
+
+  @override
+  String get settingsTogetherModeSubtitle =>
+      'Combine your characters into a shared scene when doing the same activity';
 }

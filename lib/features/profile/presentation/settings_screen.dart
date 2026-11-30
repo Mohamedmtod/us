@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../providers/auth_provider.dart';
+import '../../../providers/character_scene_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -46,6 +47,7 @@ class SettingsScreen extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
     final profile = ref.watch(currentProfileProvider).valueOrNull;
+    final togetherEnabled = ref.watch(togetherModeEnabledProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
@@ -101,6 +103,18 @@ class SettingsScreen extends ConsumerWidget {
                                   );
                               ref.invalidate(currentProfileProvider);
                             },
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: const ExcludeSemantics(
+                        child: Icon(Icons.people_outline_rounded),
+                      ),
+                      title: Text(l10n.settingsTogetherMode),
+                      subtitle: Text(l10n.settingsTogetherModeSubtitle),
+                      value: togetherEnabled,
+                      onChanged: (value) => ref
+                          .read(togetherModeEnabledProvider.notifier)
+                          .setEnabled(value),
                     ),
                     if (couple != null && couple.isPaired) ...[
                       const Divider(height: 1),

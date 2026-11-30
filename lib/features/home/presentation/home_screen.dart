@@ -23,6 +23,7 @@ import '../../../providers/widget_payload_provider.dart';
 import '../../../shared/animations/day_night_ambience.dart';
 import '../../../shared/animations/interaction_takeover_overlay.dart';
 import '../../../shared/animations/motion_policy.dart';
+import '../../../shared/animations/sync_magic_connector.dart';
 import '../../../shared/widgets/availability_badge.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
@@ -146,13 +147,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         partnerStatus?.availabilityId ?? AvailabilityId.available;
     final manifestKeys =
         ref.watch(characterManifestKeysProvider).valueOrNull ?? const <String>{};
-    final togetherAsset = partnerStatus == null
+    final togetherEnabled = ref.watch(togetherModeEnabledProvider);
+    final togetherAsset = (!togetherEnabled || partnerStatus == null)
         ? null
         : CharacterSceneResolver.resolveTogetherAsset(
             myActivity: myActivity,
             partnerActivity: partnerActivity,
             manifestKeys: manifestKeys,
           );
+    final inSync = SyncMagicEvaluator.isInSync(
+      myStatus: myStatus,
+      partnerStatus: partnerStatus,
+      now: _now,
+    );
 
     return Stack(
       children: [
@@ -160,6 +167,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           appBar: AppBar(
             title: Text(l10n.homeDay1Title),
             actions: [
+              IconButton(
+                tooltip: l10n.sweetJarTitle,
+                icon: const Icon(Icons.auto_awesome_outlined),
+                onPressed: () => context.push('/sweet_jar'),
+              ),
               IconButton(
                 tooltip: l10n.settingsTitle,
                 icon: const Icon(Icons.settings_outlined),
@@ -250,6 +262,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               animate: shouldAnimate,
                             ),
                           ),
+                          if (inSync) ...[
+                            const SizedBox(height: 8),
+                            SyncMagicConnector(
+                              inSync: true,
+                              animate: shouldAnimate,
+                              horizontal: false,
+                              syncLabel: l10n.syncMagicLabel,
+                            ),
+                          ],
                           const SizedBox(height: 12),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -313,14 +334,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   animate: shouldAnimate,
                                 ),
                               ),
-                              const Padding(
-                                padding: EdgeInsets.only(top: 40),
-                                child: ExcludeSemantics(
-                                  child: Icon(
-                                    Icons.favorite_rounded,
-                                    color: AppColors.primaryLavender,
-                                    size: 24,
-                                  ),
+                              Padding(
+                                padding: const EdgeInsets.only(top: 40),
+                                child: SyncMagicConnector(
+                                  inSync: inSync,
+                                  animate: shouldAnimate,
+                                  horizontal: true,
                                 ),
                               ),
                               Expanded(
@@ -353,6 +372,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                             ],
                           ),
+                        if (togetherAsset == null && inSync) ...[
+                          const SizedBox(height: 10),
+                          SyncMagicConnector(
+                            inSync: true,
+                            animate: shouldAnimate,
+                            horizontal: false,
+                            syncLabel: l10n.syncMagicLabel,
+                          ),
+                        ],
                         const SizedBox(height: 12),
                         Text(
                           partnerProfile != null

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/constants/activity_ids.dart';
 import '../core/constants/mood_ids.dart';
@@ -155,4 +156,37 @@ final characterSceneProvider =
       manifestKeys: keys,
     );
   },
+);
+
+class TogetherModeNotifier extends StateNotifier<bool> {
+  TogetherModeNotifier() : super(true) {
+    _load();
+  }
+
+  static const String _prefKey = 'between_us_together_mode_enabled';
+
+  Future<void> _load() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final saved = prefs.getBool(_prefKey);
+      if (saved != null && mounted) {
+        state = saved;
+      }
+    } catch (_) {}
+  }
+
+  Future<void> setEnabled(bool value) async {
+    state = value;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_prefKey, value);
+    } catch (_) {}
+  }
+}
+
+/// Supporting provider (`CONTRACTS.md` section 5 / ADR-ENV-13):
+/// Auto-displays Together Mode when true and asset exists; falls back side-by-side otherwise.
+final togetherModeEnabledProvider =
+    StateNotifierProvider<TogetherModeNotifier, bool>(
+  (ref) => TogetherModeNotifier(),
 );

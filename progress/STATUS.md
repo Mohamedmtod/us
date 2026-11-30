@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 6 Complete
+**Last Updated:** Day 7 Complete
 
 ---
 
 ## Current Day
-- **Day:** Day 6 Complete → Ready for Day 7
-- **Status:** 🟢 Day 6 Landed (`flutter_animate` + `lottie`, `RepaintBoundary` breathing, squish+haptic, hold-to-send ripple, 2s takeover + one-time `viewed_at`, `reduce_motion` + lifecycle pause, Day/Night ambience & stars, 43 unit/widget tests + APK + `RMX2170` install pass)
-- **Active Agent:** Main Orchestrator (handing off to Day 7 `flutter-agent`)
+- **Day:** Day 7 Complete → Ready for Day 8
+- **Status:** 🟢 Day 7 Landed (Sweet Jar `/sweet_jar` CRUD + non-repeating draw + Realtime, Sync Magic `#2C7B91 → #9681D9`, Together Mode Settings toggle + side-by-side fallback, 52 unit/widget tests + live 2-account Sweet Jar E2E + APK + `RMX2170` install pass)
+- **Active Agent:** Main Orchestrator (handing off to Day 8 `backend-agent` / `flutter-agent`)
 
 ---
 
@@ -22,8 +22,8 @@
 | Day 4 | ✅ Done | backend-agent + flutter-agent + qa-agent | Welcome Envelope (`member_two` guard), Little Notes (200 chars, quick picks, Realtime), 6 Interactions + Reply Back, 10s rate limits, 33 tests + live E2E + APK pass (`day-04-done`) |
 | Day 5 | ✅ Done | native-widgets-agent + flutter-agent + qa-agent | `home_widget` 15-key sync, Android Small/Medium AppWidgets + `AlarmManager` expiry + `betweenus://home` deep link, iOS WidgetKit source (unverified on Windows), 36 tests + APK + `RMX2170` install (`day-05-done`) |
 | Day 6 | ✅ Done | flutter-agent + qa-agent | `flutter_animate`, `lottie` (7 JSONs + fallback), breathing `RepaintBoundary`, squish+heart+haptic, hold-to-send ripple, 2s takeover + `viewed_at`, `reduce_motion` + lifecycle pause, Day/Night ambience + stars, 43 tests + APK + `RMX2170` (`day-06-done`) |
-| Day 7 | ⏳ Next | flutter-agent | Sweet Jar (`/sweet_jar` CRUD, 5 categories, non-repeating draw, Realtime), Sync Magic `#2C7B91 → #9681D9`, Together Mode toggle |
-| Day 8 | ⏳ Pending | flutter-agent | Notifications, Privacy |
+| Day 7 | ✅ Done | flutter-agent + qa-agent | Sweet Jar (`/sweet_jar` CRUD, 5 categories, 200 chars, non-repeating draw, Realtime), Sync Magic `#2C7B91 → #9681D9`, Together Mode toggle + fallback, 52 tests + live Sweet Jar E2E + APK + `RMX2170` (`day-07-done`) |
+| Day 8 | ⏳ Next | backend-agent + flutter-agent | Notifications, Privacy (Firebase FCM/APNs, Edge Functions, Privacy toggles) |
 | Day 9 | ⏳ Pending | qa-agent | RTL/LTR Audit, Offline Testing |
 | Day 10 | ⏳ Pending | qa-agent | Final QA, Assets, Release |
 
@@ -46,11 +46,10 @@
 
 ---
 
-## Next Steps (Day 7 — `flutter-agent` & `qa-agent`)
-1. Review `sweet_jar_notes` RLS (`supabase/migrations/20261130000200_rls_policies.sql`) — keep without migration unless live test reveals a flaw
-2. Build `/sweet_jar` (author-only create/edit/delete, 5 frozen categories, 200-char limit, author+date, non-repeating random draw when >1 note, Realtime list updates) + Home AppBar icon
-3. Implement Sync Magic gradient thread (`#2C7B91 → #9681D9`) when sharing effective activity or both `mood == missing_you`, plus Together Mode auto/Settings toggle + side-by-side fallback
-4. Add unit/widget tests + live 2-account Sweet Jar Supabase E2E test with cleanup, run `analyze` + `test` + APK + `RMX2170` install, checkpoint `day-07-done`
+## Next Steps (Day 8 — `backend-agent` & `flutter-agent`)
+1. Obtain Firebase configuration & Service Account JSON (for zero-cost FCM push)
+2. Implement Notification Preferences screen (`/notifications`), device token registration, and Supabase Edge Function push delivery
+3. Implement `hide_activity` & privacy controls in Settings / Privacy UI matching ADR-ENV-07
 
 ---
 

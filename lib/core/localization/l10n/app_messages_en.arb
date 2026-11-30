@@ -149,5 +149,23 @@
       "name": { "type": "String" },
       "gesture": { "type": "String" }
     }
-  }
+  },
+  "sweetJarTitle": "Sweet Jar",
+  "sweetJarDrawButton": "Draw a Note ✨",
+  "sweetJarDrawAgainButton": "Draw Another",
+  "sweetJarAddButton": "Add Note",
+  "sweetJarEditTitle": "Edit Note",
+  "sweetJarInputHint": "Leave a warm note for later (max 200 chars)...",
+  "sweetJarEmpty": "Your Sweet Jar is waiting for the first note.",
+  "sweetJarEmptyCategory": "No notes in this category yet.",
+  "sweetJarAllCategories": "All",
+  "sweetJarCategoryGeneral": "General 💛",
+  "sweetJarCategoryMissMe": "Miss Me 🤍",
+  "sweetJarCategorySad": "When Sad 🫂",
+  "sweetJarCategoryStudying": "Studying 📚",
+  "sweetJarCategoryMorning": "Morning ☀️",
+  "sweetJarDeleteConfirm": "Delete this note from your Sweet Jar?",
+  "syncMagicLabel": "In sync right now 🤍",
+  "settingsTogetherMode": "Together Mode",
+  "settingsTogetherModeSubtitle": "Combine your characters into a shared scene when doing the same activity"
 }
