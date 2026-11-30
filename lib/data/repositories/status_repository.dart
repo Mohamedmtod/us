@@ -97,6 +97,11 @@ class StatusRepository {
     String? partnerUserId,
     required void Function() onStatusChanged,
   }) {
+    final accessToken = _client.auth.currentSession?.accessToken;
+    if (accessToken != null) {
+      _client.realtime.setAuth(accessToken);
+    }
+
     final channel = _client.channel('couple_status_$coupleId').onPostgresChanges(
           event: PostgresChangeEvent.all,
           schema: 'public',

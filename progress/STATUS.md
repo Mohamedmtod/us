@@ -33,11 +33,11 @@
 - [x] Supabase project created & live connection verified
 - [x] Live 2-account pairing, 3rd-member rejection, and RLS isolation verified (`day1_live_supabase_test.dart`)
 - [x] Live Realtime sync, partial updates, and ADR-ENV-07 `hide_activity` DB redaction verified (`day2_live_supabase_test.dart`)
-- [x] Real Android device (`RMX2170`, Android 12) connected and running Day 2 APK
+- [x] Real Android device (`RMX2170`, Android 12): Day 2 APK installed & `am start` succeeded (interactive 2-phone UI tapping not performed)
 
 ## Remaining / Deferred Items (Honest)
-- Automated `integration_test` ADB VM-service attach hangs on `RMX2170` (ColorOS); live Supabase tests run via `flutter test` + manual APK install via `adb`
-- `C:` drive has ~0.47 GB free (`Pixel_8_Edited_API_36` emulator cannot boot until `C:` has space or `ANDROID_AVD_HOME` moves)
+- Automated `integration_test` ADB VM-service attach hangs on `RMX2170` (ColorOS); live Supabase tests run via `flutter test` + manual APK install via `adb` (`pidof` returned empty right after `am start`, likely lock screen)
+- `C:` drive has `0.37 GB` free (`flutter test` requires `TEMP`/`TMP` redirected to `F:`, and `Pixel_8_Edited_API_36` emulator cannot boot until `C:` has free space)
 - Remember to re-enable **Confirm email** in Supabase Auth before production release
 - Welcome envelope default message not specified yet (needed by Day 4; can use warm default)
 - Scene PNGs (22 individual character/together scenes from `docs/art/ART_PROMPTS.md`) not generated yet (Day 3 uses placeholders + `manifest.json` sync pipeline)
