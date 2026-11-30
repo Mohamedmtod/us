@@ -44,14 +44,16 @@ Applied directly to linked remote Supabase project `ustm` (`fpebzeokqccvtftqxzrq
 - `flutter build apk --debug --dart-define-from-file=.env`: **Succeeded** (`√ Built build\app\outputs\flutter-apk\app-debug.apk`, 39.0s).
 
 ### Blockers & Unverified Items (Honest)
-- ❌ **Android Emulator (`Pixel_8_Edited_API_36`) failed to launch:** Host drive `C:` has only `0.47 GB` free space, causing `FATAL | Your device does not have enough disk space to run avd: Pixel_8_Edited_API_36`. No physical Android device is attached (`adb devices` empty). Runtime UI execution on Android hardware/emulator is **unverified**.
-- ⚠️ **Live 2-account `signUp` + pairing E2E blocked by Email Confirmation:** Initial live test call to `auth.signUp` succeeded over HTTPS but returned `session == null` because **Confirm Email** is enabled in the Supabase Cloud Auth settings. Authenticated 2-account pairing & cross-account RLS isolation remain **unverified live** until either Confirm Email is disabled for dev testing in Supabase Dashboard or 2 confirmed email accounts are tested manually. (Note: that initial test left one unconfirmed synthetic user `qa.day1.a.*@gmail.com` in `auth.users`.)
+- ✓ **Real Android Device (`RMX2170` / `326b22a7`, Android 12 API 31):** Installed `app-debug.apk` built with `--dart-define-from-file=.env`, launched via `adb shell am start -n com.betweenus.between_us/.MainActivity` (`PID 10717`), verified `***** Supabase init completed *****` in `logcat`, and verified `LoginScreen` rendered cleanly in Arabic RTL via `adb exec-out screencap`.
+- ⚠️ **Automated `flutter test integration_test/...` / `flutter run` VM Service attach on `RMX2170`:** Failed with `Connection closed before test suite loaded` after APK install (common on ColorOS/Realme unless "Disable permission monitoring" / port-forwarding is allowed in Developer Options). Workaround: `flutter build apk --debug --dart-define-from-file=.env` + `adb install` + `adb shell am start` works cleanly.
+- ❌ **Android Emulator (`Pixel_8_Edited_API_36`) failed to launch:** Host drive `C:` has only `0.47 GB` free space, causing `FATAL | Your device does not have enough disk space to run avd: Pixel_8_Edited_API_36`.
+- ⚠️ **Live 2-account `signUp` + pairing E2E blocked by Email Confirmation:** Initial live test call to `auth.signUp` succeeded over HTTPS but returned `session == null` because **Confirm Email** is enabled in the Supabase Cloud Auth settings. Authenticated 2-account pairing & cross-account RLS isolation remain **unverified live** until either Confirm Email is disabled for dev testing in Supabase Dashboard or 2 real confirmed email accounts are tested manually on `RMX2170`. (Note: that initial test left one unconfirmed synthetic user `qa.day1.a.*@gmail.com` in `auth.users`.)
 - ⚠️ **`.env` `SUPABASE_URL` note:** URI metadata check showed `SUPABASE_URL` in `.env` had `/rest/v1/` appended; `EnvConfig.supabaseUrl` now normalizes to `uri.origin`, and user should trim `.env` to the bare `https://<project>.supabase.co` URL.
 - ❓ **iOS:** Unverified on Windows (pending Day 10 Codemagic / iPhone).
 
 ### Verification Status
 - ✓ Static analysis (`flutter analyze`) clean
 - ✓ Unit & widget tests (11/11) passed
-- ✓ Android Debug APK built with `--dart-define-from-file=.env`
+- ✓ Android Debug APK built with `--dart-define-from-file=.env` & verified running on real Android device (`RMX2170` / Android 12)
 - ✓ Supabase migrations applied to production linked project `ustm` + live `anon` RLS/RPC rejection verified
-- ⚠️ Android Emulator UI & 2-account confirmed pairing flow **unverified** (host `C:` disk space 0.47 GB + Supabase Auth email confirmation enabled)
+- ⚠️ Automated `integration_test` runner on `RMX2170` (`Connection closed before test suite loaded`) & 2-account confirmed pairing flow **unverified** (ColorOS VM attach + Supabase Auth email confirmation enabled)
