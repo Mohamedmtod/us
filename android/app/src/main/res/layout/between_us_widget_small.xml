@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/between_us_widget_bg"
+    android:gravity="center"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/my_avatar_img"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="My character"
+            android:scaleType="fitCenter"
+            android:src="@drawable/boy_base" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/my_avail_dot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:contentDescription="My availability"
+                android:src="@drawable/between_us_dot_available" />
+
+            <TextView
+                android:id="@+id/my_name_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Me"
+                android:textColor="#F5F3FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/partner_avatar_img"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="Partner character"
+            android:scaleType="fitCenter"
+            android:src="@drawable/girl_base" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/partner_avail_dot"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:contentDescription="Partner availability"
+                android:src="@drawable/between_us_dot_available" />
+
+            <TextView
+                android:id="@+id/partner_name_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Partner"
+                android:textColor="#F5F3FF"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -18,6 +18,7 @@ import '../../../providers/interactions_provider.dart';
 import '../../../providers/messages_provider.dart';
 import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
+import '../../../providers/widget_payload_provider.dart';
 import '../../../shared/widgets/availability_badge.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
@@ -51,6 +52,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         setState(() => _now = DateTime.now().toUtc());
         ref.read(userStatusProvider.notifier).syncFromServerOrFlushPending();
         ref.invalidate(partnerStatusProvider);
+        final payload = ref.read(widgetPayloadProvider);
+        ref.read(homeWidgetServiceProvider).syncPayload(payload).catchError((_) {});
       },
     );
   }
@@ -71,6 +74,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
     final myStatusState = ref.watch(userStatusProvider);
     final partnerStatus = ref.watch(partnerStatusProvider).valueOrNull;
+    ref.watch(widgetPayloadProvider);
 
     final myStatus = myStatusState.status;
     final myActivity = myStatus?.effectiveActivityAt(_now) ?? ActivityId.relaxing;

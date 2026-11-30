@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,13 +7,57 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'core/localization/l10n/app_localizations.dart';
 import 'core/routing/routes.dart';
 import 'core/theme/theme.dart';
+import 'providers/auth_provider.dart';
 import 'providers/locale_provider.dart';
+import 'providers/widget_payload_provider.dart';
 
-class BetweenUsApp extends ConsumerWidget {
+class BetweenUsApp extends ConsumerStatefulWidget {
   const BetweenUsApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BetweenUsApp> createState() => _BetweenUsAppState();
+}
+
+class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
+  StreamSubscription<Uri?>? _widgetClickSub;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _initWidgetDeepLinks());
+  }
+
+  Future<void> _initWidgetDeepLinks() async {
+    try {
+      final service = ref.read(homeWidgetServiceProvider);
+      await service.ensureInitialized();
+      final initialUri = await service.initiallyLaunchedFromApp();
+      if (initialUri != null) {
+        _handleWidgetUri(initialUri);
+      }
+      _widgetClickSub = service.widgetClicked.listen((uri) {
+        if (uri != null) {
+          _handleWidgetUri(uri);
+        }
+      });
+    } catch (_) {}
+  }
+
+  void _handleWidgetUri(Uri uri) {
+    if (!mounted) return;
+    final user = ref.read(authProvider);
+    final target = user == null ? '/splash' : '/home';
+    ref.read(routerProvider).go(target);
+  }
+
+  @override
+  void dispose() {
+    _widgetClickSub?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeProvider);
 

@@ -11,6 +11,7 @@ import 'package:between_us/data/models/user_model.dart';
 import 'package:between_us/data/repositories/status_repository.dart';
 import 'package:between_us/features/characters/presentation/character_renderer.dart';
 import 'package:between_us/features/home/presentation/home_screen.dart';
+import 'package:between_us/features/widget_sync/data/home_widget_service.dart';
 import 'package:between_us/providers/auth_provider.dart';
 import 'package:between_us/providers/character_scene_provider.dart';
 import 'package:between_us/providers/couple_provider.dart';
@@ -18,6 +19,7 @@ import 'package:between_us/providers/interactions_provider.dart';
 import 'package:between_us/providers/messages_provider.dart';
 import 'package:between_us/providers/partner_status_provider.dart';
 import 'package:between_us/providers/user_status_provider.dart';
+import 'package:between_us/providers/widget_payload_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -80,6 +82,23 @@ class _StubStatusRepository implements StatusRepository {
   Future<void> unsubscribeChannel(RealtimeChannel channel) async {}
 }
 
+class _NoOpWidgetService extends HomeWidgetService {
+  _NoOpWidgetService() : super(adapter: _NoOpAdapter());
+}
+
+class _NoOpAdapter implements HomeWidgetAdapter {
+  @override
+  Future<void> setAppGroupId(String groupId) async {}
+  @override
+  Future<void> saveWidgetData(String id, String data) async {}
+  @override
+  Future<void> updateWidgets() async {}
+  @override
+  Stream<Uri?> get widgetClicked => const Stream.empty();
+  @override
+  Future<Uri?> initiallyLaunchedFromApp() async => null;
+}
+
 void main() {
   testWidgets('HomeScreen renders 3D status selectors & presets in Arabic RTL', (
     tester,
@@ -108,6 +127,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
           currentUserIdProvider.overrideWithValue('u1'),
           messagesProvider.overrideWith((ref) => Stream.value(const [])),
           interactionsProvider.overrideWith((ref) => Stream.value(const [])),
@@ -180,6 +200,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
           currentUserIdProvider.overrideWithValue('u1'),
           messagesProvider.overrideWith((ref) => Stream.value(const [])),
           interactionsProvider.overrideWith((ref) => Stream.value(const [])),
@@ -254,6 +275,7 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
+          homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
           currentUserIdProvider.overrideWithValue('u1'),
           messagesProvider.overrideWith((ref) => Stream.value(const [])),
           interactionsProvider.overrideWith((ref) => Stream.value(const [])),

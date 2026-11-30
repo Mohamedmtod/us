@@ -1,0 +1,42 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../features/widget_sync/data/home_widget_service.dart';
+import 'auth_provider.dart';
+import 'character_scene_provider.dart';
+import 'couple_provider.dart';
+import 'partner_status_provider.dart';
+import 'user_status_provider.dart';
+
+final homeWidgetServiceProvider = Provider<HomeWidgetService>(
+  (ref) => HomeWidgetService(),
+);
+
+/// Matches `CONTRACTS.md` section 5 (`widgetPayloadProvider`) and auto-syncs
+/// whenever local status, Realtime partner status, or profile changes.
+final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
+  final myProfile = ref.watch(currentProfileProvider).valueOrNull;
+  final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
+  final myStatus = ref.watch(userStatusProvider).status;
+  final partnerStatus = ref.watch(partnerStatusProvider).valueOrNull;
+  final manifestKeys =
+      ref.watch(characterManifestKeysProvider).valueOrNull ?? const <String>{};
+
+  final payload = WidgetPayloadBuilder.build(
+    myProfile: myProfile,
+    myStatus: myStatus,
+    partnerProfile: partnerProfile,
+    partnerStatus: partnerStatus,
+    manifestKeys: manifestKeys,
+  );
+
+  if (myProfile != null) {
+    final service = ref.read(homeWidgetServiceProvider);
+    unawaited(
+      service.syncPayload(payload).catchError((_) {}),
+    );
+  }
+
+  return payload;
+});

@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 4 Complete
+**Last Updated:** Day 5 Complete
 
 ---
 
 ## Current Day
-- **Day:** Day 4 Complete → Ready for Day 5
-- **Status:** 🟢 Day 4 Landed (Welcome Envelope, Little Notes, 6 Interactions + Reply Back, 10s rate limits, 33 unit/widget + live Supabase E2E + APK pass)
-- **Active Agent:** Main Orchestrator (handing off to Day 5 `native-widgets-agent`)
+- **Day:** Day 5 Complete → Ready for Day 6
+- **Status:** 🟢 Day 5 Landed (`home_widget`, 15 locked keys synced, Android Small/Medium AppWidgets + AlarmManager expiry + deep link, iOS WidgetKit SwiftUI source, 36 unit/widget tests + APK + `RMX2170` install pass)
+- **Active Agent:** Main Orchestrator (handing off to Day 6 `flutter-agent`)
 
 ---
 
@@ -20,8 +20,8 @@
 | Day 2 | ✅ Done | backend-agent + flutter-agent + qa-agent | ADR-ENV-07 DB redaction migration pushed, 3D Status, 4 Quick Presets, Realtime, Lazy Expiration, Offline sync, `RMX2170` APK launch verified |
 | Day 3 | ✅ Done | native-widgets-agent + flutter-agent + qa-agent | `manifest.json` (22 scenes), `tool/sync_character_assets.dart`, 512x512 Flutter + 256x256 iOS/Android sync, `CharacterRenderer` 3-tier fallback + Together Mode, 27 tests + APK pass (`day-03-done`) |
 | Day 4 | ✅ Done | backend-agent + flutter-agent + qa-agent | Welcome Envelope (`member_two` guard), Little Notes (200 chars, quick picks, Realtime), 6 Interactions + Reply Back, 10s rate limits, 33 tests + live E2E + APK pass (`day-04-done`) |
-| Day 5 | ⏳ Next | native-widgets-agent | iOS WidgetKit + Android AppWidget (`home_widget`, 15 keys) |
-| Day 6 | ⏳ Pending | flutter-agent | Animations, Ambience |
+| Day 5 | ✅ Done | native-widgets-agent + flutter-agent + qa-agent | `home_widget` 15-key sync, Android Small/Medium AppWidgets + `AlarmManager` expiry + `betweenus://home` deep link, iOS WidgetKit source (unverified on Windows), 36 tests + APK + `RMX2170` install (`day-05-done`) |
+| Day 6 | ⏳ Next | flutter-agent | Animations, Ambience (`flutter_animate`, `lottie`, `reduce_motion`, Day/Night gradient) |
 | Day 7 | ⏳ Pending | flutter-agent | Sweet Jar, Sync Magic |
 | Day 8 | ⏳ Pending | flutter-agent | Notifications, Privacy |
 | Day 9 | ⏳ Pending | qa-agent | RTL/LTR Audit, Offline Testing |
@@ -46,10 +46,11 @@
 
 ---
 
-## Next Steps (Day 5 — `native-widgets-agent`)
-1. Add `home_widget` and sync the 15 locked payload keys on status change, Realtime, and app resume
-2. Build Android Kotlin AppWidget (Small & Medium, `drawable-nodpi`, local expiry, deep link, expiration scheduling)
-3. Build complete iOS WidgetKit SwiftUI source (App Group, TimelineProvider, Small/Medium, local expiry, deep link — marked unverified on Windows)
+## Next Steps (Day 6 — `flutter-agent`)
+1. Add `flutter_animate` and `lottie` + lightweight Lottie assets (or animated fallback)
+2. Implement `RepaintBoundary` breathing/float, squish/bounce + haptic, hold-to-send ripple, and 2s takeover for `hug`/`kiss`/`cheer_up` with one-time `viewed_at`
+3. Respect `MediaQuery.disableAnimations`, `profiles.reduce_motion`, and `AppLifecycleState != resumed` pause; add Day/Night ambience gradient, warm greeting, and stars
+4. Add unit/widget tests, run `analyze` + `test` + APK + `RMX2170` install, checkpoint `day-06-done`
 
 ---
 
