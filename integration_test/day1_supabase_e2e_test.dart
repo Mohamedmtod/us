@@ -1,47 +1,107 @@
 import 'package:between_us/app.dart';
 import 'package:between_us/env_config.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+class _MemoryGotrueStorage extends GotrueAsyncStorage {
+  final Map<String, String> _store = {};
+
+  @override
+  Future<String?> getItem({required String key}) async => _store[key];
+
+  @override
+  Future<void> removeItem({required String key}) async => _store.remove(key);
+
+  @override
+  Future<void> setItem({required String key, required String value}) async =>
+      _store[key] = value;
+}
+
+SupabaseClient _createTestClient() {
+  return SupabaseClient(
+    EnvConfig.supabaseUrl,
+    EnvConfig.supabaseAnonKey,
+    authOptions: AuthClientOptions(
+      pkceAsyncStorage: _MemoryGotrueStorage(),
+    ),
+  );
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Day 1 live Supabase connection, pairing, RLS, and UI boot', (
+  var supabaseInitialized = false;
+
+  Future<void> ensureSupabase() async {
+    EnvConfig.assertConfigured();
+    if (!supabaseInitialized) {
+      await Supabase.initialize(
+        url: EnvConfig.supabaseUrl,
+        publishableKey: EnvConfig.supabaseAnonKey,
+      );
+      supabaseInitialized = true;
+    }
+  }
+
+  testWidgets('Device UI boot and live anon RLS/RPC checks on Android', (
     tester,
   ) async {
-    EnvConfig.assertConfigured();
-
-    await Supabase.initialize(
-      url: EnvConfig.supabaseUrl,
-      publishableKey: EnvConfig.supabaseAnonKey,
-    );
+    await ensureSupabase();
 
     await tester.pumpWidget(const ProviderScope(child: BetweenUsApp()));
     await tester.pumpAndSettle(const Duration(seconds: 2));
 
-    // Confirm login screen renders on Android Emulator
+    // Confirm LoginScreen renders in Arabic RTL by default
     expect(find.text('أهلاً بيك تاني'), findsOneWidget);
 
+    // Toggle language to English LTR and verify
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome Back'), findsOneWidget);
+
+    // Navigate to SignupScreen and back
+    await tester.tap(find.byType(TextButton).last);
+    await tester.pumpAndSettle();
+    expect(find.text('Create Your Space'), findsOneWidget);
+
+    final anonClient = _createTestClient();
+    try {
+      for (final table in ['profiles', 'couples', 'user_statuses']) {
+        final rows = await anonClient.from(table).select().limit(1);
+        expect(rows, isEmpty);
+      }
+      await expectLater(
+        () => anonClient.rpc(
+          'create_couple',
+          params: {
+            'member_one_id': '00000000-0000-0000-0000-000000000000',
+            'welcome_message': null,
+          },
+        ),
+        throwsA(isA<PostgrestException>()),
+      );
+    } finally {
+      await anonClient.dispose();
+    }
+  });
+
+  testWidgets('Live two-account signup, profile, pairing, RLS rejection, and cleanup', (
+    tester,
+  ) async {
+    await ensureSupabase();
+
     final ts = DateTime.now().millisecondsSinceEpoch;
-    final clientA = SupabaseClient(
-      EnvConfig.supabaseUrl,
-      EnvConfig.supabaseAnonKey,
-    );
-    final clientB = SupabaseClient(
-      EnvConfig.supabaseUrl,
-      EnvConfig.supabaseAnonKey,
-    );
-    final clientC = SupabaseClient(
-      EnvConfig.supabaseUrl,
-      EnvConfig.supabaseAnonKey,
-    );
+    final clientA = _createTestClient();
+    final clientB = _createTestClient();
+    final clientC = _createTestClient();
 
     const password = 'BetweenUs_QA_2026!';
-    final emailA = 'qa.day1.a.$ts@betweenus-test.dev';
-    final emailB = 'qa.day1.b.$ts@betweenus-test.dev';
-    final emailC = 'qa.day1.c.$ts@betweenus-test.dev';
+    final emailA = 'qa.day1.a.$ts@gmail.com';
+    final emailB = 'qa.day1.b.$ts@gmail.com';
+    final emailC = 'qa.day1.c.$ts@gmail.com';
 
     try {
       final authA = await clientA.auth.signUp(email: emailA, password: password);
@@ -49,7 +109,7 @@ void main() {
         authA.session,
         isNotNull,
         reason:
-            'Supabase Auth returned null session (email confirmation may be enabled)',
+            'Supabase Auth returned null session (Confirm email is enabled on project Auth settings)',
       );
       final userA = authA.user!;
 
@@ -129,7 +189,7 @@ void main() {
           await clientC.from('profiles').select().eq('id', userA.id);
       expect(cReadProfileA, isEmpty);
 
-      // Cleanup: unpair & delete all 3 test accounts
+      // Cleanup: unpair
       await clientA.rpc('unpair_couple', params: {'couple_id': coupleId});
     } finally {
       for (final c in [clientA, clientB, clientC]) {

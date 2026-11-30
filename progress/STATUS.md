@@ -67,7 +67,8 @@
 ✓ GitHub private repo linked (`origin` → `https://github.com/Mohamedmtod/us.git`, branch `main`)  
 
 ## Not Done Yet (Honest)
-- **Android Emulator runtime unverified:** `C:` drive has only `0.47 GB` free (`Pixel_8_Edited_API_36` aborted on disk-space check) and no physical Android phone is connected via USB (`adb devices` empty)
+- **Automated `integration_test` / `flutter run` VM attach on `RMX2170`:** `app-debug.apk` installs and runs cleanly via `adb` on `RMX2170` (`Supabase init completed` + `LoginScreen` verified via screenshot), while `flutter test integration_test/...` / `flutter run` hit `Connection closed before test suite loaded` (ColorOS USB permission monitoring / port-forward issue)
+- **Android Emulator (`Pixel_8_Edited_API_36`):** `C:` drive has only `0.47 GB` free
 - **2-account live pairing E2E unverified:** Supabase Cloud Auth has "Confirm email" enabled (`signUp` returns `session == null` until confirmed)
 - **`.env` `SUPABASE_URL`:** Contained `/rest/v1/` path suffix (`EnvConfig` normalizes to origin, recommend user clean `.env` to bare project URL)
 - Welcome envelope default message not yet specified by user (non-blocking until Day 4)
