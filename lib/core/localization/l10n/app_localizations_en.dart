@@ -352,4 +352,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interactionDetailTitle => 'Shared Moment';
+
+  @override
+  String get settingsReduceMotion => 'Reduce Motion';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'Pause breathing, sparkles, and overlay motion';
+
+  @override
+  String get ambienceMorningGreeting => 'Good morning ☀️';
+
+  @override
+  String get ambienceAfternoonGreeting => 'Gentle afternoon 🌤️';
+
+  @override
+  String get ambienceSunsetGreeting => 'Cozy sunset 🌇';
+
+  @override
+  String get ambienceNightGreeting => 'Starry night 🌙';
+
+  @override
+  String takeoverReceivedBanner(String name, String gesture) {
+    return '$name sent you $gesture';
+  }
 }

@@ -10,6 +10,7 @@ import '../../../core/constants/mood_ids.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/colors.dart';
 import '../../../core/utils/timestamp_formatter.dart';
+import '../../../data/models/interaction_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/character_scene_provider.dart';
@@ -19,6 +20,9 @@ import '../../../providers/messages_provider.dart';
 import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
 import '../../../providers/widget_payload_provider.dart';
+import '../../../shared/animations/day_night_ambience.dart';
+import '../../../shared/animations/interaction_takeover_overlay.dart';
+import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/widgets/availability_badge.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
@@ -37,6 +41,41 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Timer? _expirationTicker;
   late final AppLifecycleListener _lifecycleListener;
   DateTime _now = DateTime.now().toUtc();
+  final Set<String> _handledTakeoverIds = <String>{};
+  CoupleInteraction? _activeTakeover;
+
+  String _ambienceGreeting(AppLocalizations l10n, DateTime localNow) {
+    switch (DayNightAmbience.phaseForHour(localNow.hour)) {
+      case DayPhase.morning:
+        return l10n.ambienceMorningGreeting;
+      case DayPhase.afternoon:
+        return l10n.ambienceAfternoonGreeting;
+      case DayPhase.sunset:
+        return l10n.ambienceSunsetGreeting;
+      case DayPhase.night:
+        return l10n.ambienceNightGreeting;
+    }
+  }
+
+  void _maybeTriggerTakeover(List<CoupleInteraction> interactions) {
+    final userId = ref.read(currentUserIdProvider);
+    final next = TakeoverTracker.pickNextTakeover(
+      interactions: interactions,
+      currentUserId: userId,
+      handledIds: _handledTakeoverIds,
+    );
+    if (next == null) return;
+    _handledTakeoverIds.add(next.id);
+    ref
+        .read(interactionsRepositoryProvider)
+        .markViewed(next.id)
+        .catchError((_) {});
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() => _activeTakeover = next);
+      }
+    });
+  }
 
   @override
   void initState() {
@@ -74,7 +113,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
     final myStatusState = ref.watch(userStatusProvider);
     final partnerStatus = ref.watch(partnerStatusProvider).valueOrNull;
+    final appResumed = ref.watch(appLifecycleResumedProvider);
+    final shouldAnimate = MotionPolicy.shouldAnimate(
+      context,
+      profileReduceMotion: myProfile?.reduceMotion ?? false,
+      appResumed: appResumed,
+    );
     ref.watch(widgetPayloadProvider);
+    final initialInteractions = ref.watch(interactionsProvider).valueOrNull;
+    if (initialInteractions != null) {
+      _maybeTriggerTakeover(initialInteractions);
+    }
+    ref.listen<AsyncValue<List<CoupleInteraction>>>(
+      interactionsProvider,
+      (_, next) {
+        final items = next.valueOrNull;
+        if (items != null) {
+          _maybeTriggerTakeover(items);
+        }
+      },
+    );
 
     final myStatus = myStatusState.status;
     final myActivity = myStatus?.effectiveActivityAt(_now) ?? ActivityId.relaxing;
@@ -96,33 +154,60 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             manifestKeys: manifestKeys,
           );
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.homeDay1Title),
-        actions: [
-          IconButton(
-            tooltip: l10n.settingsTitle,
-            icon: const Icon(Icons.settings_outlined),
-            onPressed: () => context.push('/settings'),
+    return Stack(
+      children: [
+        Scaffold(
+          appBar: AppBar(
+            title: Text(l10n.homeDay1Title),
+            actions: [
+              IconButton(
+                tooltip: l10n.settingsTitle,
+                icon: const Icon(Icons.settings_outlined),
+                onPressed: () => context.push('/settings'),
+              ),
+            ],
           ),
-        ],
-      ),
-      body: StarryBackdrop(
-        child: SafeArea(
-          child: RefreshIndicator(
-            onRefresh: () async {
-              setState(() => _now = DateTime.now().toUtc());
-              await ref
-                  .read(userStatusProvider.notifier)
-                  .syncFromServerOrFlushPending();
-              ref.invalidate(partnerStatusProvider);
-              ref.invalidate(partnerProfileProvider);
-              ref.invalidate(interactionsProvider);
-              ref.invalidate(messagesProvider);
-            },
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
+          body: StarryBackdrop(
+            localNow: _now.toLocal(),
+            animate: shouldAnimate,
+            child: SafeArea(
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  setState(() => _now = DateTime.now().toUtc());
+                  await ref
+                      .read(userStatusProvider.notifier)
+                      .syncFromServerOrFlushPending();
+                  ref.invalidate(partnerStatusProvider);
+                  ref.invalidate(partnerProfileProvider);
+                  ref.invalidate(interactionsProvider);
+                  ref.invalidate(messagesProvider);
+                },
+                child: ListView(
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 12),
+                      child: Row(
+                        children: [
+                          Icon(
+                            Icons.nights_stay_outlined,
+                            size: 18,
+                            color: scheme.primary,
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            _ambienceGreeting(l10n, _now.toLocal()),
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                  color: scheme.onSurface,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
                 if (myStatusState.isOffline || myStatusState.hasPendingSync)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
@@ -162,6 +247,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             child: TogetherCharacterRenderer(
                               activity: myActivity,
                               size: 136,
+                              animate: shouldAnimate,
                             ),
                           ),
                           const SizedBox(height: 12),
@@ -224,6 +310,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ),
                                   updatedAt: myStatus?.updatedAt,
                                   now: _now,
+                                  animate: shouldAnimate,
                                 ),
                               ),
                               const Padding(
@@ -261,6 +348,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   ),
                                   updatedAt: partnerStatus?.updatedAt,
                                   now: _now,
+                                  animate: shouldAnimate,
                                 ),
                               ),
                             ],
@@ -347,6 +435,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ),
         ),
       ),
+        ),
+        if (_activeTakeover != null)
+          InteractionTakeoverOverlay(
+            key: ValueKey('takeover_${_activeTakeover!.id}'),
+            interaction: _activeTakeover!,
+            message: l10n.takeoverReceivedBanner(
+              partnerProfile?.displayName ?? '...',
+              localizedInteraction(l10n, _activeTakeover!.interactionType),
+            ),
+            animate: shouldAnimate,
+            onDismiss: () {
+              if (mounted) {
+                setState(() => _activeTakeover = null);
+              }
+            },
+          ),
+      ],
     );
   }
 }
@@ -363,6 +468,7 @@ class _CharacterStatusColumn extends StatelessWidget {
     required this.availabilityLabel,
     required this.updatedAt,
     required this.now,
+    this.animate = false,
   });
 
   final String name;
@@ -375,6 +481,7 @@ class _CharacterStatusColumn extends StatelessWidget {
   final String availabilityLabel;
   final DateTime? updatedAt;
   final DateTime now;
+  final bool animate;
 
   @override
   Widget build(BuildContext context) {
@@ -386,6 +493,7 @@ class _CharacterStatusColumn extends StatelessWidget {
             activity: activity,
             mood: mood,
             size: 92,
+            animate: animate,
           ),
         ),
         const SizedBox(height: 8),

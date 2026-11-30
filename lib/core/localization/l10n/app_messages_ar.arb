@@ -108,5 +108,12 @@
   "interactionsSectionTitle": "ابعت إحساس",
   "interactionsIncomingTitle": "بعتلك {gesture}",
   "interactionRateLimitError": "استنى كام ثانية قبل ما تبعت نفس الإحساس تاني",
-  "interactionDetailTitle": "لحظة بينكم"
+  "interactionDetailTitle": "لحظة بينكم",
+  "settingsReduceMotion": "تقليل الحركة",
+  "settingsReduceMotionSubtitle": "إيقاف حركات التنفس والنجوم والمؤثرات المتحركة",
+  "ambienceMorningGreeting": "صباح الخير ☀️",
+  "ambienceAfternoonGreeting": "يومك هادي ولطيف 🌤️",
+  "ambienceSunsetGreeting": "غروب دافي 🌇",
+  "ambienceNightGreeting": "ليلة هادية بينكم 🌙",
+  "takeoverReceivedBanner": "{name} بعتلك {gesture}"
 }

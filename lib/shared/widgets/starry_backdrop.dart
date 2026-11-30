@@ -1,29 +1,50 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/colors.dart';
+import '../animations/day_night_ambience.dart';
 
-/// Shared Starry Twilight background gradient supporting both Dark and Light modes.
+/// Shared Starry Twilight / Day-Night ambience gradient supporting both Dark
+/// (default) and Light modes with optional night starfield.
 class StarryBackdrop extends StatelessWidget {
-  const StarryBackdrop({super.key, required this.child});
+  const StarryBackdrop({
+    super.key,
+    required this.child,
+    this.localNow,
+    this.animate = false,
+  });
 
   final Widget child;
+  final DateTime? localNow;
+  final bool animate;
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final colors = isDark
-        ? const [AppColors.midnightNavy, AppColors.deepPineTeal]
-        : const [AppColors.lightBackground, Color(0xFFEBE6FA)];
+    final brightness = Theme.of(context).brightness;
+    final isDark = brightness == Brightness.dark;
+    final config = DayNightAmbience.resolve(
+      localNow ?? DateTime.now(),
+      brightness: brightness,
+    );
 
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: colors,
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        AnimatedContainer(
+          duration: Duration(milliseconds: animate ? 2000 : 0),
+          curve: Curves.easeInOut,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: config.colors,
+            ),
+          ),
+          child: child,
         ),
-      ),
-      child: child,
+        if (config.showStars)
+          Positioned.fill(
+            child: StarrySkyOverlay(animate: animate, isDark: isDark),
+          ),
+      ],
     );
   }
 }

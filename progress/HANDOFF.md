@@ -1,23 +1,24 @@
 # HANDOFF.md — Agent Communication
 
-**Last Updated:** Day 5 Complete
+**Last Updated:** Day 6 Complete
 
 ---
 
-## From Day 5 → Day 6 (`flutter-agent`)
+## From Day 6 → Day 7 (`flutter-agent` & `qa-agent`)
 
-### Landed on Day 5
-✓ `home_widget: ^0.10.0` integrated + `WidgetPayloadBuilder` syncing the 15 locked payload keys (`CONTRACTS.md` §6) on local status change, Realtime partner status updates, and app resume  
-✓ Android Kotlin `BetweenUsSmallWidgetProvider` & `BetweenUsMediumWidgetProvider` reading `drawable-nodpi` 256x256 PNGs with 3-tier fallback, local `*_activity_expires_at` evaluation, `AlarmManager` (`BetweenUsExpirationReceiver`) nearest-expiry refresh, and `betweenus://home` deep link  
-✓ Complete iOS WidgetKit SwiftUI source (`ios/BetweenUsWidget/*`, App Group `group.com.betweenus.betweenUs`) — marked unverified on Windows (requires Mac/iPhone)  
-✓ QA: `flutter analyze` clean, 36 unit/widget tests pass, `app-debug.apk` built & installed on `RMX2170` (`326b22a7`).
+### Landed on Day 6
+✓ `flutter_animate: ^4.5.2` + `lottie: ^3.8.2` with 7 lightweight Lottie assets (`assets/lottie/`) + animated Flutter fallback  
+✓ `RepaintBoundary`-isolated idle breathing/float (`BreathingCharacter`), `SquishBounceWrapper` (`Curves.elasticOut` 400ms + heart + haptic), `HoldToSendRippleChip` (`>=48dp` targets, `>=8px` gaps, 380ms hold ripple + escalating haptics)  
+✓ 2-second full-screen takeover (`hug`, `kiss`, `cheer_up`) with one-time `viewed_at` persistence via `TakeoverTracker`  
+✓ `MotionPolicy` + `AppLifecycleMotionNotifier` + `SettingsScreen` `reduce_motion` toggle + `DayNightAmbience` 2s gradient & night stars  
+✓ QA: `flutter analyze` clean, 43 unit/widget tests pass, `app-debug.apk` built & installed on `RMX2170` (`326b22a7`).
 
 ---
 
-## Day 6 Scope Reminder (`flutter-agent`)
-- Add `flutter_animate` and `lottie` (plus lightweight assets under `assets/lottie/`, or animated fallback if needed).
-- Wrap idle breathing/float in `RepaintBoundary`; implement squish/bounce + heart + haptic, hold-to-send ripple, and 2s interaction takeover (`hug`/`kiss`/`cheer_up`) updating `viewed_at` once.
-- Pause animations when `MediaQuery.disableAnimations` OR `profiles.reduce_motion` OR `AppLifecycleState != resumed`, and expose `reduce_motion` toggle in Settings.
-- Implement Day/Night ambience gradient (2s cross-fade), warm greeting, and night stars; ensure >=48dp touch targets and >=8px spacing (`ui-ux-pro-max`).
+## Day 7 Scope Reminder (`flutter-agent` & `qa-agent`)
+- Review `sweet_jar_notes` RLS (`20261130000200_rls_policies.sql`) — do not add a migration unless live testing reveals a flaw.
+- Implement `/sweet_jar`: 5 frozen categories (`general`, `miss_me`, `sad`, `studying`, `morning`), 200-char limit, author-only create/edit/delete, author + warm date, non-repeating random draw when >1 note, Realtime list updates, and Sweet Jar icon on `HomeScreen`.
+- Implement Sync Magic (`#2C7B91 → #9681D9`) when both share `effective_activity` or both `mood == missing_you`; Together Mode auto-display with Settings toggle (`togetherModeEnabledProvider`) and side-by-side fallback.
+- Add unit/widget tests + live 2-account Supabase test + cleanup, APK build, `RMX2170` install, `progress/day-07.md`, and `day-07-done`.
 
-**Hand off to: Day 6 `flutter-agent`**
+**Hand off to: Day 7 `flutter-agent`**

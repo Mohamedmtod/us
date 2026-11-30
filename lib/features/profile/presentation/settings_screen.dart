@@ -45,6 +45,7 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final locale = ref.watch(localeProvider);
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
+    final profile = ref.watch(currentProfileProvider).valueOrNull;
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
@@ -81,6 +82,25 @@ class SettingsScreen extends ConsumerWidget {
                                 ? const Locale('en')
                                 : const Locale('ar');
                       },
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: const ExcludeSemantics(
+                        child: Icon(Icons.motion_photos_pause_outlined),
+                      ),
+                      title: Text(l10n.settingsReduceMotion),
+                      subtitle: Text(l10n.settingsReduceMotionSubtitle),
+                      value: profile?.reduceMotion ?? false,
+                      onChanged: profile == null
+                          ? null
+                          : (value) async {
+                              await ref
+                                  .read(profileRepositoryProvider)
+                                  .upsertProfile(
+                                    profile.copyWith(reduceMotion: value),
+                                  );
+                              ref.invalidate(currentProfileProvider);
+                            },
                     ),
                     if (couple != null && couple.isPaired) ...[
                       const Divider(height: 1),

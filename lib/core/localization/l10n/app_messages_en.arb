@@ -136,5 +136,18 @@
     }
   },
   "interactionRateLimitError": "Wait a few seconds before sending the same gesture again",
-  "interactionDetailTitle": "Shared Moment"
+  "interactionDetailTitle": "Shared Moment",
+  "settingsReduceMotion": "Reduce Motion",
+  "settingsReduceMotionSubtitle": "Pause breathing, sparkles, and overlay motion",
+  "ambienceMorningGreeting": "Good morning ☀️",
+  "ambienceAfternoonGreeting": "Gentle afternoon 🌤️",
+  "ambienceSunsetGreeting": "Cozy sunset 🌇",
+  "ambienceNightGreeting": "Starry night 🌙",
+  "takeoverReceivedBanner": "{name} sent you {gesture}",
+  "@takeoverReceivedBanner": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "gesture": { "type": "String" }
+    }
+  }
 }

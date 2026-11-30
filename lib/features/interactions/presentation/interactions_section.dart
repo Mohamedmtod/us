@@ -12,6 +12,8 @@ import '../../../data/models/interaction_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/interactions_provider.dart';
+import '../../../shared/animations/hold_to_send_ripple.dart';
+import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 
 String localizedInteraction(AppLocalizations l10n, InteractionType type) {
@@ -87,7 +89,14 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
     final l10n = AppLocalizations.of(context)!;
     final userId = ref.watch(currentUserIdProvider);
     ref.watch(currentCoupleProvider);
+    final myProfile = ref.watch(currentProfileProvider).valueOrNull;
     final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
+    final appResumed = ref.watch(appLifecycleResumedProvider);
+    final shouldAnimate = MotionPolicy.shouldAnimate(
+      context,
+      profileReduceMotion: myProfile?.reduceMotion ?? false,
+      appResumed: appResumed,
+    );
     final interactions = ref.watch(interactionsProvider).valueOrNull ?? const [];
 
     CoupleInteraction? latestIncoming;
@@ -143,10 +152,11 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
                   spacing: 8,
                   runSpacing: 8,
                   children: InteractionType.values.map((type) {
-                    return ActionChip(
-                      materialTapTargetSize: MaterialTapTargetSize.padded,
-                      label: Text(localizedInteraction(l10n, type)),
-                      onPressed: _isSending ? null : () => _send(type),
+                    return HoldToSendRippleChip(
+                      label: localizedInteraction(l10n, type),
+                      animate: shouldAnimate,
+                      enabled: !_isSending,
+                      onSend: () => _send(type),
                     );
                   }).toList(),
                 ),

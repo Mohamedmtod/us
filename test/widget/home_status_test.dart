@@ -158,7 +158,8 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('داخل أنام 🌙'), findsOneWidget);
     expect(find.text('في العمل 💼'), findsOneWidget);
@@ -168,12 +169,13 @@ void main() {
     expect(find.text('لسه دلوقتي'), findsOneWidget);
 
     await tester.drag(find.byType(ListView), const Offset(0, -300));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.ensureVisible(find.text('حزين'));
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.text('حزين'));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.drag(find.byType(ListView), const Offset(0, 400));
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 200));
     expect(find.text('مسترخي · حزين'), findsOneWidget);
   });
 
@@ -231,7 +233,8 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('Mohamed'), findsOneWidget);
     expect(find.text('Tasbeeh'), findsOneWidget);
@@ -312,7 +315,7 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.byType(TogetherCharacterRenderer), findsOneWidget);
     expect(find.byType(Image), findsOneWidget);

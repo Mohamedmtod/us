@@ -5,6 +5,9 @@ import '../../../core/constants/mood_ids.dart';
 import '../../../core/theme/colors.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/character_scene_provider.dart';
+import '../../../shared/animations/breathing_character.dart';
+import '../../../shared/animations/lottie_fx.dart';
+import '../../../shared/animations/squish_bounce_wrapper.dart';
 
 /// Manifest-driven CharacterRenderer with deterministic 3-tier fallback
 /// (`exact -> activity_normal -> base`) and zero broken images.
@@ -16,6 +19,8 @@ class CharacterRenderer extends StatelessWidget {
     this.mood = MoodId.normal,
     this.size = 140,
     this.availableSceneKeys,
+    this.animate = false,
+    this.onTap,
   });
 
   final AvatarType avatarType;
@@ -25,6 +30,8 @@ class CharacterRenderer extends StatelessWidget {
 
   /// Optional override for deterministic unit/widget testing.
   final Set<String>? availableSceneKeys;
+  final bool animate;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +52,9 @@ class CharacterRenderer extends StatelessWidget {
         fallbackAsset: fallbackAsset,
         haloColor: haloColor,
         size: size,
+        animate: animate,
+        ambientAsset: ambientLottieForStatus(activity, mood),
+        onTap: onTap,
       );
     }
 
@@ -66,6 +76,9 @@ class CharacterRenderer extends StatelessWidget {
           fallbackAsset: fallbackAsset,
           haloColor: haloColor,
           size: size,
+          animate: animate,
+          ambientAsset: ambientLottieForStatus(activity, mood),
+          onTap: onTap,
         );
       },
     );
@@ -78,44 +91,55 @@ class TogetherCharacterRenderer extends StatelessWidget {
     super.key,
     required this.activity,
     this.size = 156,
+    this.animate = false,
+    this.onTap,
   });
 
   final ActivityId activity;
   final double size;
+  final bool animate;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final path =
         '${CharacterSceneResolver.assetPrefix}together_${activity.id}.png';
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.calmTeal.withValues(alpha: 0.25),
-            blurRadius: 24,
-            spreadRadius: 2,
-          ),
-          BoxShadow(
-            color: AppColors.primaryLavender.withValues(alpha: 0.22),
-            blurRadius: 28,
-            spreadRadius: 1,
-          ),
-        ],
-      ),
-      child: ClipOval(
-        child: Image.asset(
-          path,
+    return SquishBounceWrapper(
+      animate: animate,
+      onTap: onTap,
+      child: BreathingCharacter(
+        animate: animate,
+        child: Container(
           width: size,
           height: size,
-          fit: BoxFit.contain,
-          errorBuilder: (_, _, _) => Image.asset(
-            CharacterSceneResolver.baseAsset(AvatarType.boy),
-            width: size,
-            height: size,
-            fit: BoxFit.contain,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: AppColors.calmTeal.withValues(alpha: 0.25),
+                blurRadius: 24,
+                spreadRadius: 2,
+              ),
+              BoxShadow(
+                color: AppColors.primaryLavender.withValues(alpha: 0.22),
+                blurRadius: 28,
+                spreadRadius: 1,
+              ),
+            ],
+          ),
+          child: ClipOval(
+            child: Image.asset(
+              path,
+              width: size,
+              height: size,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => Image.asset(
+                CharacterSceneResolver.baseAsset(AvatarType.boy),
+                width: size,
+                height: size,
+                fit: BoxFit.contain,
+              ),
+            ),
           ),
         ),
       ),
@@ -129,40 +153,69 @@ class _CharacterFrame extends StatelessWidget {
     required this.fallbackAsset,
     required this.haloColor,
     required this.size,
+    required this.animate,
+    this.ambientAsset,
+    this.onTap,
   });
 
   final String assetPath;
   final String fallbackAsset;
   final Color haloColor;
   final double size;
+  final bool animate;
+  final String? ambientAsset;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        boxShadow: [
-          BoxShadow(
-            color: haloColor.withValues(alpha: 0.28),
-            blurRadius: 24,
-            spreadRadius: 2,
-          ),
-        ],
-      ),
-      child: ClipOval(
-        child: Image.asset(
-          assetPath,
-          width: size,
-          height: size,
-          fit: BoxFit.contain,
-          errorBuilder: (_, _, _) => Image.asset(
-            fallbackAsset,
-            width: size,
-            height: size,
-            fit: BoxFit.contain,
-          ),
+    return SquishBounceWrapper(
+      animate: animate,
+      onTap: onTap,
+      child: BreathingCharacter(
+        animate: animate,
+        child: Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.topRight,
+          children: [
+            Container(
+              width: size,
+              height: size,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: [
+                  BoxShadow(
+                    color: haloColor.withValues(alpha: 0.28),
+                    blurRadius: 24,
+                    spreadRadius: 2,
+                  ),
+                ],
+              ),
+              child: ClipOval(
+                child: Image.asset(
+                  assetPath,
+                  width: size,
+                  height: size,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, _, _) => Image.asset(
+                    fallbackAsset,
+                    width: size,
+                    height: size,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+              ),
+            ),
+            if (ambientAsset != null && animate)
+              Positioned(
+                top: -4,
+                right: -4,
+                child: LottieFx(
+                  assetPath: ambientAsset!,
+                  animate: animate,
+                  size: 30,
+                ),
+              ),
+          ],
         ),
       ),
     );

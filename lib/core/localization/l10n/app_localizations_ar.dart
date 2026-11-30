@@ -348,4 +348,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get interactionDetailTitle => 'لحظة بينكم';
+
+  @override
+  String get settingsReduceMotion => 'تقليل الحركة';
+
+  @override
+  String get settingsReduceMotionSubtitle =>
+      'إيقاف حركات التنفس والنجوم والمؤثرات المتحركة';
+
+  @override
+  String get ambienceMorningGreeting => 'صباح الخير ☀️';
+
+  @override
+  String get ambienceAfternoonGreeting => 'يومك هادي ولطيف 🌤️';
+
+  @override
+  String get ambienceSunsetGreeting => 'غروب دافي 🌇';
+
+  @override
+  String get ambienceNightGreeting => 'ليلة هادية بينكم 🌙';
+
+  @override
+  String takeoverReceivedBanner(String name, String gesture) {
+    return '$name بعتلك $gesture';
+  }
 }

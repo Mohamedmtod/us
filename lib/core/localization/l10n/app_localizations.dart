@@ -751,6 +751,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared Moment'**
   String get interactionDetailTitle;
+
+  /// No description provided for @settingsReduceMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce Motion'**
+  String get settingsReduceMotion;
+
+  /// No description provided for @settingsReduceMotionSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause breathing, sparkles, and overlay motion'**
+  String get settingsReduceMotionSubtitle;
+
+  /// No description provided for @ambienceMorningGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning ☀️'**
+  String get ambienceMorningGreeting;
+
+  /// No description provided for @ambienceAfternoonGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle afternoon 🌤️'**
+  String get ambienceAfternoonGreeting;
+
+  /// No description provided for @ambienceSunsetGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Cozy sunset 🌇'**
+  String get ambienceSunsetGreeting;
+
+  /// No description provided for @ambienceNightGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starry night 🌙'**
+  String get ambienceNightGreeting;
+
+  /// No description provided for @takeoverReceivedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you {gesture}'**
+  String takeoverReceivedBanner(String name, String gesture);
 }
 
 class _AppLocalizationsDelegate
