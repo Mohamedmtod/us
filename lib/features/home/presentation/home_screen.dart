@@ -12,6 +12,7 @@ import '../../../core/theme/colors.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
+import '../../../providers/character_scene_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
@@ -77,6 +78,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final partnerMood = partnerStatus?.moodId ?? MoodId.normal;
     final partnerAvailability =
         partnerStatus?.availabilityId ?? AvailabilityId.available;
+    final manifestKeys =
+        ref.watch(characterManifestKeysProvider).valueOrNull ?? const <String>{};
+    final togetherAsset = partnerStatus == null
+        ? null
+        : CharacterSceneResolver.resolveTogetherAsset(
+            myActivity: myActivity,
+            partnerActivity: partnerActivity,
+            manifestKeys: manifestKeys,
+          );
 
     return Scaffold(
       appBar: AppBar(
@@ -137,63 +147,114 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     child: Column(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: _CharacterStatusColumn(
-                                name: myProfile?.displayName ?? '...',
-                                avatarType:
-                                    myProfile?.avatarType ?? AvatarType.boy,
-                                activity: myActivity,
-                                mood: myMood,
-                                availability: myAvailability,
-                                activityLabel:
-                                    localizedActivity(l10n, myActivity),
-                                moodLabel: localizedMood(l10n, myMood),
-                                availabilityLabel:
-                                    localizedAvailability(l10n, myAvailability),
-                                updatedAt: myStatus?.updatedAt,
-                                now: _now,
-                              ),
+                        if (togetherAsset != null) ...[
+                          ExcludeSemantics(
+                            child: TogetherCharacterRenderer(
+                              activity: myActivity,
+                              size: 136,
                             ),
-                            const Padding(
-                              padding: EdgeInsets.only(top: 40),
-                              child: ExcludeSemantics(
-                                child: Icon(
-                                  Icons.favorite_rounded,
-                                  color: AppColors.primaryLavender,
-                                  size: 24,
+                          ),
+                          const SizedBox(height: 12),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _PartnerCompactSummary(
+                                  name: myProfile?.displayName ?? '...',
+                                  activityLabel:
+                                      localizedActivity(l10n, myActivity),
+                                  moodLabel: localizedMood(l10n, myMood),
+                                  availability: myAvailability,
+                                  availabilityLabel: localizedAvailability(
+                                    l10n,
+                                    myAvailability,
+                                  ),
+                                  updatedAt: myStatus?.updatedAt,
+                                  now: _now,
                                 ),
                               ),
-                            ),
-                            Expanded(
-                              child: _CharacterStatusColumn(
-                                name: partnerProfile?.displayName ?? '...',
-                                avatarType: partnerProfile?.avatarType ??
-                                    (myProfile?.avatarType == AvatarType.boy
-                                        ? AvatarType.girl
-                                        : AvatarType.boy),
-                                activity: partnerActivity,
-                                mood: partnerMood,
-                                availability: partnerAvailability,
-                                activityLabel: partnerStatus == null
-                                    ? l10n.statusPartnerEmpty
-                                    : localizedActivity(l10n, partnerActivity),
-                                moodLabel: partnerStatus == null
-                                    ? ''
-                                    : localizedMood(l10n, partnerMood),
-                                availabilityLabel: localizedAvailability(
-                                  l10n,
-                                  partnerAvailability,
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: _PartnerCompactSummary(
+                                  name: partnerProfile?.displayName ?? '...',
+                                  activityLabel:
+                                      localizedActivity(l10n, partnerActivity),
+                                  moodLabel: localizedMood(l10n, partnerMood),
+                                  availability: partnerAvailability,
+                                  availabilityLabel: localizedAvailability(
+                                    l10n,
+                                    partnerAvailability,
+                                  ),
+                                  updatedAt: partnerStatus?.updatedAt,
+                                  now: _now,
                                 ),
-                                updatedAt: partnerStatus?.updatedAt,
-                                now: _now,
                               ),
-                            ),
-                          ],
-                        ),
+                            ],
+                          ),
+                        ] else
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: _CharacterStatusColumn(
+                                  name: myProfile?.displayName ?? '...',
+                                  avatarType:
+                                      myProfile?.avatarType ?? AvatarType.boy,
+                                  activity: myActivity,
+                                  mood: myMood,
+                                  availability: myAvailability,
+                                  activityLabel:
+                                      localizedActivity(l10n, myActivity),
+                                  moodLabel: localizedMood(l10n, myMood),
+                                  availabilityLabel: localizedAvailability(
+                                    l10n,
+                                    myAvailability,
+                                  ),
+                                  updatedAt: myStatus?.updatedAt,
+                                  now: _now,
+                                ),
+                              ),
+                              const Padding(
+                                padding: EdgeInsets.only(top: 40),
+                                child: ExcludeSemantics(
+                                  child: Icon(
+                                    Icons.favorite_rounded,
+                                    color: AppColors.primaryLavender,
+                                    size: 24,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: _CharacterStatusColumn(
+                                  name: partnerProfile?.displayName ?? '...',
+                                  avatarType: partnerProfile?.avatarType ??
+                                      (myProfile?.avatarType == AvatarType.boy
+                                          ? AvatarType.girl
+                                          : AvatarType.boy),
+                                  activity: partnerActivity,
+                                  mood: partnerMood,
+                                  availability: partnerAvailability,
+                                  activityLabel: partnerStatus == null
+                                      ? l10n.statusPartnerEmpty
+                                      : localizedActivity(
+                                          l10n,
+                                          partnerActivity,
+                                        ),
+                                  moodLabel: partnerStatus == null
+                                      ? ''
+                                      : localizedMood(l10n, partnerMood),
+                                  availabilityLabel: localizedAvailability(
+                                    l10n,
+                                    partnerAvailability,
+                                  ),
+                                  updatedAt: partnerStatus?.updatedAt,
+                                  now: _now,
+                                ),
+                              ),
+                            ],
+                          ),
                         const SizedBox(height: 12),
                         Text(
                           partnerProfile != null
@@ -303,6 +364,52 @@ class _CharacterStatusColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ExcludeSemantics(
+          child: CharacterRenderer(
+            avatarType: avatarType,
+            activity: activity,
+            mood: mood,
+            size: 92,
+          ),
+        ),
+        const SizedBox(height: 8),
+        _PartnerCompactSummary(
+          name: name,
+          activityLabel: activityLabel,
+          moodLabel: moodLabel,
+          availability: availability,
+          availabilityLabel: availabilityLabel,
+          updatedAt: updatedAt,
+          now: now,
+        ),
+      ],
+    );
+  }
+}
+
+class _PartnerCompactSummary extends StatelessWidget {
+  const _PartnerCompactSummary({
+    required this.name,
+    required this.activityLabel,
+    required this.moodLabel,
+    required this.availability,
+    required this.availabilityLabel,
+    required this.updatedAt,
+    required this.now,
+  });
+
+  final String name;
+  final String activityLabel;
+  final String moodLabel;
+  final AvailabilityId availability;
+  final String availabilityLabel;
+  final DateTime? updatedAt;
+  final DateTime now;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final stale = TimestampFormatter.isStale(updatedAt, now: now);
@@ -319,15 +426,6 @@ class _CharacterStatusColumn extends StatelessWidget {
 
     return Column(
       children: [
-        ExcludeSemantics(
-          child: CharacterRenderer(
-            avatarType: avatarType,
-            activity: activity,
-            mood: mood,
-            size: 92,
-          ),
-        ),
-        const SizedBox(height: 8),
         Text(
           name,
           style: Theme.of(context)

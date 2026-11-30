@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 2 Complete
+**Last Updated:** Day 3 Complete
 
 ---
 
 ## Current Day
-- **Day:** Day 2 Complete → Ready for Day 3
-- **Status:** 🟢 Day 2 Landed (18 unit/widget tests + 3 live Supabase E2E tests + APK + `RMX2170` install/launch pass)
-- **Active Agent:** Main Orchestrator (handing off to Day 3 `native-widgets-agent`)
+- **Day:** Day 3 Complete → Ready for Day 4
+- **Status:** 🟢 Day 3 Landed (22 scenes synced across Flutter/iOS/Android, 3-tier fallback + Together Mode, 27 tests + APK pass)
+- **Active Agent:** Main Orchestrator (handing off to Day 4 `flutter-agent`)
 
 ---
 
@@ -18,8 +18,8 @@
 | Pre-Day | ✅ Done | Orchestrator | Environment structure, docs, `.env`, GitHub remote, character sheets |
 | Day 1 | ✅ Done | backend-agent + flutter-agent + qa-agent | Flutter scaffold, 3 migrations pushed, Auth/Profile/Pairing, live 2-account E2E verified (`day-01-done`) |
 | Day 2 | ✅ Done | backend-agent + flutter-agent + qa-agent | ADR-ENV-07 DB redaction migration pushed, 3D Status, 4 Quick Presets, Realtime, Lazy Expiration, Offline sync, `RMX2170` APK launch verified |
-| Day 3 | ⏳ Next | native-widgets-agent | Character Renderer, Unified Asset Sync (`tool/sync_character_assets.dart`, `manifest.json`) |
-| Day 4 | ⏳ Pending | flutter-agent | Communication, First-Open Envelope |
+| Day 3 | ✅ Done | native-widgets-agent + flutter-agent + qa-agent | `manifest.json` (22 scenes), `tool/sync_character_assets.dart`, 512x512 Flutter + 256x256 iOS/Android sync, `CharacterRenderer` 3-tier fallback + Together Mode, 27 tests + APK pass (`day-03-done`) |
+| Day 4 | ⏳ Next | flutter-agent | Communication, First-Open Envelope, Little Notes, Interactions |
 | Day 5 | ⏳ Pending | native-widgets-agent | iOS/Android Widgets |
 | Day 6 | ⏳ Pending | flutter-agent | Animations, Ambience |
 | Day 7 | ⏳ Pending | flutter-agent | Sweet Jar, Sync Magic |
@@ -46,11 +46,11 @@
 
 ---
 
-## Next Steps (Day 3 — `native-widgets-agent`)
-1. Complete `CharacterRenderer` 3-tier fallback (`exact -> activity_normal -> base`) + `manifest.json`
-2. Build `tool/sync_character_assets.dart` exporting `512x512` (Flutter) and `256x256` (iOS Widget + Android Drawables)
-3. Populate clean placeholder PNGs cleanly across all 3 targets so real art drops in with zero code changes
+## Next Steps (Day 4 — `flutter-agent`)
+1. Follow `.agents/skills/ui-ux-pro-max/SKILL.md` (`--stack flutter`, `--domain ux`, `--domain color`) alongside `CONTRACTS.md` Starry Twilight tokens
+2. Implement First-Open Surprise animated welcome envelope (`couples.welcome_message`, `member_two_welcome_seen_at`, replay in Settings)
+3. Implement Little Notes (`messages`, max 200 chars, quick suggestions, Realtime) + 6 Predefined Interactions (`interactions`, haptics, 1-Tap "Send Back", `viewed_at`)
 
 ---
 
-**Status:** 🟢 Ready for Day 3 (`native-widgets-agent`)
+**Status:** 🟢 Ready for Day 4 (`flutter-agent`)

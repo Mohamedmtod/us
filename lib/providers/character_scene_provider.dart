@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/constants/activity_ids.dart';
@@ -5,29 +8,86 @@ import '../core/constants/mood_ids.dart';
 import '../data/models/status_model.dart';
 import '../data/models/user_model.dart';
 
-/// Deterministic 3-tier character asset resolver matching `docs/CONTRACTS.md`.
+/// Deterministic 3-tier character asset resolver backed by `assets/characters/manifest.json`.
 class CharacterSceneResolver {
   CharacterSceneResolver._();
 
+  static const String manifestPath = 'assets/characters/manifest.json';
   static const String assetPrefix = 'assets/characters/rendered/';
 
-  static List<String> candidateAssets({
+  static Future<Set<String>>? _cachedManifestKeys;
+
+  static Future<Set<String>> loadManifestKeys({AssetBundle? bundle}) {
+    if (bundle != null) {
+      return _readManifestKeys(bundle);
+    }
+    return _cachedManifestKeys ??= _readManifestKeys(rootBundle);
+  }
+
+  static Future<Set<String>> _readManifestKeys(AssetBundle bundle) async {
+    try {
+      final raw = await bundle.loadString(manifestPath);
+      final jsonMap = jsonDecode(raw) as Map<String, dynamic>;
+      final scenes = jsonMap['scenes'] as List<dynamic>? ?? const [];
+      return scenes
+          .map((item) => (item as Map<String, dynamic>)['key'] as String?)
+          .whereType<String>()
+          .toSet();
+    } catch (_) {
+      return const <String>{};
+    }
+  }
+
+  static List<String> candidateKeys({
     required AvatarType avatarType,
     required ActivityId activity,
     required MoodId mood,
   }) {
     final avatar = avatarType.id;
     return [
-      '$assetPrefix${avatar}_${activity.id}_${mood.id}.png', // Tier 1
-      '$assetPrefix${avatar}_${activity.id}_normal.png', // Tier 2
-      '$assetPrefix${avatar}_base.png', // Tier 3
+      '${avatar}_${activity.id}_${mood.id}', // Tier 1 (exact)
+      '${avatar}_${activity.id}_normal', // Tier 2 (activity default)
+      '${avatar}_base', // Tier 3 (guaranteed base)
     ];
+  }
+
+  static List<String> candidateAssets({
+    required AvatarType avatarType,
+    required ActivityId activity,
+    required MoodId mood,
+  }) {
+    return candidateKeys(
+      avatarType: avatarType,
+      activity: activity,
+      mood: mood,
+    ).map((key) => '$assetPrefix$key.png').toList();
   }
 
   static String baseAsset(AvatarType avatarType) {
     return '$assetPrefix${avatarType.id}_base.png';
   }
 
+  /// Resolves Tier 1 -> Tier 2 -> Tier 3 from manifest scene keys.
+  static String resolveAssetFromManifestKeys({
+    required AvatarType avatarType,
+    required ActivityId activity,
+    required MoodId mood,
+    required Set<String> manifestKeys,
+  }) {
+    final keys = candidateKeys(
+      avatarType: avatarType,
+      activity: activity,
+      mood: mood,
+    );
+    for (final key in keys) {
+      if (manifestKeys.contains(key)) {
+        return '$assetPrefix$key.png';
+      }
+    }
+    return baseAsset(avatarType);
+  }
+
+  /// Resolves Tier 1 -> Tier 2 -> Tier 3 from asset bundle paths (`assets/characters/rendered/*.png`).
   static String resolveFromAvailableAssets({
     required AvatarType avatarType,
     required ActivityId activity,
@@ -47,6 +107,21 @@ class CharacterSceneResolver {
     return candidates.last;
   }
 
+  /// Returns `assets/characters/rendered/together_{activity}.png` when both
+  /// partners share a supported Together Mode activity in `manifest.json`.
+  static String? resolveTogetherAsset({
+    required ActivityId myActivity,
+    required ActivityId partnerActivity,
+    required Set<String> manifestKeys,
+  }) {
+    if (myActivity != partnerActivity) return null;
+    final key = 'together_${myActivity.id}';
+    if (manifestKeys.contains(key)) {
+      return '$assetPrefix$key.png';
+    }
+    return null;
+  }
+
   static String expectedSceneKey({
     required AvatarType avatarType,
     required UserStatus? status,
@@ -58,13 +133,26 @@ class CharacterSceneResolver {
   }
 }
 
-/// Day 2 computed scene filename provider (uses lazy expiration locally).
-final characterSceneProvider = Provider.family<String, ({AvatarType avatar, UserStatus? status})>(
+final characterManifestKeysProvider = FutureProvider<Set<String>>(
+  (ref) => CharacterSceneResolver.loadManifestKeys(),
+);
+
+/// Day 3 manifest-aware scene path provider (3-tier fallback + lazy expiration).
+final characterSceneProvider =
+    Provider.family<String, ({AvatarType avatar, UserStatus? status})>(
   (ref, input) {
-    final key = CharacterSceneResolver.expectedSceneKey(
+    final keys =
+        ref.watch(characterManifestKeysProvider).valueOrNull ?? const <String>{};
+    final activity = input.status?.effectiveActivityAt() ?? ActivityId.relaxing;
+    final mood = input.status?.moodId ?? MoodId.normal;
+    if (keys.isEmpty) {
+      return CharacterSceneResolver.baseAsset(input.avatar);
+    }
+    return CharacterSceneResolver.resolveAssetFromManifestKeys(
       avatarType: input.avatar,
-      status: input.status,
+      activity: activity,
+      mood: mood,
+      manifestKeys: keys,
     );
-    return '${CharacterSceneResolver.assetPrefix}$key.png';
   },
 );

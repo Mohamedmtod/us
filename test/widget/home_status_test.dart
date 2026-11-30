@@ -9,8 +9,10 @@ import 'package:between_us/data/models/couple_model.dart';
 import 'package:between_us/data/models/status_model.dart';
 import 'package:between_us/data/models/user_model.dart';
 import 'package:between_us/data/repositories/status_repository.dart';
+import 'package:between_us/features/characters/presentation/character_renderer.dart';
 import 'package:between_us/features/home/presentation/home_screen.dart';
 import 'package:between_us/providers/auth_provider.dart';
+import 'package:between_us/providers/character_scene_provider.dart';
 import 'package:between_us/providers/couple_provider.dart';
 import 'package:between_us/providers/partner_status_provider.dart';
 import 'package:between_us/providers/user_status_provider.dart';
@@ -202,5 +204,83 @@ void main() {
     expect(find.text('Mohamed'), findsOneWidget);
     expect(find.text('Tasbeeh'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('HomeScreen displays Together scene when both partners are studying', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    const myProfile = UserProfile(
+      id: 'u1',
+      displayName: 'Mohamed',
+      avatarType: AvatarType.boy,
+    );
+    const partnerProfile = UserProfile(
+      id: 'u2',
+      displayName: 'Tasbeeh',
+      avatarType: AvatarType.girl,
+    );
+    const couple = Couple(id: 'c1', memberOne: 'u1', memberTwo: 'u2');
+    final myStudying = UserStatus(
+      userId: 'u1',
+      coupleId: 'c1',
+      activityId: ActivityId.studying,
+      moodId: MoodId.normal,
+      availabilityId: AvailabilityId.replyLater,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    final partnerStudying = UserStatus(
+      userId: 'u2',
+      coupleId: 'c1',
+      activityId: ActivityId.studying,
+      moodId: MoodId.missingYou,
+      availabilityId: AvailabilityId.replyLater,
+      updatedAt: DateTime.now().toUtc(),
+    );
+
+    final repo = _StubStatusRepository().._status = myStudying;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          currentProfileProvider.overrideWith((ref) async => myProfile),
+          partnerProfileProvider.overrideWith((ref) async => partnerProfile),
+          currentCoupleProvider.overrideWith((ref) async => couple),
+          characterManifestKeysProvider.overrideWith(
+            (ref) async => {'together_studying', 'boy_base', 'girl_base'},
+          ),
+          partnerStatusProvider.overrideWith(
+            (ref) => Stream.value(partnerStudying),
+          ),
+          userStatusProvider.overrideWith(
+            (ref) => UserStatusNotifier(
+              repo: repo,
+              storage: LocalStatusStorage(),
+              userId: 'u1',
+              coupleId: 'c1',
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.dark(),
+          locale: const Locale('en'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TogetherCharacterRenderer), findsOneWidget);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text('Mohamed'), findsOneWidget);
+    expect(find.text('Tasbeeh'), findsOneWidget);
   });
 }
