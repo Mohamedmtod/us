@@ -9,6 +9,7 @@ import '../../../data/models/message_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/messages_provider.dart';
+import '../../../providers/notifications_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 
 class LittleNotesSection extends ConsumerStatefulWidget {
@@ -50,6 +51,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
           );
       _controller.clear();
       ref.invalidate(messagesProvider);
+      ref.read(notificationsRepositoryProvider).dispatchPush('note');
     } on CoupleException catch (e) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;

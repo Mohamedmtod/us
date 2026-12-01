@@ -901,6 +901,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Combine your characters into a shared scene when doing the same activity'**
   String get settingsTogetherModeSubtitle;
+
+  /// No description provided for @settingsNotificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get settingsNotificationsTitle;
+
+  /// No description provided for @settingsNotificationsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which partner updates notify you'**
+  String get settingsNotificationsSubtitle;
+
+  /// No description provided for @settingsHideActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Activity Temporarily'**
+  String get settingsHideActivity;
+
+  /// No description provided for @settingsHideActivitySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows Relaxing to your partner while keeping Mood and Availability visible'**
+  String get settingsHideActivitySubtitle;
+
+  /// No description provided for @notificationsIndependentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These toggles work independently of your Availability status.'**
+  String get notificationsIndependentHint;
+
+  /// No description provided for @notificationsNotesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Little Notes'**
+  String get notificationsNotesTitle;
+
+  /// No description provided for @notificationsNotesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify gently when your partner sends a new note (text stays private on lock screen)'**
+  String get notificationsNotesSubtitle;
+
+  /// No description provided for @notificationsInteractionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactions & Gestures'**
+  String get notificationsInteractionsTitle;
+
+  /// No description provided for @notificationsInteractionsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when your partner sends a hug, kiss, or gesture'**
+  String get notificationsInteractionsSubtitle;
+
+  /// No description provided for @notificationsStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Status Changes'**
+  String get notificationsStatusTitle;
+
+  /// No description provided for @notificationsStatusSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when your partner updates their activity or mood'**
+  String get notificationsStatusSubtitle;
+
+  /// No description provided for @notificationsChannelAndroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Android push active via Firebase (FCM HTTP v1)'**
+  String get notificationsChannelAndroid;
+
+  /// No description provided for @notificationsChannelIos.
+  ///
+  /// In en, this message translates to:
+  /// **'In-App & Local notifications active (iOS remote push deferred)'**
+  String get notificationsChannelIos;
+
+  /// No description provided for @bannerNewNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent a new little note 🤍'**
+  String bannerNewNote(String name);
+
+  /// No description provided for @bannerStatusUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} updated their status ✨'**
+  String bannerStatusUpdated(String name);
 }
 
 class _AppLocalizationsDelegate

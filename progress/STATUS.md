@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 7 Complete
+**Last Updated:** Day 8 Complete
 
 ---
 
 ## Current Day
-- **Day:** Day 7 Complete → Ready for Day 8
-- **Status:** 🟢 Day 7 Landed (Sweet Jar `/sweet_jar` CRUD + non-repeating draw + Realtime, Sync Magic `#2C7B91 → #9681D9`, Together Mode Settings toggle + side-by-side fallback, 52 unit/widget tests + live 2-account Sweet Jar E2E + APK + `RMX2170` install pass)
-- **Active Agent:** Main Orchestrator (handing off to Day 8 `backend-agent` / `flutter-agent`)
+- **Day:** Day 8 Complete → Ready for Day 9
+- **Status:** 🟢 Day 8 Landed (`push-dispatch` deployed, `/notifications`, `hide_activity` Privacy Pause in Settings, `firebase_core`/`firebase_messaging` Android token sync, Realtime In-App banners, 59 unit/widget + live Day 8 test + APK + `RMX2170` install pass; live FCM push delivery pending single-line secret re-upload)
+- **Active Agent:** Main Orchestrator (handing off to Day 9 `flutter-agent` & `qa-agent`)
 
 ---
 
@@ -23,8 +23,8 @@
 | Day 5 | ✅ Done | native-widgets-agent + flutter-agent + qa-agent | `home_widget` 15-key sync, Android Small/Medium AppWidgets + `AlarmManager` expiry + `betweenus://home` deep link, iOS WidgetKit source (unverified on Windows), 36 tests + APK + `RMX2170` install (`day-05-done`) |
 | Day 6 | ✅ Done | flutter-agent + qa-agent | `flutter_animate`, `lottie` (7 JSONs + fallback), breathing `RepaintBoundary`, squish+heart+haptic, hold-to-send ripple, 2s takeover + `viewed_at`, `reduce_motion` + lifecycle pause, Day/Night ambience + stars, 43 tests + APK + `RMX2170` (`day-06-done`) |
 | Day 7 | ✅ Done | flutter-agent + qa-agent | Sweet Jar (`/sweet_jar` CRUD, 5 categories, 200 chars, non-repeating draw, Realtime), Sync Magic `#2C7B91 → #9681D9`, Together Mode toggle + fallback, 52 tests + live Sweet Jar E2E + APK + `RMX2170` (`day-07-done`) |
-| Day 8 | ⏳ Next | backend-agent + flutter-agent | Notifications, Privacy (Firebase FCM/APNs, Edge Functions, Privacy toggles) |
-| Day 9 | ⏳ Pending | qa-agent | RTL/LTR Audit, Offline Testing |
+| Day 8 | ✅ Done | backend-agent + flutter-agent + qa-agent | `push-dispatch` deployed, `/notifications` selective toggles, `hide_activity` Settings toggle, `firebase_messaging` Android token sync, Realtime In-App banners, 59 tests + live Day 8 E2E + APK + `RMX2170` (`day-08-done`) |
+| Day 9 | ⏳ Next | flutter-agent + qa-agent | RTL/LTR Audit, Offline Recovery & Edge Cases |
 | Day 10 | ⏳ Pending | qa-agent | Final QA, Assets, Release |
 
 ---
@@ -46,10 +46,10 @@
 
 ---
 
-## Next Steps (Day 8 — `backend-agent` & `flutter-agent`)
-1. Obtain Firebase configuration & Service Account JSON (for zero-cost FCM push)
-2. Implement Notification Preferences screen (`/notifications`), device token registration, and Supabase Edge Function push delivery
-3. Implement `hide_activity` & privacy controls in Settings / Privacy UI matching ADR-ENV-07
+## Next Steps (Day 9 — `flutter-agent` & `qa-agent`)
+1. Audit all screens in Arabic (RTL) and English (LTR), typography rendering, contrast, and warm relative timestamps
+2. Test offline → online sync recovery without duplicates and verify stale indicator (> 6 hours)
+3. Re-upload `FIREBASE_SERVICE_ACCOUNT` as single-line JSON in Supabase Secrets and re-verify real Android FCM push end-to-end on `RMX2170`
 
 ---
 

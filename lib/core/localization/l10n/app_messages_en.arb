@@ -167,5 +167,30 @@
   "sweetJarDeleteConfirm": "Delete this note from your Sweet Jar?",
   "syncMagicLabel": "In sync right now 🤍",
   "settingsTogetherMode": "Together Mode",
-  "settingsTogetherModeSubtitle": "Combine your characters into a shared scene when doing the same activity"
+  "settingsTogetherModeSubtitle": "Combine your characters into a shared scene when doing the same activity",
+  "settingsNotificationsTitle": "Notifications",
+  "settingsNotificationsSubtitle": "Choose which partner updates notify you",
+  "settingsHideActivity": "Hide Activity Temporarily",
+  "settingsHideActivitySubtitle": "Shows Relaxing to your partner while keeping Mood and Availability visible",
+  "notificationsIndependentHint": "These toggles work independently of your Availability status.",
+  "notificationsNotesTitle": "Little Notes",
+  "notificationsNotesSubtitle": "Notify gently when your partner sends a new note (text stays private on lock screen)",
+  "notificationsInteractionsTitle": "Interactions & Gestures",
+  "notificationsInteractionsSubtitle": "Notify when your partner sends a hug, kiss, or gesture",
+  "notificationsStatusTitle": "Status Changes",
+  "notificationsStatusSubtitle": "Notify when your partner updates their activity or mood",
+  "notificationsChannelAndroid": "Android push active via Firebase (FCM HTTP v1)",
+  "notificationsChannelIos": "In-App & Local notifications active (iOS remote push deferred)",
+  "bannerNewNote": "{name} sent a new little note 🤍",
+  "@bannerNewNote": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "bannerStatusUpdated": "{name} updated their status ✨",
+  "@bannerStatusUpdated": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  }
 }

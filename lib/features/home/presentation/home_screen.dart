@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -11,12 +12,15 @@ import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/colors.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/interaction_model.dart';
+import '../../../data/models/message_model.dart';
+import '../../../data/models/status_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/character_scene_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/interactions_provider.dart';
 import '../../../providers/messages_provider.dart';
+import '../../../providers/notifications_provider.dart';
 import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
 import '../../../providers/widget_payload_provider.dart';
@@ -25,6 +29,7 @@ import '../../../shared/animations/interaction_takeover_overlay.dart';
 import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/animations/sync_magic_connector.dart';
 import '../../../shared/widgets/availability_badge.dart';
+import '../../../shared/widgets/in_app_banner_overlay.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
 import '../../interactions/presentation/interactions_section.dart';
@@ -44,6 +49,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   DateTime _now = DateTime.now().toUtc();
   final Set<String> _handledTakeoverIds = <String>{};
   CoupleInteraction? _activeTakeover;
+  final _noteBannerDedupe = InAppBannerDeduplicator();
+  final _interactionBannerDedupe = InAppBannerDeduplicator();
+  final _statusBannerDedupe = InAppBannerDeduplicator();
+  ({String message, IconData icon})? _inAppBanner;
+
+  void _showInAppBanner(String message, IconData icon) {
+    HapticFeedback.lightImpact();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        setState(() => _inAppBanner = (message: message, icon: icon));
+      }
+    });
+  }
 
   String _ambienceGreeting(AppLocalizations l10n, DateTime localNow) {
     switch (DayNightAmbience.phaseForHour(localNow.hour)) {
@@ -121,6 +139,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appResumed: appResumed,
     );
     ref.watch(widgetPayloadProvider);
+    ref.watch(notificationPrefsProvider);
     final initialInteractions = ref.watch(interactionsProvider).valueOrNull;
     if (initialInteractions != null) {
       _maybeTriggerTakeover(initialInteractions);
@@ -131,6 +150,62 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         final items = next.valueOrNull;
         if (items != null) {
           _maybeTriggerTakeover(items);
+          final myId = ref.read(currentUserIdProvider);
+          final latestIncoming = items
+              .where((i) => myId != null && i.receiverId == myId)
+              .firstOrNull;
+          if (_interactionBannerDedupe.shouldShowEvent(latestIncoming?.id) &&
+              latestIncoming != null &&
+              ref.read(notificationPrefsProvider).interactionsEnabled &&
+              !TakeoverTracker.isTakeoverType(latestIncoming.interactionType)) {
+            final name =
+                ref.read(partnerProfileProvider).valueOrNull?.displayName ??
+                    '...';
+            _showInAppBanner(
+              '$name · ${l10n.interactionsIncomingTitle(localizedInteraction(l10n, latestIncoming.interactionType))}',
+              Icons.favorite_rounded,
+            );
+          }
+        }
+      },
+    );
+    ref.listen<AsyncValue<List<LittleNote>>>(
+      messagesProvider,
+      (_, next) {
+        final notes = next.valueOrNull;
+        if (notes == null) return;
+        final myId = ref.read(currentUserIdProvider);
+        final latestPartnerNote = notes
+            .where((n) => myId != null && n.senderId != myId)
+            .firstOrNull;
+        if (_noteBannerDedupe.shouldShowEvent(latestPartnerNote?.id) &&
+            latestPartnerNote != null &&
+            ref.read(notificationPrefsProvider).notesEnabled) {
+          final name =
+              ref.read(partnerProfileProvider).valueOrNull?.displayName ?? '...';
+          _showInAppBanner(
+            l10n.bannerNewNote(name),
+            Icons.edit_note_rounded,
+          );
+        }
+      },
+    );
+    ref.listen<AsyncValue<UserStatus?>>(
+      partnerStatusProvider,
+      (_, next) {
+        final status = next.valueOrNull;
+        final sig = status == null
+            ? null
+            : '${status.updatedAt?.toIso8601String()}_${status.activityId.id}_${status.moodId.id}_${status.availabilityId.id}';
+        if (_statusBannerDedupe.shouldShowEvent(sig) &&
+            status != null &&
+            ref.read(notificationPrefsProvider).statusNotificationsEnabled) {
+          final name =
+              ref.read(partnerProfileProvider).valueOrNull?.displayName ?? '...';
+          _showInAppBanner(
+            l10n.bannerStatusUpdated(name),
+            Icons.auto_awesome_outlined,
+          );
         }
       },
     );
@@ -476,6 +551,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             onDismiss: () {
               if (mounted) {
                 setState(() => _activeTakeover = null);
+              }
+            },
+          ),
+        if (_inAppBanner != null)
+          InAppBannerOverlay(
+            key: ValueKey('banner_${_inAppBanner!.message}'),
+            message: _inAppBanner!.message,
+            icon: _inAppBanner!.icon,
+            onDismiss: () {
+              if (mounted) {
+                setState(() => _inAppBanner = null);
               }
             },
           ),

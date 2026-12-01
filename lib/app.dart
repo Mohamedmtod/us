@@ -9,6 +9,7 @@ import 'core/routing/routes.dart';
 import 'core/theme/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/locale_provider.dart';
+import 'providers/notifications_provider.dart';
 import 'providers/widget_payload_provider.dart';
 
 class BetweenUsApp extends ConsumerStatefulWidget {
@@ -20,11 +21,35 @@ class BetweenUsApp extends ConsumerStatefulWidget {
 
 class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
   StreamSubscription<Uri?>? _widgetClickSub;
+  StreamSubscription<String>? _tokenRefreshSub;
 
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _initWidgetDeepLinks());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initWidgetDeepLinks();
+      _initPushTokenRefresh();
+    });
+  }
+
+  void _initPushTokenRefresh() {
+    try {
+      final service = ref.read(pushMessagingServiceProvider);
+      if (!service.isAndroidRemotePushSupported) return;
+      _tokenRefreshSub = service.onTokenRefresh.listen((token) {
+        final userId = ref.read(currentUserIdProvider);
+        if (userId != null) {
+          ref
+              .read(notificationsRepositoryProvider)
+              .upsertDeviceToken(
+                userId: userId,
+                platform: 'android',
+                token: token,
+              )
+              .catchError((_) {});
+        }
+      });
+    } catch (_) {}
   }
 
   Future<void> _initWidgetDeepLinks() async {
@@ -53,6 +78,7 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
   @override
   void dispose() {
     _widgetClickSub?.cancel();
+    _tokenRefreshSub?.cancel();
     super.dispose();
   }
 
@@ -60,6 +86,7 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeProvider);
+    ref.watch(deviceTokenProvider);
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,

@@ -9,12 +9,14 @@ import 'package:between_us/data/datasources/local_storage.dart';
 import 'package:between_us/data/models/couple_model.dart';
 import 'package:between_us/data/models/interaction_model.dart';
 import 'package:between_us/data/models/message_model.dart';
+import 'package:between_us/data/models/notification_preferences_model.dart';
 import 'package:between_us/data/models/status_model.dart';
 import 'package:between_us/data/models/sweet_jar_note_model.dart';
 import 'package:between_us/data/models/user_model.dart';
 import 'package:between_us/data/repositories/couple_repository.dart';
 import 'package:between_us/data/repositories/interactions_repository.dart';
 import 'package:between_us/data/repositories/messages_repository.dart';
+import 'package:between_us/data/repositories/notifications_repository.dart';
 import 'package:between_us/data/repositories/profile_repository.dart';
 import 'package:between_us/data/repositories/status_repository.dart';
 import 'package:between_us/data/repositories/sweet_jar_repository.dart';
@@ -28,6 +30,7 @@ import 'package:between_us/providers/character_scene_provider.dart';
 import 'package:between_us/providers/couple_provider.dart';
 import 'package:between_us/providers/interactions_provider.dart';
 import 'package:between_us/providers/messages_provider.dart';
+import 'package:between_us/providers/notifications_provider.dart';
 import 'package:between_us/providers/partner_status_provider.dart';
 import 'package:between_us/providers/sweet_jar_provider.dart';
 import 'package:between_us/providers/user_status_provider.dart';
@@ -265,6 +268,28 @@ class _NoOpAdapter implements HomeWidgetAdapter {
   Future<Uri?> initiallyLaunchedFromApp() async => null;
 }
 
+class _StubNotificationsRepo implements NotificationsRepository {
+  @override
+  Future<void> dispatchPush(String eventType) async {}
+
+  @override
+  Future<NotificationPreferences> fetchPreferences(String userId) async =>
+      NotificationPreferences.defaultsFor(userId);
+
+  @override
+  Future<void> upsertDeviceToken({
+    required String userId,
+    required String platform,
+    required String token,
+  }) async {}
+
+  @override
+  Future<NotificationPreferences> upsertPreferences(
+    NotificationPreferences prefs,
+  ) async =>
+      prefs;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -393,6 +418,8 @@ void main() {
           messagesProvider.overrideWith((ref) => const Stream.empty()),
           coupleRepositoryProvider.overrideWithValue(_StubCoupleRepo()),
           homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
+          notificationsRepositoryProvider
+              .overrideWithValue(_StubNotificationsRepo()),
           characterManifestKeysProvider.overrideWith(
             (ref) async => {'together_studying', 'boy_base', 'girl_base'},
           ),

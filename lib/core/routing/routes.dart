@@ -6,6 +6,7 @@ import '../../features/authentication/presentation/signup_screen.dart';
 import '../../features/authentication/presentation/splash_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
 import '../../features/interactions/presentation/interaction_detail_screen.dart';
+import '../../features/notifications/presentation/notifications_screen.dart';
 import '../../features/pairing/presentation/pairing_screen.dart';
 import '../../features/pairing/presentation/welcome_envelope_screen.dart';
 import '../../features/profile/presentation/character_select_screen.dart';
@@ -70,7 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/notifications',
-        builder: (_, _) => const SettingsScreen(),
+        builder: (_, _) => const NotificationsScreen(),
       ),
       GoRoute(
         path: '/sweet_jar',

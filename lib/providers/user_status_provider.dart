@@ -12,6 +12,7 @@ import '../data/models/status_model.dart';
 import '../data/repositories/status_repository.dart';
 import 'auth_provider.dart';
 import 'couple_provider.dart';
+import 'notifications_provider.dart';
 import 'supabase_provider.dart';
 
 final statusRepositoryProvider = Provider<StatusRepository>(
@@ -62,6 +63,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
     required this.storage,
     required String? userId,
     required String? coupleId,
+    this.onRemoteSynced,
   })  : _userId = userId,
         _coupleId = coupleId,
         super(
@@ -80,6 +82,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
   final LocalStatusStorage storage;
   final String? _userId;
   final String? _coupleId;
+  final Future<void> Function()? onRemoteSynced;
 
   Future<void> _initialize() async {
     final userId = _userId;
@@ -167,6 +170,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         isOffline: false,
         hasPendingSync: false,
       );
+      if (onRemoteSynced != null) unawaited(onRemoteSynced!());
     } catch (e) {
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
@@ -198,6 +202,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         isOffline: false,
         hasPendingSync: false,
       );
+      if (onRemoteSynced != null) unawaited(onRemoteSynced!());
     } catch (e) {
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
@@ -229,6 +234,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         isOffline: false,
         hasPendingSync: false,
       );
+      if (onRemoteSynced != null) unawaited(onRemoteSynced!());
     } catch (e) {
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
@@ -265,6 +271,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         isOffline: false,
         hasPendingSync: false,
       );
+      if (onRemoteSynced != null) unawaited(onRemoteSynced!());
     } catch (e) {
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
@@ -297,5 +304,7 @@ final userStatusProvider =
     storage: ref.watch(localStatusStorageProvider),
     userId: user?.id,
     coupleId: couple?.id,
+    onRemoteSynced: () =>
+        ref.read(notificationsRepositoryProvider).dispatchPush('status'),
   );
 });

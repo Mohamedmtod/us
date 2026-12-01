@@ -133,5 +133,20 @@
   "sweetJarDeleteConfirm": "تحذف الرسالة دي من برطمان السعادة؟",
   "syncMagicLabel": "نفس الإحساس دلوقتي 🤍",
   "settingsTogetherMode": "وضع مع بعض (Together)",
-  "settingsTogetherModeSubtitle": "دمج الشخصيتين في مشهد واحد لما تعملوا نفس النشاط"
+  "settingsTogetherModeSubtitle": "دمج الشخصيتين في مشهد واحد لما تعملوا نفس النشاط",
+  "settingsNotificationsTitle": "الإشعارات",
+  "settingsNotificationsSubtitle": "اختار التحديثات اللي حابب توصلك",
+  "settingsHideActivity": "إخفاء النشاط مؤقتًا",
+  "settingsHideActivitySubtitle": "يظهر لشريكك إنك مسترخي مع إبقاء المود والاستعداد ظاهرين",
+  "notificationsIndependentHint": "التفضيلات دي مستقلة تمامًا عن حالتك (متاح / رد لاحقًا / عدم إزعاج).",
+  "notificationsNotesTitle": "الرسايل الصغيرة",
+  "notificationsNotesSubtitle": "إشعار لطيف عند وصول رسالة جديدة (بدون عرض نص الرسالة على شاشة القفل)",
+  "notificationsInteractionsTitle": "التفاعلات والمشاعر",
+  "notificationsInteractionsSubtitle": "إشعار عند إرسال حضن أو لمسة اهتمام",
+  "notificationsStatusTitle": "تحديثات الحالة",
+  "notificationsStatusSubtitle": "إشعار لما شريكك يغيّر نشاطه أو موده",
+  "notificationsChannelAndroid": "إشعارات أندرويد مفعّلة عبر Firebase (FCM)",
+  "notificationsChannelIos": "إشعارات داخل التطبيق ومحلية (إشعارات iOS عن بُعد مؤجلة)",
+  "bannerNewNote": "{name} بعتلك رسالة صغيرة 🤍",
+  "bannerStatusUpdated": "{name} حدّث حالته دلوقتي ✨"
 }

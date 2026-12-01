@@ -432,4 +432,61 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsTogetherModeSubtitle =>
       'Combine your characters into a shared scene when doing the same activity';
+
+  @override
+  String get settingsNotificationsTitle => 'Notifications';
+
+  @override
+  String get settingsNotificationsSubtitle =>
+      'Choose which partner updates notify you';
+
+  @override
+  String get settingsHideActivity => 'Hide Activity Temporarily';
+
+  @override
+  String get settingsHideActivitySubtitle =>
+      'Shows Relaxing to your partner while keeping Mood and Availability visible';
+
+  @override
+  String get notificationsIndependentHint =>
+      'These toggles work independently of your Availability status.';
+
+  @override
+  String get notificationsNotesTitle => 'Little Notes';
+
+  @override
+  String get notificationsNotesSubtitle =>
+      'Notify gently when your partner sends a new note (text stays private on lock screen)';
+
+  @override
+  String get notificationsInteractionsTitle => 'Interactions & Gestures';
+
+  @override
+  String get notificationsInteractionsSubtitle =>
+      'Notify when your partner sends a hug, kiss, or gesture';
+
+  @override
+  String get notificationsStatusTitle => 'Status Changes';
+
+  @override
+  String get notificationsStatusSubtitle =>
+      'Notify when your partner updates their activity or mood';
+
+  @override
+  String get notificationsChannelAndroid =>
+      'Android push active via Firebase (FCM HTTP v1)';
+
+  @override
+  String get notificationsChannelIos =>
+      'In-App & Local notifications active (iOS remote push deferred)';
+
+  @override
+  String bannerNewNote(String name) {
+    return '$name sent a new little note 🤍';
+  }
+
+  @override
+  String bannerStatusUpdated(String name) {
+    return '$name updated their status ✨';
+  }
 }

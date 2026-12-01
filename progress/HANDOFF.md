@@ -1,21 +1,24 @@
 # HANDOFF.md — Agent Communication
 
-**Last Updated:** Day 7 Complete
+**Last Updated:** Day 8 Complete
 
 ---
 
-## From Day 7 → Day 8 (`backend-agent` & `flutter-agent`)
+## From Day 8 → Day 9 (`flutter-agent` & `qa-agent`)
 
-### Landed on Day 7
-✓ Reviewed `sweet_jar_notes` RLS (`20261130000200_rls_policies.sql`) — matches author-only write & couple-member read cleanly (no extra migration needed)  
-✓ Implemented `/sweet_jar` (`SweetJarScreen`, `SweetJarCategory` 5 frozen IDs, `SweetJarNote` 200-char limit, `SweetJarRepository`, `sweetJarProvider` Realtime, non-repeating `SweetJarDrawHelper`, author-only edit/delete, Home AppBar button)  
-✓ Implemented Sync Magic (`SyncMagicEvaluator` + `SyncMagicConnector` `#2C7B91 → #9681D9` gradient thread when matching effective activity or both `missing_you`), `togetherModeEnabledProvider` + Settings toggle + side-by-side fallback  
-✓ QA: `flutter analyze` clean, 52 unit/widget tests pass, `day7_live_supabase_test.dart` passes with cleanup, `app-debug.apk` built & installed on `RMX2170` (`326b22a7`).
+### Landed on Day 8
+✓ Verified `notification_preferences` & `device_tokens` schemas/RLS (`user_id = auth.uid()`), plus live ADR-ENV-07 `hide_activity` DB redaction  
+✓ Built & deployed `supabase/functions/push-dispatch/index.ts` (`FCM HTTP v1`, preference gating independent of `availability_id`, lock-screen privacy copy, `UNREGISTERED` token cleanup)  
+✓ Integrated `firebase_core` + `firebase_messaging` for Android `device_tokens` registration (iOS stays In-App/Local per `ADR-ENV-03`)  
+✓ Built `/notifications` screen (`NotificationsScreen`), `hide_activity` Privacy Pause toggle in `SettingsScreen`, and Realtime `InAppBannerOverlay` with deduplication & haptics  
+✓ QA: `flutter analyze` clean, 59 unit/widget tests pass, `day8_live_supabase_test.dart` passes, `app-debug.apk` built & installed on `RMX2170` (`--user 0`).  
+⚠️ Open Secret Note: `FIREBASE_SERVICE_ACCOUNT` in Supabase Secrets currently has `len=1` (`{` only — truncated at first newline during Dashboard paste) and needs single-line minified JSON re-upload to enable live FCM send.
 
 ---
 
-## Day 8 Scope Reminder (`backend-agent` & `flutter-agent`)
-- Configure Firebase messaging (`device_tokens`, `notification_preferences`, Edge Function push delivery; requires user-provided Firebase config / Service Account JSON).
-- Wire `/notifications` screen, `hide_activity` UI toggle in Settings (backed by ADR-ENV-07 DB redaction already live), and Day 8 tests.
+## Day 9 Scope Reminder (`flutter-agent` & `qa-agent`)
+- Full Arabic RTL & English LTR visual/layout audit, contrast check, and human timestamps across all screens.
+- Offline → online recovery testing (no duplicate events on reconnect) and >6h stale indicator verification.
+- Edge cases: simultaneous partner updates, app background/foreground, missing character assets fallback.
 
-**Hand off to: Day 8 `backend-agent` & `flutter-agent`**
+**Hand off to: Day 9 `flutter-agent` & `qa-agent`**

@@ -12,6 +12,7 @@ import '../../../data/models/interaction_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/interactions_provider.dart';
+import '../../../providers/notifications_provider.dart';
 import '../../../shared/animations/hold_to_send_ripple.dart';
 import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
@@ -70,6 +71,7 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
             type: type,
           );
       ref.invalidate(interactionsProvider);
+      ref.read(notificationsRepositoryProvider).dispatchPush('interaction');
     } on CoupleException catch (e) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;

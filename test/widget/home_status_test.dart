@@ -6,8 +6,10 @@ import 'package:between_us/core/localization/l10n/app_localizations.dart';
 import 'package:between_us/core/theme/theme.dart';
 import 'package:between_us/data/datasources/local_storage.dart';
 import 'package:between_us/data/models/couple_model.dart';
+import 'package:between_us/data/models/notification_preferences_model.dart';
 import 'package:between_us/data/models/status_model.dart';
 import 'package:between_us/data/models/user_model.dart';
+import 'package:between_us/data/repositories/notifications_repository.dart';
 import 'package:between_us/data/repositories/status_repository.dart';
 import 'package:between_us/features/characters/presentation/character_renderer.dart';
 import 'package:between_us/features/home/presentation/home_screen.dart';
@@ -17,6 +19,7 @@ import 'package:between_us/providers/character_scene_provider.dart';
 import 'package:between_us/providers/couple_provider.dart';
 import 'package:between_us/providers/interactions_provider.dart';
 import 'package:between_us/providers/messages_provider.dart';
+import 'package:between_us/providers/notifications_provider.dart';
 import 'package:between_us/providers/partner_status_provider.dart';
 import 'package:between_us/providers/user_status_provider.dart';
 import 'package:between_us/providers/widget_payload_provider.dart';
@@ -99,6 +102,28 @@ class _NoOpAdapter implements HomeWidgetAdapter {
   Future<Uri?> initiallyLaunchedFromApp() async => null;
 }
 
+class _StubNotificationsRepo implements NotificationsRepository {
+  @override
+  Future<void> dispatchPush(String eventType) async {}
+
+  @override
+  Future<NotificationPreferences> fetchPreferences(String userId) async =>
+      NotificationPreferences.defaultsFor(userId);
+
+  @override
+  Future<void> upsertDeviceToken({
+    required String userId,
+    required String platform,
+    required String token,
+  }) async {}
+
+  @override
+  Future<NotificationPreferences> upsertPreferences(
+    NotificationPreferences prefs,
+  ) async =>
+      prefs;
+}
+
 void main() {
   testWidgets('HomeScreen renders 3D status selectors & presets in Arabic RTL', (
     tester,
@@ -128,6 +153,8 @@ void main() {
       ProviderScope(
         overrides: [
           homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
+          notificationsRepositoryProvider
+              .overrideWithValue(_StubNotificationsRepo()),
           currentUserIdProvider.overrideWithValue('u1'),
           messagesProvider.overrideWith((ref) => Stream.value(const [])),
           interactionsProvider.overrideWith((ref) => Stream.value(const [])),
@@ -203,6 +230,8 @@ void main() {
       ProviderScope(
         overrides: [
           homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
+          notificationsRepositoryProvider
+              .overrideWithValue(_StubNotificationsRepo()),
           currentUserIdProvider.overrideWithValue('u1'),
           messagesProvider.overrideWith((ref) => Stream.value(const [])),
           interactionsProvider.overrideWith((ref) => Stream.value(const [])),
@@ -279,6 +308,8 @@ void main() {
       ProviderScope(
         overrides: [
           homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
+          notificationsRepositoryProvider
+              .overrideWithValue(_StubNotificationsRepo()),
           currentUserIdProvider.overrideWithValue('u1'),
           messagesProvider.overrideWith((ref) => Stream.value(const [])),
           interactionsProvider.overrideWith((ref) => Stream.value(const [])),

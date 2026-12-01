@@ -86,6 +86,37 @@ class SettingsScreen extends ConsumerWidget {
                       },
                     ),
                     const Divider(height: 1),
+                    ListTile(
+                      leading: const ExcludeSemantics(
+                        child: Icon(Icons.notifications_outlined),
+                      ),
+                      title: Text(l10n.settingsNotificationsTitle),
+                      subtitle: Text(l10n.settingsNotificationsSubtitle),
+                      trailing: const ExcludeSemantics(
+                        child: Icon(Icons.chevron_right),
+                      ),
+                      onTap: () => context.push('/notifications'),
+                    ),
+                    const Divider(height: 1),
+                    SwitchListTile(
+                      secondary: const ExcludeSemantics(
+                        child: Icon(Icons.visibility_off_outlined),
+                      ),
+                      title: Text(l10n.settingsHideActivity),
+                      subtitle: Text(l10n.settingsHideActivitySubtitle),
+                      value: profile?.hideActivity ?? false,
+                      onChanged: profile == null
+                          ? null
+                          : (value) async {
+                              await ref
+                                  .read(profileRepositoryProvider)
+                                  .upsertProfile(
+                                    profile.copyWith(hideActivity: value),
+                                  );
+                              ref.invalidate(currentProfileProvider);
+                            },
+                    ),
+                    const Divider(height: 1),
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
                         child: Icon(Icons.motion_photos_pause_outlined),

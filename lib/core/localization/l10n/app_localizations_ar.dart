@@ -428,4 +428,60 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settingsTogetherModeSubtitle =>
       'دمج الشخصيتين في مشهد واحد لما تعملوا نفس النشاط';
+
+  @override
+  String get settingsNotificationsTitle => 'الإشعارات';
+
+  @override
+  String get settingsNotificationsSubtitle => 'اختار التحديثات اللي حابب توصلك';
+
+  @override
+  String get settingsHideActivity => 'إخفاء النشاط مؤقتًا';
+
+  @override
+  String get settingsHideActivitySubtitle =>
+      'يظهر لشريكك إنك مسترخي مع إبقاء المود والاستعداد ظاهرين';
+
+  @override
+  String get notificationsIndependentHint =>
+      'التفضيلات دي مستقلة تمامًا عن حالتك (متاح / رد لاحقًا / عدم إزعاج).';
+
+  @override
+  String get notificationsNotesTitle => 'الرسايل الصغيرة';
+
+  @override
+  String get notificationsNotesSubtitle =>
+      'إشعار لطيف عند وصول رسالة جديدة (بدون عرض نص الرسالة على شاشة القفل)';
+
+  @override
+  String get notificationsInteractionsTitle => 'التفاعلات والمشاعر';
+
+  @override
+  String get notificationsInteractionsSubtitle =>
+      'إشعار عند إرسال حضن أو لمسة اهتمام';
+
+  @override
+  String get notificationsStatusTitle => 'تحديثات الحالة';
+
+  @override
+  String get notificationsStatusSubtitle =>
+      'إشعار لما شريكك يغيّر نشاطه أو موده';
+
+  @override
+  String get notificationsChannelAndroid =>
+      'إشعارات أندرويد مفعّلة عبر Firebase (FCM)';
+
+  @override
+  String get notificationsChannelIos =>
+      'إشعارات داخل التطبيق ومحلية (إشعارات iOS عن بُعد مؤجلة)';
+
+  @override
+  String bannerNewNote(String name) {
+    return '$name بعتلك رسالة صغيرة 🤍';
+  }
+
+  @override
+  String bannerStatusUpdated(String name) {
+    return '$name حدّث حالته دلوقتي ✨';
+  }
 }
