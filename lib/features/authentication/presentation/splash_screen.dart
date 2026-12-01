@@ -17,6 +17,8 @@ class SplashScreen extends ConsumerStatefulWidget {
 }
 
 class _SplashScreenState extends ConsumerState<SplashScreen> {
+  static const Duration _loadTimeout = Duration(seconds: 8);
+
   @override
   void initState() {
     super.initState();
@@ -32,14 +34,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     }
 
     try {
-      final profile = await ref.read(currentProfileProvider.future);
+      final profile = await ref
+          .read(currentProfileProvider.future)
+          .timeout(_loadTimeout);
       if (!mounted) return;
       if (profile == null) {
         context.go('/onboarding/display_name');
         return;
       }
 
-      final couple = await ref.read(currentCoupleProvider.future);
+      final couple =
+          await ref.read(currentCoupleProvider.future).timeout(_loadTimeout);
       if (!mounted) return;
       if (couple == null || !couple.isPaired) {
         context.go('/pairing/create');
@@ -53,8 +58,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
       context.go('/home');
     } catch (_) {
+      // A session exists but profile/couple could not load (offline or a
+      // hanging request). Login cannot work offline either, so open Home and
+      // let it show cached status with its offline banner.
       if (!mounted) return;
-      context.go('/auth/login');
+      context.go('/home');
     }
   }
 

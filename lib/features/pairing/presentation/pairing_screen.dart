@@ -303,7 +303,8 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
               controller: _codeController,
               textCapitalization: TextCapitalization.characters,
               decoration: InputDecoration(
-                labelText: l10n.pairingEnterCodeHint,
+                hintText: l10n.pairingEnterCodeHint,
+                hintMaxLines: 2,
                 prefixIcon: const ExcludeSemantics(
                   child: Icon(Icons.key_outlined),
                 ),
