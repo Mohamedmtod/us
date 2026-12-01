@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 8 Complete
+**Last Updated:** Day 9 Complete (with open items)
 
 ---
 
 ## Current Day
-- **Day:** Day 8 Complete → Ready for Day 9
-- **Status:** 🟢 Day 8 Landed (`push-dispatch` deployed, `/notifications`, `hide_activity` Privacy Pause in Settings, `firebase_core`/`firebase_messaging` Android token sync, Realtime In-App banners, 59 unit/widget + live Day 8 test + APK + `RMX2170` install pass; live FCM push delivery pending single-line secret re-upload)
-- **Active Agent:** Main Orchestrator (handing off to Day 9 `flutter-agent` & `qa-agent`)
+- **Day:** Day 9 Complete → Ready for Day 10
+- **Status:** 🟡 Day 9 Landed with open items (see `progress/day-09.md`): analyze clean, 65 unit/widget tests, live Day 1/2/4/7/8 pass, FCM secret parses & reaches FCM v1 (real push delivery UNVERIFIED), APK installed on `RMX2170` but device was locked so NO on-device visual QA, Arabic font not bundled
+- **Active Agent:** Main Orchestrator (handing off to Day 10 `qa-agent`)
 
 ---
 
@@ -24,7 +24,7 @@
 | Day 6 | ✅ Done | flutter-agent + qa-agent | `flutter_animate`, `lottie` (7 JSONs + fallback), breathing `RepaintBoundary`, squish+heart+haptic, hold-to-send ripple, 2s takeover + `viewed_at`, `reduce_motion` + lifecycle pause, Day/Night ambience + stars, 43 tests + APK + `RMX2170` (`day-06-done`) |
 | Day 7 | ✅ Done | flutter-agent + qa-agent | Sweet Jar (`/sweet_jar` CRUD, 5 categories, 200 chars, non-repeating draw, Realtime), Sync Magic `#2C7B91 → #9681D9`, Together Mode toggle + fallback, 52 tests + live Sweet Jar E2E + APK + `RMX2170` (`day-07-done`) |
 | Day 8 | ✅ Done | backend-agent + flutter-agent + qa-agent | `push-dispatch` deployed, `/notifications` selective toggles, `hide_activity` Settings toggle, `firebase_messaging` Android token sync, Realtime In-App banners, 59 tests + live Day 8 E2E + APK + `RMX2170` (`day-08-done`) |
-| Day 9 | ⏳ Next | flutter-agent + qa-agent | RTL/LTR Audit, Offline Recovery & Edge Cases |
+| Day 9 | ✅ Done (open items) | flutter-agent + qa-agent | Dark/Light Appearance toggle, localized render-time errors, 6 new layout/appearance tests (65 pass), analyze clean, live Day 1/2/4/7/8 pass, FCM secret parses & reaches FCM v1 (real delivery unverified), APK installed on `RMX2170` (device locked, no on-device visual QA), secrets audit clean (`day-09-done`) |
 | Day 10 | ⏳ Pending | qa-agent | Final QA, Assets, Release |
 
 ---
@@ -46,11 +46,11 @@
 
 ---
 
-## Next Steps (Day 9 — `flutter-agent` & `qa-agent`)
-1. Audit all screens in Arabic (RTL) and English (LTR), typography rendering, contrast, and warm relative timestamps
-2. Test offline → online sync recovery without duplicates and verify stale indicator (> 6 hours)
-3. Re-upload `FIREBASE_SERVICE_ACCOUNT` as single-line JSON in Supabase Secrets and re-verify real Android FCM push end-to-end on `RMX2170`
+## Next Steps (Day 10 — `qa-agent` + all agents)
+1. Unlock `RMX2170`; do the on-device AR/EN × Dark/Light walkthrough, offline toggle, and real FCM delivery test (needs a real token from a paired session)
+2. Bundle an approved Tajawal/Cairo font (CONTRACTS §13) and localize the 10 remaining raw-error `catch` states
+3. Execute the 16 scenarios on real devices, final assets, release builds, iOS (Codemagic/SideStore), docs, final QA report
 
 ---
 
-**Status:** 🟢 Ready for Day 5 (`native-widgets-agent`)
+**Status:** 🟡 Ready for Day 10 (`qa-agent`)

@@ -192,5 +192,9 @@
     "placeholders": {
       "name": { "type": "String" }
     }
-  }
+  },
+  "settingsAppearance": "Appearance",
+  "settingsAppearanceSubtitle": "Choose how your shared space looks",
+  "appearanceDark": "Dark",
+  "appearanceLight": "Light"
 }

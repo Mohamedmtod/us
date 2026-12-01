@@ -1,24 +1,30 @@
 # HANDOFF.md — Agent Communication
 
-**Last Updated:** Day 8 Complete
+**Last Updated:** Day 9 Complete (with open items)
 
 ---
 
-## From Day 8 → Day 9 (`flutter-agent` & `qa-agent`)
+## From Day 9 → Day 10 (`qa-agent` + all agents)
 
-### Landed on Day 8
-✓ Verified `notification_preferences` & `device_tokens` schemas/RLS (`user_id = auth.uid()`), plus live ADR-ENV-07 `hide_activity` DB redaction  
-✓ Built & deployed `supabase/functions/push-dispatch/index.ts` (`FCM HTTP v1`, preference gating independent of `availability_id`, lock-screen privacy copy, `UNREGISTERED` token cleanup)  
-✓ Integrated `firebase_core` + `firebase_messaging` for Android `device_tokens` registration (iOS stays In-App/Local per `ADR-ENV-03`)  
-✓ Built `/notifications` screen (`NotificationsScreen`), `hide_activity` Privacy Pause toggle in `SettingsScreen`, and Realtime `InAppBannerOverlay` with deduplication & haptics  
-✓ QA: `flutter analyze` clean, 59 unit/widget tests pass, `day8_live_supabase_test.dart` passes, `app-debug.apk` built & installed on `RMX2170` (`--user 0`).  
-⚠️ Open Secret Note: `FIREBASE_SERVICE_ACCOUNT` in Supabase Secrets currently has `len=1` (`{` only — truncated at first newline during Dashboard paste) and needs single-line minified JSON re-upload to enable live FCM send.
+### Landed on Day 9
+✓ Day 8 FCM re-check: single-line `FIREBASE_SERVICE_ACCOUNT` now parses and `push-dispatch` reaches FCM HTTP v1 (response `failed_count: 1` for the fake test token; no secret_missing/invalid_format).  
+✓ Real-app Dark/Light selection: `themeModeProvider` + localized Appearance row in Settings (previously forced Dark).  
+✓ Render-time raw `e.toString()` errors replaced by localized `error_sync_failed` (pairing, profile, little notes).  
+✓ `flutter analyze` clean; 65 unit/widget tests pass; live Day 1/2/4/7/8 suites pass; debug APK built and installed on `RMX2170`.  
+✓ Secrets audit clean (details in `progress/day-09.md`).
 
----
+### Open items carried into Day 10 (honest)
+- ⚠️ **Real FCM delivery to a device is unverified** — needs a real token from a signed-in, paired RMX2170 session.
+- ⚠️ **No on-device visual QA was done**: RMX2170 was locked; no screenshots, no navigation, no offline toggle on device. Unlock the phone and walk Splash → Auth → Onboarding → Pairing → Envelope → Home → Sweet Jar → Profile → Settings → Notifications in AR/EN, Dark/Light.
+- ⚠️ **Arabic font (Tajawal/Cairo) not bundled** — CONTRACTS §13 deviation; needs an approved font asset.
+- ⚠️ 10 `catch`-block error states still show raw exception text (login, signup, pairing ×2, character_select, notifications, interactions, little_notes, sweet_jar dialog).
+- Appearance choice is not persisted across restarts.
+- Layout tests cover Settings/Login/CharacterSelect/Home only; Pairing, Envelope, Sweet Jar, Profile, Notifications, Splash, Interaction Detail, display-name not layout-tested.
+- 16-scenario audit: none fully device-verified; see per-scenario table in `progress/day-09.md`. Scenario 13 (widgets) is unverified; iOS unverified everywhere.
+- Day 4 live suite failed once in a batch run (cause not captured) and passed on two reruns — possibly flaky (10s rate limits / Realtime timing).
+- Day 2 live test had a duplicate `subscribe` (fixed in the test file).
 
-## Day 9 Scope Reminder (`flutter-agent` & `qa-agent`)
-- Full Arabic RTL & English LTR visual/layout audit, contrast check, and human timestamps across all screens.
-- Offline → online recovery testing (no duplicate events on reconnect) and >6h stale indicator verification.
-- Edge cases: simultaneous partner updates, app background/foreground, missing character assets fallback.
+### Day 10 scope reminder
+Final assets, full 16-scenario execution on real devices, release builds, iOS (Codemagic/SideStore), install docs, final QA report. Re-enable **Confirm email** in Supabase Auth before release.
 
-**Hand off to: Day 9 `flutter-agent` & `qa-agent`**
+**Hand off to: Day 10 `qa-agent` + all agents**

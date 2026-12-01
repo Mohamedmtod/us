@@ -7,6 +7,7 @@ import '../../../providers/auth_provider.dart';
 import '../../../providers/character_scene_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/locale_provider.dart';
+import '../../../providers/theme_mode_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -45,6 +46,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
     final profile = ref.watch(currentProfileProvider).valueOrNull;
     final togetherEnabled = ref.watch(togetherModeEnabledProvider);
@@ -83,6 +85,25 @@ class SettingsScreen extends ConsumerWidget {
                             locale.languageCode == 'ar'
                                 ? const Locale('en')
                                 : const Locale('ar');
+                      },
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const ExcludeSemantics(
+                        child: Icon(Icons.brightness_6_outlined),
+                      ),
+                      title: Text(l10n.settingsAppearance),
+                      subtitle: Text(l10n.settingsAppearanceSubtitle),
+                      trailing: Text(
+                        themeMode == ThemeMode.light
+                            ? l10n.appearanceLight
+                            : l10n.appearanceDark,
+                      ),
+                      onTap: () {
+                        ref.read(themeModeProvider.notifier).state =
+                            themeMode == ThemeMode.light
+                                ? ThemeMode.dark
+                                : ThemeMode.light;
                       },
                     ),
                     const Divider(height: 1),

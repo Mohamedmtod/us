@@ -10,6 +10,7 @@ import 'core/theme/theme.dart';
 import 'providers/auth_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/notifications_provider.dart';
+import 'providers/theme_mode_provider.dart';
 import 'providers/widget_payload_provider.dart';
 
 class BetweenUsApp extends ConsumerStatefulWidget {
@@ -86,6 +87,7 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
     ref.watch(deviceTokenProvider);
 
     return MaterialApp.router(
@@ -94,7 +96,7 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
           AppLocalizations.of(context)?.appTitle ?? 'Between Us',
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
-      themeMode: ThemeMode.dark,
+      themeMode: themeMode,
       locale: locale,
       supportedLocales: const [
         Locale('ar'),

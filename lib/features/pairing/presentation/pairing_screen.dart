@@ -148,7 +148,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
         child: SafeArea(
           child: coupleAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),
-            error: (e, _) => Center(child: Text(e.toString())),
+            error: (e, _) => Center(child: Text(l10n.error_sync_failed)),
             data: (couple) {
               if (couple != null && couple.isPaired) {
                 WidgetsBinding.instance.addPostFrameCallback((_) {

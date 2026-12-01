@@ -153,7 +153,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                   child: CircularProgressIndicator(),
                 ),
               ),
-              error: (e, _) => Text(e.toString()),
+              error: (e, _) => Text(l10n.error_sync_failed),
               data: (notes) {
                 if (notes.isEmpty) {
                   return Text(

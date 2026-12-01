@@ -123,13 +123,7 @@ void main() {
               subscribed.complete();
             }
           },
-        )
-        ..subscribe((status, [error]) {
-          if (status == RealtimeSubscribeStatus.subscribed &&
-              !subscribed.isCompleted) {
-            subscribed.complete();
-          }
-        });
+        );
 
       await subscribed.future.timeout(const Duration(seconds: 15));
 

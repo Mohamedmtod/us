@@ -148,5 +148,9 @@
   "notificationsChannelAndroid": "إشعارات أندرويد مفعّلة عبر Firebase (FCM)",
   "notificationsChannelIos": "إشعارات داخل التطبيق ومحلية (إشعارات iOS عن بُعد مؤجلة)",
   "bannerNewNote": "{name} بعتلك رسالة صغيرة 🤍",
-  "bannerStatusUpdated": "{name} حدّث حالته دلوقتي ✨"
+  "bannerStatusUpdated": "{name} حدّث حالته دلوقتي ✨",
+  "settingsAppearance": "المظهر",
+  "settingsAppearanceSubtitle": "اختار مظهر مساحة بينكم",
+  "appearanceDark": "داكن",
+  "appearanceLight": "فاتح"
 }

@@ -484,4 +484,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String bannerStatusUpdated(String name) {
     return '$name حدّث حالته دلوقتي ✨';
   }
+
+  @override
+  String get settingsAppearance => 'المظهر';
+
+  @override
+  String get settingsAppearanceSubtitle => 'اختار مظهر مساحة بينكم';
+
+  @override
+  String get appearanceDark => 'داكن';
+
+  @override
+  String get appearanceLight => 'فاتح';
 }

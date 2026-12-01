@@ -193,6 +193,17 @@ void main() {
         // ignore: avoid_print
         print('push-dispatch live response with notes_enabled=true: $enabledMap');
         expect(enabledMap.containsKey('dispatched'), isTrue);
+        // Day 9: the re-uploaded single-line secret must parse and reach FCM.
+        expect(enabledMap['reason'], isNot('firebase_secret_missing'));
+        expect(enabledMap['reason'], isNot('firebase_secret_invalid_format'));
+        expect(enabledMap.containsKey('error'), isFalse);
+        // The dummy token is rejected by FCM (failed_count), which proves
+        // OAuth + FCM HTTP v1 reachability, NOT real notification delivery.
+        expect(
+          (enabledMap['sent_count'] as int? ?? 0) +
+              (enabledMap['failed_count'] as int? ?? 0),
+          greaterThan(0),
+        );
 
         await clientA.rpc('unpair_couple', params: {'couple_id': coupleId});
       } finally {

@@ -489,4 +489,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String bannerStatusUpdated(String name) {
     return '$name updated their status ✨';
   }
+
+  @override
+  String get settingsAppearance => 'Appearance';
+
+  @override
+  String get settingsAppearanceSubtitle => 'Choose how your shared space looks';
+
+  @override
+  String get appearanceDark => 'Dark';
+
+  @override
+  String get appearanceLight => 'Light';
 }
