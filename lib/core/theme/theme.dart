@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import 'colors.dart';
 import 'starry_tokens.dart';
@@ -42,6 +43,7 @@ class AppTheme {
       outlinedForeground: tokens.textPrimary,
       textButtonForeground: tokens.accentOnSurface,
       elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.dark),
     );
   }
 
@@ -71,6 +73,20 @@ class AppTheme {
       outlinedForeground: tokens.accentOnSurface,
       textButtonForeground: tokens.accentOnSurface,
       elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.light),
+    );
+  }
+
+  /// Transparent status/navigation bars with icons that contrast with the
+  /// page: light icons on the dark theme, dark icons on the light theme.
+  static SystemUiOverlayStyle overlayStyleFor(Brightness brightness) {
+    final base = brightness == Brightness.dark
+        ? SystemUiOverlayStyle.light
+        : SystemUiOverlayStyle.dark;
+    return base.copyWith(
+      statusBarColor: Colors.transparent,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarContrastEnforced: false,
     );
   }
 
@@ -84,6 +100,7 @@ class AppTheme {
     required Color outlinedForeground,
     required Color textButtonForeground,
     required double elevation,
+    required SystemUiOverlayStyle overlayStyle,
   }) {
     final controlRadius = BorderRadius.circular(AppRadius.control);
     OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
@@ -105,6 +122,7 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: true,
+        systemOverlayStyle: overlayStyle,
       ),
       cardTheme: CardThemeData(
         color: tokens.glassSurface,

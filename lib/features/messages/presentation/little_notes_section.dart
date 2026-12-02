@@ -171,12 +171,12 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                     final senderName = isMine
                         ? (myProfile?.displayName ?? '...')
                         : (partnerProfile?.displayName ?? '...');
-                    final timeText = TimestampFormatter.formatRelative(
-                      updatedAt: note.createdAt,
+                    final timeText = TimestampFormatter.formatAge(
+                      createdAt: note.createdAt,
                       nowLabel: l10n.time_now,
                       minutesAgo: l10n.time_minutes_ago,
                       hoursAgo: l10n.time_hours_ago,
-                      staleLabel: l10n.time_stale_indicator,
+                      daysAgo: l10n.time_days_ago,
                       now: widget.now,
                     );
                     return Padding(

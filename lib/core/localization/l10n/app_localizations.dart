@@ -314,6 +314,12 @@ abstract class AppLocalizations {
   /// **'{count}m ago'**
   String time_minutes_ago(int count);
 
+  /// No description provided for @time_days_ago.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}d ago'**
+  String time_days_ago(int count);
+
   /// No description provided for @time_stale_indicator.
   ///
   /// In en, this message translates to:

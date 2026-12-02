@@ -191,8 +191,12 @@ class _CharacterCard extends StatelessWidget {
             ),
             child: Column(
               children: [
+                // The avatar fills most of the card; it must not swallow taps
+                // (SquishBounceWrapper has its own opaque GestureDetector).
                 ExcludeSemantics(
-                  child: CharacterRenderer(avatarType: avatarType, size: 112),
+                  child: IgnorePointer(
+                    child: CharacterRenderer(avatarType: avatarType, size: 112),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 Row(
@@ -202,8 +206,10 @@ class _CharacterCard extends StatelessWidget {
                     Flexible(
                       child: Text(
                         label,
+                        maxLines: 2,
+                        softWrap: true,
+                        textAlign: TextAlign.center,
                         style: const TextStyle(fontWeight: FontWeight.w600),
-                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],

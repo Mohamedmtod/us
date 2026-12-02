@@ -129,6 +129,20 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String time_days_ago(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'من $count يوم',
+      many: 'من $count يوم',
+      few: 'من $count أيام',
+      two: 'من يومين',
+      one: 'من يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get time_stale_indicator => 'متحدّث من شوية';
 
   @override

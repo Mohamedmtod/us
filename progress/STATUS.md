@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 9 Complete (with open items)
+**Last Updated:** Day 9 Verified (`day-09-verified`); Day 10 in progress
 
 ---
 
 ## Current Day
-- **Day:** Day 9 Complete → Ready for Day 10
-- **Status:** 🟡 Day 9 Landed with open items (see `progress/day-09.md`): analyze clean, 65 unit/widget tests, live Day 1/2/4/7/8 pass, FCM secret parses & reaches FCM v1 (real push delivery UNVERIFIED), APK installed on `RMX2170` but device was locked so NO on-device visual QA, Arabic font not bundled
-- **Active Agent:** Main Orchestrator (handing off to Day 10 `qa-agent`)
+- **Day:** Day 9 verified on real devices → Day 10 in progress (design system landed; diagnostics + release prep next)
+- **Status:** 🟢 Day 9 verified: 188 unit/widget tests + analyze clean; real FCM push delivered on RMX2170 (after fixing token registration); 16-scenario evidence in `progress/day-09.md` (open items listed there; widgets/iOS/Reduce-Motion unverified)
+- **Active Agent:** Main Orchestrator (Day 10: central diagnostics ADR-ENV-14, release readiness)
 
 ---
 
@@ -24,8 +24,8 @@
 | Day 6 | ✅ Done | flutter-agent + qa-agent | `flutter_animate`, `lottie` (7 JSONs + fallback), breathing `RepaintBoundary`, squish+heart+haptic, hold-to-send ripple, 2s takeover + `viewed_at`, `reduce_motion` + lifecycle pause, Day/Night ambience + stars, 43 tests + APK + `RMX2170` (`day-06-done`) |
 | Day 7 | ✅ Done | flutter-agent + qa-agent | Sweet Jar (`/sweet_jar` CRUD, 5 categories, 200 chars, non-repeating draw, Realtime), Sync Magic `#2C7B91 → #9681D9`, Together Mode toggle + fallback, 52 tests + live Sweet Jar E2E + APK + `RMX2170` (`day-07-done`) |
 | Day 8 | ✅ Done | backend-agent + flutter-agent + qa-agent | `push-dispatch` deployed, `/notifications` selective toggles, `hide_activity` Settings toggle, `firebase_messaging` Android token sync, Realtime In-App banners, 59 tests + live Day 8 E2E + APK + `RMX2170` (`day-08-done`) |
-| Day 9 | ✅ Done (open items) | flutter-agent + qa-agent | Dark/Light Appearance toggle, localized render-time errors, 6 new layout/appearance tests (65 pass), analyze clean, live Day 1/2/4/7/8 pass, FCM secret parses & reaches FCM v1 (real delivery unverified), APK installed on `RMX2170` (device locked, no on-device visual QA), secrets audit clean (`day-09-done`) |
-| Day 10 | ⏳ Pending | qa-agent | Final QA, Assets, Release |
+| Day 9 | ✅ Verified | flutter-agent + qa-agent | Persisted theme, Tajawal, localized errors, FCM token fix + channel, resume refresh, offline auto-retry, character-select tap fix, Arabic plurals; evidence for all 16 scenarios on RMX2170 + Pixel 8 emulator (`day-09-verified`) |
+| Day 10 | 🟡 In progress | qa-agent + all | Starry Twilight design system + 76-case responsive matrix + contrast tests (done); central diagnostics, release build, Codemagic, checklist (next) |
 
 ---
 
@@ -36,21 +36,17 @@
 - [x] Real Android device (`RMX2170`, Android 12): Day 2 APK installed & `am start` succeeded (interactive 2-phone UI tapping not performed)
 
 ## Remaining / Deferred Items (Honest)
-- Automated `integration_test` ADB VM-service attach hangs on `RMX2170` (ColorOS); live Supabase tests run via `flutter test` + manual APK install via `adb` (`pidof` returned empty right after `am start`, likely lock screen)
-- `C:` drive has `0.37 GB` free (`flutter test` requires `TEMP`/`TMP` redirected to `F:`, and `Pixel_8_Edited_API_36` emulator cannot boot until `C:` has free space)
-- Remember to re-enable **Confirm email** in Supabase Auth before production release
-- Welcome envelope default message not specified yet (needed by Day 4; can use warm default)
-- Scene PNGs (22 individual character/together scenes from `docs/art/ART_PROMPTS.md`) not generated yet (Day 3 uses placeholders + `manifest.json` sync pipeline)
-- Firebase Service Account JSON (Day 8)
-- Apple ID + Codemagic setup + iOS device testing (Day 10)
+- Android/iOS home-screen widgets unverified on device; iOS unverified everywhere (no iPhone/Mac)
+- Reduce Motion, haptics, background pause, animation smoothness and Lottie art in the takeover not assessed on device
+- Live Realtime Supabase tests (Day 2, Day 4) occasionally flaky (pass on rerun)
+- Re-enable **Confirm email** in Supabase Auth before production release
+- Scene PNGs (22 character/together scenes) still placeholders; real art arrives Day 10
+- Apple ID + Codemagic + iOS device testing (Day 10)
+- `build/.tmp/shots/` contains one screenshot with your personal notifications: delete the folder (gitignored, never committed)
 
 ---
 
-## Next Steps (Day 10 — `qa-agent` + all agents)
-1. Unlock `RMX2170`; do the on-device AR/EN × Dark/Light walkthrough, offline toggle, and real FCM delivery test (needs a real token from a paired session)
-2. Bundle an approved Tajawal/Cairo font (CONTRACTS §13) and localize the 10 remaining raw-error `catch` states
-3. Execute the 16 scenarios on real devices, final assets, release builds, iOS (Codemagic/SideStore), docs, final QA report
-
----
-
-**Status:** 🟡 Ready for Day 10 (`qa-agent`)
+## Next Steps (Day 10)
+1. ADR-ENV-14 + `app_error_logs` migration + `report_client_error` RPC + 30-day retention; `AppDiagnostics` service with offline queue; unit + live RLS tests
+2. Release readiness: Android release config audit, release APK build/install, `codemagic.yaml` (pinned), `RELEASE_CHECKLIST.md`
+3. Fresh temporary QA accounts for the diagnostics/error-logging device checks; final secret audit; tag `day-10-done` only if all manual verification completes, else `day-10-ready`

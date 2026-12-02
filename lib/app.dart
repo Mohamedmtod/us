@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -109,8 +110,9 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      builder: (context, child) => ResumeRefresh(
-        child: child ?? const SizedBox.shrink(),
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: AppTheme.overlayStyleFor(Theme.of(context).brightness),
+        child: ResumeRefresh(child: child ?? const SizedBox.shrink()),
       ),
       routerConfig: router,
     );

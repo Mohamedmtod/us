@@ -64,6 +64,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
     required String? userId,
     required String? coupleId,
     this.onRemoteSynced,
+    this.retryInterval = const Duration(seconds: 15),
   })  : _userId = userId,
         _coupleId = coupleId,
         super(
@@ -83,6 +84,43 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
   final String? _userId;
   final String? _coupleId;
   final Future<void> Function()? onRemoteSynced;
+
+  /// While changes are saved locally but not yet synced, retry on this
+  /// cadence so recovery does not depend on the user pulling to refresh.
+  final Duration retryInterval;
+  Timer? _retryTimer;
+
+  @override
+  set state(UserStatusState value) {
+    super.state = value;
+    _updateRetry(value);
+  }
+
+  void _updateRetry(UserStatusState value) {
+    if (value.hasPendingSync) {
+      _retryTimer ??= Timer.periodic(retryInterval, (_) {
+        if (!mounted) return;
+        if (!state.hasPendingSync) {
+          _stopRetry();
+        } else if (!state.isSyncing) {
+          unawaited(syncFromServerOrFlushPending());
+        }
+      });
+    } else {
+      _stopRetry();
+    }
+  }
+
+  void _stopRetry() {
+    _retryTimer?.cancel();
+    _retryTimer = null;
+  }
+
+  @override
+  void dispose() {
+    _stopRetry();
+    super.dispose();
+  }
 
   Future<void> _initialize() async {
     final userId = _userId;

@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:between_us/core/errors/error_messages.dart';
 import 'package:between_us/core/errors/exceptions.dart';
+import 'package:between_us/core/localization/l10n/app_localizations.dart';
 import 'package:between_us/core/localization/l10n/app_localizations_ar.dart';
+import 'package:between_us/core/utils/timestamp_formatter.dart';
 import 'package:between_us/core/localization/l10n/app_localizations_en.dart';
 import 'package:between_us/core/theme/theme.dart';
 import 'package:between_us/providers/theme_mode_provider.dart';
@@ -97,6 +99,53 @@ void main() {
       expect(msgAr, ar.error_sync_failed);
       expect(msgEn.contains('Postgrest'), isFalse);
       expect(msgAr.contains('Postgrest'), isFalse);
+    });
+  });
+
+  group('Content age (notes, gestures, jar) never uses the stale-status wording',
+      () {
+    final ar = AppLocalizationsAr();
+    final en = AppLocalizationsEn();
+    final now = DateTime.utc(2026, 12, 2, 12);
+
+    String age(AppLocalizations l, Duration ago) => TimestampFormatter.formatAge(
+          createdAt: now.subtract(ago),
+          nowLabel: l.time_now,
+          minutesAgo: l.time_minutes_ago,
+          hoursAgo: l.time_hours_ago,
+          daysAgo: l.time_days_ago,
+          now: now,
+        );
+
+    test('9 hours old reads as hours, not "updated a while ago"', () {
+      expect(age(ar, const Duration(hours: 9)), 'من 9 ساعات');
+      expect(age(en, const Duration(hours: 9)), '9h ago');
+      expect(age(ar, const Duration(hours: 9)), isNot(ar.time_stale_indicator));
+    });
+
+    test('days use correct Arabic agreement', () {
+      expect(age(ar, const Duration(days: 1, hours: 2)), 'من يوم');
+      expect(age(ar, const Duration(days: 2, hours: 1)), 'من يومين');
+      expect(age(ar, const Duration(days: 4)), 'من 4 أيام');
+      expect(age(ar, const Duration(days: 12)), 'من 12 يوم');
+      expect(age(en, const Duration(days: 3)), '3d ago');
+    });
+
+    test('very recent / future timestamps read as now', () {
+      expect(age(ar, const Duration(seconds: 20)), ar.time_now);
+      expect(age(en, const Duration(seconds: -30)), en.time_now);
+    });
+
+    test('status wording is still used for statuses (formatRelative)', () {
+      final label = TimestampFormatter.formatRelative(
+        updatedAt: now.subtract(const Duration(hours: 9)),
+        nowLabel: ar.time_now,
+        minutesAgo: ar.time_minutes_ago,
+        hoursAgo: ar.time_hours_ago,
+        staleLabel: ar.time_stale_indicator,
+        now: now,
+      );
+      expect(label, ar.time_stale_indicator);
     });
   });
 

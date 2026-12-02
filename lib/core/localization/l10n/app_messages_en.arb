@@ -43,6 +43,14 @@
       }
     }
   },
+  "time_days_ago": "{count}d ago",
+  "@time_days_ago": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "time_stale_indicator": "Updated a while ago",
   "authLoginTitle": "Welcome Back",
   "authSignupTitle": "Create Your Space",

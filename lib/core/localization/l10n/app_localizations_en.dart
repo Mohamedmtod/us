@@ -120,6 +120,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String time_days_ago(int count) {
+    return '${count}d ago';
+  }
+
+  @override
   String get time_stale_indicator => 'Updated a while ago';
 
   @override

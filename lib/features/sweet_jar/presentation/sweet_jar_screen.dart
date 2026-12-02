@@ -295,7 +295,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          '${_authorLabel(authorId: _drawnNote!.authorId, currentUserId: currentUserId, myName: myProfile?.displayName, partnerName: partnerProfile?.displayName)} · ${TimestampFormatter.formatRelative(updatedAt: _drawnNote!.createdAt, nowLabel: l10n.time_now, minutesAgo: l10n.time_minutes_ago, hoursAgo: l10n.time_hours_ago, staleLabel: l10n.time_stale_indicator, now: now)}',
+                          '${_authorLabel(authorId: _drawnNote!.authorId, currentUserId: currentUserId, myName: myProfile?.displayName, partnerName: partnerProfile?.displayName)} · ${TimestampFormatter.formatAge(createdAt: _drawnNote!.createdAt, nowLabel: l10n.time_now, minutesAgo: l10n.time_minutes_ago, hoursAgo: l10n.time_hours_ago, daysAgo: l10n.time_days_ago, now: now)}',
                           style: Theme.of(context)
                               .textTheme
                               .bodySmall
@@ -347,12 +347,12 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                     myName: myProfile?.displayName,
                     partnerName: partnerProfile?.displayName,
                   );
-                  final relTime = TimestampFormatter.formatRelative(
-                    updatedAt: note.createdAt,
+                  final relTime = TimestampFormatter.formatAge(
+                    createdAt: note.createdAt,
                     nowLabel: l10n.time_now,
                     minutesAgo: l10n.time_minutes_ago,
                     hoursAgo: l10n.time_hours_ago,
-                    staleLabel: l10n.time_stale_indicator,
+                    daysAgo: l10n.time_days_ago,
                     now: now,
                   );
 

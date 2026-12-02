@@ -36,6 +36,7 @@
   "error_sync_failed": "التحديث متزامنش لسه، هنجرب تاني بهدوء",
   "time_now": "لسه دلوقتي",
   "time_minutes_ago": "{count, plural, =1{من دقيقة} =2{من دقيقتين} few{من {count} دقايق} many{من {count} دقيقة} other{من {count} دقيقة}}",
+  "time_days_ago": "{count, plural, =1{من يوم} =2{من يومين} few{من {count} أيام} many{من {count} يوم} other{من {count} يوم}}",
   "time_stale_indicator": "متحدّث من شوية",
   "authLoginTitle": "أهلاً بيك تاني",
   "authSignupTitle": "اعمل مساحتكم الخاصة",

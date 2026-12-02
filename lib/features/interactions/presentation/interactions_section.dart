@@ -196,12 +196,12 @@ class _IncomingInteractionBanner extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     final label = localizedInteraction(l10n, interaction.interactionType);
-    final relativeTime = TimestampFormatter.formatRelative(
-      updatedAt: interaction.createdAt,
+    final relativeTime = TimestampFormatter.formatAge(
+      createdAt: interaction.createdAt,
       nowLabel: l10n.time_now,
       minutesAgo: l10n.time_minutes_ago,
       hoursAgo: l10n.time_hours_ago,
-      staleLabel: l10n.time_stale_indicator,
+      daysAgo: l10n.time_days_ago,
       now: now,
     );
 
