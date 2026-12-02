@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
@@ -47,7 +48,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (!mounted) return;
       ref.invalidate(currentProfileProvider);
       context.go('/splash');
-    } catch (e) {
+    } catch (e, st) {
+      ref.reportError('auth.sign_in', e, stack: st, source: DiagSource.auth);
       if (!mounted) return;
       setState(
         () => _errorMessage =

@@ -126,6 +126,25 @@ token TEXT NOT NULL (FCM or APNs token)
 updated_at TIMESTAMPTZ
 ```
 
+### app_error_logs (ADR-ENV-14; write-only via RPC, owner-read only)
+```sql
+id UUID PK DEFAULT gen_random_uuid()
+created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+user_id UUID NULL (fk: auth.users.id ON DELETE SET NULL)  -- derived from auth.uid(), never client-supplied
+severity TEXT NOT NULL (enum: 'info', 'warning', 'error', 'fatal')
+source TEXT NOT NULL (enum: 'flutter', 'platform', 'repository', 'ui', 'bootstrap', 'auth', 'routing', 'push', 'widget_sync', 'lifecycle')
+operation TEXT NOT NULL (<= 80)
+route TEXT NULL (<= 120)
+error_type TEXT NOT NULL (<= 120)
+error_code TEXT NULL (<= 60)
+message TEXT NOT NULL (sanitized, <= 500)
+stack_trace TEXT NULL (bounded, <= 4000)
+platform TEXT NULL (<= 20), app_version TEXT NULL (<= 40), locale TEXT NULL (<= 10), theme TEXT NULL (<= 10)
+context JSONB NOT NULL DEFAULT '{}' (allowlisted scalar keys only, <= 2000 bytes)
+```
+RLS enabled, **no** SELECT/UPDATE/DELETE policy; no table privileges for `anon`/`authenticated`. 30-day retention.
+Never stores passwords, auth/FCM tokens, e-mails, invite codes, notes, jar text or any user-entered text.
+
 ---
 
 ## 5. Riverpod Provider Shapes (Type Hints)
@@ -361,7 +380,7 @@ Primary: **Tajawal** (or **Cairo** as fallback)
 
 ## 15. ADRs (For Reference)
 
-See `docs/DECISIONS.md` for all ADRs (ADR-ENV-01 to ADR-ENV-12).
+See `docs/DECISIONS.md` for all ADRs (ADR-ENV-01 to ADR-ENV-14).
 
 ---
 
@@ -377,6 +396,8 @@ delete_user_account(user_id UUID) → void
 get_partner_status() → TABLE(...)
 upsert_my_status(...) → user_statuses
 mark_welcome_seen(couple_id UUID) → TIMESTAMPTZ
+-- Diagnostics (ADR-ENV-14):
+report_client_error(p_severity TEXT, p_source TEXT, p_operation TEXT, p_route TEXT, p_error_type TEXT, p_error_code TEXT, p_message TEXT, p_stack_trace TEXT, p_platform TEXT, p_app_version TEXT, p_locale TEXT, p_theme TEXT, p_context JSONB) → UUID (NULL when rate-limited)
 ```
 
 All use `SECURITY DEFINER` with explicit `SET search_path = public`.

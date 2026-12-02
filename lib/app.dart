@@ -9,6 +9,7 @@ import 'core/localization/l10n/app_localizations.dart';
 import 'core/routing/routes.dart';
 import 'core/theme/theme.dart';
 import 'providers/auth_provider.dart';
+import 'providers/diagnostics_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/notifications_provider.dart';
 import 'providers/theme_mode_provider.dart';
@@ -91,6 +92,22 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
     ref.watch(deviceTokenProvider);
+
+    // Diagnostics context (never user content) + flush after sign-in.
+    try {
+      final diagnostics = ref.read(appDiagnosticsProvider);
+      diagnostics.localeCode = locale.languageCode;
+      diagnostics.themeName = themeMode == ThemeMode.light ? 'light' : 'dark';
+      diagnostics.routeGetter =
+          () => router.routerDelegate.currentConfiguration.uri.path;
+    } catch (_) {}
+    ref.listen(authProvider, (previous, next) {
+      if (next != null) {
+        try {
+          ref.read(appDiagnosticsProvider).flush();
+        } catch (_) {}
+      }
+    });
 
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,

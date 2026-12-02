@@ -1,0 +1,68 @@
+# Between Us — Codemagic (Free tier, no credit card; ADR-ENV-10 / ADR-ENV-12)
+#
+# Produces an UNSIGNED iOS IPA for SideStore/AltStore sideloading with a free
+# Apple ID (the app is re-signed on the device). No Apple credentials are used
+# or stored here.
+#
+# Secrets: create a Codemagic variable group named `between_us_env` with
+#   SUPABASE_URL, SUPABASE_ANON_KEY   (mark as secure)
+# The script below writes them to `.env` (git-ignored) for
+# `--dart-define-from-file=.env`. Never commit real values.
+#
+# UNVERIFIED (no Mac / no Codemagic run from this environment):
+# - the `xcode:` version below must exist in Codemagic's current image list;
+#   if the build fails at "Xcode version", pick a listed version (pin it, do
+#   not use `latest`).
+# - the iOS build itself has never been executed. See RELEASE_CHECKLIST.md.
+
+workflows:
+  ios-unsigned-ipa:
+    name: iOS unsigned IPA (sideload)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      groups:
+        - between_us_env
+      flutter: 3.47.7 # ADR-ENV-04 environment lock
+      xcode: 16.4 # pinned; UNVERIFIED against Codemagic's current images
+      cocoapods: default
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: main
+          include: true
+          source: true
+      cancel_previous_builds: true
+    scripts:
+      - name: Write .env from secure variables
+        script: |
+          set -e
+          test -n "$SUPABASE_URL" -a -n "$SUPABASE_ANON_KEY" || {
+            echo "Missing SUPABASE_URL / SUPABASE_ANON_KEY in group between_us_env"; exit 1; }
+          printf 'SUPABASE_URL=%s\nSUPABASE_ANON_KEY=%s\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > .env
+      - name: Flutter version check
+        script: flutter --version
+      - name: Get packages
+        script: flutter pub get
+      - name: Analyze
+        script: flutter analyze
+      - name: Unit and widget tests
+        script: flutter test test/unit test/widget_test.dart test/widget
+      - name: Build unsigned iOS app
+        script: |
+          set -e
+          flutter build ios --release --no-codesign --dart-define-from-file=.env
+      - name: Package unsigned IPA
+        script: |
+          set -e
+          APP=build/ios/iphoneos/Runner.app
+          test -d "$APP"
+          rm -rf build/ios/ipa && mkdir -p build/ios/ipa/Payload
+          cp -R "$APP" build/ios/ipa/Payload/
+          (cd build/ios/ipa && zip -qry BetweenUs-unsigned.ipa Payload)
+          rm -rf build/ios/ipa/Payload
+      - name: Remove .env
+        script: rm -f .env
+    artifacts:
+      - build/ios/ipa/*.ipa

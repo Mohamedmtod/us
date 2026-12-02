@@ -16,6 +16,8 @@ build/
 # Android
 *.jks
 *.keystore
+key.properties
+android/key.properties
 local.properties
 android/.gradle
 android/app/debug

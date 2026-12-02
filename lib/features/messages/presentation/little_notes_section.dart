@@ -6,6 +6,7 @@ import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/message_model.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/messages_provider.dart';
@@ -52,7 +53,8 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
       _controller.clear();
       ref.invalidate(messagesProvider);
       ref.read(notificationsRepositoryProvider).dispatchPush('note');
-    } catch (e) {
+    } catch (e, st) {
+      ref.reportError('notes.send', e, stack: st);
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
       setState(

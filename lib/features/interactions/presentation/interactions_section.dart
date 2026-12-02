@@ -9,6 +9,7 @@ import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/interaction_model.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/interactions_provider.dart';
@@ -72,7 +73,13 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
           );
       ref.invalidate(interactionsProvider);
       ref.read(notificationsRepositoryProvider).dispatchPush('interaction');
-    } catch (e) {
+    } catch (e, st) {
+      ref.reportError(
+        'interactions.send',
+        e,
+        stack: st,
+        context: {'event_type': type.id},
+      );
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
       setState(

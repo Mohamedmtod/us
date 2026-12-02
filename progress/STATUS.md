@@ -1,13 +1,13 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 9 Verified (`day-09-verified`); Day 10 in progress
+**Last Updated:** Day 10 ready (`day-10-ready`); production diagnostics migration pending owner approval
 
 ---
 
 ## Current Day
-- **Day:** Day 9 verified on real devices → Day 10 in progress (design system landed; diagnostics + release prep next)
-- **Status:** 🟢 Day 9 verified: 188 unit/widget tests + analyze clean; real FCM push delivered on RMX2170 (after fixing token registration); 16-scenario evidence in `progress/day-09.md` (open items listed there; widgets/iOS/Reduce-Motion unverified)
-- **Active Agent:** Main Orchestrator (Day 10: central diagnostics ADR-ENV-14, release readiness)
+- **Day:** Day 10 — ready, not done
+- **Status:** 🟡 `day-10-ready`: design system, diagnostics client, release APK and release docs done; 210 tests + analyze clean; **blocked item:** the ADR-ENV-14 migration is NOT applied to production (push was blocked by the automation safety classifier) so the live RLS proof and server-side logging are unverified; iOS and widgets unverified
+- **Active Agent:** Main Orchestrator (waiting on owner for the migration push)
 
 ---
 
@@ -25,7 +25,7 @@
 | Day 7 | ✅ Done | flutter-agent + qa-agent | Sweet Jar (`/sweet_jar` CRUD, 5 categories, 200 chars, non-repeating draw, Realtime), Sync Magic `#2C7B91 → #9681D9`, Together Mode toggle + fallback, 52 tests + live Sweet Jar E2E + APK + `RMX2170` (`day-07-done`) |
 | Day 8 | ✅ Done | backend-agent + flutter-agent + qa-agent | `push-dispatch` deployed, `/notifications` selective toggles, `hide_activity` Settings toggle, `firebase_messaging` Android token sync, Realtime In-App banners, 59 tests + live Day 8 E2E + APK + `RMX2170` (`day-08-done`) |
 | Day 9 | ✅ Verified | flutter-agent + qa-agent | Persisted theme, Tajawal, localized errors, FCM token fix + channel, resume refresh, offline auto-retry, character-select tap fix, Arabic plurals; evidence for all 16 scenarios on RMX2170 + Pixel 8 emulator (`day-09-verified`) |
-| Day 10 | 🟡 In progress | qa-agent + all | Starry Twilight design system + 76-case responsive matrix + contrast tests (done); central diagnostics, release build, Codemagic, checklist (next) |
+| Day 10 | 🟡 Ready (`day-10-ready`) | qa-agent + all | `StarryTokens` design system + contrast/responsive tests, `AppDiagnostics` (+ ADR-ENV-14 migration written, **not applied**), release APK built and smoke-tested on RMX2170, `codemagic.yaml`, `RELEASE_CHECKLIST.md`; fixes: missing `INTERNET` in release, FCM token before profile |
 
 ---
 
@@ -46,7 +46,8 @@
 
 ---
 
-## Next Steps (Day 10)
-1. ADR-ENV-14 + `app_error_logs` migration + `report_client_error` RPC + 30-day retention; `AppDiagnostics` service with offline queue; unit + live RLS tests
-2. Release readiness: Android release config audit, release APK build/install, `codemagic.yaml` (pinned), `RELEASE_CHECKLIST.md`
-3. Fresh temporary QA accounts for the diagnostics/error-logging device checks; final secret audit; tag `day-10-done` only if all manual verification completes, else `day-10-ready`
+## Next Steps
+1. **Owner:** apply the diagnostics migration: `npx supabase db push --remote` (preview with `--dry-run`), then run `flutter test test/integration/day10_diagnostics_live_test.dart --dart-define-from-file=.env` and the SQL in `docs/RELEASE_CHECKLIST.md` §2; if green, promote the tag to `day-10-done`
+2. Re-enable **Confirm email** in Supabase Auth before real users sign up
+3. Run the `codemagic.yaml` workflow (pin a valid Xcode version), sideload the unsigned IPA, and verify iOS on an iPhone
+4. Delete `build/.tmp/shots/` (contains one screenshot with personal notifications)

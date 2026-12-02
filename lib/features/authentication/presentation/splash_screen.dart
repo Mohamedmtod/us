@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -57,7 +58,14 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
       }
 
       context.go('/home');
-    } catch (_) {
+    } catch (e, st) {
+      ref.reportError(
+        'routing.splash_bootstrap',
+        e,
+        stack: st,
+        source: DiagSource.routing,
+        severity: DiagSeverity.warning,
+      );
       // A session exists but profile/couple could not load (offline or a
       // hanging request). Login cannot work offline either, so open Home and
       // let it show cached status with its offline banner.

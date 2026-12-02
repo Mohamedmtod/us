@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/notifications_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -32,7 +33,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
             interactionsEnabled: interactionsEnabled,
             statusNotificationsEnabled: statusEnabled,
           );
-    } catch (e) {
+    } catch (e, st) {
+      ref.reportError('notifications.update_prefs', e, stack: st);
       if (mounted) {
         setState(
           () =>

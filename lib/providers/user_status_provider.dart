@@ -12,6 +12,7 @@ import '../data/models/status_model.dart';
 import '../data/repositories/status_repository.dart';
 import 'auth_provider.dart';
 import 'couple_provider.dart';
+import 'diagnostics_provider.dart';
 import 'notifications_provider.dart';
 import 'supabase_provider.dart';
 
@@ -64,6 +65,7 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
     required String? userId,
     required String? coupleId,
     this.onRemoteSynced,
+    this.errorReporter,
     this.retryInterval = const Duration(seconds: 15),
   })  : _userId = userId,
         _coupleId = coupleId,
@@ -84,6 +86,15 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
   final String? _userId;
   final String? _coupleId;
   final Future<void> Function()? onRemoteSynced;
+
+  /// Reports sync failures (offline is expected, so these are warnings).
+  final ErrorReporter? errorReporter;
+
+  void _fail(String operation, Object error, StackTrace stack) {
+    try {
+      errorReporter?.call(operation, error, stack);
+    } catch (_) {}
+  }
 
   /// While changes are saved locally but not yet synced, retry on this
   /// cadence so recovery does not depend on the user pulling to refresh.
@@ -172,7 +183,8 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
       } else {
         state = state.copyWith(isOffline: false, isSyncing: false);
       }
-    } catch (e) {
+    } catch (e, st) {
+      _fail('status.sync', e, st);
       if (!mounted) return;
       state = state.copyWith(
         isOffline: true,
@@ -209,7 +221,8 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         hasPendingSync: false,
       );
       if (onRemoteSynced != null) unawaited(onRemoteSynced!());
-    } catch (e) {
+    } catch (e, st) {
+      _fail('status.update_activity', e, st);
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
       state = state.copyWith(
@@ -241,7 +254,8 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         hasPendingSync: false,
       );
       if (onRemoteSynced != null) unawaited(onRemoteSynced!());
-    } catch (e) {
+    } catch (e, st) {
+      _fail('status.update_mood', e, st);
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
       state = state.copyWith(
@@ -273,7 +287,8 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         hasPendingSync: false,
       );
       if (onRemoteSynced != null) unawaited(onRemoteSynced!());
-    } catch (e) {
+    } catch (e, st) {
+      _fail('status.update_availability', e, st);
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
       state = state.copyWith(
@@ -310,7 +325,8 @@ class UserStatusNotifier extends StateNotifier<UserStatusState> {
         hasPendingSync: false,
       );
       if (onRemoteSynced != null) unawaited(onRemoteSynced!());
-    } catch (e) {
+    } catch (e, st) {
+      _fail('status.apply_preset', e, st);
       await storage.saveMyStatus(optimistic, pendingSync: true);
       if (!mounted) return;
       state = state.copyWith(
@@ -344,5 +360,12 @@ final userStatusProvider =
     coupleId: couple?.id,
     onRemoteSynced: () =>
         ref.read(notificationsRepositoryProvider).dispatchPush('status'),
+    errorReporter: (operation, error, stack) => ref.reportError(
+      operation,
+      error,
+      stack: stack,
+      source: DiagSource.repository,
+      severity: DiagSeverity.warning,
+    ),
   );
 });

@@ -9,6 +9,7 @@ import '../../../core/theme/starry_tokens.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/sweet_jar_note_model.dart';
 import '../../../data/repositories/sweet_jar_repository.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/sweet_jar_provider.dart';
@@ -157,7 +158,8 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                           }
                           ref.invalidate(sweetJarProvider);
                           if (ctx.mounted) Navigator.of(ctx).pop();
-                        } catch (e) {
+                        } catch (e, st) {
+                          ref.reportError('jar.save', e, stack: st);
                           setModalState(() {
                             submitting = false;
                             dialogError = localizedErrorMessage(l10n, e);
@@ -200,7 +202,8 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
         setState(() => _drawnNote = null);
       }
       ref.invalidate(sweetJarProvider);
-    } catch (e) {
+    } catch (e, st) {
+      ref.reportError('jar.delete', e, stack: st);
       if (mounted) setState(() => _error = localizedErrorMessage(l10n, e));
     }
   }

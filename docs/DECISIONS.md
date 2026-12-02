@@ -118,6 +118,19 @@
 
 ---
 
+### ADR-ENV-14: Central Client Diagnostics (`app_error_logs` + `report_client_error`)
+**Status:** Approved (Day 10, owner-requested). Adds one table and one RPC; no frozen enum, existing table, widget key, route or existing RPC signature changes (ADR-ENV-09: migration only).  
+**Why:** Recoverable and unhandled client errors on real devices were invisible; the owner needs one place to diagnose them without an in-app viewer and without collecting personal content.  
+**What:**
+- Table `public.app_error_logs` (RLS enabled, **no** SELECT/UPDATE/DELETE policy; `anon`/`authenticated` have no table privileges). Readable only by the project owner via the Supabase dashboard / service role.
+- Sole client write path: `report_client_error(...)`, `SECURITY DEFINER`, `SET search_path = public`, `EXECUTE` for `authenticated` only. It derives the user from `auth.uid()` (never a parameter), validates severity/source/field sizes, accepts only an allowlist of scalar `context` keys, and rate-limits per user (silent no-op when exceeded, so clients never loop).
+- **Never stored:** passwords, auth/FCM tokens, e-mails, invite codes, Little Notes, Sweet Jar text, welcome messages, display names or any other user-entered text. The client sanitizes and truncates before sending; the RPC enforces limits again.
+- Retention: 30 days. A versioned migration schedules a daily cleanup (`pg_cron` when the extension is available) and the RPC also purges expired rows opportunistically, so retention does not depend on cron availability.
+- Client: injected `AppDiagnostics` service. Captures Flutter framework + platform-dispatcher errors and explicit repository/UI/bootstrap/auth/routing/push/widget-sync/lifecycle failures; sanitizes, truncates, de-duplicates; persists a capped local queue (50 events, 7-day TTL) while offline/pre-auth and flushes after a valid session and on resume. Logging failures never block or change the user-facing error flow.
+**Zero-cost:** Free-tier Postgres only; no third-party crash service.
+
+---
+
 ## Open Questions (Needs User Input)
 
 ### Character Art Details
@@ -160,6 +173,7 @@
 | ADR-ENV-11 | Device Reality | ✓ | Approved & Active |
 | ADR-ENV-12 | .env & Dart Defines | ✓ | Approved & Active |
 | ADR-ENV-13 | Supporting Routes, L10n, Providers & DB Helpers (Days 4–7) | ✓ | Approved & Active |
+| ADR-ENV-14 | Central Client Diagnostics (`app_error_logs`, `report_client_error`) | ✓ | Approved & Active |
 
 ---
 

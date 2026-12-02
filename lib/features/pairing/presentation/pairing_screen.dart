@@ -7,6 +7,7 @@ import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/couple_model.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
@@ -58,14 +59,15 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
             welcomeMessage: _welcomeController.text,
           );
       ref.invalidate(currentCoupleProvider);
-    } catch (e) {
-      _showError(e);
+    } catch (e, st) {
+      _showError(e, 'pairing.create', st);
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
   }
 
-  void _showError(Object e) {
+  void _showError(Object e, String operation, StackTrace st) {
+    ref.reportError(operation, e, stack: st);
     if (!mounted) return;
     setState(
       () => _error = localizedErrorMessage(AppLocalizations.of(context)!, e),
@@ -80,8 +82,8 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
     try {
       await ref.read(coupleRepositoryProvider).generateInviteCode(couple.id);
       ref.invalidate(currentCoupleProvider);
-    } catch (e) {
-      _showError(e);
+    } catch (e, st) {
+      _showError(e, 'pairing.regenerate_code', st);
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
@@ -114,8 +116,8 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
       } else {
         context.go('/home');
       }
-    } catch (e) {
-      _showError(e);
+    } catch (e, st) {
+      _showError(e, 'pairing.redeem_code', st);
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }

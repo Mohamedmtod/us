@@ -6,6 +6,7 @@ import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/user_model.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -56,7 +57,8 @@ class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
       if (!mounted) return;
       ref.invalidate(currentProfileProvider);
       context.go('/pairing/create');
-    } catch (e) {
+    } catch (e, st) {
+      ref.reportError('onboarding.save_profile', e, stack: st);
       if (!mounted) return;
       setState(
         () => _error = localizedErrorMessage(AppLocalizations.of(context)!, e),

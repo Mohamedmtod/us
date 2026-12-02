@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
+import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -53,7 +54,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
       ref.invalidate(currentProfileProvider);
       context.go('/splash');
-    } catch (e) {
+    } catch (e, st) {
+      ref.reportError('auth.sign_up', e, stack: st, source: DiagSource.auth);
       if (!mounted) return;
       setState(
         () => _statusMessage =

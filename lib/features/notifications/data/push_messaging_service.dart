@@ -2,6 +2,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 
+import '../../../core/diagnostics/app_diagnostics.dart';
 import '../../../data/repositories/notifications_repository.dart';
 
 abstract class PushTokenBackend {
@@ -50,12 +51,16 @@ class PushMessagingService {
     PushTokenBackend? backend,
     this.platformOverride,
     this.isWebOverride,
+    this.onError,
   }) : _backend = backend ?? FirebasePushBackend();
 
   final NotificationsRepository repository;
   final PushTokenBackend _backend;
   final TargetPlatform? platformOverride;
   final bool? isWebOverride;
+
+  /// Reports registration failures (sanitized by the diagnostics service).
+  final ErrorReporter? onError;
 
   bool get isAndroidRemotePushSupported {
     final isWeb = isWebOverride ?? kIsWeb;
@@ -85,7 +90,10 @@ class PushMessagingService {
         token: token,
       );
       return token;
-    } catch (e) {
+    } catch (e, st) {
+      try {
+        onError?.call('push.register_token.$step', e, st);
+      } catch (_) {}
       // Never log the token itself; only the failing step and error type.
       debugPrint('[push] token registration failed at step=$step: '
           '${e.runtimeType}: $e');

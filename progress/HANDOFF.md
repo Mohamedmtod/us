@@ -1,23 +1,19 @@
 # HANDOFF.md — Agent Communication
 
-**Last Updated:** Day 9 Verified; Day 10 in progress
+**Last Updated:** Day 10 ready (`day-10-ready`)
 
 ---
 
-## From Day 9 → Day 10
+## From Day 10 → Owner / release
 
-### Landed and verified on RMX2170 + Pixel_8 emulator (details: `progress/day-09.md`)
-- Real FCM push delivered to the phone (generic copy, no note text, `vis=PRIVATE`, `between_us_channel`). Root cause of earlier failures: the app registered the Firebase *installation id* (`register()/onRegistered`) instead of an FCM registration token; now uses `getToken()`.
-- Persisted Dark/Light theme, bundled Tajawal, localized gentle errors (no raw exceptions), Arabic plural times, content-age wording.
-- Resume refresh (notes/gestures/partner data), offline auto-retry (17 s after reconnect), splash timeout.
-- Fixed: tapping a character picture did not select it; labels no longer ellipsized.
-- Design system (Day 10 work already landed): `StarryTokens`, 8/12/16/24 spacing, 16px radii, status-bar icon contrast, measured WCAG contrast tests, 76-case responsive matrix (375px, 1.6x, AR/EN, Dark/Light).
+### Landed (details: `progress/day-10.md`, `docs/RELEASE_CHECKLIST.md`)
+- Design system (`StarryTokens`), 8/12/16/24 scale, measured contrast tests, 76-case responsive matrix.
+- Central diagnostics: ADR-ENV-14 + CONTRACTS entry, migration `20261202000100_adr_env_14_app_error_logs.sql`, `AppDiagnostics` client (sanitized, queued, never blocks), unit tests, live RLS test.
+- Release: INTERNET permission fix, app label, signing via optional `android/key.properties`, release APK (61.4 MB) smoke-tested on RMX2170, `codemagic.yaml` (never run), iOS static review, checklist with the diagnostics SQL.
+- Fixes: FCM token registered only after the profile exists; operation-name sanitizing; flush/TTL races.
 
-### Open items
-- Widgets (Android/iOS) and everything iOS unverified; Reduce Motion / haptics / animation smoothness not assessed on device.
-- Live Realtime tests occasionally flaky; emulator missed one live Realtime event (recovered on resume).
-- Temporary QA accounts used today were deleted; phone is signed out (sign in with your own account). Airplane mode left ON as found.
-- `build/.tmp/shots/` holds one screenshot with personal notifications: delete the folder.
-
-## Day 10 scope (in progress)
-Central diagnostics (ADR-ENV-14: `app_error_logs`, `report_client_error`, 30-day retention, `AppDiagnostics` with offline queue), release readiness (release APK, `codemagic.yaml`, `RELEASE_CHECKLIST.md`), final QA with fresh temporary accounts, final secret audit.
+### Needs you
+- **Apply the migration to production** (blocked for automation): `npx supabase db push --remote`. Then run the live diagnostics test and the SQL checks in the checklist. Until then diagnostics stay in the local queue.
+- Re-enable **Confirm email** in Supabase Auth.
+- iOS and home-screen widgets remain unverified (no iPhone/Mac; widget extension is not an Xcode target).
+- Delete `build/.tmp/shots/` (one image shows your personal notifications). Sign back into the app on RMX2170; airplane mode was left ON as found.

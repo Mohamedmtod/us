@@ -6,6 +6,7 @@ import '../features/widget_sync/data/home_widget_service.dart';
 import 'auth_provider.dart';
 import 'character_scene_provider.dart';
 import 'couple_provider.dart';
+import 'diagnostics_provider.dart';
 import 'partner_status_provider.dart';
 import 'user_status_provider.dart';
 
@@ -34,7 +35,15 @@ final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
   if (myProfile != null) {
     final service = ref.read(homeWidgetServiceProvider);
     unawaited(
-      service.syncPayload(payload).catchError((_) {}),
+      service.syncPayload(payload).catchError((Object e, StackTrace s) {
+        ref.reportError(
+          'widget_sync.sync_payload',
+          e,
+          stack: s,
+          source: DiagSource.widgetSync,
+          severity: DiagSeverity.warning,
+        );
+      }),
     );
   }
 
