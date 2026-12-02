@@ -1015,6 +1015,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Light'**
   String get appearanceLight;
+
+  /// No description provided for @errorInvalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'That email or password doesn\'t look right, try again'**
+  String get errorInvalidCredentials;
+
+  /// No description provided for @errorEmailTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account, try signing in'**
+  String get errorEmailTaken;
+
+  /// No description provided for @errorWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'That password is a little weak, try a longer one'**
+  String get errorWeakPassword;
+
+  /// No description provided for @errorInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That email doesn\'t look right, please check it'**
+  String get errorInvalidEmail;
+
+  /// No description provided for @errorEmailNotConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your email first'**
+  String get errorEmailNotConfirmed;
+
+  /// No description provided for @errorAlreadyPaired.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already paired with a partner'**
+  String get errorAlreadyPaired;
+
+  /// No description provided for @errorInviteInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That code isn\'t valid or was already used'**
+  String get errorInviteInvalid;
+
+  /// No description provided for @errorInviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code has expired, ask for a new one'**
+  String get errorInviteExpired;
+
+  /// No description provided for @errorInviteOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s your own invite code, share it with your partner'**
+  String get errorInviteOwn;
+
+  /// No description provided for @errorCoupleFull.
+  ///
+  /// In en, this message translates to:
+  /// **'This space already has two people'**
+  String get errorCoupleFull;
+
+  /// No description provided for @errorProfileFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish your profile first, then try again'**
+  String get errorProfileFirst;
+
+  /// No description provided for @errorSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session ended, please sign in again'**
+  String get errorSessionExpired;
 }
 
 class _AppLocalizationsDelegate

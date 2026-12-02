@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/errors/exceptions.dart';
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
@@ -47,10 +47,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       if (!mounted) return;
       ref.invalidate(currentProfileProvider);
       context.go('/splash');
-    } on AuthFailureException catch (e) {
-      setState(() => _errorMessage = e.message);
     } catch (e) {
-      setState(() => _errorMessage = e.toString());
+      if (!mounted) return;
+      setState(
+        () => _errorMessage =
+            localizedErrorMessage(AppLocalizations.of(context)!, e),
+      );
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -91,11 +93,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const ExcludeSemantics(
+                    ExcludeSemantics(
                       child: Icon(
                         Icons.nights_stay_rounded,
                         size: 48,
-                        color: AppColors.primaryLavender,
+                        color: context.starry.accent,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -107,7 +109,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           .headlineSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 8),
                     Text(
                       l10n.appSubtitle,
                       textAlign: TextAlign.center,
@@ -115,7 +117,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             color: scheme.onSurfaceVariant,
                           ),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
                     AutofillGroup(
                       child: Form(
                         key: _formKey,
@@ -137,7 +139,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                       ? l10n.authEmailLabel
                                       : null,
                             ),
-                            const SizedBox(height: 14),
+                            const SizedBox(height: 12),
                             TextFormField(
                               controller: _passwordController,
                               obscureText: _obscurePassword,
@@ -173,10 +175,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                     ),
                     if (_errorMessage != null) ...[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 12),
                       InlineErrorBanner(message: _errorMessage!),
                     ],
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 24),
                     FilledButton(
                       onPressed: _isLoading ? null : _submit,
                       child: _isLoading

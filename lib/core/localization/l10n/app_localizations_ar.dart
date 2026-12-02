@@ -116,7 +116,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String time_minutes_ago(int count) {
-    return 'من $count دقايق';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'من $count دقيقة',
+      many: 'من $count دقيقة',
+      few: 'من $count دقايق',
+      two: 'من دقيقتين',
+      one: 'من دقيقة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -292,7 +301,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String time_hours_ago(int count) {
-    return 'من $count ساعات';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'من $count ساعة',
+      many: 'من $count ساعة',
+      few: 'من $count ساعات',
+      two: 'من ساعتين',
+      one: 'من ساعة',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -496,4 +514,42 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearanceLight => 'فاتح';
+
+  @override
+  String get errorInvalidCredentials =>
+      'الإيميل أو كلمة المرور مش مظبوطين، جرّب تاني';
+
+  @override
+  String get errorEmailTaken => 'الإيميل ده عليه حساب بالفعل، جرّب تسجّل دخول';
+
+  @override
+  String get errorWeakPassword =>
+      'كلمة المرور ضعيفة شوية، جرّب تختار واحدة أطول';
+
+  @override
+  String get errorInvalidEmail => 'الإيميل ده شكله مش مظبوط، راجعه';
+
+  @override
+  String get errorEmailNotConfirmed => 'افتح إيميلك وأكّد الحساب الأول';
+
+  @override
+  String get errorAlreadyPaired => 'إنت مربوط بالفعل مع شريك';
+
+  @override
+  String get errorInviteInvalid => 'الكود ده مش صالح أو اتستخدم قبل كده';
+
+  @override
+  String get errorInviteExpired => 'الكود ده انتهت صلاحيته، اطلب كود جديد';
+
+  @override
+  String get errorInviteOwn => 'ده كود الدعوة بتاعك، ادّيه لشريكك';
+
+  @override
+  String get errorCoupleFull => 'المساحة دي فيها شخصين بالفعل';
+
+  @override
+  String get errorProfileFirst => 'كمّل ملفك الشخصي الأول وبعدين جرّب تاني';
+
+  @override
+  String get errorSessionExpired => 'الجلسة خلصت، سجّل دخول تاني';
 }

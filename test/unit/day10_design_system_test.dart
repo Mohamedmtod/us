@@ -1,0 +1,254 @@
+import 'dart:io';
+
+import 'package:between_us/core/theme/starry_tokens.dart';
+import 'package:between_us/core/theme/theme.dart';
+import 'package:between_us/shared/animations/day_night_ambience.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// WCAG contrast ratio between two opaque colors.
+double contrast(Color a, Color b) {
+  final la = a.computeLuminance();
+  final lb = b.computeLuminance();
+  final hi = la > lb ? la : lb;
+  final lo = la > lb ? lb : la;
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/// Composites [fg] (with its alpha) over opaque [bg].
+Color over(Color fg, Color bg) => Color.alphaBlend(fg, bg);
+
+List<File> _sources() {
+  return Directory('lib')
+      .listSync(recursive: true)
+      .whereType<File>()
+      .where((f) => f.path.endsWith('.dart'))
+      .where((f) {
+        final p = f.path.replaceAll('\\', '/');
+        return !p.contains('/core/theme/') && !p.contains('/core/localization/');
+      })
+      .toList();
+}
+
+/// Every ambience backdrop color for a brightness (all phases, both stops).
+List<Color> _backdrops(Brightness brightness) {
+  final set = <Color>{};
+  for (final hour in [6, 13, 18, 22]) {
+    set.addAll(
+      DayNightAmbience.resolve(
+        DateTime(2026, 12, 1, hour),
+        brightness: brightness,
+      ).colors,
+    );
+  }
+  return set.toList();
+}
+
+void main() {
+  group('test helpers are not vacuous', () {
+    test('contrast() matches known WCAG values', () {
+      expect(contrast(Colors.white, Colors.black), closeTo(21, 0.01));
+      expect(contrast(Colors.white, Colors.white), closeTo(1, 0.001));
+      // #777777 on white is the classic ~4.48:1 (just under AA for text).
+      expect(contrast(const Color(0xFF777777), Colors.white), closeTo(4.48, 0.05));
+      expect(contrast(const Color(0xFF767676), Colors.white), greaterThan(4.5));
+    });
+
+    test('over() composites alpha', () {
+      final half = over(const Color(0x80FFFFFF), Colors.black);
+      expect(half.r, closeTo(0.5, 0.01));
+    });
+
+    test('guard regexes flag violations', () {
+      final color = RegExp(r'AppColors\.|Color\(0x|Colors\.(?!transparent)\w+');
+      expect(color.hasMatch('color: AppColors.calmTeal'), isTrue);
+      expect(color.hasMatch('color: Color(0xFFABCDEF)'), isTrue);
+      expect(color.hasMatch('color: Colors.red'), isTrue);
+      expect(color.hasMatch('color: Colors.transparent'), isFalse);
+      final spacing = RegExp(r'SizedBox\((?:height|width): *(\d+)');
+      expect(spacing.firstMatch('SizedBox(height: 14)')!.group(1), '14');
+    });
+
+    test('ambience resolves distinct tinted backdrops per phase', () {
+      final dark = _backdrops(Brightness.dark);
+      final light = _backdrops(Brightness.light);
+      expect(dark.length, greaterThanOrEqualTo(5));
+      expect(light.length, greaterThanOrEqualTo(5));
+      expect(dark.toSet().intersection(light.toSet()), isEmpty);
+    });
+  });
+
+  group('design-system guards (no screen-level styling drift)', () {
+    test('no hardcoded or palette colors outside core/theme', () {
+      final offenders = <String>[];
+      final pattern = RegExp(r'AppColors\.|Color\(0x|Colors\.(?!transparent)\w+');
+      for (final file in _sources()) {
+        final lines = file.readAsLinesSync();
+        for (var i = 0; i < lines.length; i++) {
+          if (pattern.hasMatch(lines[i]) && !lines[i].trimLeft().startsWith('//')) {
+            offenders.add('${file.path}:${i + 1}: ${lines[i].trim()}');
+          }
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('spacing literals stay on the 8/12/16/24 scale', () {
+      const allowed = {0, 8, 12, 16, 24, 32, 40, 48};
+      final numbers = RegExp(r'(?<![\w.])(\d+)(?![\w.])');
+      final calls = RegExp(
+        r'EdgeInsets(?:Directional)?\.(?:all|symmetric|only|fromLTRB)\(([^)]*)\)'
+        r'|SizedBox\((?:height|width): *(\d+)'
+        r'|(?:runSpacing|spacing): *(\d+)',
+      );
+      final offenders = <String>[];
+      for (final file in _sources()) {
+        final text = file.readAsStringSync();
+        for (final m in calls.allMatches(text)) {
+          final args = m.group(1) ?? m.group(2) ?? m.group(3) ?? '';
+          for (final n in numbers.allMatches(args)) {
+            final v = int.parse(n.group(1)!);
+            if (!allowed.contains(v)) {
+              final line = '\n'.allMatches(text.substring(0, m.start)).length + 1;
+              offenders.add('${file.path}:$line uses $v in ${m.group(0)}');
+            }
+          }
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('corner radii are 16 (or the pill token)', () {
+      final radius = RegExp(r'(?:Border)?Radius\.circular\((\d+)\)');
+      final offenders = <String>[];
+      for (final file in _sources()) {
+        final text = file.readAsStringSync();
+        for (final m in radius.allMatches(text)) {
+          if (int.parse(m.group(1)!) != 16) {
+            final line = '\n'.allMatches(text.substring(0, m.start)).length + 1;
+            offenders.add('${file.path}:$line ${m.group(0)}');
+          }
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('themes expose tokens and 48dp / 16px controls', () {
+      for (final theme in [AppTheme.dark(), AppTheme.light()]) {
+        expect(theme.extension<StarryTokens>(), isNotNull);
+        final filled = theme.filledButtonTheme.style!;
+        expect(filled.minimumSize!.resolve({})!.height, kMinTouchTarget);
+        final outlined = theme.outlinedButtonTheme.style!;
+        expect(outlined.minimumSize!.resolve({})!.height, kMinTouchTarget);
+        final shape = filled.shape!.resolve({}) as RoundedRectangleBorder;
+        expect(shape.borderRadius, BorderRadius.circular(AppRadius.control));
+        final card = theme.cardTheme.shape as RoundedRectangleBorder;
+        expect(card.borderRadius, BorderRadius.circular(AppRadius.control));
+        expect((card.side).width, 1);
+        expect(theme.cardTheme.elevation, 0);
+      }
+    });
+  });
+
+  for (final brightness in [Brightness.dark, Brightness.light]) {
+    final isDark = brightness == Brightness.dark;
+    final tokens = isDark ? StarryTokens.dark : StarryTokens.light;
+    final theme = isDark ? AppTheme.dark() : AppTheme.light();
+
+    group('measured contrast (${brightness.name})', () {
+      final backdrops = _backdrops(brightness);
+
+      test('text on glass surfaces over every ambience backdrop >= 4.5:1', () {
+        for (final bg in backdrops) {
+          final glass = over(tokens.glassSurface, bg);
+          final strong = over(tokens.glassSurfaceStrong, bg);
+          for (final surface in [glass, strong]) {
+            for (final (name, fg) in [
+              ('textPrimary', tokens.textPrimary),
+              ('textSecondary', tokens.textSecondary),
+              ('accentOnSurface', tokens.accentOnSurface),
+            ]) {
+              expect(
+                contrast(fg, surface),
+                greaterThanOrEqualTo(4.5),
+                reason: '$name on surface over $bg',
+              );
+            }
+          }
+        }
+      });
+
+      test('text placed directly on the ambience backdrop >= 4.5:1', () {
+        for (final bg in backdrops) {
+          expect(contrast(tokens.textPrimary, bg), greaterThanOrEqualTo(4.5));
+          expect(contrast(tokens.textSecondary, bg), greaterThanOrEqualTo(4.5));
+          expect(
+            contrast(tokens.accentOnSurface, bg),
+            greaterThanOrEqualTo(4.5),
+            reason: 'accent text on backdrop $bg',
+          );
+        }
+      });
+
+      test('button label on the accent fill >= 4.5:1', () {
+        expect(contrast(tokens.onAccent, tokens.accent), greaterThanOrEqualTo(4.5));
+      });
+
+      test('error text on the error surface >= 4.5:1', () {
+        expect(
+          contrast(tokens.errorText, tokens.errorSurface),
+          greaterThanOrEqualTo(4.5),
+        );
+      });
+
+      test('availability pill: label >= 4.5:1, status dot >= 3:1', () {
+        for (final bg in backdrops) {
+          final card = over(tokens.glassSurface, bg);
+          final pill = over(tokens.pillSurface, card);
+          expect(contrast(tokens.textPrimary, pill), greaterThanOrEqualTo(4.5));
+          for (final dot in [
+            tokens.available,
+            tokens.replyLater,
+            tokens.doNotDisturb,
+          ]) {
+            expect(
+              contrast(dot, pill),
+              greaterThanOrEqualTo(3.0),
+              reason: 'dot $dot on pill over $bg',
+            );
+          }
+        }
+      });
+
+      test('interactive control borders and focus ring >= 3:1', () {
+        for (final bg in backdrops) {
+          final card = over(tokens.glassSurface, bg);
+          final fill = over(theme.inputDecorationTheme.fillColor!, card);
+          for (final surface in [card, fill]) {
+            expect(
+              contrast(over(tokens.controlBorder, surface), surface),
+              greaterThanOrEqualTo(3.0),
+              reason: 'control border on $surface',
+            );
+          }
+          expect(
+            contrast(tokens.accentOnSurface, fill),
+            greaterThanOrEqualTo(3.0),
+            reason: 'focus ring',
+          );
+          expect(
+            contrast(tokens.textSecondary, fill),
+            greaterThanOrEqualTo(4.5),
+            reason: 'hint/label text on input fill',
+          );
+          // Selected chip/card border (accent) vs the surface it sits on.
+          expect(
+            contrast(tokens.accent, card),
+            greaterThanOrEqualTo(3.0),
+            reason: 'selected outline',
+          );
+        }
+      });
+    });
+  }
+}

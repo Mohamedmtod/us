@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 
 /// Pure deduplication helper ensuring initial Realtime snapshot or reconnect
 /// does not flood the user with duplicate In-App banners.
@@ -63,13 +63,12 @@ class _InAppBannerOverlayState extends State<InAppBannerOverlay> {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.starry;
 
     return Positioned(
-      top: MediaQuery.paddingOf(context).top + 8,
-      left: 16,
-      right: 16,
+      top: MediaQuery.paddingOf(context).top + AppSpacing.s8,
+      left: AppSpacing.s16,
+      right: AppSpacing.s16,
       child: SafeArea(
         top: false,
         child: Semantics(
@@ -78,35 +77,31 @@ class _InAppBannerOverlayState extends State<InAppBannerOverlay> {
             color: Colors.transparent,
             child: InkWell(
               onTap: widget.onDismiss,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(AppRadius.control),
               child: Container(
-                constraints: const BoxConstraints(minHeight: 52),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                constraints:
+                    const BoxConstraints(minHeight: kMinTouchTarget),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.s16,
+                  vertical: AppSpacing.s12,
+                ),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(18),
-                  color: isDark
-                      ? AppColors.deepTwilightPurple.withValues(alpha: 0.96)
-                      : AppColors.lightCard,
-                  border: Border.all(
-                    color: AppColors.primaryLavender.withValues(alpha: 0.7),
-                  ),
+                  borderRadius: BorderRadius.circular(AppRadius.control),
+                  color: tokens.glassSurfaceStrong,
+                  border: Border.all(color: tokens.glassBorder),
                   boxShadow: [
-                    BoxShadow(
-                      color: AppColors.primaryLavender.withValues(alpha: 0.25),
-                      blurRadius: 18,
-                    ),
+                    BoxShadow(color: tokens.glow, blurRadius: 12),
                   ],
                 ),
                 child: Row(
                   children: [
-                    Icon(widget.icon, color: AppColors.primaryLavender),
-                    const SizedBox(width: 12),
+                    Icon(widget.icon, color: tokens.accentOnSurface),
+                    const SizedBox(width: AppSpacing.s12),
                     Expanded(
                       child: Text(
                         widget.message,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              color: scheme.onSurface,
+                              color: tokens.textPrimary,
                               fontWeight: FontWeight.w600,
                             ),
                       ),

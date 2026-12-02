@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -76,11 +76,11 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const ExcludeSemantics(
+              ExcludeSemantics(
                 child: Icon(
                   Icons.favorite_rounded,
                   size: 56,
-                  color: AppColors.primaryLavender,
+                  color: context.starry.accent,
                 ),
               ),
               const SizedBox(height: 16),
@@ -97,10 +97,8 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       color: scheme.onSurfaceVariant,
                     ),
               ),
-              const SizedBox(height: 28),
-              const CircularProgressIndicator(
-                color: AppColors.primaryLavender,
-              ),
+              const SizedBox(height: 24),
+              CircularProgressIndicator(color: context.starry.accent),
             ],
           ),
         ),

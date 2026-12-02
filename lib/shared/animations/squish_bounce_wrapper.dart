@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 
 /// Adds an interactive squish (`Curves.elasticOut`, 400ms), haptic tap, and a
 /// soft floating lavender heart when the character frame is tapped.
@@ -100,9 +100,9 @@ class _SquishBounceWrapperState extends State<SquishBounceWrapper>
                     opacity: _heartOpacity.value,
                     child: Transform.translate(
                       offset: Offset(0, _heartRise.value),
-                      child: const Icon(
+                      child: Icon(
                         Icons.favorite_rounded,
-                        color: AppColors.primaryLavender,
+                        color: context.starry.accent,
                         size: 20,
                       ),
                     ),

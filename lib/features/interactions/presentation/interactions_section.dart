@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/interaction_types.dart';
-import '../../../core/errors/exceptions.dart';
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/interaction_model.dart';
 import '../../../providers/auth_provider.dart';
@@ -72,15 +72,16 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
           );
       ref.invalidate(interactionsProvider);
       ref.read(notificationsRepositoryProvider).dispatchPush('interaction');
-    } on CoupleException catch (e) {
+    } catch (e) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
-      final msg = e.message.toLowerCase().contains('rate limit')
-          ? l10n.interactionRateLimitError
-          : e.message;
-      setState(() => _error = msg);
-    } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      setState(
+        () => _error = localizedErrorMessage(
+          l10n,
+          e,
+          rateLimitMessage: l10n.interactionRateLimitError,
+        ),
+      );
     } finally {
       if (mounted) setState(() => _isSending = false);
     }
@@ -207,15 +208,15 @@ class _IncomingInteractionBanner extends StatelessWidget {
     return Card(
       child: InkWell(
         onTap: onTapDetail,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(
             children: [
-              const ExcludeSemantics(
+              ExcludeSemantics(
                 child: Icon(
                   Icons.favorite_rounded,
-                  color: AppColors.primaryLavender,
+                  color: context.starry.accentOnSurface,
                 ),
               ),
               const SizedBox(width: 12),
@@ -229,7 +230,7 @@ class _IncomingInteractionBanner extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 8),
                     Text(
                       relativeTime,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(

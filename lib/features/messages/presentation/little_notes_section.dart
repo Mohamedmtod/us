@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/errors/exceptions.dart';
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/message_model.dart';
@@ -52,15 +52,16 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
       _controller.clear();
       ref.invalidate(messagesProvider);
       ref.read(notificationsRepositoryProvider).dispatchPush('note');
-    } on CoupleException catch (e) {
+    } catch (e) {
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
-      final msg = e.message.toLowerCase().contains('rate limit')
-          ? l10n.notesRateLimitError
-          : e.message;
-      setState(() => _error = msg);
-    } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      setState(
+        () => _error = localizedErrorMessage(
+          l10n,
+          e,
+          rateLimitMessage: l10n.notesRateLimitError,
+        ),
+      );
     } finally {
       if (mounted) setState(() => _isSending = false);
     }
@@ -185,7 +186,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           color: scheme.surface.withValues(alpha: 0.55),
-                          borderRadius: BorderRadius.circular(14),
+                          borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: scheme.outline.withValues(alpha: 0.2),
                           ),
@@ -212,7 +213,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                                 ),
                               ],
                             ),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 8),
                             Text(note.content),
                           ],
                         ),

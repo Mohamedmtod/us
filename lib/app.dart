@@ -12,6 +12,7 @@ import 'providers/locale_provider.dart';
 import 'providers/notifications_provider.dart';
 import 'providers/theme_mode_provider.dart';
 import 'providers/widget_payload_provider.dart';
+import 'shared/lifecycle/resume_refresh.dart';
 
 class BetweenUsApp extends ConsumerStatefulWidget {
   const BetweenUsApp({super.key});
@@ -94,8 +95,8 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) =>
           AppLocalizations.of(context)?.appTitle ?? 'Between Us',
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.light(fontFamily: AppTheme.fontFamilyFor(locale)),
+      darkTheme: AppTheme.dark(fontFamily: AppTheme.fontFamilyFor(locale)),
       themeMode: themeMode,
       locale: locale,
       supportedLocales: const [
@@ -108,6 +109,9 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      builder: (context, child) => ResumeRefresh(
+        child: child ?? const SizedBox.shrink(),
+      ),
       routerConfig: router,
     );
   }

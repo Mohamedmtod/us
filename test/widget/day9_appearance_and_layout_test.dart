@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 Widget _app(
   Widget home, {
@@ -102,7 +103,9 @@ void main() {
     }
   }
 
-  testWidgets('Settings appearance row toggles Dark <-> Light', (tester) async {
+  testWidgets('Settings appearance row toggles Dark <-> Light and persists',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
     late ProviderContainer container;
     await tester.pumpWidget(
       _app(
@@ -124,5 +127,8 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     expect(container.read(themeModeProvider), ThemeMode.light);
     expect(find.text('Light'), findsOneWidget);
+    await tester.runAsync(() async {
+      expect(await ThemeModeNotifier.load(), ThemeMode.light);
+    });
   });
 }

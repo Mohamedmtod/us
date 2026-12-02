@@ -5,7 +5,7 @@ import 'package:lottie/lottie.dart';
 import '../../core/constants/activity_ids.dart';
 import '../../core/constants/interaction_types.dart';
 import '../../core/constants/mood_ids.dart';
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 
 /// Resolves an optional subtle ambient Lottie asset path from character status.
 String? ambientLottieForStatus(ActivityId activity, MoodId mood) {
@@ -45,7 +45,7 @@ class LottieFx extends StatelessWidget {
     this.size = 44,
     this.repeat = true,
     this.fallbackIcon = Icons.auto_awesome_rounded,
-    this.fallbackColor = AppColors.primaryLavender,
+    this.fallbackColor,
   });
 
   final String assetPath;
@@ -53,7 +53,8 @@ class LottieFx extends StatelessWidget {
   final double size;
   final bool repeat;
   final IconData fallbackIcon;
-  final Color fallbackColor;
+  /// Defaults to the theme accent when null.
+  final Color? fallbackColor;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +70,7 @@ class LottieFx extends StatelessWidget {
         fit: BoxFit.contain,
         errorBuilder: (_, _, _) => _AnimatedFallbackFx(
           icon: fallbackIcon,
-          color: fallbackColor,
+          color: fallbackColor ?? context.starry.accent,
           size: size * 0.65,
           animate: animate,
         ),

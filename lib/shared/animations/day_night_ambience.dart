@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 
 enum DayPhase { morning, afternoon, sunset, night }
 
@@ -30,44 +30,38 @@ class DayNightAmbience {
     return DayPhase.night;
   }
 
+  /// Gradient colors are palette-derived tints from [StarryTokens].
   static AmbienceConfig resolve(
     DateTime localNow, {
     required Brightness brightness,
   }) {
     final phase = phaseForHour(localNow.hour);
     final isDark = brightness == Brightness.dark;
+    final tokens = isDark ? StarryTokens.dark : StarryTokens.light;
 
     switch (phase) {
       case DayPhase.morning:
         return AmbienceConfig(
           phase: phase,
-          colors: isDark
-              ? const [Color(0xFF1A2B6D), Color(0xFF0F4456)]
-              : const [Color(0xFFF9E5B8), Color(0xFFE8DFF5)],
+          colors: [tokens.morningTint, tokens.backdropBottom],
           showStars: false,
         );
       case DayPhase.afternoon:
         return AmbienceConfig(
           phase: phase,
-          colors: isDark
-              ? const [Color(0xFF1D3575), Color(0xFF0F4456)]
-              : const [Color(0xFFF5DCC8), Color(0xFFE8DFF5)],
+          colors: [tokens.afternoonTint, tokens.backdropBottom],
           showStars: false,
         );
       case DayPhase.sunset:
         return AmbienceConfig(
           phase: phase,
-          colors: isDark
-              ? const [AppColors.deepTwilightPurple, AppColors.midnightNavy]
-              : const [Color(0xFFE8D5F2), Color(0xFFD8D0F0)],
+          colors: [tokens.sunsetTop, tokens.sunsetBottom],
           showStars: isDark,
         );
       case DayPhase.night:
         return AmbienceConfig(
           phase: phase,
-          colors: isDark
-              ? const [AppColors.midnightNavy, AppColors.deepPineTeal]
-              : const [AppColors.lightBackground, Color(0xFFDCD6F2)],
+          colors: [tokens.backdropTop, tokens.backdropBottom],
           showStars: true,
         );
     }
@@ -143,9 +137,8 @@ class _StarrySkyOverlayState extends State<StarrySkyOverlay>
             return CustomPaint(
               painter: _StarsPainter(
                 phase: widget.animate ? _controller.value : 0.35,
-                starColor: widget.isDark
-                    ? AppColors.darkText
-                    : AppColors.deepTwilightPurple,
+                starColor: (widget.isDark ? StarryTokens.dark : StarryTokens.light)
+                    .star,
                 baseAlpha: widget.isDark ? 0.55 : 0.22,
               ),
               size: Size.infinite,

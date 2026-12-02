@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'env_config.dart';
+import 'providers/theme_mode_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,9 +15,16 @@ Future<void> main() async {
     publishableKey: EnvConfig.supabaseAnonKey,
   );
 
+  final initialThemeMode = await ThemeModeNotifier.load();
+
   runApp(
-    const ProviderScope(
-      child: BetweenUsApp(),
+    ProviderScope(
+      overrides: [
+        themeModeProvider.overrideWith(
+          (ref) => ThemeModeNotifier(initialThemeMode),
+        ),
+      ],
+      child: const BetweenUsApp(),
     ),
   );
 }

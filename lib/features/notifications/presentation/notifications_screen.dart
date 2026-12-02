@@ -2,8 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../providers/notifications_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -33,7 +34,10 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           );
     } catch (e) {
       if (mounted) {
-        setState(() => _error = e.toString());
+        setState(
+          () =>
+              _error = localizedErrorMessage(AppLocalizations.of(context)!, e),
+        );
       }
     }
   }
@@ -49,17 +53,17 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
       body: StarryBackdrop(
         child: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             children: [
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(14),
+                  padding: const EdgeInsets.all(12),
                   child: Row(
                     children: [
-                      const ExcludeSemantics(
+                      ExcludeSemantics(
                         child: Icon(
                           Icons.info_outline_rounded,
-                          color: AppColors.calmTeal,
+                          color: context.starry.accentOnSurface,
                         ),
                       ),
                       const SizedBox(width: 12),
@@ -122,7 +126,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       isAndroid
                           ? Icons.notifications_active_outlined
                           : Icons.notifications_none_rounded,
-                      color: AppColors.primaryLavender,
+                      color: context.starry.accentOnSurface,
                     ),
                   ),
                   title: Text(

@@ -1,4 +1,5 @@
 import 'package:between_us/core/constants/interaction_types.dart';
+import 'package:between_us/core/theme/starry_tokens.dart';
 import 'package:between_us/data/models/interaction_model.dart';
 import 'package:between_us/shared/animations/day_night_ambience.dart';
 import 'package:between_us/shared/animations/motion_policy.dart';
@@ -113,7 +114,8 @@ void main() {
       );
       expect(morning.phase, DayPhase.morning);
       expect(morning.showStars, isFalse);
-      expect(morning.colors.first, const Color(0xFFF9E5B8));
+      // Day 10: ambience uses palette-derived tints, not ad-hoc hex values.
+      expect(morning.colors.first, StarryTokens.light.morningTint);
 
       final afternoon = DayNightAmbience.resolve(
         DateTime(2026, 12, 1, 14, 0),

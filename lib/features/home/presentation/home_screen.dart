@@ -9,7 +9,7 @@ import '../../../core/constants/activity_ids.dart';
 import '../../../core/constants/availability_ids.dart';
 import '../../../core/constants/mood_ids.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/interaction_model.dart';
 import '../../../data/models/message_model.dart';
@@ -270,7 +270,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ref.invalidate(messagesProvider);
                 },
                 child: ListView(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(16),
                   children: [
                     Padding(
                       padding: const EdgeInsets.only(bottom: 12),
@@ -282,15 +282,17 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             color: scheme.primary,
                           ),
                           const SizedBox(width: 8),
-                          Text(
-                            _ambienceGreeting(l10n, _now.toLocal()),
-                            style: Theme.of(context)
-                                .textTheme
-                                .titleSmall
-                                ?.copyWith(
-                                  fontWeight: FontWeight.w600,
-                                  color: scheme.onSurface,
-                                ),
+                          Expanded(
+                            child: Text(
+                              _ambienceGreeting(l10n, _now.toLocal()),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleSmall
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                    color: scheme.onSurface,
+                                  ),
+                            ),
                           ),
                         ],
                       ),
@@ -301,21 +303,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     child: Semantics(
                       liveRegion: true,
                       child: Card(
-                        color: AppColors.deepTwilightPurple
-                            .withValues(alpha: 0.78),
+                        color: context.starry.glassSurfaceStrong,
                         child: ListTile(
-                          dense: true,
-                          leading: const ExcludeSemantics(
+                          minVerticalPadding: AppSpacing.s8,
+                          leading: ExcludeSemantics(
                             child: Icon(
                               Icons.cloud_off_rounded,
-                              color: AppColors.lightLavenderText,
+                              color: context.starry.accentOnSurface,
                             ),
                           ),
                           title: Text(
                             myStatusState.hasPendingSync
                                 ? l10n.statusOfflinePending
                                 : l10n.error_offline,
-                            style: const TextStyle(color: AppColors.darkText),
+                            style: TextStyle(
+                              color: context.starry.textPrimary,
+                            ),
                           ),
                         ),
                       ),
@@ -324,8 +327,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
-                      vertical: 20,
-                      horizontal: 14,
+                      vertical: 16,
+                      horizontal: 12,
                     ),
                     child: Column(
                       children: [
@@ -448,7 +451,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ],
                           ),
                         if (togetherAsset == null && inSync) ...[
-                          const SizedBox(height: 10),
+                          const SizedBox(height: 8),
                           SyncMagicConnector(
                             inSync: true,
                             animate: shouldAnimate,
@@ -494,7 +497,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               .titleMedium
                               ?.copyWith(fontWeight: FontWeight.bold),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 12),
                         DimensionChipSelector<ActivityId>(
                           title: l10n.statusActivityTitle,
                           items: ActivityId.values,
@@ -670,20 +673,20 @@ class _PartnerCompactSummary extends StatelessWidget {
               ?.copyWith(fontWeight: FontWeight.bold),
           overflow: TextOverflow.ellipsis,
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         AvailabilityBadge(
           availability: availability,
           label: availabilityLabel,
           compact: true,
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: 8),
         Text(
           moodLabel.isEmpty ? activityLabel : '$activityLabel · $moodLabel',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall,
         ),
         if (relativeTime != null) ...[
-          const SizedBox(height: 4),
+          const SizedBox(height: 8),
           Text(
             relativeTime,
             textAlign: TextAlign.center,

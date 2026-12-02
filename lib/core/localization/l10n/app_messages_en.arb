@@ -196,5 +196,17 @@
   "settingsAppearance": "Appearance",
   "settingsAppearanceSubtitle": "Choose how your shared space looks",
   "appearanceDark": "Dark",
-  "appearanceLight": "Light"
+  "appearanceLight": "Light",
+  "errorInvalidCredentials": "That email or password doesn't look right, try again",
+  "errorEmailTaken": "This email already has an account, try signing in",
+  "errorWeakPassword": "That password is a little weak, try a longer one",
+  "errorInvalidEmail": "That email doesn't look right, please check it",
+  "errorEmailNotConfirmed": "Please confirm your email first",
+  "errorAlreadyPaired": "You're already paired with a partner",
+  "errorInviteInvalid": "That code isn't valid or was already used",
+  "errorInviteExpired": "That code has expired, ask for a new one",
+  "errorInviteOwn": "That's your own invite code, share it with your partner",
+  "errorCoupleFull": "This space already has two people",
+  "errorProfileFirst": "Finish your profile first, then try again",
+  "errorSessionExpired": "Your session ended, please sign in again"
 }

@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../core/constants/availability_ids.dart';
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 
 /// Availability badge rendered separately from character art (`CONTRACTS.md` section 7).
+/// The status is never conveyed by color alone: the label is always shown.
 class AvailabilityBadge extends StatelessWidget {
   const AvailabilityBadge({
     super.key,
@@ -16,59 +17,46 @@ class AvailabilityBadge extends StatelessWidget {
   final String label;
   final bool compact;
 
-  Color get _dotColor {
-    switch (availability) {
-      case AvailabilityId.available:
-        return AppColors.calmTeal;
-      case AvailabilityId.replyLater:
-        return Colors.amberAccent;
-      case AvailabilityId.doNotDisturb:
-        return const Color(0xFFE07A8D);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final badgeBg = isDark
-        ? AppColors.midnightNavy.withValues(alpha: 0.72)
-        : AppColors.lightBackground;
+    final tokens = context.starry;
+    final dotColor = switch (availability) {
+      AvailabilityId.available => tokens.available,
+      AvailabilityId.replyLater => tokens.replyLater,
+      AvailabilityId.doNotDisturb => tokens.doNotDisturb,
+    };
 
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: compact ? 8 : 10,
-        vertical: compact ? 4 : 6,
+        horizontal: compact ? AppSpacing.s8 : AppSpacing.s12,
+        vertical: AppSpacing.s8,
       ),
       decoration: BoxDecoration(
-        color: badgeBg,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: _dotColor.withValues(alpha: 0.75),
-          width: 1,
-        ),
+        color: tokens.pillSurface,
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: dotColor.withValues(alpha: 0.75)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           ExcludeSemantics(
             child: Container(
-              width: compact ? 8 : 10,
-              height: compact ? 8 : 10,
+              width: compact ? 8 : 12,
+              height: compact ? 8 : 12,
               decoration: BoxDecoration(
-                color: _dotColor,
+                color: dotColor,
                 shape: BoxShape.circle,
               ),
             ),
           ),
-          const SizedBox(width: 6),
+          const SizedBox(width: AppSpacing.s8),
           Flexible(
             child: Text(
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: scheme.onSurface,
+                    color: tokens.textPrimary,
                     fontWeight: FontWeight.w600,
                   ),
             ),

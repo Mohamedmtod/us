@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/couple_model.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -138,7 +138,7 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                       child: Card(
                         child: InkWell(
                           onTap: _opened ? null : () => _openEnvelope(couple),
-                          borderRadius: BorderRadius.circular(20),
+                          borderRadius: BorderRadius.circular(16),
                           child: Padding(
                             padding: const EdgeInsets.all(24),
                             child: AnimatedSwitcher(
@@ -147,11 +147,11 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                                   ? Column(
                                       key: const ValueKey('sealed'),
                                       children: [
-                                        const ExcludeSemantics(
+                                        ExcludeSemantics(
                                           child: Icon(
                                             Icons.mark_email_unread_rounded,
                                             size: 64,
-                                            color: AppColors.primaryLavender,
+                                            color: context.starry.accent,
                                           ),
                                         ),
                                         const SizedBox(height: 16),
@@ -170,11 +170,11 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                                   : Column(
                                       key: const ValueKey('opened'),
                                       children: [
-                                        const ExcludeSemantics(
+                                        ExcludeSemantics(
                                           child: Icon(
                                             Icons.drafts_rounded,
                                             size: 48,
-                                            color: AppColors.primaryLavender,
+                                            color: context.starry.accent,
                                           ),
                                         ),
                                         const SizedBox(height: 16),

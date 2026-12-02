@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/sweet_jar_categories.dart';
-import '../../../core/errors/exceptions.dart';
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/sweet_jar_note_model.dart';
 import '../../../data/repositories/sweet_jar_repository.dart';
@@ -85,9 +85,9 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) => Padding(
           padding: EdgeInsets.only(
-            left: 20,
-            right: 20,
-            top: 20,
+            left: 16,
+            right: 16,
+            top: 16,
             bottom: MediaQuery.viewInsetsOf(ctx).bottom + 24,
           ),
           child: Column(
@@ -157,15 +157,10 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                           }
                           ref.invalidate(sweetJarProvider);
                           if (ctx.mounted) Navigator.of(ctx).pop();
-                        } on CoupleException catch (e) {
-                          setModalState(() {
-                            submitting = false;
-                            dialogError = e.message;
-                          });
                         } catch (e) {
                           setModalState(() {
                             submitting = false;
-                            dialogError = e.toString();
+                            dialogError = localizedErrorMessage(l10n, e);
                           });
                         }
                       },
@@ -205,8 +200,8 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
         setState(() => _drawnNote = null);
       }
       ref.invalidate(sweetJarProvider);
-    } on CoupleException catch (e) {
-      if (mounted) setState(() => _error = e.message);
+    } catch (e) {
+      if (mounted) setState(() => _error = localizedErrorMessage(l10n, e));
     }
   }
 
@@ -240,7 +235,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
       body: StarryBackdrop(
         child: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             children: [
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -288,7 +283,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                           style: Theme.of(context)
                               .textTheme
                               .labelMedium
-                              ?.copyWith(color: AppColors.primaryLavender),
+                              ?.copyWith(color: context.starry.accentOnSurface),
                         ),
                         const SizedBox(height: 8),
                         Text(
@@ -331,7 +326,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
               if (filteredNotes.isEmpty)
                 Card(
                   child: Padding(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(16),
                     child: Text(
                       allNotes.isEmpty
                           ? l10n.sweetJarEmpty
@@ -362,10 +357,10 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                   );
 
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.only(bottom: 8),
                     child: Card(
                       child: Padding(
-                        padding: const EdgeInsets.all(14),
+                        padding: const EdgeInsets.all(12),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -373,13 +368,14 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                               children: [
                                 Container(
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 4,
+                                    horizontal: 8,
+                                    vertical: 8,
                                   ),
                                   decoration: BoxDecoration(
-                                    color: AppColors.primaryLavender
+                                    color: context.starry.accent
                                         .withValues(alpha: 0.2),
-                                    borderRadius: BorderRadius.circular(99),
+                                    borderRadius:
+                                        BorderRadius.circular(AppRadius.pill),
                                   ),
                                   child: Text(
                                     localizedSweetJarCategory(

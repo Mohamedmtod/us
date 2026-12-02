@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
@@ -56,7 +57,10 @@ class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
       ref.invalidate(currentProfileProvider);
       context.go('/pairing/create');
     } catch (e) {
-      setState(() => _error = e.toString());
+      if (!mounted) return;
+      setState(
+        () => _error = localizedErrorMessage(AppLocalizations.of(context)!, e),
+      );
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -109,7 +113,7 @@ class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
                                   setState(() => _selected = AvatarType.boy),
                             ),
                           ),
-                          const SizedBox(width: 14),
+                          const SizedBox(width: 12),
                           Expanded(
                             child: _CharacterCard(
                               avatarType: AvatarType.girl,
@@ -126,7 +130,7 @@ class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
                       const SizedBox(height: 16),
                       InlineErrorBanner(message: _error!),
                     ],
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
                     FilledButton(
                       onPressed: _isSaving ? null : _saveProfile,
                       child: _isSaving
@@ -164,9 +168,8 @@ class _CharacterCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final borderColor = selected
-        ? AppColors.primaryLavender
-        : scheme.outline.withValues(alpha: 0.3);
+    final borderColor =
+        selected ? context.starry.accent : context.starry.controlBorder;
 
     return Semantics(
       selected: selected,
@@ -174,16 +177,16 @@ class _CharacterCard extends StatelessWidget {
       label: label,
       child: Material(
         color: scheme.surface.withValues(alpha: selected ? 0.96 : 0.65),
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(20),
+          borderRadius: BorderRadius.circular(16),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 12),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(color: borderColor, width: selected ? 2.4 : 1),
             ),
             child: Column(

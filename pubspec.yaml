@@ -74,6 +74,18 @@ flutter:
     - assets/characters/rendered/
     - assets/lottie/
 
+  # Bundled Arabic typography (CONTRACTS.md section 13). Tajawal is licensed
+  # under the SIL Open Font License 1.1 (assets/fonts/OFL-Tajawal.txt).
+  fonts:
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+
   # To add assets to your application, add an assets section, like this:
   # assets:
   #   - images/a_dot_burr.jpeg

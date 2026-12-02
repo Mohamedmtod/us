@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/errors/exceptions.dart';
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -53,10 +53,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
 
       ref.invalidate(currentProfileProvider);
       context.go('/splash');
-    } on AuthFailureException catch (e) {
-      setState(() => _statusMessage = e.message);
     } catch (e) {
-      setState(() => _statusMessage = e.toString());
+      if (!mounted) return;
+      setState(
+        () => _statusMessage =
+            localizedErrorMessage(AppLocalizations.of(context)!, e),
+      );
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
@@ -77,11 +79,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const ExcludeSemantics(
+                    ExcludeSemantics(
                       child: Icon(
                         Icons.favorite_border_rounded,
                         size: 48,
-                        color: AppColors.primaryLavender,
+                        color: context.starry.accent,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -93,7 +95,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           .headlineSmall
                           ?.copyWith(fontWeight: FontWeight.bold),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 24),
                     AutofillGroup(
                       child: Form(
                         key: _formKey,
@@ -115,7 +117,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                       ? l10n.authEmailLabel
                                       : null,
                             ),
-                            const SizedBox(height: 14),
+                            const SizedBox(height: 12),
                             TextFormField(
                               controller: _passwordController,
                               obscureText: _obscurePassword,
@@ -151,10 +153,10 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       ),
                     ),
                     if (_statusMessage != null) ...[
-                      const SizedBox(height: 14),
+                      const SizedBox(height: 12),
                       InlineErrorBanner(message: _statusMessage!),
                     ],
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 24),
                     FilledButton(
                       onPressed: _isLoading ? null : _submit,
                       child: _isLoading

@@ -1,187 +1,186 @@
 import 'package:flutter/material.dart';
 
 import 'colors.dart';
+import 'starry_tokens.dart';
 
-/// Starry Twilight Material 3 themes (Dark default + Light parity).
+/// Starry Twilight Material 3 themes (Dark default + Light parity), built from
+/// one shared definition so both modes stay structurally identical.
 class AppTheme {
   AppTheme._();
 
-  static ThemeData dark() {
-    const colorScheme = ColorScheme.dark(
-      primary: AppColors.primaryLavender,
-      onPrimary: AppColors.lightText,
+  /// Bundled Arabic font family (`assets/fonts/`, declared in pubspec.yaml).
+  static const String arabicFontFamily = 'Tajawal';
+
+  /// Font to use for a locale: Tajawal for Arabic, system default otherwise.
+  static String? fontFamilyFor(Locale locale) =>
+      locale.languageCode == 'ar' ? arabicFontFamily : null;
+
+  static ThemeData dark({String? fontFamily}) {
+    final tokens = StarryTokens.dark;
+    final scheme = ColorScheme.dark(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
       secondary: AppColors.calmTeal,
       onSecondary: AppColors.darkText,
       tertiary: AppColors.royalBlue,
       surface: AppColors.deepPineTeal,
-      onSurface: AppColors.darkText,
-      onSurfaceVariant: AppColors.darkMutedText,
-      error: AppColors.darkErrorText,
-      onError: AppColors.darkErrorBg,
-      errorContainer: AppColors.darkErrorBg,
-      onErrorContainer: AppColors.darkErrorText,
-      outline: AppColors.primaryLavender,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      onError: tokens.errorSurface,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
     );
-
-    return ThemeData(
-      useMaterial3: true,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.midnightNavy,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.darkText,
-        elevation: 0,
-        centerTitle: true,
-      ),
-      cardTheme: CardThemeData(
-        color: AppColors.deepPineTeal.withValues(alpha: 0.88),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: BorderSide(
-            color: AppColors.primaryLavender.withValues(alpha: 0.22),
-          ),
-        ),
-        elevation: 0,
-      ),
-      dividerTheme: DividerThemeData(
-        color: AppColors.primaryLavender.withValues(alpha: 0.22),
-      ),
-      inputDecorationTheme: InputDecorationTheme(
-        filled: true,
-        fillColor: AppColors.midnightNavy.withValues(alpha: 0.62),
-        labelStyle: const TextStyle(color: AppColors.darkMutedText),
-        hintStyle: const TextStyle(color: AppColors.darkMutedText),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-            color: AppColors.primaryLavender.withValues(alpha: 0.45),
-          ),
-        ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(
-            color: AppColors.primaryLavender.withValues(alpha: 0.45),
-          ),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(
-            color: AppColors.lightLavenderText,
-            width: 1.8,
-          ),
-        ),
-      ),
-      filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primaryLavender,
-          foregroundColor: AppColors.lightText,
-          minimumSize: const Size.fromHeight(50),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
-        ),
-      ),
-      textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(
-          foregroundColor: AppColors.lightLavenderText,
-          minimumSize: const Size(48, 48),
-          textStyle: const TextStyle(fontWeight: FontWeight.w600),
-        ),
-      ),
-      outlinedButtonTheme: OutlinedButtonThemeData(
-        style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.darkText,
-          minimumSize: const Size(48, 48),
-          side: BorderSide(
-            color: AppColors.lightLavenderText.withValues(alpha: 0.45),
-          ),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-        ),
-      ),
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.midnightNavy,
+      appBarForeground: tokens.textPrimary,
+      inputFill: AppColors.midnightNavy.withValues(alpha: 0.62),
+      outlinedForeground: tokens.textPrimary,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
     );
   }
 
-  static ThemeData light() {
-    const colorScheme = ColorScheme.light(
+  static ThemeData light({String? fontFamily}) {
+    final tokens = StarryTokens.light;
+    final scheme = ColorScheme.light(
       primary: AppColors.deepTwilightPurple,
       onPrimary: AppColors.lightCard,
       secondary: AppColors.calmTeal,
       onSecondary: AppColors.lightCard,
       tertiary: AppColors.royalBlue,
       surface: AppColors.lightCard,
-      onSurface: AppColors.lightText,
-      onSurfaceVariant: AppColors.lightMutedText,
-      outline: AppColors.lightBorder,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
     );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.lightBackground,
+      appBarForeground: tokens.accentOnSurface,
+      inputFill: tokens.glassSurfaceStrong,
+      outlinedForeground: tokens.accentOnSurface,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+    );
+  }
+
+  static ThemeData _build({
+    required ColorScheme scheme,
+    required StarryTokens tokens,
+    required String? fontFamily,
+    required Color scaffold,
+    required Color appBarForeground,
+    required Color inputFill,
+    required Color outlinedForeground,
+    required Color textButtonForeground,
+    required double elevation,
+  }) {
+    final controlRadius = BorderRadius.circular(AppRadius.control);
+    OutlineInputBorder inputBorder(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: controlRadius,
+          borderSide: BorderSide(color: color, width: width),
+        );
+    const minTarget = Size(kMinTouchTarget, kMinTouchTarget);
 
     return ThemeData(
       useMaterial3: true,
-      colorScheme: colorScheme,
-      scaffoldBackgroundColor: AppColors.lightBackground,
-      appBarTheme: const AppBarTheme(
+      fontFamily: fontFamily,
+      colorScheme: scheme,
+      scaffoldBackgroundColor: scaffold,
+      extensions: [tokens],
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
-        foregroundColor: AppColors.deepTwilightPurple,
+        foregroundColor: appBarForeground,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: true,
       ),
       cardTheme: CardThemeData(
-        color: AppColors.lightCard,
+        color: tokens.glassSurface,
+        elevation: elevation,
+        margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: AppColors.lightBorder),
+          borderRadius: controlRadius,
+          side: BorderSide(color: tokens.glassBorder),
         ),
-        elevation: 1,
       ),
-      dividerTheme: const DividerThemeData(color: AppColors.lightBorder),
+      dividerTheme: DividerThemeData(color: tokens.glassBorder, thickness: 1),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.lightCard,
-        labelStyle: const TextStyle(color: AppColors.lightMutedText),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.lightBorder),
+        fillColor: inputFill,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.s16,
+          vertical: AppSpacing.s12,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: AppColors.lightBorder),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(
-            color: AppColors.deepTwilightPurple,
-            width: 1.8,
-          ),
-        ),
+        labelStyle: TextStyle(color: tokens.textSecondary),
+        hintStyle: TextStyle(color: tokens.textSecondary),
+        border: inputBorder(tokens.controlBorder),
+        enabledBorder: inputBorder(tokens.controlBorder),
+        focusedBorder: inputBorder(tokens.accentOnSurface, 2),
+        errorBorder: inputBorder(tokens.errorText),
+        focusedErrorBorder: inputBorder(tokens.errorText, 2),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: AppColors.primaryLavender,
-          foregroundColor: AppColors.lightText,
-          minimumSize: const Size.fromHeight(50),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
+          backgroundColor: tokens.accent,
+          foregroundColor: tokens.onAccent,
+          minimumSize: const Size.fromHeight(kMinTouchTarget),
+          shape: RoundedRectangleBorder(borderRadius: controlRadius),
           textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: AppColors.deepTwilightPurple,
-          minimumSize: const Size(48, 48),
+          foregroundColor: textButtonForeground,
+          minimumSize: minTarget,
+          shape: RoundedRectangleBorder(borderRadius: controlRadius),
           textStyle: const TextStyle(fontWeight: FontWeight.w600),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: AppColors.deepTwilightPurple,
-          minimumSize: const Size(48, 48),
-          side: const BorderSide(color: AppColors.lightBorder),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+          foregroundColor: outlinedForeground,
+          minimumSize: minTarget,
+          side: BorderSide(color: tokens.controlBorder),
+          shape: RoundedRectangleBorder(borderRadius: controlRadius),
+        ),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(minimumSize: minTarget),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: tokens.glassSurfaceStrong,
+        contentTextStyle: TextStyle(color: tokens.textPrimary),
+        shape: RoundedRectangleBorder(borderRadius: controlRadius),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: tokens.glassSurfaceStrong,
+        elevation: elevation,
+        shape: RoundedRectangleBorder(
+          borderRadius: controlRadius,
+          side: BorderSide(color: tokens.glassBorder),
+        ),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: tokens.glassSurfaceStrong,
+        elevation: elevation,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(AppSpacing.s24),
           ),
+          side: BorderSide(color: tokens.glassBorder),
         ),
       ),
     );

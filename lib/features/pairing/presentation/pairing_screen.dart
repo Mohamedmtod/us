@@ -3,9 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../core/errors/exceptions.dart';
+import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/couple_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
@@ -58,13 +58,18 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
             welcomeMessage: _welcomeController.text,
           );
       ref.invalidate(currentCoupleProvider);
-    } on CoupleException catch (e) {
-      setState(() => _error = e.message);
     } catch (e) {
-      setState(() => _error = e.toString());
+      _showError(e);
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
+  }
+
+  void _showError(Object e) {
+    if (!mounted) return;
+    setState(
+      () => _error = localizedErrorMessage(AppLocalizations.of(context)!, e),
+    );
   }
 
   Future<void> _regenerateCode(Couple couple) async {
@@ -75,8 +80,8 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
     try {
       await ref.read(coupleRepositoryProvider).generateInviteCode(couple.id);
       ref.invalidate(currentCoupleProvider);
-    } on CoupleException catch (e) {
-      setState(() => _error = e.message);
+    } catch (e) {
+      _showError(e);
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
@@ -109,10 +114,8 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
       } else {
         context.go('/home');
       }
-    } on CoupleException catch (e) {
-      setState(() => _error = e.message);
     } catch (e) {
-      setState(() => _error = e.toString());
+      _showError(e);
     } finally {
       if (mounted) setState(() => _isBusy = false);
     }
@@ -191,7 +194,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                     const SizedBox(height: 12),
                     InlineErrorBanner(message: _error!),
                   ],
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 16),
                   FilledButton(
                     onPressed: _isBusy ? null : _createCouple,
                     child: Text(l10n.pairingCreateButton),
@@ -200,7 +203,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
               )
             : Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(16),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -219,10 +222,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                             ?.copyWith(
                               letterSpacing: 4,
                               fontWeight: FontWeight.bold,
-                              color: Theme.of(context).brightness ==
-                                      Brightness.dark
-                                  ? AppColors.lightLavenderText
-                                  : AppColors.deepTwilightPurple,
+                              color: context.starry.accentOnSurface,
                             ),
                       ),
                       const SizedBox(height: 8),
@@ -273,7 +273,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                           ),
                         ],
                       ),
-                      const SizedBox(height: 18),
+                      const SizedBox(height: 16),
                       Text(
                         l10n.pairingWaitingPartner,
                         textAlign: TextAlign.center,
@@ -314,7 +314,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
               const SizedBox(height: 12),
               InlineErrorBanner(message: _error!),
             ],
-            const SizedBox(height: 20),
+            const SizedBox(height: 16),
             FilledButton(
               onPressed: _isBusy ? null : _redeemCode,
               child: Text(l10n.pairingJoinButton),

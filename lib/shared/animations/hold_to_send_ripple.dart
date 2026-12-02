@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 
 /// Gesture button supporting both single tap and a `300ms-500ms` hold-to-send
 /// ripple with escalating haptics, while guaranteeing a `>=48dp` touch target.
@@ -104,10 +104,10 @@ class _HoldToSendRippleChipState extends State<HoldToSendRippleChip>
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.starry;
 
     return ConstrainedBox(
-      constraints: const BoxConstraints(minHeight: 48),
+      constraints: const BoxConstraints(minHeight: kMinTouchTarget),
       child: GestureDetector(
         onTapDown: (_) => _startHold(),
         onTapUp: (_) => _endHold(),
@@ -116,29 +116,26 @@ class _HoldToSendRippleChipState extends State<HoldToSendRippleChip>
           color: Colors.transparent,
           child: InkWell(
             onTap: widget.enabled ? _handleTap : null,
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(16),
             child: AnimatedBuilder(
               animation: _rippleController,
               builder: (context, child) {
                 final progress = widget.animate ? _rippleController.value : 0.0;
                 return Ink(
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(24),
-                    color: isDark
-                        ? AppColors.midnightNavy.withValues(alpha: 0.72)
-                        : scheme.surface,
+                    borderRadius: BorderRadius.circular(16),
+                    color: tokens.glassSurface,
                     border: Border.all(
-                      color: _holding
-                          ? AppColors.primaryLavender
-                          : scheme.outline.withValues(alpha: 0.35),
-                      width: _holding ? 1.6 : 1.0,
+                      color:
+                          _holding ? tokens.accent : tokens.controlBorder,
+                      width: _holding ? 2 : 1,
                     ),
                     gradient: progress > 0
                         ? LinearGradient(
                             colors: [
-                              AppColors.calmTeal.withValues(alpha: 0.35 * progress),
-                              AppColors.primaryLavender
-                                  .withValues(alpha: 0.45 * progress),
+                              tokens.secondaryAccent
+                                  .withValues(alpha: 0.35 * progress),
+                              tokens.accent.withValues(alpha: 0.45 * progress),
                             ],
                           )
                         : null,
@@ -148,7 +145,7 @@ class _HoldToSendRippleChipState extends State<HoldToSendRippleChip>
               },
               child: Padding(
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                 child: Text(
                   widget.label,
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(

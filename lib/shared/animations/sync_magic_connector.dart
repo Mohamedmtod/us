@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/constants/activity_ids.dart';
 import '../../core/constants/mood_ids.dart';
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 import '../../data/models/status_model.dart';
 
 /// Pure Sync Magic condition evaluator:
@@ -37,9 +37,6 @@ class SyncMagicConnector extends StatelessWidget {
     this.horizontal = true,
   });
 
-  static const Color startColor = AppColors.calmTeal; // #2C7B91
-  static const Color endColor = AppColors.primaryLavender; // #9681D9
-
   final bool inSync;
   final bool animate;
   final String? syncLabel;
@@ -47,11 +44,15 @@ class SyncMagicConnector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final tokens = context.starry;
+    final startColor = tokens.syncStart; // #2C7B91
+    final endColor = tokens.syncEnd; // #9681D9
+
     if (!inSync) {
-      return const ExcludeSemantics(
+      return ExcludeSemantics(
         child: Icon(
           Icons.favorite_rounded,
-          color: AppColors.primaryLavender,
+          color: tokens.accentOnSurface,
           size: 24,
         ),
       );
@@ -62,8 +63,8 @@ class SyncMagicConnector extends StatelessWidget {
       width: horizontal ? 44 : 112,
       height: 4,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(99),
-        gradient: const LinearGradient(
+        borderRadius: BorderRadius.circular(AppRadius.pill),
+        gradient: LinearGradient(
           colors: [startColor, endColor],
         ),
         boxShadow: [
@@ -84,13 +85,13 @@ class SyncMagicConnector extends StatelessWidget {
           children: [
             bar,
             Container(
-              padding: const EdgeInsets.all(4),
+              padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Theme.of(context).colorScheme.surface,
                 border: Border.all(color: endColor, width: 1.5),
               ),
-              child: const ExcludeSemantics(
+              child: ExcludeSemantics(
                 child: Icon(
                   Icons.favorite_rounded,
                   color: endColor,
@@ -101,11 +102,11 @@ class SyncMagicConnector extends StatelessWidget {
           ],
         ),
         if (syncLabel != null && !horizontal) ...[
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(99),
+              borderRadius: BorderRadius.circular(AppRadius.pill),
               gradient: LinearGradient(
                 colors: [
                   startColor.withValues(alpha: 0.25),

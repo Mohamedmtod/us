@@ -56,7 +56,7 @@ class SettingsScreen extends ConsumerWidget {
       body: StarryBackdrop(
         child: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(16),
             children: [
               Card(
                 child: Column(
@@ -100,10 +100,11 @@ class SettingsScreen extends ConsumerWidget {
                             : l10n.appearanceDark,
                       ),
                       onTap: () {
-                        ref.read(themeModeProvider.notifier).state =
-                            themeMode == ThemeMode.light
-                                ? ThemeMode.dark
-                                : ThemeMode.light;
+                        ref.read(themeModeProvider.notifier).setMode(
+                              themeMode == ThemeMode.light
+                                  ? ThemeMode.dark
+                                  : ThemeMode.light,
+                            );
                       },
                     ),
                     const Divider(height: 1),

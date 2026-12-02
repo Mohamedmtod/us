@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/starry_tokens.dart';
+
 /// Accessible semantic alert banner for inline form/network feedback.
 class InlineErrorBanner extends StatelessWidget {
   const InlineErrorBanner({super.key, required this.message});
@@ -8,17 +10,15 @@ class InlineErrorBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final tokens = context.starry;
     return Semantics(
       liveRegion: true,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
         decoration: BoxDecoration(
-          color: scheme.errorContainer,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(
-            color: scheme.onErrorContainer.withValues(alpha: 0.35),
-          ),
+          color: tokens.errorSurface,
+          borderRadius: BorderRadius.circular(AppRadius.control),
+          border: Border.all(color: tokens.errorBorder),
         ),
         child: Row(
           children: [
@@ -26,15 +26,15 @@ class InlineErrorBanner extends StatelessWidget {
               child: Icon(
                 Icons.info_outline_rounded,
                 size: 20,
-                color: scheme.onErrorContainer,
+                color: tokens.errorText,
               ),
             ),
-            const SizedBox(width: 10),
+            const SizedBox(width: AppSpacing.s8),
             Expanded(
               child: Text(
                 message,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: scheme.onErrorContainer,
+                      color: tokens.errorText,
                       fontWeight: FontWeight.w500,
                     ),
               ),

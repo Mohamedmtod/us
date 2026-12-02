@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import 'onboarding_state.dart';
+import 'widgets/birth_date_card.dart';
 
 class DisplayNameScreen extends ConsumerStatefulWidget {
   const DisplayNameScreen({super.key});
@@ -95,39 +96,12 @@ class _DisplayNameScreenState extends ConsumerState<DisplayNameScreen> {
                             : null,
                       ),
                       const SizedBox(height: 16),
-                      Card(
-                        child: ListTile(
-                          leading: const ExcludeSemantics(
-                            child: Icon(Icons.cake_outlined),
-                          ),
-                          title: Text(l10n.onboardingBirthDateLabel),
-                          subtitle: _birthDate != null
-                              ? Text(
-                                  _birthDate!
-                                      .toIso8601String()
-                                      .split('T')
-                                      .first,
-                                )
-                              : null,
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (_birthDate != null)
-                                IconButton(
-                                  tooltip: l10n.onboardingBirthDateClear,
-                                  onPressed: () =>
-                                      setState(() => _birthDate = null),
-                                  icon: const Icon(Icons.close),
-                                ),
-                              TextButton(
-                                onPressed: _pickBirthDate,
-                                child: Text(l10n.onboardingBirthDatePick),
-                              ),
-                            ],
-                          ),
-                        ),
+                      BirthDateCard(
+                        birthDate: _birthDate,
+                        onPick: _pickBirthDate,
+                        onClear: () => setState(() => _birthDate = null),
                       ),
-                      const SizedBox(height: 28),
+                      const SizedBox(height: 24),
                       FilledButton(
                         onPressed: _next,
                         child: Text(l10n.onboardingContinue),

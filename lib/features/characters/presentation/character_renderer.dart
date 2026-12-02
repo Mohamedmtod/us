@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../core/constants/activity_ids.dart';
 import '../../../core/constants/mood_ids.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/character_scene_provider.dart';
 import '../../../shared/animations/breathing_character.dart';
@@ -36,9 +36,9 @@ class CharacterRenderer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fallbackAsset = CharacterSceneResolver.baseAsset(avatarType);
-    final haloColor = avatarType == AvatarType.boy
-        ? AppColors.royalBlue
-        : AppColors.primaryLavender;
+    final tokens = context.starry;
+    final haloColor =
+        avatarType == AvatarType.boy ? tokens.haloBoy : tokens.haloGirl;
 
     if (availableSceneKeys != null) {
       final path = CharacterSceneResolver.resolveAssetFromManifestKeys(
@@ -116,12 +116,12 @@ class TogetherCharacterRenderer extends StatelessWidget {
             shape: BoxShape.circle,
             boxShadow: [
               BoxShadow(
-                color: AppColors.calmTeal.withValues(alpha: 0.25),
+                color: context.starry.secondaryAccent.withValues(alpha: 0.25),
                 blurRadius: 24,
                 spreadRadius: 2,
               ),
               BoxShadow(
-                color: AppColors.primaryLavender.withValues(alpha: 0.22),
+                color: context.starry.accent.withValues(alpha: 0.22),
                 blurRadius: 28,
                 spreadRadius: 1,
               ),

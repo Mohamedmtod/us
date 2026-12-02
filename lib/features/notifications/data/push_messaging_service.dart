@@ -24,17 +24,22 @@ class FirebasePushBackend implements PushTokenBackend {
     await FirebaseMessaging.instance.requestPermission();
   }
 
+  /// FCM *registration token* (what FCM HTTP v1 `message.token` requires).
+  ///
+  /// firebase_messaging 17.x also offers `register()`/`onRegistered`, but those
+  /// return the Firebase Installation ID (FID) for "direct-send" messaging,
+  /// which `push-dispatch` (FCM HTTP v1, `message.token`) cannot target. The
+  /// older `getToken()`/`onTokenRefresh` are marked deprecated yet are the
+  /// documented way to obtain the registration token, so we use them on purpose.
   @override
   Future<String?> getToken() async {
-    final nextToken = FirebaseMessaging.instance.onRegistered.first.timeout(
-      const Duration(seconds: 10),
-    );
-    await FirebaseMessaging.instance.register();
-    return nextToken;
+    // ignore: deprecated_member_use
+    return FirebaseMessaging.instance.getToken();
   }
 
   @override
-  Stream<String> get onTokenRefresh => FirebaseMessaging.instance.onRegistered;
+  // ignore: deprecated_member_use
+  Stream<String> get onTokenRefresh => FirebaseMessaging.instance.onTokenRefresh;
 }
 
 /// Registers FCM tokens on Android while preserving In-App/Local notifications
@@ -62,18 +67,28 @@ class PushMessagingService {
     if (userId == null || !isAndroidRemotePushSupported) {
       return null;
     }
+    var step = 'initialize';
     try {
       await _backend.initialize();
+      step = 'requestPermission';
       await _backend.requestPermission();
+      step = 'getToken';
       final token = await _backend.getToken();
-      if (token == null || token.trim().isEmpty) return null;
+      if (token == null || token.trim().isEmpty) {
+        debugPrint('[push] no FCM token returned (step=$step)');
+        return null;
+      }
+      step = 'upsertDeviceToken';
       await repository.upsertDeviceToken(
         userId: userId,
         platform: 'android',
         token: token,
       );
       return token;
-    } catch (_) {
+    } catch (e) {
+      // Never log the token itself; only the failing step and error type.
+      debugPrint('[push] token registration failed at step=$step: '
+          '${e.runtimeType}: $e');
       return null;
     }
   }

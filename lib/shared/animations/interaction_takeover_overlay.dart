@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
-import '../../core/theme/colors.dart';
+import '../../core/theme/starry_tokens.dart';
 import '../../data/models/interaction_model.dart';
 import 'lottie_fx.dart';
 
@@ -52,36 +52,20 @@ class _InteractionTakeoverOverlayState
   Widget build(BuildContext context) {
     final lottiePath =
         takeoverLottieForInteraction(widget.interaction.interactionType);
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.starry;
 
     Widget card = Container(
       constraints: const BoxConstraints(maxWidth: 320),
-      padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s24,
+        vertical: AppSpacing.s24,
+      ),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: isDark
-              ? const [
-                  AppColors.deepTwilightPurple,
-                  AppColors.midnightNavy,
-                ]
-              : const [
-                  AppColors.lightCard,
-                  Color(0xFFF0EBFF),
-                ],
-        ),
-        border: Border.all(
-          color: AppColors.primaryLavender.withValues(alpha: 0.6),
-          width: 1.5,
-        ),
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        color: tokens.glassSurfaceStrong,
+        border: Border.all(color: tokens.glassBorder),
         boxShadow: [
-          BoxShadow(
-            color: AppColors.primaryLavender.withValues(alpha: 0.35),
-            blurRadius: 32,
-            spreadRadius: 4,
-          ),
+          BoxShadow(color: tokens.glow, blurRadius: 24, spreadRadius: 2),
         ],
       ),
       child: Column(
@@ -122,7 +106,7 @@ class _InteractionTakeoverOverlayState
       child: GestureDetector(
         onTap: widget.onDismiss,
         child: Container(
-          color: AppColors.midnightNavy.withValues(alpha: 0.56),
+          color: tokens.scrim,
           alignment: Alignment.center,
           padding: const EdgeInsets.all(24),
           child: Semantics(

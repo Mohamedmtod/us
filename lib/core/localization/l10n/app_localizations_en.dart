@@ -501,4 +501,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceLight => 'Light';
+
+  @override
+  String get errorInvalidCredentials =>
+      'That email or password doesn\'t look right, try again';
+
+  @override
+  String get errorEmailTaken =>
+      'This email already has an account, try signing in';
+
+  @override
+  String get errorWeakPassword =>
+      'That password is a little weak, try a longer one';
+
+  @override
+  String get errorInvalidEmail =>
+      'That email doesn\'t look right, please check it';
+
+  @override
+  String get errorEmailNotConfirmed => 'Please confirm your email first';
+
+  @override
+  String get errorAlreadyPaired => 'You\'re already paired with a partner';
+
+  @override
+  String get errorInviteInvalid => 'That code isn\'t valid or was already used';
+
+  @override
+  String get errorInviteExpired => 'That code has expired, ask for a new one';
+
+  @override
+  String get errorInviteOwn =>
+      'That\'s your own invite code, share it with your partner';
+
+  @override
+  String get errorCoupleFull => 'This space already has two people';
+
+  @override
+  String get errorProfileFirst => 'Finish your profile first, then try again';
+
+  @override
+  String get errorSessionExpired => 'Your session ended, please sign in again';
 }

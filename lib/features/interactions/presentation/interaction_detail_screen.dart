@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
-import '../../../core/theme/colors.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../providers/interactions_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import 'interactions_section.dart';
@@ -31,11 +31,11 @@ class InteractionDetailScreen extends ConsumerWidget {
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const ExcludeSemantics(
+                      ExcludeSemantics(
                         child: Icon(
                           Icons.favorite_rounded,
                           size: 56,
-                          color: AppColors.primaryLavender,
+                          color: context.starry.accent,
                         ),
                       ),
                       const SizedBox(height: 16),

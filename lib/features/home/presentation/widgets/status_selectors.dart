@@ -5,7 +5,7 @@ import '../../../../core/constants/availability_ids.dart';
 import '../../../../core/constants/mood_ids.dart';
 import '../../../../core/constants/quick_presets.dart';
 import '../../../../core/localization/l10n/app_localizations.dart';
-import '../../../../core/theme/colors.dart';
+import '../../../../core/theme/starry_tokens.dart';
 import '../../../../core/utils/expiration_helper.dart';
 
 String localizedActivity(AppLocalizations l10n, ActivityId activity) {
@@ -75,7 +75,7 @@ class QuickPresetsBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.starry;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -99,15 +99,11 @@ class QuickPresetsBar extends StatelessWidget {
                 child: ActionChip(
                   materialTapTargetSize: MaterialTapTargetSize.padded,
                   backgroundColor: isActive
-                      ? AppColors.primaryLavender.withValues(alpha: 0.35)
-                      : (isDark
-                          ? AppColors.deepPineTeal.withValues(alpha: 0.85)
-                          : scheme.surface),
+                      ? tokens.accent.withValues(alpha: 0.35)
+                      : tokens.glassSurface,
                   side: BorderSide(
-                    color: isActive
-                        ? AppColors.primaryLavender
-                        : scheme.outline.withValues(alpha: 0.35),
-                    width: isActive ? 1.5 : 1,
+                    color: isActive ? tokens.accent : tokens.controlBorder,
+                    width: isActive ? 2 : 1,
                   ),
                   label: Text(
                     localizedPreset(l10n, preset),
@@ -143,7 +139,7 @@ class DimensionChipSelector<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final tokens = context.starry;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -170,15 +166,11 @@ class DimensionChipSelector<T> extends StatelessWidget {
                 ),
               ),
               selected: selected,
-              selectedColor: AppColors.primaryLavender.withValues(alpha: 0.35),
-              backgroundColor: isDark
-                  ? AppColors.midnightNavy.withValues(alpha: 0.62)
-                  : scheme.surface,
+              selectedColor: tokens.accent.withValues(alpha: 0.35),
+              backgroundColor: tokens.glassSurface,
               side: BorderSide(
-                color: selected
-                    ? AppColors.primaryLavender
-                    : scheme.outline.withValues(alpha: 0.3),
-                width: selected ? 1.5 : 1,
+                color: selected ? tokens.accent : tokens.controlBorder,
+                width: selected ? 2 : 1,
               ),
               onSelected: (_) => onSelected(item),
             );
