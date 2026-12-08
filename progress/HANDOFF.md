@@ -1,6 +1,6 @@
 # HANDOFF.md — Agent Communication
 
-**Last Updated:** Day 10 ready (`day-10-ready`)
+**Last Updated:** Day 10 complete (`day-10-done`, 2026-12-08)
 
 ---
 
@@ -12,8 +12,14 @@
 - Release: INTERNET permission fix, app label, signing via optional `android/key.properties`, release APK (61.4 MB) smoke-tested on RMX2170, `codemagic.yaml` (never run), iOS static review, checklist with the diagnostics SQL.
 - Fixes: FCM token registered only after the profile exists; operation-name sanitizing; flush/TTL races.
 
-### Needs you
-- **Apply the migration to production** (blocked for automation): `npx supabase db push --remote`. Then run the live diagnostics test and the SQL checks in the checklist. Until then diagnostics stay in the local queue.
-- Re-enable **Confirm email** in Supabase Auth.
-- iOS and home-screen widgets remain unverified (no iPhone/Mac; widget extension is not an Xcode target).
-- Delete `build/.tmp/shots/` (one image shows your personal notifications). Sign back into the app on RMX2170; airplane mode was left ON as found.
+### Resolved (owner, 2026-12-08)
+- Migration `20261202000100_adr_env_14_app_error_logs.sql` **applied to production**; verified with `migration list --remote`.
+- Live diagnostics RLS test passes against production (2/2); verification SQL in the checklist ran successfully.
+- `build/.tmp/shots/` deleted.
+
+### Finish stage (next, owner's plan)
+1. Final character art + animations → `dart run tool/sync_character_assets.dart` → re-run analyze/tests and take fresh screenshots.
+2. iOS: run `codemagic.yaml` (pin a valid Xcode version), add the WidgetKit extension target, wire the `betweenus://` scheme, sideload with SideStore and verify on an iPhone.
+3. Add the Android home-screen widgets on RMX2170 and verify refresh/expiry.
+4. **Last step:** re-enable Confirm email in Supabase Auth, rebuild the release APK.
+5. Sign back into the app on RMX2170 (it was left signed out); airplane mode is still ON as found.

@@ -2,7 +2,7 @@
 
 Honest status legend: ✅ verified · ⚠️ partially verified · ❓ unverified · ⏳ needs the owner
 
-Last reviewed: Day 10 (2026-12-02). Environment lock (ADR-ENV-04): Flutter 3.47.7, Dart 3.13.5, Android SDK 36.
+Last reviewed: Day 10 complete (2026-12-08). Environment lock (ADR-ENV-04): Flutter 3.47.7, Dart 3.13.5, Android SDK 36.
 
 ---
 
@@ -13,7 +13,7 @@ Last reviewed: Day 10 (2026-12-02). Environment lock (ADR-ENV-04): Flutter 3.47.
 | Static analysis | `flutter analyze` | ✅ clean |
 | Unit + widget tests | `flutter test test/unit test/widget_test.dart test/widget` | ✅ all pass |
 | Live backend tests | `flutter test test/integration/dayN_live_supabase_test.dart --dart-define-from-file=.env` (N = 1, 2, 4, 7, 8) | ✅ (Day 2 / Day 4 occasionally flaky; pass on rerun) |
-| Live diagnostics RLS test | `flutter test test/integration/day10_diagnostics_live_test.dart --dart-define-from-file=.env` | ⏳ **needs the diagnostics migration applied** (see §2) |
+| Live diagnostics RLS test | `flutter test test/integration/day10_diagnostics_live_test.dart --dart-define-from-file=.env` | ✅ 2/2 against production (2026-12-08) |
 | Release APK | `flutter build apk --release --dart-define-from-file=.env` | ✅ built (≈61 MB), installed and launched on RMX2170 |
 | Secret/artifact audit | `git status --ignored`, `git diff --cached --name-only`, key-pattern scan (see §7) | ✅ |
 
@@ -25,12 +25,12 @@ Last reviewed: Day 10 (2026-12-02). Environment lock (ADR-ENV-04): Flutter 3.47.
    npx supabase db push --remote --dry-run       # preview
    npx supabase db push --remote                 # apply
    ```
-   ⏳ `20261202000100_adr_env_14_app_error_logs.sql` (diagnostics) was **written and dry-run-verified but NOT applied**: the automation environment blocked the production push. Until it is applied the app keeps working: diagnostic events stay in the capped local queue and are flushed later.
+   ✅ `20261202000100_adr_env_14_app_error_logs.sql` (diagnostics) is **applied to production** (2026-12-08, verified with `migration list --remote`).
 2. After applying, verify retention scheduling (either is fine — the RPC also purges opportunistically):
    ```sql
    select jobname, schedule, command from cron.job where jobname = 'app_error_logs_retention';
    ```
-3. **Auth → Confirm email:** it is currently disabled for development. ⏳ **Re-enable before real users sign up.**
+3. **Auth → Confirm email:** it is currently disabled for development. ⏳ **Re-enable as the last step before release** (owner's plan: after the final art/animation pass).
 4. **Edge Function secret:** `FIREBASE_SERVICE_ACCOUNT` must be the service-account JSON on **one line**. ✅ verified (parses; real push delivered on RMX2170 on 2026-12-02).
 5. Confirm RLS on every table, including the new one:
    ```sql
@@ -84,7 +84,7 @@ Privacy guarantee (ADR-ENV-14): never stores passwords, auth/FCM tokens, e-mails
   Switching keys requires uninstalling the old build first (signature change).
 - Install: `adb install -r --user 0 build\app\outputs\flutter-apk\app-release.apk` (or copy the APK to the phone). Package: `com.betweenus.between_us`.
 - ✅ Verified on RMX2170 (release build, Android 12): launches, reaches Supabase (invalid-credentials error returned and shown in Arabic), not debuggable.
-- ❓ Not verified for the release build: push delivery, widgets, long-run stability (FCM delivery was verified with the debug build; same code path).
+- ❓ Not verified for the release build: push delivery, widgets, long-run stability (FCM delivery was verified with the debug build; same code path). ⏳ Rebuild the release APK after the final art/animation pass.
 - Notification channel `between_us_channel` is created at startup; if you reinstall after changing channel settings, clear app data.
 
 ## 4. iOS — unsigned IPA (Codemagic Free + SideStore/AltStore)
