@@ -547,4 +547,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorSessionExpired => 'Your session ended, please sign in again';
+
+  @override
+  String interactionRequestTitle(String gesture) {
+    return 'Sent you a $gesture request 🤍';
+  }
+
+  @override
+  String get button_accept_request => 'Accept';
+
+  @override
+  String get button_decline_request => 'Not right now';
+
+  @override
+  String interactionAcceptedBanner(String name) {
+    return '$name accepted your request 🤍';
+  }
+
+  @override
+  String interactionDeclinedBanner(String name) {
+    return '$name: not right now, still close 🤍';
+  }
+
+  @override
+  String get interactionRequestExpired => 'This request has expired';
+
+  @override
+  String get kissVariantCheek => 'On the cheek';
+
+  @override
+  String get kissVariantHead => 'On the head';
 }

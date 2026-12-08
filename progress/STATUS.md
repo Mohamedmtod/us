@@ -1,14 +1,14 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 10 complete (`day-10-done`, 2026-12-08)
+**Last Updated:** Day 11 ready (`day-11-ready`, 2026-12-08)
 
 ---
 
 ## Current Day
-- **Day:** Day 10 complete
-- **Status:** 🟢 `day-10-done`: migration `20261202000100` applied to production and verified (`migration list --remote`), live diagnostics RLS test 2/2 against production, `flutter analyze` clean, 210 unit/widget tests pass, release APK built and smoke-tested on RMX2170, release docs written
-- **Deferred to the finish stage (owner's plan):** Confirm-email re-enable, final art + animations, iOS build/sideload/verification, Android home-screen widgets
-- **Active Agent:** Main Orchestrator (finish stage: animations and art)
+- **Day:** Day 11 (6-day Interaction Request + Moment + Widget Indicator plan) ready
+- **Status:** 🟡 `day-11-ready`: migration `20261208000100_adr_env_15_interaction_requests.sql` applied to production (`ustm`), ADR-ENV-15 & ADR-ENV-16 approved, `flutter analyze` clean (0 issues), 231 unit/widget tests pass, 8/8 live Supabase integration tests pass, release APK (61.5 MB) built & launched on `emulator-5554`; two-device interactive flow verified on `RMX2170` + `emulator-5554` (debug build). Pending: remaining 17/26 art scenes (9 ready in `build/.tmp/`), launcher widget placement check, iOS verification, and Confirm-email re-enable.
+- **Deferred to the finish stage (owner's plan):** Confirm-email re-enable, remaining 17/26 art scenes + atomic sync, iOS build/sideload/verification, Android home-screen widget launcher placement check
+- **Active Agent:** Main Orchestrator (Day 11 complete; ready for remaining art batch + final polish)
 
 ---
 
@@ -27,6 +27,7 @@
 | Day 8 | ✅ Done | backend-agent + flutter-agent + qa-agent | `push-dispatch` deployed, `/notifications` selective toggles, `hide_activity` Settings toggle, `firebase_messaging` Android token sync, Realtime In-App banners, 59 tests + live Day 8 E2E + APK + `RMX2170` (`day-08-done`) |
 | Day 9 | ✅ Verified | flutter-agent + qa-agent | Persisted theme, Tajawal, localized errors, FCM token fix + channel, resume refresh, offline auto-retry, character-select tap fix, Arabic plurals; evidence for all 16 scenarios on RMX2170 + Pixel 8 emulator (`day-09-verified`) |
 | Day 10 | ✅ Done | qa-agent + all | Diagnostics live in production (RLS proven), design system + contrast/responsive tests, release APK + checklist + `codemagic.yaml`; fixes: missing `INTERNET` in release, FCM token before profile (`day-10-done`) |
+| Day 11 | 🟡 Ready | Orchestrator | ADR-ENV-15 & ADR-ENV-16, migration `20261208000100` live, Request/Accept/Reject banners, `InteractionMomentStage`, `gestures/` sync pipeline, `ART_PROMPTS.md` v1 system + 9/26 art ready, `pending_request` widget indicator, 231 tests + 8/8 live E2E + release APK (`day-11-ready`) |
 
 ---
 

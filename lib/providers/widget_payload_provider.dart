@@ -7,6 +7,7 @@ import 'auth_provider.dart';
 import 'character_scene_provider.dart';
 import 'couple_provider.dart';
 import 'diagnostics_provider.dart';
+import 'interactions_provider.dart';
 import 'partner_status_provider.dart';
 import 'user_status_provider.dart';
 
@@ -23,6 +24,7 @@ final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
   final partnerStatus = ref.watch(partnerStatusProvider).valueOrNull;
   final manifestKeys =
       ref.watch(characterManifestKeysProvider).valueOrNull ?? const <String>{};
+  final pendingRequest = ref.watch(pendingIncomingRequestProvider);
 
   final payload = WidgetPayloadBuilder.build(
     myProfile: myProfile,
@@ -30,6 +32,7 @@ final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
     partnerProfile: partnerProfile,
     partnerStatus: partnerStatus,
     manifestKeys: manifestKeys,
+    pendingIncomingRequest: pendingRequest,
   );
 
   if (myProfile != null) {

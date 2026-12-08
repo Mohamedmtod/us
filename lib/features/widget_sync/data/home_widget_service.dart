@@ -2,12 +2,14 @@ import 'package:home_widget/home_widget.dart';
 
 import '../../../core/constants/activity_ids.dart';
 import '../../../core/constants/availability_ids.dart';
+import '../../../core/constants/interaction_types.dart';
 import '../../../core/constants/mood_ids.dart';
+import '../../../data/models/interaction_model.dart';
 import '../../../data/models/status_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/character_scene_provider.dart';
 
-/// Pure builder producing the exact 15 frozen keys from `docs/CONTRACTS.md` §6.
+/// Pure builder producing the exact 16 frozen keys from `docs/CONTRACTS.md` §6 (ADR-ENV-16).
 class WidgetPayloadBuilder {
   WidgetPayloadBuilder._();
 
@@ -27,6 +29,7 @@ class WidgetPayloadBuilder {
     'partner_scene_key',
     'partner_activity_expires_at',
     'last_sync_at',
+    'pending_request',
   ];
 
   static Map<String, String> build({
@@ -35,6 +38,7 @@ class WidgetPayloadBuilder {
     required UserProfile? partnerProfile,
     required UserStatus? partnerStatus,
     required Set<String> manifestKeys,
+    CoupleInteraction? pendingIncomingRequest,
     DateTime? now,
   }) {
     final current = (now ?? DateTime.now()).toUtc();
@@ -79,6 +83,11 @@ class WidgetPayloadBuilder {
       fallback: current,
     );
 
+    final pendingRequestValue = (pendingIncomingRequest != null &&
+            pendingIncomingRequest.interactionType.isRequestable)
+        ? pendingIncomingRequest.interactionType.id
+        : '';
+
     return {
       'my_name': myProfile?.displayName ?? '',
       'my_avatar_type': myAvatar.id,
@@ -95,6 +104,7 @@ class WidgetPayloadBuilder {
       'partner_scene_key': partnerSceneKey,
       'partner_activity_expires_at': partnerExpires,
       'last_sync_at': latestUpdated.toUtc().toIso8601String(),
+      'pending_request': pendingRequestValue,
     };
   }
 

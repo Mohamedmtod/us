@@ -1,8 +1,30 @@
+import 'dart:convert';
+
 import 'package:between_us/core/constants/activity_ids.dart';
+import 'package:between_us/core/constants/interaction_types.dart';
 import 'package:between_us/core/constants/mood_ids.dart';
 import 'package:between_us/data/models/user_model.dart';
 import 'package:between_us/providers/character_scene_provider.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+class _MemoryManifestBundle extends CachingAssetBundle {
+  _MemoryManifestBundle(this._manifestJson);
+
+  final String _manifestJson;
+
+  @override
+  Future<ByteData> load(String key) =>
+      throw UnimplementedError('Unexpected binary load: $key');
+
+  @override
+  Future<String> loadString(String key, {bool cache = true}) async {
+    if (key == CharacterSceneResolver.manifestPath) {
+      return _manifestJson;
+    }
+    throw StateError('Asset not found: $key');
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -10,11 +32,32 @@ void main() {
   group('Day 3 Manifest & 3-Tier Fallback', () {
     test('loads real assets/characters/manifest.json with all 22 keys', () async {
       final keys = await CharacterSceneResolver.loadManifestKeys();
-      expect(keys, hasLength(22));
-      expect(keys, contains('boy_studying_missing_you'));
-      expect(keys, contains('girl_sleeping_calm'));
-      expect(keys, contains('together_studying'));
-      expect(keys, contains('together_sleeping'));
+      expect(keys.length, greaterThanOrEqualTo(22));
+      const base22 = {
+        'boy_base',
+        'boy_studying_normal',
+        'boy_studying_missing_you',
+        'boy_at_work_normal',
+        'boy_working_normal',
+        'boy_break_happy',
+        'boy_break_sad',
+        'boy_sleeping_calm',
+        'boy_sleeping_missing_you',
+        'boy_relaxing_happy',
+        'girl_base',
+        'girl_studying_normal',
+        'girl_studying_missing_you',
+        'girl_at_work_normal',
+        'girl_working_normal',
+        'girl_break_happy',
+        'girl_break_sad',
+        'girl_sleeping_calm',
+        'girl_sleeping_missing_you',
+        'girl_relaxing_happy',
+        'together_studying',
+        'together_sleeping',
+      };
+      expect(keys, containsAll(base22));
     });
 
     test('resolves Tier 1 exact -> Tier 2 activity_normal -> Tier 3 base', () async {
@@ -89,6 +132,79 @@ void main() {
           myActivity: ActivityId.onBreak,
           partnerActivity: ActivityId.onBreak,
           manifestKeys: keys,
+        ),
+        isNull,
+      );
+    });
+
+    test('resolves optional gesture moment assets and maps moment kinds',
+        () async {
+      expect(
+        CharacterSceneResolver.gestureNameForMoment(
+          type: InteractionType.kiss,
+          variant: KissVariant.cheek,
+          isReject: false,
+        ),
+        'kiss_cheek',
+      );
+      expect(
+        CharacterSceneResolver.gestureNameForMoment(
+          type: InteractionType.kiss,
+          variant: KissVariant.head,
+          isReject: false,
+        ),
+        'kiss_head',
+      );
+      expect(
+        CharacterSceneResolver.gestureNameForMoment(
+          type: InteractionType.hug,
+          isReject: false,
+        ),
+        'hug',
+      );
+      expect(
+        CharacterSceneResolver.gestureNameForMoment(
+          type: InteractionType.kiss,
+          variant: KissVariant.cheek,
+          isReject: true,
+        ),
+        'sad',
+      );
+      expect(
+        CharacterSceneResolver.gestureNameForMoment(
+          type: InteractionType.cheerUp,
+          isReject: false,
+        ),
+        isNull,
+      );
+
+      // Repo manifest currently has no drawn gesture PNGs -> null fallback.
+      expect(await CharacterSceneResolver.resolveGestureAsset('hug'), isNull);
+
+      final customBundle = _MemoryManifestBundle(
+        jsonEncode({
+          'version': 1,
+          'scenes': [
+            {'key': 'together_kiss_cheek'},
+            {'key': 'together_kiss_head'},
+            {'key': 'together_hug'},
+            {'key': 'together_sad'},
+          ],
+        }),
+      );
+      for (final gesture in ['kiss_cheek', 'kiss_head', 'hug', 'sad']) {
+        expect(
+          await CharacterSceneResolver.resolveGestureAsset(
+            gesture,
+            bundle: customBundle,
+          ),
+          'assets/characters/rendered/together_$gesture.png',
+        );
+      }
+      expect(
+        await CharacterSceneResolver.resolveGestureAsset(
+          'unknown',
+          bundle: customBundle,
         ),
         isNull,
       );

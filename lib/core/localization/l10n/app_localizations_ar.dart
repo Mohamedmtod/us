@@ -566,4 +566,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errorSessionExpired => 'الجلسة خلصت، سجّل دخول تاني';
+
+  @override
+  String interactionRequestTitle(String gesture) {
+    return 'طلب منك $gesture 🤍';
+  }
+
+  @override
+  String get button_accept_request => 'قبول';
+
+  @override
+  String get button_decline_request => 'مش دلوقتي';
+
+  @override
+  String interactionAcceptedBanner(String name) {
+    return '$name قبلت طلبك 🤍';
+  }
+
+  @override
+  String interactionDeclinedBanner(String name) {
+    return '$name مش دلوقتي، بس لسه بينكم 🤍';
+  }
+
+  @override
+  String get interactionRequestExpired => 'الطلب ده انتهى وقته';
+
+  @override
+  String get kissVariantCheek => 'على الخد';
+
+  @override
+  String get kissVariantHead => 'على الرأس';
 }

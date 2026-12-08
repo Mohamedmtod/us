@@ -34,7 +34,8 @@ object BetweenUsWidgetHelper {
         val partnerMood: String,
         val partnerAvailability: String,
         val partnerExpiresAtMillis: Long?,
-        val lastSyncAtMillis: Long?
+        val lastSyncAtMillis: Long?,
+        val pendingRequest: String = ""
     )
 
     fun readSnapshot(context: Context): WidgetSnapshot {
@@ -62,7 +63,8 @@ object BetweenUsWidgetHelper {
             partnerMood = prefs.getString("partner_mood", "normal")?.ifBlank { "normal" } ?: "normal",
             partnerAvailability = prefs.getString("partner_availability", "available")?.ifBlank { "available" } ?: "available",
             partnerExpiresAtMillis = if (partnerEffective == "relaxing") null else partnerExpires,
-            lastSyncAtMillis = parseIsoUtcMillis(prefs.getString("last_sync_at", null))
+            lastSyncAtMillis = parseIsoUtcMillis(prefs.getString("last_sync_at", null)),
+            pendingRequest = prefs.getString("pending_request", "")?.trim() ?: ""
         )
     }
 
@@ -108,6 +110,12 @@ object BetweenUsWidgetHelper {
         "upset" -> "متضايق"
         "missing_you" -> "وحشتني"
         else -> "عادي"
+    }
+
+    fun pendingRequestLabel(pending: String): String = when (pending) {
+        "kiss" -> "• طلب بوسة 🤍"
+        "hug" -> "• طلب حضن 🤍"
+        else -> ""
     }
 
     fun formatSyncLabel(lastSyncMillis: Long?): Pair<String, Boolean> {
@@ -211,6 +219,14 @@ object BetweenUsWidgetHelper {
             val (syncText, stale) = formatSyncLabel(snapshot.lastSyncAtMillis)
             views.setTextViewText(R.id.sync_time_text, syncText)
             views.setViewVisibility(R.id.stale_badge, if (stale) View.VISIBLE else View.GONE)
+        }
+
+        val pendingLabel = pendingRequestLabel(snapshot.pendingRequest)
+        if (pendingLabel.isNotEmpty()) {
+            views.setTextViewText(R.id.pending_request_badge, pendingLabel)
+            views.setViewVisibility(R.id.pending_request_badge, View.VISIBLE)
+        } else {
+            views.setViewVisibility(R.id.pending_request_badge, View.GONE)
         }
     }
 

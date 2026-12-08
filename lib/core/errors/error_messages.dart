@@ -39,6 +39,7 @@ String localizedErrorMessage(
   bool has(String s) => m.contains(s);
 
   if (has('rate limit')) return rateLimitMessage ?? l10n.error_sync_failed;
+  if (has('request expired')) return l10n.interactionRequestExpired;
   if (has('invalid login credentials')) return l10n.errorInvalidCredentials;
   if (has('email not confirmed')) return l10n.errorEmailNotConfirmed;
   if (has('already registered') || has('already been registered')) {

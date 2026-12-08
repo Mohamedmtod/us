@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/activity_ids.dart';
 import '../../../core/constants/availability_ids.dart';
+import '../../../core/constants/interaction_types.dart';
 import '../../../core/constants/mood_ids.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
@@ -25,9 +26,12 @@ import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
 import '../../../providers/widget_payload_provider.dart';
 import '../../../shared/animations/day_night_ambience.dart';
+import '../../../shared/animations/interaction_moment.dart';
 import '../../../shared/animations/interaction_takeover_overlay.dart';
 import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/animations/sync_magic_connector.dart';
+import '../../interactions/presentation/interaction_request_banner.dart';
+import '../../interactions/presentation/interaction_request_status_banner.dart';
 import '../../../shared/widgets/availability_badge.dart';
 import '../../../shared/widgets/in_app_banner_overlay.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
@@ -43,12 +47,35 @@ class HomeScreen extends ConsumerStatefulWidget {
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
+/// One-shot interaction moment for the Character Card (ADR-ENV-15).
+///
+/// Carries a unique [playOnceId] so the 30s Realtime refetch cannot replay a
+/// moment that already finished: as long as the console in
+/// `_maybeTriggerTakeover` holds the id, the same row never triggers again.
+class _MomentPlan {
+  _MomentPlan({
+    required this.playOnceId,
+    required this.type,
+    required this.variant,
+    required this.kind,
+  });
+
+  final String playOnceId;
+  final InteractionType type;
+  final KissVariant? variant;
+  final MomentKind kind;
+}
+
 class _HomeScreenState extends ConsumerState<HomeScreen> {
   Timer? _expirationTicker;
   late final AppLifecycleListener _lifecycleListener;
   DateTime _now = DateTime.now().toUtc();
   final Set<String> _handledTakeoverIds = <String>{};
+  final Set<String> _handledResponseIds = <String>{};
+  final Set<String> _playedMomentIds = <String>{};
   CoupleInteraction? _activeTakeover;
+  _MomentPlan? _activeMoment;
+  ({String id, InteractionRequestStatus status})? _activeResponseBanner;
   final _noteBannerDedupe = InAppBannerDeduplicator();
   final _interactionBannerDedupe = InAppBannerDeduplicator();
   final _statusBannerDedupe = InAppBannerDeduplicator();
@@ -78,8 +105,49 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   void _maybeTriggerTakeover(List<CoupleInteraction> interactions) {
     final userId = ref.read(currentUserIdProvider);
+    if (userId != null) {
+      final cutoff = DateTime.now().toUtc().subtract(const Duration(minutes: 5));
+      for (final item in interactions) {
+        if (item.senderId == userId &&
+            item.status != InteractionRequestStatus.sent &&
+            item.respondedAt != null &&
+            item.respondedAt!.isAfter(cutoff)) {
+          // The moment id keeps the finished animation from replaying when the
+          // Realtime subscription refetches the same row.
+          final momentId = 'response_${item.id}';
+          if (!_handledResponseIds.contains(item.id) &&
+              !_playedMomentIds.contains(momentId)) {
+            _handledResponseIds.add(item.id);
+            _playedMomentIds.add(momentId);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (!mounted) return;
+              setState(() {
+                _activeResponseBanner = (id: item.id, status: item.status);
+                _activeMoment = _MomentPlan(
+                  playOnceId: momentId,
+                  type: item.interactionType,
+                  variant: item.variant,
+                  kind: item.status == InteractionRequestStatus.accepted
+                      ? MomentKind.accept
+                      : MomentKind.reject,
+                );
+              });
+            });
+          }
+          break;
+        }
+      }
+    }
+
+    final takeoverEligible = interactions
+        .where(
+          (i) =>
+              !i.interactionType.isRequestable ||
+              i.status == InteractionRequestStatus.accepted,
+        )
+        .toList();
     final next = TakeoverTracker.pickNextTakeover(
-      interactions: interactions,
+      interactions: takeoverEligible,
       currentUserId: userId,
       handledIds: _handledTakeoverIds,
     );
@@ -110,6 +178,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         setState(() => _now = DateTime.now().toUtc());
         ref.read(userStatusProvider.notifier).syncFromServerOrFlushPending();
         ref.invalidate(partnerStatusProvider);
+        ref.invalidate(interactionsProvider);
         final payload = ref.read(widgetPayloadProvider);
         ref.read(homeWidgetServiceProvider).syncPayload(payload).catchError((_) {});
       },
@@ -332,7 +401,59 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                     child: Column(
                       children: [
-                        if (togetherAsset != null) ...[
+                        if (_activeMoment != null)
+                          InteractionMomentStage(
+                            key: ValueKey(_activeMoment!.playOnceId),
+                            type: _activeMoment!.type,
+                            variant: _activeMoment!.variant,
+                            kind: _activeMoment!.kind,
+                            animate: shouldAnimate,
+                            drawnSceneAsset: () {
+                              final gesture =
+                                  CharacterSceneResolver.gestureNameForMoment(
+                                type: _activeMoment!.type,
+                                variant: _activeMoment!.variant,
+                                isReject:
+                                    _activeMoment!.kind == MomentKind.reject,
+                              );
+                              if (gesture == null) return null;
+                              return CharacterSceneResolver
+                                  .resolveGestureAssetFromManifestKeys(
+                                gesture: gesture,
+                                manifestKeys: manifestKeys,
+                              );
+                            }(),
+                            boy: ExcludeSemantics(
+                              child: CharacterRenderer(
+                                key: const ValueKey('moment_boy'),
+                                avatarType: myProfile?.avatarType ??
+                                    AvatarType.boy,
+                                activity: myActivity,
+                                mood: myMood,
+                                size: 92,
+                                animate: shouldAnimate,
+                              ),
+                            ),
+                            girl: ExcludeSemantics(
+                              child: CharacterRenderer(
+                                key: const ValueKey('moment_girl'),
+                                avatarType: partnerProfile?.avatarType ??
+                                    (myProfile?.avatarType == AvatarType.boy
+                                        ? AvatarType.girl
+                                        : AvatarType.boy),
+                                activity: partnerActivity,
+                                mood: partnerMood,
+                                size: 92,
+                                animate: shouldAnimate,
+                              ),
+                            ),
+                            onCompleted: () {
+                              if (mounted) {
+                                setState(() => _activeMoment = null);
+                              }
+                            },
+                          )
+                        else if (togetherAsset != null) ...[
                           ExcludeSemantics(
                             child: TogetherCharacterRenderer(
                               activity: myActivity,
@@ -533,6 +654,37 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
+                if (ref.watch(pendingIncomingRequestProvider) case final req?) ...[
+                  InteractionRequestBanner(
+                    request: req,
+                    onResponded: (status) {
+                      if (!mounted) return;
+                      final momentId = 'local_${req.id}';
+                      if (_playedMomentIds.contains(momentId)) return;
+                      _playedMomentIds.add(momentId);
+                      setState(() {
+                        _activeMoment = _MomentPlan(
+                          playOnceId: momentId,
+                          type: req.interactionType,
+                          variant: req.variant,
+                          kind: status == InteractionRequestStatus.accepted
+                              ? MomentKind.accept
+                              : MomentKind.reject,
+                        );
+                      });
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (_activeResponseBanner case final resp?) ...[
+                  InteractionRequestStatusBanner(
+                    partnerName: partnerProfile?.displayName ?? '',
+                    status: resp.status,
+                    onDismiss: () =>
+                        setState(() => _activeResponseBanner = null),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 InteractionsSection(now: _now),
                 const SizedBox(height: 16),
                 LittleNotesSection(now: _now),

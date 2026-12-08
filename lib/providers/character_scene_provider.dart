@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/constants/activity_ids.dart';
+import '../core/constants/interaction_types.dart';
 import '../core/constants/mood_ids.dart';
 import '../data/models/status_model.dart';
 import '../data/models/user_model.dart';
@@ -61,7 +62,50 @@ class CharacterSceneResolver {
       avatarType: avatarType,
       activity: activity,
       mood: mood,
-    ).map((key) => '$assetPrefix$key.png').toList();
+    ).map((k) => '$assetPrefix$k.png').toList();
+  }
+
+  /// Maps an interaction moment (`type`, `variant`, `isReject`) to its
+  /// gesture identifier (`kiss_cheek`, `kiss_head`, `hug`, `sad`), or `null`
+  /// if the interaction has no gesture scene.
+  static String? gestureNameForMoment({
+    required InteractionType type,
+    KissVariant? variant,
+    required bool isReject,
+  }) {
+    if (isReject) return 'sad';
+    if (type == InteractionType.hug) return 'hug';
+    if (type == InteractionType.kiss) {
+      return variant == KissVariant.head ? 'kiss_head' : 'kiss_cheek';
+    }
+    return null;
+  }
+
+  /// Synchronously resolves an optional gesture moment scene from loaded
+  /// [manifestKeys], or returns `null` for programmatic fallback.
+  static String? resolveGestureAssetFromManifestKeys({
+    required String gesture,
+    required Set<String> manifestKeys,
+  }) {
+    final key = 'together_$gesture';
+    if (manifestKeys.contains(key)) {
+      return '$assetPrefix$key.png';
+    }
+    return null;
+  }
+
+  /// Resolves an optional gesture moment scene (`kiss_cheek`, `kiss_head`,
+  /// `hug`, `sad`) from `manifest.json`, or returns `null` to trigger the
+  /// programmatic `InteractionMomentStage` fallback.
+  static Future<String?> resolveGestureAsset(
+    String gesture, {
+    AssetBundle? bundle,
+  }) async {
+    final keys = await loadManifestKeys(bundle: bundle);
+    return resolveGestureAssetFromManifestKeys(
+      gesture: gesture,
+      manifestKeys: keys,
+    );
   }
 
   static String baseAsset(AvatarType avatarType) {

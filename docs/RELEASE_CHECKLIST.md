@@ -2,19 +2,19 @@
 
 Honest status legend: ✅ verified · ⚠️ partially verified · ❓ unverified · ⏳ needs the owner
 
-Last reviewed: Day 10 complete (2026-12-08). Environment lock (ADR-ENV-04): Flutter 3.47.7, Dart 3.13.5, Android SDK 36.
+Last reviewed: Day 11 ready (2026-12-08). Environment lock (ADR-ENV-04): Flutter 3.47.7, Dart 3.13.5, Android SDK 36.
 
 ---
 
 ## 1. Release gates (run from `F:\dev\us`, with `TEMP`/`TMP` on `F:\dev\us\build\.tmp`)
 
-| Gate | Command | Status (Day 10) |
+| Gate | Command | Status (Day 11) |
 |---|---|---|
 | Static analysis | `flutter analyze` | ✅ clean |
-| Unit + widget tests | `flutter test test/unit test/widget_test.dart test/widget` | ✅ all pass |
-| Live backend tests | `flutter test test/integration/dayN_live_supabase_test.dart --dart-define-from-file=.env` (N = 1, 2, 4, 7, 8) | ✅ (Day 2 / Day 4 occasionally flaky; pass on rerun) |
-| Live diagnostics RLS test | `flutter test test/integration/day10_diagnostics_live_test.dart --dart-define-from-file=.env` | ✅ 2/2 against production (2026-12-08) |
-| Release APK | `flutter build apk --release --dart-define-from-file=.env` | ✅ built (≈61 MB), installed and launched on RMX2170 |
+| Unit + widget tests | `flutter test test/unit test/widget_test.dart test/widget` | ✅ 231/231 pass |
+| Live backend tests | `flutter test test/integration/dayN_live_supabase_test.dart --dart-define-from-file=.env` (N = 1, 2, 4, 7, 8, 11) | ✅ 8/8 pass (2026-12-08) |
+| Live diagnostics RLS test | `flutter test test/integration/day10_diagnostics_live_test.dart --dart-define-from-file=.env` | ✅ pass against production (2026-12-08) |
+| Release APK | `flutter build apk --release --dart-define-from-file=.env` | ✅ built (61.5 MB), launched on `emulator-5554` |
 | Secret/artifact audit | `git status --ignored`, `git diff --cached --name-only`, key-pattern scan (see §7) | ✅ |
 
 ## 2. Supabase (project `ustm`, ref `fpebzeokqccvtftqxzrq`)
@@ -25,7 +25,7 @@ Last reviewed: Day 10 complete (2026-12-08). Environment lock (ADR-ENV-04): Flut
    npx supabase db push --remote --dry-run       # preview
    npx supabase db push --remote                 # apply
    ```
-   ✅ `20261202000100_adr_env_14_app_error_logs.sql` (diagnostics) is **applied to production** (2026-12-08, verified with `migration list --remote`).
+   ✅ `20261202000100_adr_env_14_app_error_logs.sql` (diagnostics) and `20261208000100_adr_env_15_interaction_requests.sql` (interaction requests) are **applied to production** (2026-12-08).
 2. After applying, verify retention scheduling (either is fine — the RPC also purges opportunistically):
    ```sql
    select jobname, schedule, command from cron.job where jobname = 'app_error_logs_retention';

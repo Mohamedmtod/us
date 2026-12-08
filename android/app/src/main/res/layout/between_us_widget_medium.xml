@@ -146,5 +146,18 @@
             android:textColor="#D5D1EC"
             android:textSize="10sp"
             android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/pending_request_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#F5F3FF"
+            android:textSize="10sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
     </LinearLayout>
 </LinearLayout>

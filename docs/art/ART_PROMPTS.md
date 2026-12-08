@@ -1,130 +1,325 @@
-# ART_PROMPTS.md — Between Us (2D Character & Scene Asset Guide)
+# ART_PROMPTS.md — Between Us (2D Character & Scene Asset Production System)
 
-## ملخص عربي سريع
-هذا الملف هو المرجع الفني الرسمي والنهائي لتوليد شخصيات تطبيق **Between Us** (**محمد — Boy** و**تسبيح — Girl**) بأسلوب **Stylized 2D** دافئ وناعم متناسق مع ثيم **Starry Twilight**، بحيث تحافظ الشخصيتان على ملامحهما، بنيتهما الجسدية، فرق الطول اللطيف بينهما، وملابسهما الثابتة في كل المشاهد وبوضوح تام حتى في مقاس الـ Widget الصغير (`256x256`).
+## 0. ملخص عربي سريع
+هذا الملف هو المرجع الرسمي لنظام إنتاج أصول شخصيات تطبيق **Between Us** (**محمد — Boy** و**تسبيح — Girl**) بأسلوب **Stylized 2D** متناسق مع ثيم **Starry Twilight**.
 
-- **بوابة الاعتماد (Approval Gate):** يجب توليد واعتماد الورقتين المرجعيتين (`boy_master_sheet.png` و`girl_master_sheet.png`) أولًا قبل توليد أي مشهد من المشاهد الأساسية.
-- **قاعدة التوليد والتفريغ:** في كل مشهد، يتم إرفاق الـ Master Sheet المعتمدة مع الالتزام الحرفي بـ `STYLE_LOCK` و`CHARACTER_SPEC` وخلفية بيضاء صافية (`#FFFFFF`) لسهولة التفريغ إلى PNG شفاف بمقاسات `512x512` و`256x256`.
+تم فصل البرومبتات إلى ثلاث طبقات مستقلة:
+1. **هوية الشخصية (`IDENTITY_LOCK_*`):** الوجه، الملامح، الشعر، النظارة، الحجاب (شكله وموضعه)، الحلق المتماثل، والبنية الجسدية — **ثابتة للأبد** ولا تحتوي أي وصف لوني للملابس.
+2. **قصّة الملابس (`OUTFIT_SHAPE_*`):** تصميم القطع، الطيات، الجيوب، الأكمام، والأحذية — **بدون أي ألوان**.
+3. **لوحة الألوان (`PALETTE_LOCK`):** المصدر الوحيد لأي كود HEX، مقسمة إلى `OUTFIT_PALETTE` (قابلة للتغيير)، `SIGNATURE_PALETTE` (ثابتة افتراضيًا)، و`PROP_PALETTE` (ألوان العناصر المساعدة).
 
----
-
-## 1. Global Locks (Style, Palette & Export Rules)
-
-### `STYLE_LOCK` (Mandatory in Every Prompt)
-> Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading with gentle blush, expressive yet recognizable facial features, consistent stylized 2D character proportions, solid pure white background (for easy transparent PNG export), no text, no watermark.
-
-### `PALETTE_LOCK` (Starry Twilight Theme)
-- **Girl (Tasbeeh) Accents & Aura:** Soft Lavender (`#9681D9`), Midnight Purple (`#463181`), Creamy Off-White.
-- **Boy (Mohamed) Accents & Aura:** Royal Blue (`#3365CA`), Calm Teal (`#2C7B91`), Deep Midnight Navy (`#082674`), paired with his Deep Burgundy & Light-Gray Signature Outfit.
-
-### `CONSISTENCY_RULES` (Mandatory in Every Single-Character Scene Prompt)
-> Strict visual consistency: keep the exact same facial features, body build, hair/hijab shape, signature details (royal-navy glasses for Boy; symmetrical silver dangle earrings peeking from both sides of the hijab for Girl), signature outfit, proportions, and dark-brown outline thickness as the attached Master Reference Sheet. Single centered character with generous padding, solid pure white background (`#FFFFFF`), clean readable silhouette suitable for 512x512 and 256x256 widget sizes.
+> **قاعدة ذهبية:** تغيير اللون **ليس** إعادة تصميم للشخصية. وبما أن نماذج الـ AI تقرأ ألوان الصورة المرفقة فعليًا، نستخدم المراجع الأصلية (`MOHAMMED_master_sheet.jfif` و`TASBEEH_master_sheet.jfif`) كـ **Identity References**، والمراجع محايدة الملابس (`MOHAMMED_master_sheet_neutral.jfif` و`TASBEEH_master_sheet_neutral.jfif`) كـ **Outfit Shape References** عند توليد ألوان جديدة.
 
 ---
 
-## 2. Character Identity Lock
+## 1. Global Locks (`STYLE_LOCK` & `PALETTE_LOCK`)
 
-### `CHARACTER_BOY_SPEC` (Mohamed — Boy)
-> Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build. Warm light-medium olive skin tone and a soft oval-to-rounded-square face shape. Thick, dark espresso-black wavy hair with natural volume on top, slightly shorter sides, and a couple of soft loose wavy strands falling casually over the forehead. Expressive dark brown almond-shaped eyes, natural medium-thick straight eyebrows with a gentle arch, and a warm, friendly gentle smile. Distinctive medium-large rounded-rectangular eyeglasses with deep royal-navy blue frames (`#082674` / `#3365CA`). Light, neat mustache and short, tidy chin-and-jawline stubble beard. Wearing a consistent Signature Outfit: a cozy deep burgundy pullover hoodie with subtle drawstrings, relaxed light-gray casual pants, and classic black low-top athletic sneakers with three clean white side stripes and white soles.
+### `STYLE_LOCK` (Mandatory in Every Core & Together Prompt)
+> Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading with gentle blush, expressive yet recognizable facial features, consistent stylized 2D character proportions, solid pure white background, no text, no watermark.
 
-### `CHARACTER_GIRL_SPEC` (Tasbeeh — Girl)
-> Petite, short-statured young adult female 2D stylized cartoon character with a soft, gently curvy cozy build. Warm light-fair olive skin tone and a soft rounded-oval face shape with gentle cheeks. Large, bright, expressive dark brown eyes with delicate dark lashes, well-defined naturally arched dark brown eyebrows, a small soft nose, and a warm, cheerful gentle smile. No glasses. Wearing a neatly wrapped pastel lavender (`#9681D9`) hijab with soft, natural folds draped gracefully around the neck and shoulders, with a matching pair of delicate silver dangle earrings visibly peeking out symmetrically from beneath both the left and right sides of the hijab as a signature detail. Wearing a consistent Signature Outfit: a cozy, relaxed-fit creamy off-white knit sweater, paired with a flowing modest deep midnight-purple (`#463181`) long skirt and clean minimalist white sneakers.
+*(Note: For Section 7 Gesture Moment Scenes, `STYLE_LOCK` applies with a **fully transparent background** instead of a solid white background.)*
+
+### `PALETTE_LOCK` (Single Source of Truth for HEX Values)
+```js
+// palette_id: default-v1   (approved 2026-12-08)
+// All HEX values live ONLY here. Generation-Ready prompts expand these values
+// as derived copies; never introduce unapproved HEX values elsewhere.
+
+const OUTFIT_PALETTE = {          // Changeable per palette_id
+  boy: {
+    hoodie:           '#712C3B',  // deep burgundy
+    hoodieDrawstring: '#6E2938',  // deep burgundy cord
+    pants:            '#B8B4B9',  // relaxed light gray
+    shoes:            '#2E2E2E',  // classic black-charcoal sneakers
+    shoeStripe:       '#FFFFFF',  // crisp white three side stripes
+    shoeSole:         '#FFFFFF',  // crisp white sneaker sole
+  },
+  girl: {
+    sweater:          '#F9ECD8',  // creamy off-white knit
+    skirt:            '#423169',  // deep midnight-purple
+    shoes:            '#FFFFFF',  // clean minimalist white sneakers
+  },
+};
+
+const SIGNATURE_PALETTE = {       // Fixed by default — visual character signature
+  boyGlassesFrame:    '#242D64',  // royal-navy glasses frame
+  girlHijab:          '#AC97DD',  // soft lavender hijab (primary visual identifier)
+  girlEarrings:       '#E8D5E7',  // delicate silver-lavender dangle earrings
+};
+
+const PROP_PALETTE = {            // Scene props — extracted from original ART_PROMPTS.md
+  laptop:             '#082674',  // midnight navy
+  tablet:             '#9681D9',  // pastel lavender
+  tabletAccent:       '#463181',  // deep purple trim
+  stickyNote:         '#2C7B91',  // calm teal
+  notebookBoy:        '#3365CA',  // royal blue
+  notebookGirl:       '#9681D9',  // pastel lavender
+  clipboardBoy:       '#082674',  // deep navy
+  clipboardGirl:      '#463181',  // deep midnight-purple
+  lanyardBoy:         '#2C7B91',  // calm teal
+  lanyardGirl:        '#9681D9',  // pastel lavender
+  mugBoyHappy:        '#2C7B91',  // calm teal
+  mugBoySad:          '#082674',  // midnight navy
+  mugGirlHappy:       '#9681D9',  // pastel lavender
+  mugGirlSad:         '#463181',  // midnight purple
+  pillowBoy:          '#082674',  // midnight navy
+  pillowGirl:         '#463181',  // midnight purple
+  pillowTogetherGirl: '#9681D9',  // pastel lavender
+  blanketBoy:         '#2C7B91',  // calm teal
+  blanketGirl:        '#9681D9',  // pastel lavender
+  blanketTogether:    '#463181',  // deep purple
+  beanbagBoy:         '#3365CA',  // royal blue
+  beanbagGirl:        '#9681D9',  // pastel lavender
+  headphonesBoy:      '#082674',  // midnight navy
+  heartGlowBoy:       '#9681D9',  // pastel lavender
+  heartGlowGirl:      '#3365CA',  // royal blue
+  cloudSad:           '#2C7B91',  // calm pastel blue-teal
+};
+```
 
 ---
 
-## 3. Approval Gate — Master Reference Sheets
+## 2. Character Identity Lock (`IDENTITY_LOCK_*`)
 
-> **Note:** Generate and approve these two sheets first. Do not proceed to Section 4 until both sheets pass visual review.
+> **Strict Rule:** Zero outfit colors or garment names here. Facial identity, hair, hijab shape/drape, glasses shape, symmetric earrings, and body build only.
 
-### `boy_master_sheet.png`
-> Character reference sheet with 3 distinct views arranged cleanly side-by-side on a solid pure white background (`#FFFFFF`): (1) full-body front-facing neutral standing pose with a warm gentle smile, (2) close-up portrait smiling brightly and happily with crinkled eyes, (3) close-up portrait with a soft cute "missing-you" longing expression, gentle blush, and a tiny floating pastel lavender-blue heart nearby. Subject: `[CHARACTER_BOY_SPEC]`. Style: `[STYLE_LOCK]`. Keep identical facial structure, tall broad-shouldered softly muscular/chubby build, wavy dark hair, deep royal-navy blue eyeglasses, light neat beard, deep burgundy hoodie, light-gray pants, black sneakers with three white side stripes and white soles, and identical dark-brown outline thickness across all three views.
+### `IDENTITY_LOCK_BOY` (Mohamed — Boy)
+> Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build. Warm light-medium olive skin tone and a soft oval-to-rounded-square face shape. Thick, dark espresso-black wavy hair with natural volume on top, slightly shorter sides, and a couple of soft loose wavy strands falling casually over the forehead. Expressive dark brown almond-shaped eyes, natural medium-thick straight eyebrows with a gentle arch, and a warm, friendly gentle smile. Distinctive medium-large rounded-rectangular eyeglasses (`SIGNATURE_PALETTE.boyGlassesFrame`). Light, neat mustache and short, tidy chin-and-jawline stubble beard.
 
-### `girl_master_sheet.png`
-> Character reference sheet with 3 distinct views arranged cleanly side-by-side on a solid pure white background (`#FFFFFF`): (1) full-body front-facing neutral standing pose with a warm gentle smile, (2) close-up portrait smiling brightly and happily with crinkled eyes, (3) close-up portrait with a soft cute "missing-you" longing expression, gentle blush, and a tiny floating pastel lavender heart nearby. Subject: `[CHARACTER_GIRL_SPEC]`. Style: `[STYLE_LOCK]`. Keep identical facial structure, petite softly curvy build, arched dark eyebrows, pastel lavender (`#9681D9`) hijab with a matching pair of delicate silver dangle earrings visibly peeking out symmetrically from beneath both left and right sides, creamy off-white knit sweater, deep midnight-purple (`#463181`) long skirt, white sneakers, and identical dark-brown outline thickness across all three views.
+### `IDENTITY_LOCK_GIRL` (Tasbeeh — Girl)
+> Petite, short-statured young adult female 2D stylized cartoon character with a soft, gently curvy cozy build. Warm light-fair olive skin tone and a soft rounded-oval face shape with gentle cheeks. Large, bright, expressive dark brown eyes with delicate dark lashes, well-defined naturally arched dark brown eyebrows, a small soft nose, and a warm, cheerful gentle smile. No glasses. Wearing a neatly wrapped hijab (`SIGNATURE_PALETTE.girlHijab`) with soft, natural folds draped gracefully around the neck and shoulders, with a matching pair of delicate dangle earrings (`SIGNATURE_PALETTE.girlEarrings`) visibly peeking out symmetrically from beneath both the left and right sides of the hijab as a signature detail.
+
+### `CONSISTENCY_RULES` (Mandatory in Every Single-Character Scene)
+> Keep the exact same facial features, body build, hair/hijab shape, signature accessories, proportions, and dark-brown outline thickness as the attached Identity Reference Sheet. Single centered character with generous padding, clean readable silhouette suitable for 512x512 and 256x256 widget sizes.
 
 ---
 
-## 4. Core Scene Prompts — Boy (`boy_*.png`)
+## 3. Outfit Shape, Reference Strategy & Palette Override
 
-> **Attachment Required:** Always attach the approved `boy_master_sheet.png` as the character reference image.
+### `OUTFIT_SHAPE_BOY` (Cut & Structure Only — No Colors)
+> Pullover hoodie with soft structured hood, front drawstrings, front kangaroo pocket, ribbed cuffs and hem, and natural soft fabric folds; relaxed straight-leg casual pants; classic low-top athletic sneakers with three clean side stripes and distinct flat sole. Apply colors strictly from `OUTFIT_PALETTE.boy`.
+
+### `OUTFIT_SHAPE_GIRL` (Cut & Structure Only — No Colors)
+> Cozy relaxed-fit knit sweater with soft ribbed cuffs and hem; flowing modest full-length A-line skirt with gentle vertical drapes; clean minimalist low-top sneakers with neat laces. Apply colors strictly from `OUTFIT_PALETTE.girl`.
+
+### `REFERENCE_STRATEGY`
+- **Identity References (Original Colored Sheets):**
+  - `docs/art/MOHAMMED_master_sheet.jfif`
+  - `docs/art/TASBEEH_master_sheet.jfif`
+  - Preserve face, hair, skin tone, build, glasses (`#242D64`), hijab (`#AC97DD`), and earrings (`#E8D5E7`).
+- **Outfit Shape References (Neutral-Outfit Sheets):**
+  - `docs/art/MOHAMMED_master_sheet_neutral.jfif`
+  - `docs/art/TASBEEH_master_sheet_neutral.jfif`
+  - Only changeable garments (`hoodie`, `pants`, `shoes` / `sweater`, `skirt`, `shoes`) are desaturated to neutral gray so the AI does not copy old garment colors when switching `palette_id`.
+- **Reuse Policy:** Neutral outfit references are generated once and **never** regenerated when switching `palette_id`; colored Identity References are never regenerated either.
+
+### `PALETTE_OVERRIDE` (For Targeted Recoloring)
+- **Template Mode:**
+  > `[PALETTE_OVERRIDE]` Replace ONLY `{target_garment}` with `({color_name}, {PALETTE_LOCK_HEX})`. Keep identical face, hair, glasses/hijab/earrings, proportions, pose, garment design, folds, and dark-brown outlines. Do not redesign the character. Do not change any other garment or prop. `[IDENTITY_LOCK_*]` `[OUTFIT_SHAPE_*]`
+- **Per-Image Edit:**
+  > Edit the attached image. Change ONLY the `{target_garment}` color to `{new_color_description_and_hex}`. Preserve exactly: facial identity, hair/glasses/hijab/earrings, proportions, pose, garment design/folds, style, and dark-brown outlines. Do not redesign. Do not modify other elements. Maintain composition.
+
+---
+
+## 4. Core Scene Prompts — Boy (`boy_*.png`, 10 Scenes)
+
+> **Attachments:** Attach `MOHAMMED_master_sheet.jfif` (Identity) + `MOHAMMED_master_sheet_neutral.jfif` (Outfit Shape when recoloring).
 
 ### 1. `boy_base.png`
-> Using the exact character, face, tall broad-shouldered softly muscular/chubby build, wavy dark hair, royal-navy glasses, light neat beard, deep burgundy hoodie, light-gray pants, and black-and-white striped sneakers from the attached `boy_master_sheet.png`, draw a single centered full-body standing pose facing forward with relaxed posture, a warm welcoming smile, and one hand giving a small gentle wave. Subtle Starry Twilight royal-blue (`#3365CA`) and calm-teal (`#2C7B91`) accent vibe. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered full-body standing pose facing forward with relaxed posture, a warm welcoming smile, and one hand giving a small gentle wave. Subtle Starry Twilight accent vibe (`[PROP_PALETTE.notebookBoy]`, `[PROP_PALETTE.stickyNote]`). `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, soft oval-to-rounded-square face, thick dark espresso-black wavy hair with loose forehead strands, dark brown almond eyes, neat mustache and short jawline stubble beard, and medium-large rounded-rectangular royal-navy eyeglasses (`#242D64`). Wearing a pullover hoodie (`#712C3B`) with drawstrings (`#6E2938`), kangaroo pocket, and ribbed cuffs, relaxed straight-leg pants (`#B8B4B9`), and low-top athletic sneakers (`#2E2E2E`) with three crisp white side stripes (`#FFFFFF`) and white soles (`#FFFFFF`). Single centered full-body standing pose facing forward with relaxed posture, a warm welcoming smile, and one hand giving a small gentle wave, with a subtle Starry Twilight royal-blue (`#3365CA`) and calm-teal (`#2C7B91`) accent vibe. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading with gentle blush, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 2. `boy_studying_normal.png`
-> Using the exact character, build, and Signature Outfit from the attached `boy_master_sheet.png`, draw a single centered scene of him seated at a compact minimal desk, calmly focused on studying with an open notebook, a pen in hand, and a sleek midnight-navy (`#082674`) laptop with a subtle teal (`#2C7B91`) sticky note. Calm, attentive expression with a slight gentle smile. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered scene of him seated at a compact minimal desk, calmly focused on studying with an open notebook, a pen in hand, and a sleek laptop (`[PROP_PALETTE.laptop]`) with a subtle sticky note (`[PROP_PALETTE.stickyNote]`). Calm, attentive expression with a slight gentle smile. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, neat stubble beard, and royal-navy eyeglasses (`#242D64`), wearing a pullover hoodie (`#712C3B`) with drawstrings (`#6E2938`) and relaxed pants (`#B8B4B9`). Single centered scene of him seated at a compact minimal desk, calmly focused on studying with an open notebook, a pen in hand, and a sleek midnight-navy laptop (`#082674`) with a subtle calm-teal sticky note (`#2C7B91`). Calm, attentive expression with a slight gentle smile. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading with gentle blush, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 3. `boy_studying_missing_you.png`
-> Using the exact character, build, and Signature Outfit from the attached `boy_master_sheet.png`, draw a single centered scene of him seated at a compact minimal desk with an open textbook and midnight-navy (`#082674`) laptop, resting his chin fondly on one hand while daydreaming with a soft "missing-you" expression, gentle blush, and a small glowing pastel lavender (`#9681D9`) heart floating above him. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered scene of him seated at a compact minimal desk with an open textbook and laptop (`[PROP_PALETTE.laptop]`), resting his chin fondly on one hand while daydreaming with a soft "missing-you" expression, gentle blush, and a small glowing heart (`[PROP_PALETTE.heartGlowBoy]`) floating above him. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, neat stubble beard, and royal-navy eyeglasses (`#242D64`), wearing a pullover hoodie (`#712C3B`) with drawstrings (`#6E2938`). Single centered scene of him seated at a compact minimal desk with an open textbook and midnight-navy laptop (`#082674`), resting his chin fondly on one hand while daydreaming with a soft "missing-you" expression, gentle blush, and a small glowing pastel-lavender heart (`#9681D9`) floating above him. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 4. `boy_at_work_normal.png`
-> Using the exact character, build, and Signature Outfit from the attached `boy_master_sheet.png`, draw a single centered full-body or three-quarter pose showing him at work: wearing a simple calm-teal (`#2C7B91`) neck lanyard/ID badge over his deep burgundy hoodie and holding a sleek deep-navy (`#082674`) clipboard/folder, looking focused, reliable, and gently smiling. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered full-body or three-quarter pose showing him at work: wearing a simple neck lanyard/ID badge (`[PROP_PALETTE.lanyardBoy]`) over his hoodie and holding a sleek clipboard/folder (`[PROP_PALETTE.clipboardBoy]`), looking focused, reliable, and gently smiling. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, neat stubble beard, and royal-navy eyeglasses (`#242D64`), wearing a pullover hoodie (`#712C3B`), relaxed pants (`#B8B4B9`), and dark sneakers (`#2E2E2E`) with white stripes (`#FFFFFF`) and white soles (`#FFFFFF`). Single centered three-quarter pose showing him at work: wearing a simple calm-teal neck lanyard/ID badge (`#2C7B91`) over his hoodie and holding a sleek deep-navy clipboard/folder (`#082674`), looking focused, reliable, and gently smiling. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 5. `boy_working_normal.png`
-> Using the exact character, build, and Signature Outfit from the attached `boy_master_sheet.png`, draw a single centered scene of him actively working on a personal project, leaning slightly forward while typing on a deep-navy (`#082674`) laptop on a small desk with a royal-blue (`#3365CA`) notebook beside it. Engaged, productive, and focused gentle expression. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered scene of him actively working on a personal project, leaning slightly forward while typing on a laptop (`[PROP_PALETTE.laptop]`) on a small desk with a notebook (`[PROP_PALETTE.notebookBoy]`) beside it. Engaged, productive, and focused gentle expression. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, neat stubble beard, and royal-navy eyeglasses (`#242D64`), wearing a pullover hoodie (`#712C3B`) with drawstrings (`#6E2938`). Single centered scene of him actively working on a personal project, leaning slightly forward while typing on a midnight-navy laptop (`#082674`) on a small desk with a royal-blue notebook (`#3365CA`) beside it. Engaged, productive, and focused gentle expression. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 6. `boy_break_happy.png`
-> Using the exact character, build, and Signature Outfit from the attached `boy_master_sheet.png`, draw a single centered cozy pose of him taking a happy break, holding a warm steaming calm-teal (`#2C7B91`) ceramic mug with both hands, eyes happily crinkled in a bright, cozy, joyful smile with gentle blush. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered cozy pose of him taking a happy break, holding a warm steaming ceramic mug (`[PROP_PALETTE.mugBoyHappy]`) with both hands, eyes happily crinkled in a bright, cozy, joyful smile with gentle blush. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, neat stubble beard, and royal-navy eyeglasses (`#242D64`), wearing a pullover hoodie (`#712C3B`) with ribbed cuffs. Single centered cozy pose of him taking a happy break, holding a warm steaming calm-teal ceramic mug (`#2C7B91`) with both hands, eyes happily crinkled in a bright, cozy, joyful smile with gentle blush. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 7. `boy_break_sad.png`
-> Using the exact character, build, and Signature Outfit from the attached `boy_master_sheet.png`, draw a single centered cozy pose of him taking a quiet break while feeling gently sad/tired, holding a warm midnight-navy (`#082674`) ceramic mug close to his chest with soft downturned eyebrows, a cute gentle pout, and a tiny soft pastel-blue cloud accent floating lightly nearby. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered cozy pose of him taking a quiet break while feeling gently sad/tired, holding a warm ceramic mug (`[PROP_PALETTE.mugBoySad]`) close to his chest with soft downturned eyebrows, a cute gentle pout, and a tiny soft cloud accent (`[PROP_PALETTE.cloudSad]`) floating lightly nearby. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, neat stubble beard, and royal-navy eyeglasses (`#242D64`), wearing a pullover hoodie (`#712C3B`) with ribbed cuffs. Single centered cozy pose of him taking a quiet break while feeling gently sad/tired, holding a warm midnight-navy ceramic mug (`#082674`) close to his chest with soft downturned eyebrows, a cute gentle pout, and a tiny soft pastel-teal cloud accent (`#2C7B91`) floating lightly nearby. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 8. `boy_sleeping_calm.png`
-> Using the exact character, build, and Signature Outfit (deep burgundy hoodie visible) from the attached `boy_master_sheet.png`, draw a single centered cozy scene of him curled up peacefully asleep on a soft midnight-navy (`#082674`) pillow with a calm-teal (`#2C7B91`) starry blanket draped over him. Eyes gently closed in a serene smile, his royal-navy eyeglasses neatly folded resting right beside him on the pillow, and tiny pastel stars floating softly above. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered cozy scene of him curled up peacefully asleep on a soft pillow (`[PROP_PALETTE.pillowBoy]`) with a starry blanket (`[PROP_PALETTE.blanketBoy]`) draped over him. Eyes gently closed in a serene smile, his eyeglasses neatly folded resting right beside him on the pillow, and tiny pastel stars floating softly above. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, and neat stubble beard, wearing a pullover hoodie (`#712C3B`). Single centered cozy scene of him curled up peacefully asleep on a soft midnight-navy pillow (`#082674`) with a calm-teal starry blanket (`#2C7B91`) draped over him. Eyes gently closed in a serene smile, his royal-navy eyeglasses (`#242D64`) neatly folded resting right beside him on the pillow, and tiny pastel stars floating softly above. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 9. `boy_sleeping_missing_you.png`
-> Using the exact character, build, and Signature Outfit (deep burgundy hoodie visible) from the attached `boy_master_sheet.png`, draw a single centered cozy scene of him curled up peacefully asleep on a soft midnight-navy (`#082674`) pillow under a calm-teal (`#2C7B91`) blanket, affectionately hugging a soft plush glowing pastel lavender (`#9681D9`) heart close to his chest. Eyes gently closed with a sweet fond expression and gentle blush, his royal-navy eyeglasses neatly folded resting right beside him on the pillow. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered cozy scene of him curled up peacefully asleep on a soft pillow (`[PROP_PALETTE.pillowBoy]`) under a blanket (`[PROP_PALETTE.blanketBoy]`), affectionately hugging a soft plush glowing heart (`[PROP_PALETTE.heartGlowBoy]`) close to his chest. Eyes gently closed with a sweet fond expression and gentle blush, his eyeglasses neatly folded resting right beside him on the pillow. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, and neat stubble beard, wearing a pullover hoodie (`#712C3B`). Single centered cozy scene of him curled up peacefully asleep on a soft midnight-navy pillow (`#082674`) under a calm-teal blanket (`#2C7B91`), affectionately hugging a soft plush glowing pastel-lavender heart (`#9681D9`) close to his chest. Eyes gently closed with a sweet fond expression and gentle blush, his royal-navy eyeglasses (`#242D64`) neatly folded resting right beside him on the pillow. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 10. `boy_relaxing_happy.png`
-> Using the exact character, build, and Signature Outfit from the attached `boy_master_sheet.png`, draw a single centered cozy scene of him relaxing happily on a soft royal-blue (`#3365CA`) beanbag cushion, leaning back comfortably with sleek midnight-navy headphones resting around his neck, smiling warmly and carefree. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` Draw a single centered cozy scene of him relaxing happily on a soft beanbag cushion (`[PROP_PALETTE.beanbagBoy]`), leaning back comfortably with sleek headphones (`[PROP_PALETTE.headphonesBoy]`) resting around his neck, smiling warmly and carefree. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Tall young adult male 2D stylized cartoon character with a broad-shouldered, sturdy, softly muscular and slightly chubby cozy build, warm light-medium olive skin, thick dark espresso-black wavy hair, neat stubble beard, and royal-navy eyeglasses (`#242D64`), wearing a pullover hoodie (`#712C3B`), relaxed pants (`#B8B4B9`), and dark sneakers (`#2E2E2E`) with white stripes (`#FFFFFF`) and white soles (`#FFFFFF`). Single centered cozy scene of him relaxing happily on a soft royal-blue beanbag cushion (`#3365CA`), leaning back comfortably with sleek midnight-navy headphones (`#082674`) resting around his neck, smiling warmly and carefree. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ---
 
-## 5. Core Scene Prompts — Girl (`girl_*.png`)
+## 5. Core Scene Prompts — Girl (`girl_*.png`, 10 Scenes)
 
-> **Attachment Required:** Always attach the approved `girl_master_sheet.png` as the character reference image.
+> **Attachments:** Attach `TASBEEH_master_sheet.jfif` (Identity) + `TASBEEH_master_sheet_neutral.jfif` (Outfit Shape when recoloring).
 
 ### 1. `girl_base.png`
-> Using the exact character, face, petite softly curvy build, arched dark eyebrows, pastel lavender (`#9681D9`) hijab with a matching pair of delicate silver dangle earrings visibly peeking out symmetrically from both left and right sides underneath, creamy off-white knit sweater, deep midnight-purple (`#463181`) long skirt, and white sneakers from the attached `girl_master_sheet.png`, draw a single centered full-body standing pose facing forward with relaxed posture, a warm cheerful smile, and one hand giving a small gentle wave. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered full-body standing pose facing forward with relaxed posture, a warm cheerful smile, and one hand giving a small gentle wave. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite, short-statured young adult female 2D stylized cartoon character with a soft, gently curvy cozy build, warm light-fair olive skin, soft rounded-oval face, large expressive dark brown eyes, arched dark brown eyebrows, no glasses, wearing a neatly draped soft-lavender hijab (`#AC97DD`) with a matching pair of delicate silver-lavender dangle earrings (`#E8D5E7`) peeking out symmetrically from both left and right sides beneath the hijab. Wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`) with ribbed cuffs, a flowing modest deep midnight-purple long skirt (`#423169`), and clean minimalist white sneakers (`#FFFFFF`). Single centered full-body standing pose facing forward with relaxed posture, a warm cheerful smile, and one hand giving a small gentle wave. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading with gentle blush, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 2. `girl_studying_normal.png`
-> Using the exact character, build, and Signature Outfit (including symmetrical silver dangle earrings peeking from both sides of her lavender hijab) from the attached `girl_master_sheet.png`, draw a single centered scene of her seated at a compact minimal desk, calmly focused on studying with an open pastel-lavender (`#9681D9`) notebook, a pen in hand, and a sleek cream-and-purple (`#463181`) tablet/laptop. Calm, attentive expression with a soft gentle smile. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered scene of her seated at a compact minimal desk, calmly focused on studying with an open notebook (`[PROP_PALETTE.notebookGirl]`), a pen in hand, and a sleek tablet/laptop (`[PROP_PALETTE.tabletAccent]`). Calm, attentive expression with a soft gentle smile. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, expressive dark brown eyes, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`) and deep midnight-purple long skirt (`#423169`). Single centered scene of her seated at a compact minimal desk, calmly focused on studying with an open pastel-lavender notebook (`#9681D9`), a pen in hand, and a sleek cream-and-deep-purple tablet/laptop (`#463181`). Calm, attentive expression with a soft gentle smile. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading with gentle blush, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 3. `girl_studying_missing_you.png`
-> Using the exact character, build, and Signature Outfit (including symmetrical silver dangle earrings peeking from both sides of her lavender hijab) from the attached `girl_master_sheet.png`, draw a single centered scene of her seated at a compact minimal desk with open study books and a pastel-lavender notebook, resting her chin fondly on one hand while daydreaming with a soft "missing-you" expression, gentle blush, and a small glowing pastel royal-blue (`#3365CA`) heart floating above her. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered scene of her seated at a compact minimal desk with open study books and a notebook (`[PROP_PALETTE.notebookGirl]`), resting her chin fondly on one hand while daydreaming with a soft "missing-you" expression, gentle blush, and a small glowing heart (`[PROP_PALETTE.heartGlowGirl]`) floating above her. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, expressive dark brown eyes, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`). Single centered scene of her seated at a compact minimal desk with open study books and a pastel-lavender notebook (`#9681D9`), resting her chin fondly on one hand while daydreaming with a soft "missing-you" expression, gentle blush, and a small glowing pastel royal-blue heart (`#3365CA`) floating above her. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 4. `girl_at_work_normal.png`
-> Using the exact character, build, and Signature Outfit (including symmetrical silver dangle earrings peeking from both sides of her lavender hijab) from the attached `girl_master_sheet.png`, draw a single centered full-body or three-quarter pose showing her at work/campus duty: wearing a neat pastel-lavender (`#9681D9`) neck lanyard/ID badge over her creamy knit sweater and holding a deep midnight-purple (`#463181`) folder/clipboard, looking focused, organized, and gently smiling. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered full-body or three-quarter pose showing her at work/campus duty: wearing a neat neck lanyard/ID badge (`[PROP_PALETTE.lanyardGirl]`) over her sweater and holding a folder/clipboard (`[PROP_PALETTE.clipboardGirl]`), looking focused, organized, and gently smiling. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, expressive dark brown eyes, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`), deep midnight-purple long skirt (`#423169`), and clean white sneakers (`#FFFFFF`). Single centered three-quarter pose showing her at work/campus duty: wearing a neat pastel-lavender neck lanyard/ID badge (`#9681D9`) over her sweater and holding a deep midnight-purple folder/clipboard (`#463181`), looking focused, organized, and gently smiling. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 5. `girl_working_normal.png`
-> Using the exact character, build, and Signature Outfit (including symmetrical silver dangle earrings peeking from both sides of her lavender hijab) from the attached `girl_master_sheet.png`, draw a single centered scene of her actively working on a personal task/project, seated and typing on a sleek laptop with pastel-lavender (`#9681D9`) stickers and a small notebook beside her. Engaged, creative, and focused gentle expression. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered scene of her actively working on a personal task/project, seated and typing on a sleek laptop with stickers (`[PROP_PALETTE.notebookGirl]`) and a small notebook beside her. Engaged, creative, and focused gentle expression. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, expressive dark brown eyes, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`) and deep midnight-purple long skirt (`#423169`). Single centered scene of her actively working on a personal task/project, seated and typing on a sleek laptop with pastel-lavender stickers (`#9681D9`) and a small notebook beside her. Engaged, creative, and focused gentle expression. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 6. `girl_break_happy.png`
-> Using the exact character, build, and Signature Outfit (including symmetrical silver dangle earrings peeking from both sides of her lavender hijab) from the attached `girl_master_sheet.png`, draw a single centered cozy pose of her taking a happy break, holding a warm steaming pastel-lavender (`#9681D9`) ceramic mug with both hands, eyes happily crinkled in a bright, warm, joyful smile with gentle blush. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered cozy pose of her taking a happy break, holding a warm steaming ceramic mug (`[PROP_PALETTE.mugGirlHappy]`) with both hands, eyes happily crinkled in a bright, warm, joyful smile with gentle blush. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`). Single centered cozy pose of her taking a happy break, holding a warm steaming pastel-lavender ceramic mug (`#9681D9`) with both hands, eyes happily crinkled in a bright, warm, joyful smile with gentle blush. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 7. `girl_break_sad.png`
-> Using the exact character, build, and Signature Outfit (including symmetrical silver dangle earrings peeking from both sides of her lavender hijab) from the attached `girl_master_sheet.png`, draw a single centered cozy pose of her taking a quiet break while feeling gently sad/tired, holding a warm midnight-purple (`#463181`) ceramic mug close to her chest with soft downturned eyebrows, a cute gentle pout, and a tiny soft pastel-lavender cloud accent floating lightly nearby. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered cozy pose of her taking a quiet break while feeling gently sad/tired, holding a warm ceramic mug (`[PROP_PALETTE.mugGirlSad]`) close to her chest with soft downturned eyebrows, a cute gentle pout, and a tiny soft cloud accent (`[PROP_PALETTE.notebookGirl]`) floating lightly nearby. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`). Single centered cozy pose of her taking a quiet break while feeling gently sad/tired, holding a warm midnight-purple ceramic mug (`#463181`) close to her chest with soft downturned eyebrows, a cute gentle pout, and a tiny soft pastel-lavender cloud accent (`#9681D9`) floating lightly nearby. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 8. `girl_sleeping_calm.png`
-> Using the exact character, build, and Signature Outfit (pastel lavender hijab with symmetrical silver dangle earrings peeking from both sides and creamy off-white knit sweater visible) from the attached `girl_master_sheet.png`, draw a single centered cozy scene of her curled up peacefully asleep on a soft midnight-purple (`#463181`) pillow with a pastel-lavender (`#9681D9`) starry blanket draped over her. Eyes gently closed in a serene smile, with tiny pastel stars floating softly above. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered cozy scene of her curled up peacefully asleep on a soft pillow (`[PROP_PALETTE.pillowGirl]`) with a starry blanket (`[PROP_PALETTE.blanketGirl]`) draped over her. Eyes gently closed in a serene smile, with tiny pastel stars floating softly above. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`). Single centered cozy scene of her curled up peacefully asleep on a soft midnight-purple pillow (`#463181`) with a pastel-lavender starry blanket (`#9681D9`) draped over her. Eyes gently closed in a serene smile, with tiny pastel stars floating softly above. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 9. `girl_sleeping_missing_you.png`
-> Using the exact character, build, and Signature Outfit (pastel lavender hijab with symmetrical silver dangle earrings peeking from both sides and creamy off-white knit sweater visible) from the attached `girl_master_sheet.png`, draw a single centered cozy scene of her curled up peacefully asleep on a soft midnight-purple (`#463181`) pillow under a pastel-lavender (`#9681D9`) blanket, affectionately hugging a soft plush glowing pastel royal-blue (`#3365CA`) heart close to her chest. Eyes gently closed with a sweet fond expression and gentle blush. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered cozy scene of her curled up peacefully asleep on a soft pillow (`[PROP_PALETTE.pillowGirl]`) under a blanket (`[PROP_PALETTE.blanketGirl]`), affectionately hugging a soft plush glowing heart (`[PROP_PALETTE.heartGlowGirl]`) close to her chest. Eyes gently closed with a sweet fond expression and gentle blush. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`). Single centered cozy scene of her curled up peacefully asleep on a soft midnight-purple pillow (`#463181`) under a pastel-lavender blanket (`#9681D9`), affectionately hugging a soft plush glowing pastel royal-blue heart (`#3365CA`) close to her chest. Eyes gently closed with a sweet fond expression and gentle blush. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ### 10. `girl_relaxing_happy.png`
-> Using the exact character, build, and Signature Outfit (including symmetrical silver dangle earrings peeking from both sides of her lavender hijab) from the attached `girl_master_sheet.png`, draw a single centered cozy scene of her relaxing happily on a soft pastel-lavender (`#9681D9`) beanbag cushion, leaning back comfortably with a small cozy book resting in her lap, smiling warmly and carefree. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` Draw a single centered cozy scene of her relaxing happily on a soft beanbag cushion (`[PROP_PALETTE.beanbagGirl]`), leaning back comfortably with a small cozy book resting in her lap, smiling warmly and carefree. `[STYLE_LOCK]` `[CONSISTENCY_RULES]`
+- **Generation-Ready:**
+  > Petite young adult female 2D stylized cartoon character with warm light-fair olive skin, expressive dark brown eyes, soft-lavender hijab (`#AC97DD`) with symmetrical silver-lavender dangle earrings (`#E8D5E7`) peeking from both sides, wearing a relaxed-fit creamy off-white knit sweater (`#F9ECD8`), deep midnight-purple long skirt (`#423169`), and clean white sneakers (`#FFFFFF`). Single centered cozy scene of her relaxing happily on a soft pastel-lavender beanbag cushion (`#9681D9`), leaning back comfortably with a small cozy book resting in her lap, smiling warmly and carefree. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, readable silhouette at 512x512 and 256x256, no text, no watermark.
 
 ---
 
-## 6. Together Mode Scenes (`together_*.png`)
+## 6. Together Mode Scenes (`together_*.png`, 2 Scenes)
 
-> **Attachments Required:** Always attach BOTH approved `boy_master_sheet.png` AND `girl_master_sheet.png` as character references.
+> **Attachments:** Attach BOTH Identity sheets (`MOHAMMED_master_sheet.jfif` + `TASBEEH_master_sheet.jfif`) AND neutral Outfit Shape sheets (`*_neutral.jfif`) when recoloring.
 
 ### `TOGETHER_PROPORTIONS_LOCK` (Mandatory in `together_*` Prompts)
 > Preserve the cute, noticeable height and build difference between them: the boy is significantly taller and broader-shouldered with a sturdy softly muscular/chubby build (roughly a full head taller, with her head reaching around his shoulder/upper-chest level), while the girl is noticeably petite and shorter with a soft gently curvy build beside him, both drawn in matching stylized 2D proportions and identical dark-brown outline thickness.
 
 ### 1. `together_studying.png`
-> Using the exact characters, faces, builds, and Signature Outfits from both attached `boy_master_sheet.png` and `girl_master_sheet.png`, draw both characters centered together in one cozy frame, sitting side-by-side at a shared compact study desk. `[TOGETHER_PROPORTIONS_LOCK]` Open notebooks, a midnight-navy (`#082674`) laptop, a pastel-lavender (`#9681D9`) tablet, and two warm steaming mugs sit on the desk. They glance warmly at each other with affectionate soft smiles and gentle blush, with a tiny glowing pastel heart floating subtly between them. Solid pure white background (`#FFFFFF`), consistent dark-brown outlines, no text, no watermark. `[STYLE_LOCK]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` `[TOGETHER_PROPORTIONS_LOCK]` Draw both characters centered together in one cozy frame, sitting side-by-side at a shared compact study desk. Open notebooks, a laptop (`[PROP_PALETTE.laptop]`), a tablet (`[PROP_PALETTE.tablet]`), and two warm steaming mugs sit on the desk. They glance warmly at each other with affectionate soft smiles and gentle blush, with a tiny glowing pastel heart floating subtly between them. `[STYLE_LOCK]`
+- **Generation-Ready:**
+  > Both characters centered together in one cozy frame sitting side-by-side at a shared compact study desk: the taller, broad-shouldered boy with wavy espresso-black hair, neat stubble beard, royal-navy eyeglasses (`#242D64`), and pullover hoodie (`#712C3B`); and the petite, shorter girl (head reaching his shoulder/upper-chest level) with a soft-lavender hijab (`#AC97DD`), symmetrical silver-lavender dangle earrings (`#E8D5E7`), and creamy off-white knit sweater (`#F9ECD8`). Open notebooks, a midnight-navy laptop (`#082674`), a pastel-lavender tablet (`#9681D9`), and two warm steaming mugs sit on the desk. They glance warmly at each other with affectionate soft smiles and gentle blush, with a tiny glowing pastel heart floating subtly between them. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, no text, no watermark.
 
 ### 2. `together_sleeping.png`
-> Using the exact characters, faces, builds, and Signature Outfits from both attached `boy_master_sheet.png` and `girl_master_sheet.png`, draw both characters centered together in a sweet, peaceful Starry Twilight resting scene. `[TOGETHER_PROPORTIONS_LOCK]` They are curled up comfortably napping side-by-side against plush midnight-navy (`#082674`) and pastel-lavender (`#9681D9`) pillows under a cozy deep-purple (`#463181`) and calm-teal (`#2C7B91`) starry blanket, with his royal-navy eyeglasses neatly folded beside him on the pillow and her symmetrical silver earrings subtly peeking from both sides of her lavender hijab. Soft glowing pastel stars and a tiny crescent moon float gently above them. Eyes peacefully closed with serene, happy expressions. Solid pure white background (`#FFFFFF`), consistent dark-brown outlines, no text, no watermark. `[STYLE_LOCK]`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` `[TOGETHER_PROPORTIONS_LOCK]` Draw both characters centered together in a sweet, peaceful Starry Twilight resting scene, curled up comfortably napping side-by-side against plush pillows (`[PROP_PALETTE.pillowBoy]`, `[PROP_PALETTE.pillowTogetherGirl]`) under a cozy starry blanket (`[PROP_PALETTE.blanketTogether]`, `[PROP_PALETTE.blanketBoy]`), with his eyeglasses neatly folded beside him on the pillow and her symmetrical earrings subtly peeking from both sides of her hijab. Soft glowing pastel stars and a tiny crescent moon float gently above them. Eyes peacefully closed with serene, happy expressions. `[STYLE_LOCK]`
+- **Generation-Ready:**
+  > Both characters centered together in a sweet, peaceful Starry Twilight resting scene: the taller, broad-shouldered boy with wavy espresso-black hair, neat stubble beard, and pullover hoodie (`#712C3B`); and the petite, shorter girl with a soft-lavender hijab (`#AC97DD`), symmetrical silver-lavender dangle earrings (`#E8D5E7`), and creamy off-white knit sweater (`#F9ECD8`). Curled up comfortably napping side-by-side against plush midnight-navy (`#082674`) and pastel-lavender (`#9681D9`) pillows under a cozy deep-purple (`#463181`) and calm-teal (`#2C7B91`) starry blanket, with his royal-navy eyeglasses (`#242D64`) neatly folded beside him on the pillow. Soft glowing pastel stars and a tiny crescent moon float gently above them, eyes peacefully closed with serene happy expressions. Soft 2D pastel illustration, clean consistent dark-brown outlines, warm cozy lighting, flat soft cel-shading, solid pure white background, no text, no watermark.
+
+---
+
+## 7. Optional Gesture Moment Scenes (`gestures/together_*.png`, 4 Scenes)
+
+> **Attachments:** Attach BOTH Identity sheets (`MOHAMMED_master_sheet.jfif` + `TASBEEH_master_sheet.jfif`) AND neutral Outfit Shape sheets (`*_neutral.jfif`) when recoloring. Export directly as **512×512 PNG with a fully transparent background** (alpha channel, no background fill) into `assets/characters/source/gestures/`.
+
+### 1. `together_kiss_cheek.png`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` `[TOGETHER_PROPORTIONS_LOCK]` Draw a quiet, modern anime-style close moment centered in the frame: he leans gently down and gives her a soft, affectionate kiss on her cheek while she tilts her head slightly with a warm blush and happy closed eyes. A tiny heart (`[PROP_PALETTE.heartGlowBoy]`) glows subtly beside them. Fully transparent background, readable silhouette at 512x512 and 256x256. `[STYLE_LOCK except transparent background]`
+- **Generation-Ready:**
+  > Quiet, modern anime-style close moment centered in the frame: the taller, broad-shouldered boy with wavy espresso-black hair, neat stubble beard, royal-navy eyeglasses (`#242D64`), and pullover hoodie (`#712C3B`) leans gently down to give the petite, shorter girl (head reaching his shoulder/upper-chest level, soft-lavender hijab `#AC97DD`, symmetrical silver-lavender dangle earrings `#E8D5E7`, creamy off-white knit sweater `#F9ECD8`, deep midnight-purple long skirt `#423169`) a soft, affectionate kiss on her cheek while she tilts her head slightly with a warm blush and happy closed eyes. A tiny pastel-lavender heart (`#9681D9`) glows subtly beside them. Soft 2D pastel cel-shading with gentle blush, clean consistent dark-brown outlines, fully transparent background (no background fill, clean alpha edges), readable silhouette at 512x512 and 256x256, no text, no watermark.
+
+### 2. `together_kiss_head.png`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` `[TOGETHER_PROPORTIONS_LOCK]` Draw a quiet, modern anime-style close moment centered in the frame: he leans gently down to place a tender kiss on the top of her hijab-covered head while she stands close with a serene smile and soft blush. A tiny warm star/heart sparkle floats gently above them. Fully transparent background, readable silhouette at 512x512 and 256x256. `[STYLE_LOCK except transparent background]`
+- **Generation-Ready:**
+  > Quiet, modern anime-style close moment centered in the frame: the taller, broad-shouldered boy with wavy espresso-black hair, neat stubble beard, royal-navy eyeglasses (`#242D64`), and pullover hoodie (`#712C3B`) leans gently down to place a tender kiss on the top of the petite girl's soft-lavender hijab-covered head (`#AC97DD`) while she stands close (symmetrical silver-lavender dangle earrings `#E8D5E7`, creamy off-white knit sweater `#F9ECD8`, deep midnight-purple long skirt `#423169`) with a serene smile and soft blush. A tiny warm star/heart sparkle floats gently above them. Soft 2D pastel cel-shading with gentle blush, clean consistent dark-brown outlines, fully transparent background (no background fill, clean alpha edges), readable silhouette at 512x512 and 256x256, no text, no watermark.
+
+### 3. `together_hug.png`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` `[TOGETHER_PROPORTIONS_LOCK]` Draw a quiet, modern anime-style close moment centered in the frame: both characters are wrapped in a warm, comforting hug, her head resting gently near his shoulder/upper chest with his arms around her, both with peaceful happy closed eyes and soft blush. Subtle pastel halo glow (`[PROP_PALETTE.tablet]`, `[PROP_PALETTE.notebookBoy]`) around them. Fully transparent background, readable silhouette at 512x512 and 256x256. `[STYLE_LOCK except transparent background]`
+- **Generation-Ready:**
+  > Quiet, modern anime-style close moment centered in the frame: the taller, broad-shouldered boy (wavy espresso-black hair, neat stubble beard, royal-navy eyeglasses `#242D64`, pullover hoodie `#712C3B`) and the petite, shorter girl (soft-lavender hijab `#AC97DD`, symmetrical silver-lavender dangle earrings `#E8D5E7`, creamy off-white knit sweater `#F9ECD8`, deep midnight-purple long skirt `#423169`) are wrapped in a warm, comforting hug, her head resting gently near his shoulder/upper chest with his arms around her, both with peaceful happy closed eyes and soft blush. Subtle pastel-lavender (`#9681D9`) and royal-blue (`#3365CA`) halo glow around them. Soft 2D pastel cel-shading with gentle blush, clean consistent dark-brown outlines, fully transparent background (no background fill, clean alpha edges), readable silhouette at 512x512 and 256x256, no text, no watermark.
+
+### 4. `together_sad.png`
+- **Template Mode:**
+  > `[IDENTITY_LOCK_BOY]` `[OUTFIT_SHAPE_BOY]` `[OUTFIT_PALETTE.boy]` `[SIGNATURE_PALETTE.boyGlassesFrame]` `[IDENTITY_LOCK_GIRL]` `[OUTFIT_SHAPE_GIRL]` `[OUTFIT_PALETTE.girl]` `[SIGNATURE_PALETTE.girlHijab]` `[SIGNATURE_PALETTE.girlEarrings]` `[TOGETHER_PROPORTIONS_LOCK]` Draw a gentle, cute anime-style pout moment centered in the frame: they stand slightly apart facing slightly away with a soft, endearing pout and a tiny cloudlet (`[PROP_PALETTE.cloudSad]`) above, keeping the mood light, affectionate, and non-harsh. Fully transparent background, readable silhouette at 512x512 and 256x256. `[STYLE_LOCK except transparent background]`
+- **Generation-Ready:**
+  > Gentle, cute anime-style pout moment centered in the frame: the taller, broad-shouldered boy (wavy espresso-black hair, neat stubble beard, royal-navy eyeglasses `#242D64`, pullover hoodie `#712C3B`, relaxed pants `#B8B4B9`) and the petite, shorter girl (soft-lavender hijab `#AC97DD`, symmetrical silver-lavender dangle earrings `#E8D5E7`, creamy off-white knit sweater `#F9ECD8`, deep midnight-purple long skirt `#423169`) stand slightly apart facing slightly away with a soft, endearing pout and a tiny pastel blue-teal cloudlet (`#2C7B91`) above, keeping the mood light, affectionate, and non-harsh. Soft 2D pastel cel-shading with gentle blush, clean consistent dark-brown outlines, fully transparent background (no background fill, clean alpha edges), readable silhouette at 512x512 and 256x256, no text, no watermark.
+
+---
+
+## 8. Consistency Validation & Generation Log (`CONSISTENCY_VALIDATION`)
+
+### A. Pilot Gate (4 Images Before Any Full Batch)
+Before generating a full 26-scene batch for a new `palette_id`, generate **4 pilot images** (1 `boy`, 1 `girl`, 1 `together`, 1 `gesture`) and verify:
+1. **Identity:** Face, hair, glasses (`#242D64`), hijab (`#AC97DD`), and symmetric earrings (`#E8D5E7`) match the Identity Reference Sheets.
+2. **Outfit Shape:** Hoodie cut, skirt drape, and sneaker stripes match `OUTFIT_SHAPE_*`.
+3. **Edges & Alpha:** Clean dark-brown outlines; zero white halo on transparent `gestures/*.png`.
+4. **256px Readability:** Silhouette and expression remain clear when downscaled to `256×256` widget size.
+
+### B. Atomic Regeneration Steps
+1. Regenerate all target scenes for the approved `palette_id`.
+2. Run `dart run tool/sync_character_assets.dart` (generates `512×512` Flutter + `256×256` Android/iOS + updates `manifest.json` hashes).
+3. Run `dart run tool/sync_character_assets.dart --dry-run` and `flutter test test/unit/tool/sync_character_assets_test.dart test/unit/domain/day3_character_pipeline_test.dart`.
+4. Commit the updated `manifest.json`, source PNGs, and rendered outputs in a single atomic commit.
+
+### C. Approved `palette_id` Generation Log
+| `palette_id` | Date Approved | Scenes Regenerated | Notes |
+|---|---|---|---|
+| `default-v1` | 2026-12-08 | 9 / 26 ready (`boy_base`, `girl_base`, `together_studying`, `together_hug` [Pilot approved]; `boy_studying_normal`, `boy_at_work_normal`, `boy_working_normal`, `boy_break_happy`, `boy_sleeping_calm`) | Blocked on remaining 17 scenes (`boy_studying_missing_you` [arm defect rejected], `boy_break_sad`, `boy_sleeping_missing_you`, `boy_relaxing_happy`, 9 `girl_*`, `together_sleeping`, 3 `gestures/*`) due to `gemini-3.1-flash-image` quota `RESOURCE_EXHAUSTED` (HTTP 429, resets in ~4h19m). |

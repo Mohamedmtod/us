@@ -1,25 +1,19 @@
 # HANDOFF.md — Agent Communication
 
-**Last Updated:** Day 10 complete (`day-10-done`, 2026-12-08)
+**Last Updated:** Day 11 ready (`day-11-ready`, 2026-12-08)
 
 ---
 
-## From Day 10 → Owner / release
+## From Day 11 → Owner / Next Session
 
-### Landed (details: `progress/day-10.md`, `docs/RELEASE_CHECKLIST.md`)
-- Design system (`StarryTokens`), 8/12/16/24 scale, measured contrast tests, 76-case responsive matrix.
-- Central diagnostics: ADR-ENV-14 + CONTRACTS entry, migration `20261202000100_adr_env_14_app_error_logs.sql`, `AppDiagnostics` client (sanitized, queued, never blocks), unit tests, live RLS test.
-- Release: INTERNET permission fix, app label, signing via optional `android/key.properties`, release APK (61.4 MB) smoke-tested on RMX2170, `codemagic.yaml` (never run), iOS static review, checklist with the diagnostics SQL.
-- Fixes: FCM token registered only after the profile exists; operation-name sanitizing; flush/TTL races.
+### Landed (details: `progress/day-11.md`, `docs/RELEASE_CHECKLIST.md`)
+- **Interaction Request Lifecycle (ADR-ENV-15):** Migration `20261208000100_adr_env_15_interaction_requests.sql` applied to production (`ustm`, `fpebzeokqccvtftqxzrq`). `kiss` (`cheek`/`head`) and `hug` requests flow through `sent → accepted / rejected` (24h expiry, write-once `responded_at`, FIFO queue, best-effort `dispatchPush`, `InteractionRequestBanner`, `InteractionRequestStatusBanner`, `InteractionMomentStage`).
+- **Home Widget Indicator (ADR-ENV-16):** `WidgetPayloadBuilder` emits 16 keys including `pending_request`; Android (`BetweenUsWidgetHelper.kt` + Small/Medium XML) and iOS (`BetweenUsWidget.swift`) show a subtle indicator only (tapping opens `/home`).
+- **Art System (`ART_PROMPTS.md`):** Separated `IDENTITY_LOCK_*`, `OUTFIT_SHAPE_*`, and `PALETTE_LOCK` (`default-v1`), generated `*_master_sheet_neutral.jfif`, extended `tool/sync_character_assets.dart` for optional `gestures/` scenes.
+- **Verification:** `flutter analyze` clean (0 issues), `231/231` unit/widget tests pass, `8/8` live Supabase tests pass, release APK (`61.5 MB`) built and launched on `emulator-5554`, live 2-device Realtime verified on `RMX2170` + `emulator-5554` (debug build).
 
-### Resolved (owner, 2026-12-08)
-- Migration `20261202000100_adr_env_14_app_error_logs.sql` **applied to production**; verified with `migration list --remote`.
-- Live diagnostics RLS test passes against production (2/2); verification SQL in the checklist ran successfully.
-- `build/.tmp/shots/` deleted.
-
-### Finish stage (next, owner's plan)
-1. Final character art + animations → `dart run tool/sync_character_assets.dart` → re-run analyze/tests and take fresh screenshots.
-2. iOS: run `codemagic.yaml` (pin a valid Xcode version), add the WidgetKit extension target, wire the `betweenus://` scheme, sideload with SideStore and verify on an iPhone.
-3. Add the Android home-screen widgets on RMX2170 and verify refresh/expiry.
-4. **Last step:** re-enable Confirm email in Supabase Auth, rebuild the release APK.
-5. Sign back into the app on RMX2170 (it was left signed out); airplane mode is still ON as found.
+### Next / Remaining
+1. **Remaining 17/26 Art Scenes:** Resume `gemini-3.1-flash-image` after quota reset (9 ready scenes are preserved in `build/.tmp/pilot/`, `build/.tmp/generated_512/`, `build/.tmp/generated_256/`), copy all 26 to `assets/characters/source/`, and run `dart run tool/sync_character_assets.dart`.
+2. **Physical Device Checks:** Install release APK on `RMX2170` (was locked/`unauthorized` during release install), pin Android widgets on launcher to verify `pending_request` badge, and feel physical haptics/60fps.
+3. **iOS:** Run `codemagic.yaml`, add WidgetKit target, wire `betweenus://`, sideload and verify on iPhone.
+4. **Last Step:** Re-enable **Confirm email** in Supabase Auth and rebuild final release APK.

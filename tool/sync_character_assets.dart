@@ -37,10 +37,17 @@ class SyncResult {
   final String androidDir;
 }
 
+const Set<String> kValidGestureScenes = {
+  'together_kiss_cheek',
+  'together_kiss_head',
+  'together_hug',
+  'together_sad',
+};
+
 class CharacterAssetValidator {
   CharacterAssetValidator._();
 
-  /// Validates a source filename relative to its subfolder (`boy`, `girl`, `together`).
+  /// Validates a source filename relative to its subfolder (`boy`, `girl`, `together`, `gestures`).
   static bool isValidSourceFilename({
     required String folder,
     required String filename,
@@ -52,6 +59,10 @@ class CharacterAssetValidator {
       if (!stem.startsWith('together_')) return false;
       final activity = stem.substring('together_'.length);
       return kValidActivities.contains(activity);
+    }
+
+    if (folder == 'gestures') {
+      return kValidGestureScenes.contains(stem);
     }
 
     if (!kValidAvatars.contains(folder)) return false;
@@ -72,6 +83,9 @@ class CharacterAssetValidator {
   }
 
   static bool isValidSceneKey(String key) {
+    if (kValidGestureScenes.contains(key)) {
+      return true;
+    }
     if (key.startsWith('together_')) {
       return isValidSourceFilename(folder: 'together', filename: '$key.png');
     }
@@ -117,8 +131,9 @@ class CharacterAssetSync {
       throw StateError('Missing source directory at ${sourceRoot.path}');
     }
 
-    // 1. Validate every file inside source/{boy,girl,together}
+    // 1. Validate every file inside source/{boy,girl,together} and optional gestures/
     final discoveredSources = <String>{};
+    final discoveredGestures = <String, String>{};
     for (final folder in ['boy', 'girl', 'together']) {
       final subDir = Directory(
         '${sourceRoot.path}${Platform.pathSeparator}$folder',
@@ -140,12 +155,54 @@ class CharacterAssetSync {
       }
     }
 
+    final gesturesDir = Directory(
+      '${sourceRoot.path}${Platform.pathSeparator}gestures',
+    );
+    if (gesturesDir.existsSync()) {
+      for (final entity in gesturesDir.listSync().whereType<File>()) {
+        final name = entity.uri.pathSegments.last;
+        if (name == '.gitkeep' || name == '.DS_Store') continue;
+        if (!CharacterAssetValidator.isValidSourceFilename(
+          folder: 'gestures',
+          filename: name,
+        )) {
+          throw FormatException(
+            'Invalid character filename "gestures/$name" against CONTRACTS.md',
+          );
+        }
+        final key = name.substring(0, name.length - 4);
+        final rel = 'gestures/$name';
+        discoveredSources.add(rel);
+        discoveredGestures[key] = rel;
+      }
+    }
+
     // 2. Parse and validate manifest.json
     final manifestJson =
         jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
     final rawScenes = manifestJson['scenes'] as List<dynamic>? ?? [];
     if (rawScenes.isEmpty) {
       throw FormatException('manifest.json contains no scenes');
+    }
+
+    final scenesToProcess = rawScenes
+        .map((item) => Map<String, dynamic>.from(item as Map))
+        .toList();
+    final existingKeys =
+        scenesToProcess.map((s) => s['key'] as String? ?? '').toSet();
+    final sortedGestureKeys = discoveredGestures.keys.toList()..sort();
+    for (final key in sortedGestureKeys) {
+      if (!existingKeys.contains(key)) {
+        scenesToProcess.add({
+          'key': key,
+          'avatar': 'together',
+          'activity': null,
+          'mood': null,
+          'gesture': key.substring('together_'.length),
+          'source': discoveredGestures[key]!,
+          'hash': '',
+        });
+      }
     }
 
     if (!dryRun) {
@@ -166,13 +223,20 @@ class CharacterAssetSync {
 
     final updatedScenes = <Map<String, dynamic>>[];
 
-    for (final item in rawScenes) {
-      final scene = Map<String, dynamic>.from(item as Map);
+    for (final scene in scenesToProcess) {
       final key = scene['key'] as String? ?? '';
       final sourceRel = scene['source'] as String? ?? '';
 
       if (!CharacterAssetValidator.isValidSceneKey(key)) {
         throw FormatException('Invalid manifest scene key: "$key"');
+      }
+      if (kValidGestureScenes.contains(key)) {
+        if (scene['activity'] != null) {
+          throw FormatException('Gesture scene "$key" must have activity: null');
+        }
+        scene['avatar'] = 'together';
+        scene['mood'] = null;
+        scene['gesture'] = key.substring('together_'.length);
       }
       if (!discoveredSources.contains(sourceRel)) {
         throw StateError(

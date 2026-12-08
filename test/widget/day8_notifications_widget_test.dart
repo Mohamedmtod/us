@@ -150,10 +150,17 @@ class _StubInteractionsRepo implements InteractionsRepository {
   Future<void> markViewed(String interactionId) async {}
 
   @override
+  Future<void> respondToInteraction({
+    required String interactionId,
+    required dynamic status,
+  }) async {}
+
+  @override
   Future<CoupleInteraction> sendInteraction({
     required String coupleId,
     required String receiverId,
     required dynamic type,
+    dynamic variant,
   }) =>
       throw UnimplementedError();
 

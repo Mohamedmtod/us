@@ -56,10 +56,17 @@ class _TrackingInteractionsRepo implements InteractionsRepository {
       const [];
 
   @override
+  Future<void> respondToInteraction({
+    required String interactionId,
+    required InteractionRequestStatus status,
+  }) async {}
+
+  @override
   Future<CoupleInteraction> sendInteraction({
     required String coupleId,
     required String receiverId,
     required InteractionType type,
+    KissVariant? variant,
   }) =>
       throw UnimplementedError();
 
@@ -278,6 +285,7 @@ void main() {
       senderId: 'u1',
       receiverId: 'u2',
       interactionType: InteractionType.hug,
+      status: InteractionRequestStatus.accepted,
       createdAt: DateTime.now().toUtc(),
     );
 

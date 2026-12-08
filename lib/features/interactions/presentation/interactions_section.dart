@@ -59,6 +59,32 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
     final receiverId = couple.partnerIdFor(userId);
     if (receiverId == null) return;
 
+    KissVariant? variant;
+    if (type == InteractionType.kiss) {
+      final l10n = AppLocalizations.of(context)!;
+      variant = await showModalBottomSheet<KissVariant>(
+        context: context,
+        builder: (sheetContext) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              ListTile(
+                minTileHeight: 48,
+                title: Text(l10n.kissVariantCheek),
+                onTap: () => Navigator.of(sheetContext).pop(KissVariant.cheek),
+              ),
+              ListTile(
+                minTileHeight: 48,
+                title: Text(l10n.kissVariantHead),
+                onTap: () => Navigator.of(sheetContext).pop(KissVariant.head),
+              ),
+            ],
+          ),
+        ),
+      );
+      if (variant == null || !mounted) return;
+    }
+
     HapticFeedback.mediumImpact();
     setState(() {
       _isSending = true;
@@ -70,6 +96,7 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
             coupleId: couple.id,
             receiverId: receiverId,
             type: type,
+            variant: variant,
           );
       ref.invalidate(interactionsProvider);
       ref.read(notificationsRepositoryProvider).dispatchPush('interaction');

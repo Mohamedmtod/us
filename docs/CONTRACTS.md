@@ -95,6 +95,9 @@ receiver_id UUID NOT NULL (fk: profiles.id)
 interaction_type TEXT NOT NULL (enum: 'hug', 'kiss', 'cheer_up', 'im_here', 'thinking_of_you', 'good_night')
 created_at TIMESTAMPTZ
 viewed_at TIMESTAMPTZ NULL (tracks full-screen takeover viewed once)
+status TEXT NOT NULL DEFAULT 'sent' (enum: 'sent', 'accepted', 'rejected') -- ADR-ENV-15
+responded_at TIMESTAMPTZ NULL (write-once, set by trigger on accept/reject) -- ADR-ENV-15
+variant TEXT NULL ('cheek' | 'head' when interaction_type = 'kiss') -- ADR-ENV-15
 ```
 
 ### sweet_jar_notes
@@ -206,6 +209,7 @@ partner_scene_key
 partner_activity_expires_at
 
 last_sync_at
+pending_request     ('' | 'kiss' | 'hug' -- ADR-ENV-16)
 ```
 
 ---
@@ -218,6 +222,7 @@ last_sync_at
 {avatar_type}_{activity_id}_normal.png     (Tier 2 — activity default)
 {avatar_type}_base.png                     (Tier 3 — always fallback)
 together_{activity_id}.png                 (Optional — together scenes)
+gestures/together_{gesture}.png            (Optional — gesture moment scenes: kiss_cheek, kiss_head, hug, sad)
 ```
 
 ### Sizes
@@ -326,6 +331,11 @@ time_stale_indicator (Updated a while ago)
 'thinking_of_you'
 'good_night'
 ```
+
+### Interaction Request Lifecycle (ADR-ENV-15)
+- **Requestable types:** `'kiss'` (with optional `variant`: `'cheek'` | `'head'`) and `'hug'`. The other 4 types remain instant.
+- **Status transitions:** `'sent'` → `'accepted'` or `'rejected'` only (enforced by `enforce_interaction_respond_only` trigger, receiver-only under RLS).
+- **Expiry:** `'sent'` requests expire after 24 hours (hidden in UI; trigger rejects late responses with `P0001`). Daily `pg_cron` (when available) purges `'sent'` rows older than 30 days.
 
 ---
 

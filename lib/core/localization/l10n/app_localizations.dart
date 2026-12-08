@@ -1093,6 +1093,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your session ended, please sign in again'**
   String get errorSessionExpired;
+
+  /// No description provided for @interactionRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent you a {gesture} request 🤍'**
+  String interactionRequestTitle(String gesture);
+
+  /// No description provided for @button_accept_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get button_accept_request;
+
+  /// No description provided for @button_decline_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Not right now'**
+  String get button_decline_request;
+
+  /// No description provided for @interactionAcceptedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted your request 🤍'**
+  String interactionAcceptedBanner(String name);
+
+  /// No description provided for @interactionDeclinedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: not right now, still close 🤍'**
+  String interactionDeclinedBanner(String name);
+
+  /// No description provided for @interactionRequestExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This request has expired'**
+  String get interactionRequestExpired;
+
+  /// No description provided for @kissVariantCheek.
+  ///
+  /// In en, this message translates to:
+  /// **'On the cheek'**
+  String get kissVariantCheek;
+
+  /// No description provided for @kissVariantHead.
+  ///
+  /// In en, this message translates to:
+  /// **'On the head'**
+  String get kissVariantHead;
 }
 
 class _AppLocalizationsDelegate

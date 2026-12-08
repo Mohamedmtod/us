@@ -16,6 +16,7 @@ struct BetweenUsEntry: TimelineEntry {
     let partnerMood: String
     let partnerAvailability: String
     let lastSyncAt: Date?
+    let pendingRequest: String
 
     var isStale: Bool {
         guard let lastSyncAt else { return false }
@@ -37,7 +38,8 @@ struct BetweenUsProvider: TimelineProvider {
             partnerActivity: "relaxing",
             partnerMood: "normal",
             partnerAvailability: "available",
-            lastSyncAt: Date()
+            lastSyncAt: Date(),
+            pendingRequest: ""
         )
     }
 
@@ -93,7 +95,8 @@ struct BetweenUsProvider: TimelineProvider {
             partnerActivity: partnerEffective,
             partnerMood: nonEmpty(defaults?.string(forKey: "partner_mood"), fallback: "normal"),
             partnerAvailability: nonEmpty(defaults?.string(forKey: "partner_availability"), fallback: "available"),
-            lastSyncAt: parseIsoDate(defaults?.string(forKey: "last_sync_at"))
+            lastSyncAt: parseIsoDate(defaults?.string(forKey: "last_sync_at")),
+            pendingRequest: defaults?.string(forKey: "pending_request")?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         )
     }
 
@@ -161,6 +164,13 @@ struct BetweenUsWidgetEntryView: View {
                     Text(relativeSyncText(entry.lastSyncAt, now: entry.date, stale: entry.isStale))
                         .font(.caption2)
                         .foregroundColor(Color(hex: 0xD5D1EC).opacity(entry.isStale ? 0.72 : 0.95))
+                }
+
+                if !pendingRequestLabel(entry.pendingRequest).isEmpty {
+                    Text(pendingRequestLabel(entry.pendingRequest))
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundColor(Color(hex: 0xF5F3FF))
+                        .lineLimit(1)
                 }
             }
             .padding(10)
@@ -252,6 +262,14 @@ struct BetweenUsWidgetEntryView: View {
         if mins < 1 { return "لسه دلوقتي" }
         if mins < 60 { return "من \(mins) د" }
         return "من \(mins / 60) س"
+    }
+
+    private func pendingRequestLabel(_ pending: String) -> String {
+        switch pending {
+        case "kiss": return "• طلب بوسة 🤍"
+        case "hug": return "• طلب حضن 🤍"
+        default: return ""
+        }
     }
 }
 

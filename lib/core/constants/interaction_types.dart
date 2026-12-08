@@ -18,3 +18,45 @@ enum InteractionType {
     );
   }
 }
+
+/// Request lifecycle status for `public.interactions` (ADR-ENV-15).
+enum InteractionRequestStatus {
+  sent('sent'),
+  accepted('accepted'),
+  rejected('rejected');
+
+  const InteractionRequestStatus(this.id);
+
+  final String id;
+
+  static InteractionRequestStatus fromId(String? value) {
+    return InteractionRequestStatus.values.firstWhere(
+      (item) => item.id == value,
+      orElse: () => InteractionRequestStatus.sent,
+    );
+  }
+}
+
+/// Optional variant for `kiss` requests (ADR-ENV-15).
+enum KissVariant {
+  cheek('cheek'),
+  head('head');
+
+  const KissVariant(this.id);
+
+  final String id;
+
+  static KissVariant? fromId(String? value) {
+    if (value == null) return null;
+    for (final item in KissVariant.values) {
+      if (item.id == value) return item;
+    }
+    return null;
+  }
+}
+
+/// Requestable interaction helper.
+extension InteractionTypeRequestX on InteractionType {
+  bool get isRequestable =>
+      this == InteractionType.hug || this == InteractionType.kiss;
+}

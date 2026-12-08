@@ -2,7 +2,9 @@ import 'dart:async';
 
 import 'package:between_us/core/constants/activity_ids.dart';
 import 'package:between_us/core/constants/availability_ids.dart';
+import 'package:between_us/core/constants/interaction_types.dart';
 import 'package:between_us/core/constants/mood_ids.dart';
+import 'package:between_us/data/models/interaction_model.dart';
 import 'package:between_us/data/models/status_model.dart';
 import 'package:between_us/data/models/user_model.dart';
 import 'package:between_us/features/widget_sync/data/home_widget_service.dart';
@@ -37,7 +39,7 @@ class _FakeHomeWidgetAdapter implements HomeWidgetAdapter {
 
 void main() {
   group('WidgetPayloadBuilder & HomeWidgetService', () {
-    test('builds exact 15 frozen contract keys with active activity', () {
+    test('builds exact 16 frozen contract keys with active activity', () {
       final now = DateTime.utc(2026, 11, 30, 12, 0);
       final myExpires = now.add(const Duration(hours: 2));
       final partnerExpires = now.add(const Duration(hours: 4));
@@ -86,7 +88,8 @@ void main() {
       );
 
       expect(payload.keys.toList(), WidgetPayloadBuilder.contractKeys);
-      expect(payload.length, 15);
+      expect(payload.length, 16);
+      expect(payload['pending_request'], '');
       expect(payload['my_name'], 'Mohamed');
       expect(payload['my_scene_key'], 'boy_studying_missing_you');
       expect(payload['my_activity'], 'studying');
@@ -131,7 +134,7 @@ void main() {
       expect(payload['my_activity_expires_at'], '');
     });
 
-    test('HomeWidgetService saves all 15 keys and triggers widget update', () async {
+    test('HomeWidgetService saves all 16 keys and triggers widget update', () async {
       final fake = _FakeHomeWidgetAdapter();
       final service = HomeWidgetService(adapter: fake);
       final payload = WidgetPayloadBuilder.build(
@@ -150,6 +153,38 @@ void main() {
       expect(fake.appGroupId, HomeWidgetService.appGroupId);
       expect(fake.savedData.keys.toList(), WidgetPayloadBuilder.contractKeys);
       expect(fake.updateCalls, 1);
+    });
+
+    test('pending_request emits kiss or hug only for requestable incoming requests', () {
+      CoupleInteraction makeReq(InteractionType type) => CoupleInteraction(
+            id: 'r1',
+            coupleId: 'c1',
+            senderId: 'u2',
+            receiverId: 'u1',
+            interactionType: type,
+            createdAt: DateTime.utc(2026, 12, 8, 12),
+          );
+
+      for (final (req, expected) in [
+        (makeReq(InteractionType.kiss), 'kiss'),
+        (makeReq(InteractionType.hug), 'hug'),
+        (makeReq(InteractionType.cheerUp), ''),
+        (null, ''),
+      ]) {
+        final payload = WidgetPayloadBuilder.build(
+          myProfile: const UserProfile(
+            id: 'u1',
+            displayName: 'Mohamed',
+            avatarType: AvatarType.boy,
+          ),
+          myStatus: const UserStatus(userId: 'u1', coupleId: 'c1'),
+          partnerProfile: null,
+          partnerStatus: null,
+          manifestKeys: const {'boy_base'},
+          pendingIncomingRequest: req,
+        );
+        expect(payload['pending_request'], expected);
+      }
     });
   });
 }

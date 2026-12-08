@@ -1,4 +1,6 @@
+import 'package:between_us/core/constants/interaction_types.dart';
 import 'package:between_us/data/models/couple_model.dart';
+import 'package:between_us/data/models/interaction_model.dart';
 import 'package:between_us/features/authentication/presentation/login_screen.dart';
 import 'package:between_us/features/authentication/presentation/signup_screen.dart';
 import 'package:between_us/features/authentication/presentation/splash_screen.dart';
@@ -56,6 +58,23 @@ final _cases = <_Case>[
       data: () => HarnessData(togetherScene: true)),
   _Case('Home (empty notes & gestures)', () => const HomeScreen(),
       data: () => HarnessData(notes: const [], interactions: const [])),
+  _Case(
+    'Home (pending incoming request)',
+    () => const HomeScreen(),
+    data: () => HarnessData(
+      interactions: [
+        CoupleInteraction(
+          id: 'req-resp-1',
+          coupleId: 'c1',
+          senderId: 'u2',
+          receiverId: 'u1',
+          interactionType: InteractionType.kiss,
+          variant: KissVariant.cheek,
+          createdAt: DateTime.now().toUtc(),
+        ),
+      ],
+    ),
+  ),
   _Case('Sweet Jar (notes)', () => const SweetJarScreen()),
   _Case('Sweet Jar (empty)', () => const SweetJarScreen(),
       data: () => HarnessData(jarNotes: const [])),

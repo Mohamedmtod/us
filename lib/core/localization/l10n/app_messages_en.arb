@@ -216,5 +216,34 @@
   "errorInviteOwn": "That's your own invite code, share it with your partner",
   "errorCoupleFull": "This space already has two people",
   "errorProfileFirst": "Finish your profile first, then try again",
-  "errorSessionExpired": "Your session ended, please sign in again"
+  "errorSessionExpired": "Your session ended, please sign in again",
+  "interactionRequestTitle": "Sent you a {gesture} request 🤍",
+  "@interactionRequestTitle": {
+    "placeholders": {
+      "gesture": {
+        "type": "String"
+      }
+    }
+  },
+  "button_accept_request": "Accept",
+  "button_decline_request": "Not right now",
+  "interactionAcceptedBanner": "{name} accepted your request 🤍",
+  "@interactionAcceptedBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interactionDeclinedBanner": "{name}: not right now, still close 🤍",
+  "@interactionDeclinedBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interactionRequestExpired": "This request has expired",
+  "kissVariantCheek": "On the cheek",
+  "kissVariantHead": "On the head"
 }

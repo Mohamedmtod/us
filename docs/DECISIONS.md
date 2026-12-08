@@ -131,6 +131,30 @@
 
 ---
 
+### ADR-ENV-15: Interaction Request Lifecycle (`public.interactions` extension)
+**Status:** Approved (Day 11, owner-requested). Extends `public.interactions` with `status`, `responded_at`, and `variant` (nullable); keeps the 6-value `interaction_type` enum frozen.
+**Why:** Character interactions (`kiss` with `cheek`/`head` variant, and `hug`) need a live Request → Accept/Reject → animated moment cycle without breaking the frozen 6-value enum across DB, Edge Function, l10n, and widget contracts.
+**What:**
+- **Request lifecycle:** Every `public.interactions` row has `status TEXT NOT NULL DEFAULT 'sent' CHECK (status IN ('sent','accepted','rejected'))` and `responded_at TIMESTAMPTZ NULL` (paired constraint: `sent` ↔ `responded_at IS NULL`, non-`sent` ↔ `responded_at IS NOT NULL`). Allowed transitions: `sent → accepted` and `sent → rejected` only.
+- **Variant:** `variant TEXT NULL CHECK (variant IS NULL OR (interaction_type = 'kiss' AND variant IN ('cheek','head')))`. Ignored for non-`kiss` types.
+- **RLS & Trigger:** Receiver-only UPDATE under RLS (`receiver_id = auth.uid()`). A `BEFORE UPDATE` trigger (`enforce_interaction_respond_only`) enforces immutable columns (`sender_id`, `receiver_id`, `couple_id`, `interaction_type`, `created_at`, `variant`), restricts responses to `kiss`/`hug`, enforces 24-hour expiry (`created_at < now() - interval '24 hours'` raises `P0001`), sets `responded_at := now()` write-once, and prevents changing `status` once set.
+- **Final rejection:** `rejected` is final. The sender sees a gentle one-time banner (deduped via `InAppBannerDeduplicator`) and a brief pout animation; no auto-resend or re-prompting.
+- **Expiry & Cleanup:** `sent` requests expire after 24 hours (client hides them; trigger rejects late responses). Daily `pg_cron` (when available) purges `status = 'sent' AND created_at < now() - interval '30 days'` (dead rows with no user text). `accepted`/`rejected` rows remain.
+- **Widget indicator only:** `pending_request` (ADR-ENV-16) shows a subtle indicator only; no accept/reject buttons on the widget; tapping opens `/home`.
+
+---
+
+### ADR-ENV-16: Home Widget Pending Request Indicator (`pending_request`)
+**Status:** Approved (Day 11, owner-requested). Adds a 16th key `pending_request` (`'' | 'kiss' | 'hug'`) to `CONTRACTS.md §6`.
+**Why:** When an incoming interaction request (`kiss` or `hug`, `status = 'sent'`, `< 24h`) is waiting, the Home Screen widget should show a calm indicator without cluttering the widget or introducing widget-level accept/reject actions.
+**What:**
+- `WidgetPayloadBuilder` emits `'pending_request'` (`'kiss' | 'hug' | ''`) from `pendingIncomingRequestProvider`.
+- Android (`BetweenUsWidgetHelper`) and iOS (`BetweenUsWidget.swift`, unverified on Windows) show a subtle indicator label/dot only when `pending_request` is non-empty; **no** accept/reject buttons on the widget.
+- Tapping the widget opens `betweenus://home` → `/home`, where `InteractionRequestBanner` is ready.
+- Syncs on app foreground/resume (background FCM widget sync is deferred/unverified).
+
+---
+
 ## Open Questions (Needs User Input)
 
 ### Character Art Details
@@ -174,6 +198,11 @@
 | ADR-ENV-12 | .env & Dart Defines | ✓ | Approved & Active |
 | ADR-ENV-13 | Supporting Routes, L10n, Providers & DB Helpers (Days 4–7) | ✓ | Approved & Active |
 | ADR-ENV-14 | Central Client Diagnostics (`app_error_logs`, `report_client_error`) | ✓ | Approved & Active |
+| ADR-ENV-15 | Interaction Request Lifecycle (`public.interactions` extension) | ✓ | Approved & Active |
+| ADR-ENV-16 | Home Widget Pending Request Indicator (`pending_request`) | ✓ | Approved & Active |
+
+### Documentation Change Log (Non-ADR)
+- **2026-12-08:** Restructured `docs/art/ART_PROMPTS.md` into `IDENTITY_LOCK_*` / `OUTFIT_SHAPE_*` / `PALETTE_LOCK` (`default-v1`), added neutral outfit reference sheets (`*_master_sheet_neutral.jfif`), dual Template + Generation-Ready modes for all 26 scenes (22 core + 4 gestures), and `CONSISTENCY_VALIDATION` pilot/atomic rules.
 
 ---
 

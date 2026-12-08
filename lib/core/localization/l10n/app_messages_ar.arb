@@ -165,5 +165,34 @@
   "errorInviteOwn": "ده كود الدعوة بتاعك، ادّيه لشريكك",
   "errorCoupleFull": "المساحة دي فيها شخصين بالفعل",
   "errorProfileFirst": "كمّل ملفك الشخصي الأول وبعدين جرّب تاني",
-  "errorSessionExpired": "الجلسة خلصت، سجّل دخول تاني"
+  "errorSessionExpired": "الجلسة خلصت، سجّل دخول تاني",
+  "interactionRequestTitle": "طلب منك {gesture} 🤍",
+  "@interactionRequestTitle": {
+    "placeholders": {
+      "gesture": {
+        "type": "String"
+      }
+    }
+  },
+  "button_accept_request": "قبول",
+  "button_decline_request": "مش دلوقتي",
+  "interactionAcceptedBanner": "{name} قبلت طلبك 🤍",
+  "@interactionAcceptedBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interactionDeclinedBanner": "{name} مش دلوقتي، بس لسه بينكم 🤍",
+  "@interactionDeclinedBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interactionRequestExpired": "الطلب ده انتهى وقته",
+  "kissVariantCheek": "على الخد",
+  "kissVariantHead": "على الرأس"
 }

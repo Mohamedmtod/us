@@ -96,10 +96,17 @@ class _FakeInteractionsRepo implements InteractionsRepository {
   Future<void> markViewed(String interactionId) async {}
 
   @override
+  Future<void> respondToInteraction({
+    required String interactionId,
+    required InteractionRequestStatus status,
+  }) async {}
+
+  @override
   Future<CoupleInteraction> sendInteraction({
     required String coupleId,
     required String receiverId,
     required InteractionType type,
+    KissVariant? variant,
   }) async {
     sentTypes.add(type);
     return CoupleInteraction(
@@ -108,6 +115,7 @@ class _FakeInteractionsRepo implements InteractionsRepository {
       senderId: 'u1',
       receiverId: receiverId,
       interactionType: type,
+      variant: variant,
       createdAt: DateTime.now().toUtc(),
     );
   }
