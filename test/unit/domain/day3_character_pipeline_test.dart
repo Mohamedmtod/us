@@ -178,8 +178,25 @@ void main() {
         isNull,
       );
 
-      // Repo manifest currently has no drawn gesture PNGs -> null fallback.
-      expect(await CharacterSceneResolver.resolveGestureAsset('hug'), isNull);
+      // Repo manifest now includes all 4 drawn gesture PNGs.
+      for (final gesture in ['kiss_cheek', 'kiss_head', 'hug', 'sad']) {
+        expect(
+          await CharacterSceneResolver.resolveGestureAsset(gesture),
+          'assets/characters/rendered/together_$gesture.png',
+        );
+      }
+
+      // Empty manifest falls back to null when no gesture PNGs are registered.
+      final emptyBundle = _MemoryManifestBundle(
+        jsonEncode({'version': 1, 'scenes': []}),
+      );
+      expect(
+        await CharacterSceneResolver.resolveGestureAsset(
+          'hug',
+          bundle: emptyBundle,
+        ),
+        isNull,
+      );
 
       final customBundle = _MemoryManifestBundle(
         jsonEncode({

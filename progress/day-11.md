@@ -1,7 +1,7 @@
 # Day 11 Progress Report — Interaction Requests, Character Moments & Widget Indicator
 
 **Date:** 2026-12-08  
-**Tag:** `day-11-ready` (production migration applied, full unit/widget/live tests pass, release APK verified on emulator; iOS, launcher widgets, physical haptic feel, and remaining 6/26 art scenes pending)
+**Tag:** `day-11-ready` (production migration applied, all 26/26 character & gesture scenes synced, full unit/widget/live tests pass; iOS, launcher widgets, physical haptic feel, and Confirm-email re-enable pending)
 
 ---
 
@@ -19,7 +19,7 @@
   - Built `InteractionMomentStage` (`lib/shared/animations/interaction_moment.dart`) with 1200ms accept/request & 1100ms reject choreography, `HapticFeedback` cues, `MotionPolicy.shouldAnimate`, static Reduce Motion end frame, and clean mid-flight stop on `animate: false`.
 - **Day 4 — Art System & Optional Gesture Pipeline:**
   - Extended `tool/sync_character_assets.dart` (`kValidGestureScenes`, `gestures/` scanning, auto-registration into `manifest.json` with `activity: null`), `CONTRACTS.md §7`, and `CharacterSceneResolver.resolveGestureAsset` / `gestureNameForMoment`.
-  - Restructured `docs/art/ART_PROMPTS.md` into `IDENTITY_LOCK_*` / `OUTFIT_SHAPE_*` / `PALETTE_LOCK` (`default-v1`), generated neutral outfit references (`MOHAMMED_master_sheet_neutral.jfif`, `TASBEEH_master_sheet_neutral.jfif`), and produced & visually approved 20/26 scenes (4 Pilot + 16 additional scenes preserved in `build/.tmp/`; 6 remaining: `girl_break_happy`, `girl_break_sad`, `girl_sleeping_calm`, `together_kiss_cheek`, `together_kiss_head`, `together_sad`).
+  - Restructured `docs/art/ART_PROMPTS.md` into `IDENTITY_LOCK_*` / `OUTFIT_SHAPE_*` / `PALETTE_LOCK` (`default-v1`), generated neutral outfit references (`MOHAMMED_master_sheet_neutral.jfif`, `TASBEEH_master_sheet_neutral.jfif`), generated & visually verified all **26/26** scenes (22 Core + 4 transparent-background `gestures/*.png`), and synced atomically via `dart run tool/sync_character_assets.dart`.
 - **Day 5 — Live Two-Device Testing & Review Fixes:**
   - Verified live Supabase Realtime two-device flows between `Pixel_8` (`emulator-5554`) and `RMX2170` (`326b22a7`): cheek kiss → accept, hug → reject (finality), head kiss → accept, and background/resume.
   - Fixed 4 issues found during live testing & code review:
@@ -50,5 +50,5 @@
 - **RMX2170 on final release APK:** Verified end-to-end on debug build earlier; went `offline`/`unauthorized` (screen locked) during the final release APK install.
 - **Home Screen Launcher Widgets:** Kotlin/XML compiled cleanly into release APK and Dart payload is unit-tested, but not pinned to a live Android launcher; iOS `BetweenUsWidget.swift` is unverified on Windows (no Mac/iPhone).
 - **Physical Feel & Terminated FCM:** Haptic feel, 60fps eye smoothness, and FCM lock-screen delivery while app is terminated were not physically assessed on the final pass.
-- **Remaining Art Batch (6 / 26):** Blocked on `gemini-3.1-flash-image` server quota (`HTTP 429 RESOURCE_EXHAUSTED`); 20 ready scenes (`build/.tmp/pilot/`, `build/.tmp/generated_512/`, `build/.tmp/generated_256/`) are preserved outside git until the remaining 6 (`girl_break_happy`, `girl_break_sad`, `girl_sleeping_calm`, `together_kiss_cheek`, `together_kiss_head`, `together_sad`) complete and `sync_character_assets.dart` runs atomically.
+- **Character Art Batch (26 / 26):** Completed and synced atomically into `assets/characters/rendered/`, `ios/BetweenUsWidget/Assets.xcassets/`, `android/app/src/main/res/drawable-nodpi/`, and `assets/characters/manifest.json` (`✓ 26 scenes synced`).
 - **Confirm email:** Intentionally left disabled in Supabase Auth until the final pre-release step.

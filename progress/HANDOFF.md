@@ -13,7 +13,6 @@
 - **Verification:** `flutter analyze` clean (0 issues), `231/231` unit/widget tests pass, `8/8` live Supabase tests pass, release APK (`61.5 MB`) built and launched on `emulator-5554`, live 2-device Realtime verified on `RMX2170` + `emulator-5554` (debug build).
 
 ### Next / Remaining
-1. **Remaining 6/26 Art Scenes:** Resume `gemini-3.1-flash-image` after quota reset for the remaining 6 scenes (`girl_break_happy`, `girl_break_sad`, `girl_sleeping_calm`, `together_kiss_cheek`, `together_kiss_head`, `together_sad`) — 20 ready scenes are preserved in `build/.tmp/pilot/`, `build/.tmp/generated_512/`, `build/.tmp/generated_256/` — copy all 26 to `assets/characters/source/`, and run `dart run tool/sync_character_assets.dart`.
-2. **Physical Device Checks:** Install release APK on `RMX2170` (was locked/`unauthorized` during release install), pin Android widgets on launcher to verify `pending_request` badge, and feel physical haptics/60fps.
-3. **iOS:** Run `codemagic.yaml`, add WidgetKit target, wire `betweenus://`, sideload and verify on iPhone.
-4. **Last Step:** Re-enable **Confirm email** in Supabase Auth and rebuild final release APK.
+1. **Physical Device Checks:** Rebuild release APK with the newly synced 26/26 art assets, install on `RMX2170` (was locked/`unauthorized` during earlier release install), pin Android widgets on launcher to verify `pending_request` badge + 256px art, and feel physical haptics/60fps.
+2. **iOS:** Run `codemagic.yaml`, add WidgetKit target, wire `betweenus://`, sideload and verify on iPhone.
+3. **Last Step:** Re-enable **Confirm email** in Supabase Auth and rebuild final release APK.
