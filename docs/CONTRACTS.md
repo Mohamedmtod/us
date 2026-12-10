@@ -263,11 +263,19 @@ availability_available
 availability_reply_later
 availability_do_not_disturb
 
-// Quick Presets
-preset_sleeping_label (داخل أنام)
+// Quick Presets (ADR-ENV-17: base = boy, _girl = girl)
+preset_sleeping_label (داخل أنام) / preset_sleeping_label_girl (داخلة أنام)
 preset_studying_label (بذاكر)
-preset_work_label (في العمل)
-preset_free_label (فاضيلك)
+preset_work_label (في الشغل) / preset_work_label_girl (في الجامعة)
+preset_free_label (فاضيلك) / preset_free_label_girl (فاضيالك)
+
+// Avatar-Aware Egyptian L10n Rule (ADR-ENV-17)
+// Base key = AvatarType.boy subject/speaker; `_girl` suffix = AvatarType.girl subject/speaker.
+// Includes: activity_{at_work,working,relaxing,sleeping}_girl, mood_{happy,calm,sad,upset,missing_you}_girl,
+// availability_{available,do_not_disturb}_girl, statusAvailabilityTitle_girl,
+// ambience{Morning,Afternoon,Sunset,Night}Greeting_girl, interactionsSectionTitle_girl,
+// notesInputHint_girl, notesQuickPick3_girl, statusPartnerEmpty_girl,
+// interaction{Accepted,Declined}Banner_girl.
 
 // Interactions
 interaction_hug

@@ -43,7 +43,9 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
     with SingleTickerProviderStateMixin {
   AnimationController? _controller;
   Timer? _hapticTimer;
+  Timer? _staticCompleteTimer;
   bool _contactHapticFired = false;
+  bool _completedFired = false;
 
   Duration get _duration => widget.kind == MomentKind.reject
       ? const Duration(milliseconds: 1100)
@@ -54,22 +56,45 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
     super.initState();
     if (widget.animate) {
       _startAnimation();
+    } else {
+      _scheduleStaticComplete();
     }
+  }
+
+  void _fireCompletedOnce() {
+    if (_completedFired || !mounted) return;
+    _completedFired = true;
+    widget.onCompleted?.call();
+  }
+
+  void _scheduleStaticComplete() {
+    _staticCompleteTimer?.cancel();
+    if (_completedFired) return;
+    _staticCompleteTimer = Timer(_duration, _fireCompletedOnce);
   }
 
   @override
   void didUpdateWidget(covariant InteractionMomentStage oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final planChanged = widget.kind != oldWidget.kind ||
+        widget.type != oldWidget.type ||
+        widget.variant != oldWidget.variant;
+    if (planChanged) {
+      _completedFired = false;
+    }
+
     if (!widget.animate && oldWidget.animate) {
       _hapticTimer?.cancel();
       _controller?.stop();
       _controller?.value = 1.0;
+      _scheduleStaticComplete();
     } else if (widget.animate && !oldWidget.animate) {
+      _staticCompleteTimer?.cancel();
+      _completedFired = false;
       _startAnimation();
-    } else if (widget.animate &&
-        (widget.kind != oldWidget.kind ||
-            widget.type != oldWidget.type ||
-            widget.variant != oldWidget.variant)) {
+    } else if (!widget.animate && planChanged) {
+      _scheduleStaticComplete();
+    } else if (widget.animate && planChanged) {
       _controller?.dispose();
       _controller = null;
       _startAnimation();
@@ -79,6 +104,7 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
   void _startAnimation() {
     _contactHapticFired = false;
     _hapticTimer?.cancel();
+    _staticCompleteTimer?.cancel();
     final controller = _controller ??= AnimationController(
       vsync: this,
       duration: _duration,
@@ -87,7 +113,7 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
     controller.addListener(_onTick);
     controller.addStatusListener((status) {
       if (status == AnimationStatus.completed) {
-        widget.onCompleted?.call();
+        _fireCompletedOnce();
       }
     });
 
@@ -132,6 +158,7 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
   @override
   void dispose() {
     _hapticTimer?.cancel();
+    _staticCompleteTimer?.cancel();
     _controller?.removeListener(_onTick);
     _controller?.dispose();
     super.dispose();

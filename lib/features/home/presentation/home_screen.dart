@@ -606,7 +606,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   mood: partnerMood,
                                   availability: partnerAvailability,
                                   activityLabel: partnerStatus == null
-                                      ? (partnerAvatar == AvatarType.boy
+                                      ? (partnerAvatar == AvatarType.girl
                                           ? l10n.statusPartnerEmpty_girl
                                           : l10n.statusPartnerEmpty)
                                       : localizedActivity(

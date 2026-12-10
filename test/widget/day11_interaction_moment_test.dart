@@ -61,7 +61,8 @@ void main() {
     expect(completions, 1);
   });
 
-  testWidgets('InteractionMomentStage skips controller when animate is false',
+  testWidgets(
+      'InteractionMomentStage skips controller and auto-completes when animate is false (Reduce Motion)',
       (tester) async {
     var completed = false;
     await tester.pumpWidget(
@@ -77,22 +78,28 @@ void main() {
       ),
     );
 
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 200));
     expect(completed, isFalse);
+
+    await tester.pump(const Duration(milliseconds: 1100));
+    expect(completed, isTrue);
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('InteractionMomentStage stops cleanly when animate flips false',
+  testWidgets(
+      'InteractionMomentStage stops cleanly and still completes when animate flips false',
       (tester) async {
+    var completed = false;
     await tester.pumpWidget(
       _wrapStage(
-        const InteractionMomentStage(
+        InteractionMomentStage(
           type: InteractionType.kiss,
           variant: KissVariant.head,
           kind: MomentKind.accept,
           animate: true,
-          boy: SizedBox(width: 40, height: 40),
-          girl: SizedBox(width: 40, height: 40),
+          boy: const SizedBox(width: 40, height: 40),
+          girl: const SizedBox(width: 40, height: 40),
+          onCompleted: () => completed = true,
         ),
       ),
     );
@@ -100,17 +107,19 @@ void main() {
 
     await tester.pumpWidget(
       _wrapStage(
-        const InteractionMomentStage(
+        InteractionMomentStage(
           type: InteractionType.kiss,
           variant: KissVariant.head,
           kind: MomentKind.accept,
           animate: false,
-          boy: SizedBox(width: 40, height: 40),
-          girl: SizedBox(width: 40, height: 40),
+          boy: const SizedBox(width: 40, height: 40),
+          girl: const SizedBox(width: 40, height: 40),
+          onCompleted: () => completed = true,
         ),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 1300));
+    expect(completed, isTrue);
     expect(tester.takeException(), isNull);
   });
 

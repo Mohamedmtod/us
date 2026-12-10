@@ -39,7 +39,7 @@ String localizedMood(
     calm: isGirl ? l10n.mood_calm_girl : l10n.mood_calm,
     sad: isGirl ? l10n.mood_sad_girl : l10n.mood_sad,
     upset: isGirl ? l10n.mood_upset_girl : l10n.mood_upset,
-    missingYou: isGirl ? l10n.mood_missing_you : l10n.mood_missing_you_boy,
+    missingYou: isGirl ? l10n.mood_missing_you_girl : l10n.mood_missing_you,
   );
 }
 

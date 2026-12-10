@@ -49,7 +49,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mood_upset => 'متضايق';
 
   @override
-  String get mood_missing_you => 'وحشتني';
+  String get mood_missing_you => 'وحشتيني';
 
   @override
   String get availability_available => 'فاضي';
@@ -311,7 +311,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusOfflinePending => 'محفوظ محلياً · هيتزامن أول ما النت يرجع';
 
   @override
-  String get statusPartnerEmpty => 'لسه محطتش حالة';
+  String get statusPartnerEmpty => 'لسه محطش حالة';
 
   @override
   String time_hours_ago(int count) {
@@ -359,7 +359,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesQuickPick2 => 'ربنا يهون يومك';
 
   @override
-  String get notesQuickPick3 => 'اشرب مية 💧';
+  String get notesQuickPick3 => 'اشربي مية 💧';
 
   @override
   String get notesQuickPick4 => 'مبسوط إنك في حياتي';
@@ -580,12 +580,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String interactionAcceptedBanner(String name) {
-    return '$name قبلت 🤍';
+    return '$name قبل 🤍';
   }
 
   @override
   String interactionDeclinedBanner(String name) {
-    return '$name مشغولة شوية دلوقتي، بس هتجيلك 🤍';
+    return '$name مشغول شوية دلوقتي، بس هيجيلك 🤍';
   }
 
   @override
@@ -622,7 +622,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mood_upset_girl => 'متضايقة';
 
   @override
-  String get mood_missing_you_boy => 'وحشتيني';
+  String get mood_missing_you_girl => 'وحشتني';
 
   @override
   String get availability_available_girl => 'فاضية';
@@ -661,18 +661,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesInputHint_girl => 'سيبي له كلمة حلوة...';
 
   @override
-  String get notesQuickPick3_boy => 'اشربي مية 💧';
+  String get notesQuickPick3_girl => 'اشرب مية 💧';
 
   @override
-  String get statusPartnerEmpty_girl => 'لسه محطش حالة';
+  String get statusPartnerEmpty_girl => 'لسه محطتش حالة';
 
   @override
-  String interactionAcceptedBanner_boy(String name) {
-    return '$name قبل 🤍';
+  String interactionAcceptedBanner_girl(String name) {
+    return '$name قبلت 🤍';
   }
 
   @override
-  String interactionDeclinedBanner_boy(String name) {
-    return '$name مشغول شوية دلوقتي، بس هيجيلك 🤍';
+  String interactionDeclinedBanner_girl(String name) {
+    return '$name مشغولة شوية دلوقتي، بس هتجيلك 🤍';
   }
 }

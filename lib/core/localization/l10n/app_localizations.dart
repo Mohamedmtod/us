@@ -1190,11 +1190,11 @@ abstract class AppLocalizations {
   /// **'Upset'**
   String get mood_upset_girl;
 
-  /// No description provided for @mood_missing_you_boy.
+  /// No description provided for @mood_missing_you_girl.
   ///
   /// In en, this message translates to:
   /// **'Missing You'**
-  String get mood_missing_you_boy;
+  String get mood_missing_you_girl;
 
   /// No description provided for @availability_available_girl.
   ///
@@ -1268,11 +1268,11 @@ abstract class AppLocalizations {
   /// **'Leave him a sweet note...'**
   String get notesInputHint_girl;
 
-  /// No description provided for @notesQuickPick3_boy.
+  /// No description provided for @notesQuickPick3_girl.
   ///
   /// In en, this message translates to:
   /// **'Drink some water 💧'**
-  String get notesQuickPick3_boy;
+  String get notesQuickPick3_girl;
 
   /// No description provided for @statusPartnerEmpty_girl.
   ///
@@ -1280,17 +1280,17 @@ abstract class AppLocalizations {
   /// **'No status shared yet'**
   String get statusPartnerEmpty_girl;
 
-  /// No description provided for @interactionAcceptedBanner_boy.
+  /// No description provided for @interactionAcceptedBanner_girl.
   ///
   /// In en, this message translates to:
-  /// **'{name} accepted 🤍'**
-  String interactionAcceptedBanner_boy(String name);
+  /// **'{name} accepted your request 🤍'**
+  String interactionAcceptedBanner_girl(String name);
 
-  /// No description provided for @interactionDeclinedBanner_boy.
+  /// No description provided for @interactionDeclinedBanner_girl.
   ///
   /// In en, this message translates to:
-  /// **'{name} is a bit busy right now, still close 🤍'**
-  String interactionDeclinedBanner_boy(String name);
+  /// **'{name}: not right now, still close 🤍'**
+  String interactionDeclinedBanner_girl(String name);
 }
 
 class _AppLocalizationsDelegate

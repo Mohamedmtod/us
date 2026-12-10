@@ -254,7 +254,7 @@
   "mood_calm_girl": "Calm",
   "mood_sad_girl": "Sad",
   "mood_upset_girl": "Upset",
-  "mood_missing_you_boy": "Missing You",
+  "mood_missing_you_girl": "Missing You",
   "availability_available_girl": "Available",
   "availability_do_not_disturb_girl": "A bit busy",
   "statusAvailabilityTitle_girl": "Can you reply?",
@@ -267,18 +267,18 @@
   "ambienceNightGreeting_girl": "Still up or heading to sleep? 🌙",
   "interactionsSectionTitle_girl": "Send him something",
   "notesInputHint_girl": "Leave him a sweet note...",
-  "notesQuickPick3_boy": "Drink some water 💧",
+  "notesQuickPick3_girl": "Drink some water 💧",
   "statusPartnerEmpty_girl": "No status shared yet",
-  "interactionAcceptedBanner_boy": "{name} accepted 🤍",
-  "@interactionAcceptedBanner_boy": {
+  "interactionAcceptedBanner_girl": "{name} accepted your request 🤍",
+  "@interactionAcceptedBanner_girl": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "interactionDeclinedBanner_boy": "{name} is a bit busy right now, still close 🤍",
-  "@interactionDeclinedBanner_boy": {
+  "interactionDeclinedBanner_girl": "{name}: not right now, still close 🤍",
+  "@interactionDeclinedBanner_girl": {
     "placeholders": {
       "name": {
         "type": "String"

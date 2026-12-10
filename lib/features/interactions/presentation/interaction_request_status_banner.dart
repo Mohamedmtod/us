@@ -26,13 +26,13 @@ class InteractionRequestStatusBanner extends StatelessWidget {
     final tokens = context.starry;
     final l10n = AppLocalizations.of(context)!;
     final isAccepted = status == InteractionRequestStatus.accepted;
-    final isBoyPartner = partnerAvatarType == AvatarType.boy;
+    final isGirlPartner = partnerAvatarType == AvatarType.girl;
     final message = isAccepted
-        ? (isBoyPartner
-            ? l10n.interactionAcceptedBanner_boy(partnerName)
+        ? (isGirlPartner
+            ? l10n.interactionAcceptedBanner_girl(partnerName)
             : l10n.interactionAcceptedBanner(partnerName))
-        : (isBoyPartner
-            ? l10n.interactionDeclinedBanner_boy(partnerName)
+        : (isGirlPartner
+            ? l10n.interactionDeclinedBanner_girl(partnerName)
             : l10n.interactionDeclinedBanner(partnerName));
 
     return Card(

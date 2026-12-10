@@ -13,7 +13,7 @@
   "mood_calm": "هادي",
   "mood_sad": "حزين",
   "mood_upset": "متضايق",
-  "mood_missing_you": "وحشتني",
+  "mood_missing_you": "وحشتيني",
   "availability_available": "فاضي",
   "availability_reply_later": "هرد بعدين",
   "availability_do_not_disturb": "مشغول شوية",
@@ -91,7 +91,7 @@
   "statusMoodTitle": "المود",
   "statusAvailabilityTitle": "تقدر ترد؟",
   "statusOfflinePending": "محفوظ محلياً · هيتزامن أول ما النت يرجع",
-  "statusPartnerEmpty": "لسه محطتش حالة",
+  "statusPartnerEmpty": "لسه محطش حالة",
   "time_hours_ago": "{count, plural, =1{من ساعة} =2{من ساعتين} few{من {count} ساعات} many{من {count} ساعة} other{من {count} ساعة}}",
   "welcomeEnvelopeTitle": "رسالة مستنياك",
   "welcomeEnvelopeTapToOpen": "اضغط لفتح الظرف",
@@ -103,7 +103,7 @@
   "notesEmpty": "مفيش رسايل لسه.. سيب أول كلمة حلوة 🤍",
   "notesQuickPick1": "وحشتني 🤍",
   "notesQuickPick2": "ربنا يهون يومك",
-  "notesQuickPick3": "اشرب مية 💧",
+  "notesQuickPick3": "اشربي مية 💧",
   "notesQuickPick4": "مبسوط إنك في حياتي",
   "notesRateLimitError": "استنى كام ثانية قبل ما تبعت رسالة تانية",
   "interactionsSectionTitle": "ابعتلها حاجة",
@@ -176,7 +176,7 @@
   },
   "button_accept_request": "قبول",
   "button_decline_request": "مش دلوقتي",
-  "interactionAcceptedBanner": "{name} قبلت 🤍",
+  "interactionAcceptedBanner": "{name} قبل 🤍",
   "@interactionAcceptedBanner": {
     "placeholders": {
       "name": {
@@ -184,7 +184,7 @@
       }
     }
   },
-  "interactionDeclinedBanner": "{name} مشغولة شوية دلوقتي، بس هتجيلك 🤍",
+  "interactionDeclinedBanner": "{name} مشغول شوية دلوقتي، بس هيجيلك 🤍",
   "@interactionDeclinedBanner": {
     "placeholders": {
       "name": {
@@ -203,7 +203,7 @@
   "mood_calm_girl": "هادية",
   "mood_sad_girl": "حزينة",
   "mood_upset_girl": "متضايقة",
-  "mood_missing_you_boy": "وحشتيني",
+  "mood_missing_you_girl": "وحشتني",
   "availability_available_girl": "فاضية",
   "availability_do_not_disturb_girl": "مشغولة شوية",
   "statusAvailabilityTitle_girl": "تقدري تردي؟",
@@ -216,18 +216,18 @@
   "ambienceNightGreeting_girl": "سهرانة ولا داخلة تنامي؟ 🌙",
   "interactionsSectionTitle_girl": "ابعتيله حاجة",
   "notesInputHint_girl": "سيبي له كلمة حلوة...",
-  "notesQuickPick3_boy": "اشربي مية 💧",
-  "statusPartnerEmpty_girl": "لسه محطش حالة",
-  "interactionAcceptedBanner_boy": "{name} قبل 🤍",
-  "@interactionAcceptedBanner_boy": {
+  "notesQuickPick3_girl": "اشرب مية 💧",
+  "statusPartnerEmpty_girl": "لسه محطتش حالة",
+  "interactionAcceptedBanner_girl": "{name} قبلت 🤍",
+  "@interactionAcceptedBanner_girl": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "interactionDeclinedBanner_boy": "{name} مشغول شوية دلوقتي، بس هيجيلك 🤍",
-  "@interactionDeclinedBanner_boy": {
+  "interactionDeclinedBanner_girl": "{name} مشغولة شوية دلوقتي، بس هتجيلك 🤍",
+  "@interactionDeclinedBanner_girl": {
     "placeholders": {
       "name": {
         "type": "String"

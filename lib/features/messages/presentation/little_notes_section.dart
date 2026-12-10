@@ -84,7 +84,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
     final quickPicks = [
       l10n.notesQuickPick1,
       l10n.notesQuickPick2,
-      isGirl ? l10n.notesQuickPick3 : l10n.notesQuickPick3_boy,
+      isGirl ? l10n.notesQuickPick3_girl : l10n.notesQuickPick3,
       l10n.notesQuickPick4,
     ];
 

@@ -604,7 +604,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mood_upset_girl => 'Upset';
 
   @override
-  String get mood_missing_you_boy => 'Missing You';
+  String get mood_missing_you_girl => 'Missing You';
 
   @override
   String get availability_available_girl => 'Available';
@@ -644,18 +644,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesInputHint_girl => 'Leave him a sweet note...';
 
   @override
-  String get notesQuickPick3_boy => 'Drink some water 💧';
+  String get notesQuickPick3_girl => 'Drink some water 💧';
 
   @override
   String get statusPartnerEmpty_girl => 'No status shared yet';
 
   @override
-  String interactionAcceptedBanner_boy(String name) {
-    return '$name accepted 🤍';
+  String interactionAcceptedBanner_girl(String name) {
+    return '$name accepted your request 🤍';
   }
 
   @override
-  String interactionDeclinedBanner_boy(String name) {
-    return '$name is a bit busy right now, still close 🤍';
+  String interactionDeclinedBanner_girl(String name) {
+    return '$name: not right now, still close 🤍';
   }
 }

@@ -149,6 +149,32 @@ void main() {
       expect(localizedMood(ar, MoodId.missingYou, avatarType: AvatarType.girl), 'وحشتني');
       expect(localizedAvailability(ar, AvailabilityId.available, avatarType: AvatarType.boy), 'فاضي');
       expect(localizedAvailability(ar, AvailabilityId.available, avatarType: AvatarType.girl), 'فاضية');
+
+      // Consistent naming rule (ADR-ENV-17): base = boy subject/speaker, _girl = girl subject/speaker
+      expect(ar.statusPartnerEmpty, 'لسه محطش حالة');
+      expect(ar.statusPartnerEmpty_girl, 'لسه محطتش حالة');
+      expect(ar.mood_missing_you, 'وحشتيني');
+      expect(ar.mood_missing_you_girl, 'وحشتني');
+      expect(ar.notesQuickPick3, 'اشربي مية 💧');
+      expect(ar.notesQuickPick3_girl, 'اشرب مية 💧');
+      expect(ar.interactionAcceptedBanner('Mohamed'), 'Mohamed قبل 🤍');
+      expect(ar.interactionAcceptedBanner_girl('Tasbeeh'), 'Tasbeeh قبلت 🤍');
+
+      // Guard against inverted `_boy` key suffixes in ARB files
+      final arMap = jsonDecode(
+        File('lib/core/localization/l10n/app_messages_ar.arb').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final enMap = jsonDecode(
+        File('lib/core/localization/l10n/app_messages_en.arb').readAsStringSync(),
+      ) as Map<String, dynamic>;
+      final arKeys = arMap.keys.where((k) => !k.startsWith('@')).toSet();
+      final enKeys = enMap.keys.where((k) => !k.startsWith('@')).toSet();
+      expect(arKeys, equals(enKeys), reason: 'AR and EN ARB keys must stay in exact parity');
+      expect(
+        arKeys.where((k) => k.endsWith('_boy')),
+        isEmpty,
+        reason: 'Use base = boy, _girl = girl naming (ADR-ENV-17); no _boy suffixes',
+      );
     });
   });
 }

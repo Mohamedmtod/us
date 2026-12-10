@@ -1,18 +1,22 @@
 # HANDOFF.md — Agent Communication
 
-**Last Updated:** Day 11 ready (`day-11-ready`, 2026-12-08)
+**Last Updated:** Day 12 done (`day-12-done`, 2026-12-10)
 
 ---
 
-## From Day 11 → Owner / Next Session
+## From Day 12 → Owner / Next Session
 
-### Landed (details: `progress/day-11.md`, `docs/RELEASE_CHECKLIST.md`)
-- **Interaction Request Lifecycle (ADR-ENV-15):** Migration `20261208000100_adr_env_15_interaction_requests.sql` applied to production (`ustm`, `fpebzeokqccvtftqxzrq`). `kiss` (`cheek`/`head`) and `hug` requests flow through `sent → accepted / rejected` (24h expiry, write-once `responded_at`, FIFO queue, best-effort `dispatchPush`, `InteractionRequestBanner`, `InteractionRequestStatusBanner`, `InteractionMomentStage`).
-- **Home Widget Indicator (ADR-ENV-16):** `WidgetPayloadBuilder` emits 16 keys including `pending_request`; Android (`BetweenUsWidgetHelper.kt` + Small/Medium XML) and iOS (`BetweenUsWidget.swift`) show a subtle indicator only (tapping opens `/home`).
-- **Art System (`ART_PROMPTS.md`):** Separated `IDENTITY_LOCK_*`, `OUTFIT_SHAPE_*`, and `PALETTE_LOCK` (`default-v1`), generated `*_master_sheet_neutral.jfif`, extended `tool/sync_character_assets.dart` for optional `gestures/` scenes.
-- **Verification:** `flutter analyze` clean (0 issues), `231/231` unit/widget tests pass, `8/8` live Supabase tests pass, release APK (`61.5 MB`) built and launched on `emulator-5554`, live 2-device Realtime verified on `RMX2170` + `emulator-5554` (debug build).
+### Landed (details: `progress/day-12.md`)
+- **Transparent Art & Frameless UI (`4cb66b0`):** All 26/26 scenes are genuine RGBA transparent PNGs synced across Flutter (`512×512`) and Android/iOS widgets (`256×256`), with `ClipOval` removed, soft `RadialGradient` halos, `72dp` Medium / `64dp` Small widget avatars, and separated lavender `pending_request` pill (`between_us_pending_pill.xml`).
+- **Phase 1 Fixes & Natural Egyptian Copy (`ADR-ENV-17`, `day-12-done`):**
+  - 36/36 smart Tier-2 activity fallback across Dart, Kotlin, and Swift (`sleeping → calm`, `break + upset → sad`, `break → happy`, `relaxing → happy`).
+  - Static 22/22 `R.drawable.*` map in `BetweenUsWidgetHelper.kt` (verified in `resources.arsc` and live on `RMX2170` launcher page 3 showing `girl_sleeping_calm` and `boy_studying_normal`).
+  - `InteractionRequestBanner` & `InteractionRequestStatusBanner` moved directly under Hero Character Card with `Scrollable.ensureVisible`.
+  - Fixed `InteractionMomentStage` Reduce Motion permanent lock (`animate == false` now auto-completes via timer after `_duration`).
+  - Rewrote Arabic copy to natural Egyptian with consistent `base = boy`, `_girl = girl` key naming (199 AR/EN keys in parity), and gitignored `.claude/worktrees/`.
 
 ### Next / Remaining
-1. **Physical Device Checks:** Rebuild release APK with the newly synced 26/26 art assets, install on `RMX2170` (was locked/`unauthorized` during earlier release install), pin Android widgets on launcher to verify `pending_request` badge + 256px art, and feel physical haptics/60fps.
-2. **iOS:** Run `codemagic.yaml`, add WidgetKit target, wire `betweenus://`, sideload and verify on iPhone.
-3. **Last Step:** Re-enable **Confirm email** in Supabase Auth and rebuild final release APK.
+1. **Phase 2 Gate 0 (Paused):** Redesign outfit mask proof gate to explicitly measure **face/chin/neck skin bleed** (in addition to hair/hijab) on a zoomed visual contact sheet before implementing `ADR-ENV-18` (In-App Outfit Color Switcher + Custom `#HEX`).
+2. **Optional Personalized Waist-Up Art:** Regenerate targeted scenes (perfume shop, coding, courses, university, cozy home) on owner's go-ahead.
+3. **iOS:** Run `codemagic.yaml`, add WidgetKit target, wire `betweenus://`, sideload and verify on iPhone.
+4. **Last Step:** Re-enable **Confirm email** in Supabase Auth and build final release APK (including the Day 12 Reduce Motion fix).

@@ -1,14 +1,14 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 11 ready (`day-11-ready`, 2026-12-08)
+**Last Updated:** Day 12 done (`day-12-done`, 2026-12-10)
 
 ---
 
 ## Current Day
-- **Day:** Day 11 (6-day Interaction Request + Moment + Widget Indicator plan) ready
-- **Status:** 🟡 `day-11-ready`: migration `20261208000100_adr_env_15_interaction_requests.sql` applied to production (`ustm`), ADR-ENV-15 & ADR-ENV-16 approved, all **26/26** character & gesture art scenes generated and synced (`manifest.json` + Flutter 512 + Android/iOS 256), `flutter analyze` clean (0 issues), 235 unit/widget tests pass, 8/8 live Supabase integration tests pass, release APK verified on `emulator-5554`; two-device interactive flow verified on `RMX2170` + `emulator-5554` (debug build). Pending: launcher widget placement check, iOS verification, and Confirm-email re-enable.
-- **Deferred to the finish stage (owner's plan):** Confirm-email re-enable, iOS build/sideload/verification, Android home-screen widget launcher placement check + final release APK install on `RMX2170`
-- **Active Agent:** Main Orchestrator (Day 11 complete; ready for remaining art batch + final polish)
+- **Day:** Day 12 (Transparent Art Polish, Phase 1 UX/Fallback/Widget Fixes & Natural Egyptian Copy — `ADR-ENV-17`) complete
+- **Status:** ✅ `day-12-done`: all 26 scenes transparent & frameless (`RadialGradient` halo), `ADR-ENV-17` approved (`36/36` smart fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc` & live on `RMX2170` launcher, Request Banner directly under Hero Card + `ensureVisible`, Reduce Motion hero-card lock fixed, 199 AR/EN avatar-aware natural Egyptian copy keys), `flutter analyze` clean (0 issues), **239/239** unit/widget tests pass.
+- **Deferred / Paused:** Phase 2 In-App Outfit Color Switcher (`ADR-ENV-18`, paused pending Gate 0 skin-bleed proof), iOS build/sideload/verification (no Mac/iPhone), Confirm-email re-enable & final release APK distribution.
+- **Active Agent:** Main Orchestrator (Day 12 closed cleanly; ready for Phase 2 Gate 0 or personalized Waist-Up art when requested)
 
 ---
 
@@ -27,7 +27,8 @@
 | Day 8 | ✅ Done | backend-agent + flutter-agent + qa-agent | `push-dispatch` deployed, `/notifications` selective toggles, `hide_activity` Settings toggle, `firebase_messaging` Android token sync, Realtime In-App banners, 59 tests + live Day 8 E2E + APK + `RMX2170` (`day-08-done`) |
 | Day 9 | ✅ Verified | flutter-agent + qa-agent | Persisted theme, Tajawal, localized errors, FCM token fix + channel, resume refresh, offline auto-retry, character-select tap fix, Arabic plurals; evidence for all 16 scenarios on RMX2170 + Pixel 8 emulator (`day-09-verified`) |
 | Day 10 | ✅ Done | qa-agent + all | Diagnostics live in production (RLS proven), design system + contrast/responsive tests, release APK + checklist + `codemagic.yaml`; fixes: missing `INTERNET` in release, FCM token before profile (`day-10-done`) |
-| Day 11 | 🟡 Ready | Orchestrator | ADR-ENV-15 & ADR-ENV-16, migration `20261208000100` live, Request/Accept/Reject banners, `InteractionMomentStage`, `gestures/` sync pipeline, `ART_PROMPTS.md` v1 system + **26/26 art synced**, `pending_request` widget indicator, 235 tests + 8/8 live E2E (`day-11-ready`) |
+| Day 11 | ✅ Done | Orchestrator | ADR-ENV-15 & ADR-ENV-16, migration `20261208000100` live, Request/Accept/Reject banners, `InteractionMomentStage`, `gestures/` sync pipeline, `ART_PROMPTS.md` v1 system + **26/26 art synced**, `pending_request` widget indicator, 235 tests + 8/8 live E2E (`day-11-ready`) |
+| Day 12 | ✅ Done | Orchestrator | Transparent 22 core scenes + frameless `RadialGradient` halo + `72dp` widget & lavender pill, ADR-ENV-17 (`36/36` fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc` & live on `RMX2170`, top Request Banner + `ensureVisible`, Reduce Motion lock fix, natural Egyptian avatar-aware copy), 239 tests pass (`day-12-done`) |
 
 ---
 
