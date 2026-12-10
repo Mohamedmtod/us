@@ -150,17 +150,23 @@ void main() {
       expect(localizedAvailability(ar, AvailabilityId.available, avatarType: AvatarType.boy), 'فاضي');
       expect(localizedAvailability(ar, AvailabilityId.available, avatarType: AvatarType.girl), 'فاضية');
 
-      // Consistent naming rule (ADR-ENV-17): base = boy subject/speaker, _girl = girl subject/speaker
+      // Consistent naming rule (ADR-ENV-18): base = boy subject/speaker, _girl = girl subject/speaker
       expect(ar.statusPartnerEmpty, 'لسه محطش حالة');
       expect(ar.statusPartnerEmpty_girl, 'لسه محطتش حالة');
       expect(ar.mood_missing_you, 'وحشتيني');
       expect(ar.mood_missing_you_girl, 'وحشتني');
+      expect(ar.notesQuickPick1, 'وحشتيني 🤍');
+      expect(ar.notesQuickPick1_girl, 'وحشتني 🤍');
       expect(ar.notesQuickPick3, 'اشربي مية 💧');
       expect(ar.notesQuickPick3_girl, 'اشرب مية 💧');
+      expect(ar.notesQuickPick4, 'مبسوط إنك في حياتي');
+      expect(ar.notesQuickPick4_girl, 'مبسوطة إنك في حياتي');
+      expect(ar.statusActivityTitle, 'بتعمل إيه');
+      expect(ar.statusActivityTitle_girl, 'بتعملي إيه');
       expect(ar.interactionAcceptedBanner('Mohamed'), 'Mohamed قبل 🤍');
       expect(ar.interactionAcceptedBanner_girl('Tasbeeh'), 'Tasbeeh قبلت 🤍');
 
-      // Guard against inverted `_boy` key suffixes in ARB files
+      // Guard 1: Zero `_boy` key suffixes + strict AR/EN parity
       final arMap = jsonDecode(
         File('lib/core/localization/l10n/app_messages_ar.arb').readAsStringSync(),
       ) as Map<String, dynamic>;
@@ -173,7 +179,36 @@ void main() {
       expect(
         arKeys.where((k) => k.endsWith('_boy')),
         isEmpty,
-        reason: 'Use base = boy, _girl = girl naming (ADR-ENV-17); no _boy suffixes',
+        reason: 'Use base = boy, _girl = girl naming (ADR-ENV-18); no _boy suffixes',
+      );
+
+      // Guard 2 (coverage): any base key with masculine 2nd/1st-person Arabic address
+      // MUST have a `${key}_girl` twin so female users never read masculine copy.
+      final masculineAddressPattern = RegExp(
+        r'(?:^|\s|\.\.|؟|!)(?:افتح|اختار|اكتب|اضغط|استنى|سيب|بتعمل|تقدر(?!وا)|'
+        r'مبسوط(?!ة)|متأكد(?!ة)|حابب|عايز(?!ة)|جرّب|سجّل|سجل|كمّل|ادّيه|اطلب|'
+        r'راجع|بيك(?!م)|اعمل|مربوط(?!ة)|تضايق|تبعت(?!ي)|تخلص(?!ي)|'
+        r'داخل(?=\s+أنام)|سهران(?!ة)|وحشتيني|فاضي(?!ة|الك)|رايق(?!ة)|نايم(?!ة)|'
+        r'هادي(?!ة)|حزين(?!ة)|متضايق(?!ة)|مشغول(?!ة|ين)|شغال(?!ة)|اشربي|محطش|'
+        r'قبل 🤍|ابعتلها|ابعت(?!ي)|تحب|ادخل|إنت|اسحب|أضف|ردّها)',
+      );
+      // Confirm helper regex catches real masculine phrasing (non-vacuous check).
+      expect(masculineAddressPattern.hasMatch('بتعمل إيه'), isTrue);
+      expect(masculineAddressPattern.hasMatch('اكتب الكود'), isTrue);
+      expect(masculineAddressPattern.hasMatch('إيميل أو باسورد'), isFalse);
+
+      final missingGirlTwins = <String>[];
+      for (final key in arKeys) {
+        if (key.endsWith('_girl')) continue;
+        final text = arMap[key] as String;
+        if (masculineAddressPattern.hasMatch(text) && !arKeys.contains('${key}_girl')) {
+          missingGirlTwins.add('$key: "$text"');
+        }
+      }
+      expect(
+        missingGirlTwins,
+        isEmpty,
+        reason: 'Every masculine-addressed Arabic key must have a _girl twin or be neutral: $missingGirlTwins',
       );
     });
   });

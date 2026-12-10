@@ -54,7 +54,7 @@ void main() {
       _wrapWithApp(const LoginScreen(), locale: const Locale('ar')),
     );
     await tester.pumpAndSettle();
-    expect(find.text('أهلاً بيك تاني'), findsOneWidget);
+    expect(find.text('أهلاً تاني 🤍'), findsOneWidget);
 
     await tester.pumpWidget(
       _wrapWithApp(const LoginScreen(), locale: const Locale('en')),

@@ -58,11 +58,15 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
       ref.reportError('notes.send', e, stack: st);
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
+      final isGirl =
+          ref.read(currentProfileProvider).valueOrNull?.avatarType ==
+              AvatarType.girl;
       setState(
         () => _error = localizedErrorMessage(
           l10n,
           e,
-          rateLimitMessage: l10n.notesRateLimitError,
+          rateLimitMessage:
+              isGirl ? l10n.notesRateLimitError_girl : l10n.notesRateLimitError,
         ),
       );
     } finally {
@@ -82,10 +86,10 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
     final notesAsync = ref.watch(messagesProvider);
 
     final quickPicks = [
-      l10n.notesQuickPick1,
+      isGirl ? l10n.notesQuickPick1_girl : l10n.notesQuickPick1,
       l10n.notesQuickPick2,
       isGirl ? l10n.notesQuickPick3_girl : l10n.notesQuickPick3,
-      l10n.notesQuickPick4,
+      isGirl ? l10n.notesQuickPick4_girl : l10n.notesQuickPick4,
     ];
 
     return Card(
@@ -162,7 +166,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
               data: (notes) {
                 if (notes.isEmpty) {
                   return Text(
-                    l10n.notesEmpty,
+                    isGirl ? l10n.notesEmpty_girl : l10n.notesEmpty,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),

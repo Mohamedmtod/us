@@ -6,6 +6,8 @@ import 'package:go_router/go_router.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/couple_model.dart';
+import '../../../data/models/user_model.dart';
+import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 
@@ -156,7 +158,15 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                                         ),
                                         const SizedBox(height: 16),
                                         Text(
-                                          l10n.welcomeEnvelopeTapToOpen,
+                                          (ref
+                                                      .watch(
+                                                        currentProfileProvider,
+                                                      )
+                                                      .valueOrNull
+                                                      ?.avatarType ==
+                                                  AvatarType.girl)
+                                              ? l10n.welcomeEnvelopeTapToOpen_girl
+                                              : l10n.welcomeEnvelopeTapToOpen,
                                           textAlign: TextAlign.center,
                                           style: Theme.of(context)
                                               .textTheme
@@ -200,7 +210,15 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                     if (_opened)
                       FilledButton(
                         onPressed: _finish,
-                        child: Text(l10n.welcomeEnvelopeEnterSpace),
+                        child: Text(
+                          (ref
+                                      .watch(currentProfileProvider)
+                                      .valueOrNull
+                                      ?.avatarType ==
+                                  AvatarType.girl)
+                              ? l10n.welcomeEnvelopeEnterSpace_girl
+                              : l10n.welcomeEnvelopeEnterSpace,
+                        ),
                       ),
                   ],
                 ),

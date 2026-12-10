@@ -155,14 +155,22 @@
 
 ---
 
-### ADR-ENV-17: Smart Tier-2 Character Fallback & Avatar-Aware Egyptian L10n
-**Status:** Approved (Day 12, owner-requested). Extends `CONTRACTS.md §7` (Tier-2 fallback priority) and `CONTRACTS.md §8` (25 avatar-aware `*_girl` ARB keys and updated natural Egyptian copy); keeps all 6 `activity_id`, 6 `mood_id`, and 3 `availability_id` DB enum IDs frozen.
-**Why:**
-1. The rigid Tier-2 `{avatar}_{activity}_normal` lookup dropped 13/36 `(activity × mood)` combinations (`sleeping`, `break`, `relaxing` lack `*_normal` art) straight to `{avatar}_base` (waving hello while sleeping/on break).
-2. Generic Arabic labels (`في العمل`, `مسترخي`, `الاستعداد للرد`, `مربوط مع`) felt robotic/AI-generated and didn't reflect the couple's real roles (Mohamed at work, Tasbeeh at university / home) or natural Egyptian feminine/masculine grammar.
+### ADR-ENV-17: Smart Tier-2 Character Fallback & Static Widget Drawable Map
+**Status:** Approved (Day 12, owner-requested). Updates `CONTRACTS.md §7` fallback order; keeps all 6 `activity_id` and 6 `mood_id` enums frozen.
+**Why:** Rigid Tier-2 `{avatar}_{activity}_normal` lookup dropped 13/36 `(activity × mood)` combinations (`sleeping`, `break`, `relaxing` lack `*_normal` art) straight to `{avatar}_base`. Additionally, Android AAPT omitted non-referenced drawables from `resources.arsc` in Release APKs because `BetweenUsWidgetHelper.kt` used dynamic `getIdentifier()`.
 **What:**
-- **Tier-2 Smart Activity Default (`§7`):** Before falling back to `{avatar}_base`, resolvers in Dart (`CharacterSceneResolver`), Android Kotlin (`BetweenUsWidgetHelper.kt` with static `R.drawable.*` map), and iOS Swift (`BetweenUsWidget.swift`, unverified on Windows) check `{avatar}_{activity}_{default}` (`sleeping → calm`, `break + upset → sad`, `break → happy`, `relaxing → happy`, others → `normal`), then legacy `_normal`, then `{avatar}_base`.
-- **Avatar-Aware L10n Naming Convention (`§8`):** Base keys always represent the **Boy (`AvatarType.boy`)** subject/speaker; `_girl` suffix keys represent the **Girl (`AvatarType.girl`)** subject/speaker (zero inverted `_boy` suffixes). Adds 25 `*_girl` keys in both `app_messages_ar.arb` and `app_messages_en.arb` (199 keys total with strict AR/EN parity), plus natural Egyptian base wording (`في الشغل`, `شغال على حاجة`, `باخد بريك`, `رايق`, `بينّا 🤍`, `مع {name} 🤍`, `تقدر ترد؟`).
+- Resolvers in Dart (`CharacterSceneResolver`), Android (`BetweenUsWidgetHelper.kt`), and iOS (`BetweenUsWidget.swift`, unverified on Windows) check `{avatar}_{activity}_{smartDefault}` (`sleeping → calm`, `break + upset → sad`, `break → happy`, `relaxing → happy`, others → `normal`), then legacy `_normal`, then `{avatar}_base`.
+- `BetweenUsWidgetHelper.kt` maps all 22 core scenes via a compile-time `when (sceneKey)` block referencing `R.drawable.*` directly.
+
+---
+
+### ADR-ENV-18: Avatar-Aware Natural Egyptian L10n & Coverage Guard
+**Status:** Approved (Day 12, owner-requested). Extends `CONTRACTS.md §8` with 38 avatar-aware `*_girl` ARB twins and neutral pre-avatar strings (`212` keys total in strict AR/EN parity); keeps all DB enums frozen.
+**Why:** Generic Arabic wording felt robotic, pre-avatar auth/onboarding/error copy defaulted to masculine addressing, and partial `_girl` coverage mixed masculine and feminine grammar on Tasbeeh's screens.
+**What:**
+- **Strict naming convention:** Base keys always represent the **Boy (`AvatarType.boy`)** subject/speaker; `_girl` suffix keys represent the **Girl (`AvatarType.girl`)** subject/speaker (zero `_boy` suffixes).
+- **Complete coverage:** Pre-avatar auth/onboarding/pairing/error strings and buttons are gender-neutral; every screen-level/dialog/note/widget string with gendered addressing has an explicit `_girl` twin (38 total), wired across Home, Quick Presets, Notes, Interactions, Sweet Jar, Settings, Profile, Welcome Envelope, and Native Widgets.
+- **Automated Guard:** `day12_phase1_fixes_test.dart` enforces AR/EN parity, zero `_boy` suffixes, and zero un-paired masculine-addressed Arabic keys.
 
 ---
 
@@ -211,7 +219,8 @@
 | ADR-ENV-14 | Central Client Diagnostics (`app_error_logs`, `report_client_error`) | ✓ | Approved & Active |
 | ADR-ENV-15 | Interaction Request Lifecycle (`public.interactions` extension) | ✓ | Approved & Active |
 | ADR-ENV-16 | Home Widget Pending Request Indicator (`pending_request`) | ✓ | Approved & Active |
-| ADR-ENV-17 | Smart Tier-2 Character Fallback & Avatar-Aware Egyptian L10n | ✓ | Approved & Active |
+| ADR-ENV-17 | Smart Tier-2 Character Fallback & Static Widget Drawable Map | ✓ | Approved & Active |
+| ADR-ENV-18 | Avatar-Aware Natural Egyptian L10n & Coverage Guard | ✓ | Approved & Active |
 
 ### Documentation Change Log (Non-ADR)
 - **2026-12-08:** Restructured `docs/art/ART_PROMPTS.md` into `IDENTITY_LOCK_*` / `OUTFIT_SHAPE_*` / `PALETTE_LOCK` (`default-v1`), added neutral outfit reference sheets (`*_master_sheet_neutral.jfif`), dual Template + Generation-Ready modes for all 26 scenes (22 core + 4 gestures), and `CONSISTENCY_VALIDATION` pilot/atomic rules.

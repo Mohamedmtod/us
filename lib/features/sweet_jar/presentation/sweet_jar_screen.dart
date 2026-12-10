@@ -8,6 +8,7 @@ import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/sweet_jar_note_model.dart';
+import '../../../data/models/user_model.dart';
 import '../../../data/repositories/sweet_jar_repository.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
@@ -80,6 +81,9 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
     var submitting = false;
     String? dialogError;
 
+    final isGirl =
+        ref.read(currentProfileProvider).valueOrNull?.avatarType ==
+            AvatarType.girl;
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -121,7 +125,8 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                 maxLines: 3,
                 minLines: 2,
                 decoration: InputDecoration(
-                  hintText: l10n.sweetJarInputHint,
+                  hintText:
+                      isGirl ? l10n.sweetJarInputHint_girl : l10n.sweetJarInputHint,
                 ),
               ),
               if (dialogError != null) ...[

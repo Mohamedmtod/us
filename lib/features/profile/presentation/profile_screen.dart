@@ -59,11 +59,16 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
   Future<void> _deleteAccount() async {
     final l10n = AppLocalizations.of(context)!;
+    final avatar =
+        _avatarType ?? ref.read(currentProfileProvider).valueOrNull?.avatarType;
+    final isGirl = avatar == AvatarType.girl;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.settingsDeleteAccount),
-        content: Text(l10n.settingsDeleteConfirm),
+        content: Text(
+          isGirl ? l10n.settingsDeleteConfirm_girl : l10n.settingsDeleteConfirm,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),

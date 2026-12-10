@@ -5,9 +5,9 @@
 ---
 
 ## Current Day
-- **Day:** Day 12 (Transparent Art Polish, Phase 1 UX/Fallback/Widget Fixes & Natural Egyptian Copy — `ADR-ENV-17`) complete
-- **Status:** ✅ `day-12-done`: all 26 scenes transparent & frameless (`RadialGradient` halo), `ADR-ENV-17` approved (`36/36` smart fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc` & live on `RMX2170` launcher, Request Banner directly under Hero Card + `ensureVisible`, Reduce Motion hero-card lock fixed, 199 AR/EN avatar-aware natural Egyptian copy keys), `flutter analyze` clean (0 issues), **239/239** unit/widget tests pass.
-- **Deferred / Paused:** Phase 2 In-App Outfit Color Switcher (`ADR-ENV-18`, paused pending Gate 0 skin-bleed proof), iOS build/sideload/verification (no Mac/iPhone), Confirm-email re-enable & final release APK distribution.
+- **Day:** Day 12 (Transparent Art Polish, Phase 1 UX/Fallback/Widget Fixes & Full Avatar-Aware Egyptian Copy — `ADR-ENV-17` & `ADR-ENV-18`) complete
+- **Status:** ✅ `day-12-done`: all 26 scenes transparent & frameless (`RadialGradient` halo), `ADR-ENV-17` (`36/36` smart fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc` & live on `RMX2170`, top Request Banner + `ensureVisible`, Reduce Motion hero-card lock fixed), `ADR-ENV-18` (212 AR/EN keys in parity, neutral pre-avatar copy, 38 `_girl` twins + masculine-address coverage guard), `flutter analyze` clean (0 issues), **239/239** unit/widget tests pass, fresh Release APK rebuilt.
+- **Deferred / Paused:** Phase 2 In-App Outfit Color Switcher (`ADR-ENV-19`, paused pending Gate 0 skin-bleed proof), iOS build/sideload/verification (no Mac/iPhone), Confirm-email re-enable.
 - **Active Agent:** Main Orchestrator (Day 12 closed cleanly; ready for Phase 2 Gate 0 or personalized Waist-Up art when requested)
 
 ---
@@ -28,7 +28,7 @@
 | Day 9 | ✅ Verified | flutter-agent + qa-agent | Persisted theme, Tajawal, localized errors, FCM token fix + channel, resume refresh, offline auto-retry, character-select tap fix, Arabic plurals; evidence for all 16 scenarios on RMX2170 + Pixel 8 emulator (`day-09-verified`) |
 | Day 10 | ✅ Done | qa-agent + all | Diagnostics live in production (RLS proven), design system + contrast/responsive tests, release APK + checklist + `codemagic.yaml`; fixes: missing `INTERNET` in release, FCM token before profile (`day-10-done`) |
 | Day 11 | ✅ Done | Orchestrator | ADR-ENV-15 & ADR-ENV-16, migration `20261208000100` live, Request/Accept/Reject banners, `InteractionMomentStage`, `gestures/` sync pipeline, `ART_PROMPTS.md` v1 system + **26/26 art synced**, `pending_request` widget indicator, 235 tests + 8/8 live E2E (`day-11-ready`) |
-| Day 12 | ✅ Done | Orchestrator | Transparent 22 core scenes + frameless `RadialGradient` halo + `72dp` widget & lavender pill, ADR-ENV-17 (`36/36` fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc` & live on `RMX2170`, top Request Banner + `ensureVisible`, Reduce Motion lock fix, natural Egyptian avatar-aware copy), 239 tests pass (`day-12-done`) |
+| Day 12 | ✅ Done | Orchestrator | Transparent 22 core scenes + frameless `RadialGradient` halo + `72dp` widget & lavender pill, `ADR-ENV-17` (`36/36` fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc`, top Request Banner + `ensureVisible`, Reduce Motion lock fix), `ADR-ENV-18` (212 AR/EN keys, 38 `_girl` twins + coverage guard), 239 tests pass (`day-12-done`) |
 
 ---
 

@@ -148,6 +148,7 @@ void main() {
         overrides: [
           coupleRepositoryProvider.overrideWithValue(fakeCoupleRepo),
           currentCoupleProvider.overrideWith((ref) async => couple),
+          currentProfileProvider.overrideWith((ref) async => null),
         ],
         child: MaterialApp(
           theme: AppTheme.dark(),
@@ -232,18 +233,18 @@ void main() {
     await tester.pumpAndSettle();
 
     // Tap 1-Tap Reply Back
-    await tester.ensureVisible(find.text('ردّها 🤍'));
-    await tester.tap(find.text('ردّها 🤍'));
+    await tester.ensureVisible(find.text('بالمثل 🤍'));
+    await tester.tap(find.text('بالمثل 🤍'));
     await tester.pumpAndSettle();
     expect(fakeIntRepo.sentTypes, contains(InteractionType.hug));
 
     // Quick-pick note & send
-    await tester.ensureVisible(find.text('وحشتني 🤍'));
-    await tester.tap(find.text('وحشتني 🤍'));
+    await tester.ensureVisible(find.text('وحشتيني 🤍'));
+    await tester.tap(find.text('وحشتيني 🤍'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byIcon(Icons.send_rounded));
     await tester.tap(find.byIcon(Icons.send_rounded));
     await tester.pumpAndSettle();
-    expect(fakeMsgRepo.sentNotes, ['وحشتني 🤍']);
+    expect(fakeMsgRepo.sentNotes, ['وحشتيني 🤍']);
   });
 }

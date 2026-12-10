@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
+import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/character_scene_provider.dart';
 import '../../../providers/couple_provider.dart';
@@ -16,14 +17,17 @@ class SettingsScreen extends ConsumerWidget {
   Future<void> _unpair(
     BuildContext context,
     WidgetRef ref,
-    String coupleId,
-  ) async {
+    String coupleId, {
+    required bool isGirl,
+  }) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.settingsUnpair),
-        content: Text(l10n.settingsUnpairConfirm),
+        content: Text(
+          isGirl ? l10n.settingsUnpairConfirm_girl : l10n.settingsUnpairConfirm,
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -49,6 +53,7 @@ class SettingsScreen extends ConsumerWidget {
     final themeMode = ref.watch(themeModeProvider);
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
     final profile = ref.watch(currentProfileProvider).valueOrNull;
+    final isGirl = profile?.avatarType == AvatarType.girl;
     final togetherEnabled = ref.watch(togetherModeEnabledProvider);
 
     return Scaffold(
@@ -93,7 +98,11 @@ class SettingsScreen extends ConsumerWidget {
                         child: Icon(Icons.brightness_6_outlined),
                       ),
                       title: Text(l10n.settingsAppearance),
-                      subtitle: Text(l10n.settingsAppearanceSubtitle),
+                      subtitle: Text(
+                        isGirl
+                            ? l10n.settingsAppearanceSubtitle_girl
+                            : l10n.settingsAppearanceSubtitle,
+                      ),
                       trailing: Text(
                         themeMode == ThemeMode.light
                             ? l10n.appearanceLight
@@ -113,7 +122,11 @@ class SettingsScreen extends ConsumerWidget {
                         child: Icon(Icons.notifications_outlined),
                       ),
                       title: Text(l10n.settingsNotificationsTitle),
-                      subtitle: Text(l10n.settingsNotificationsSubtitle),
+                      subtitle: Text(
+                        isGirl
+                            ? l10n.settingsNotificationsSubtitle_girl
+                            : l10n.settingsNotificationsSubtitle,
+                      ),
                       trailing: const ExcludeSemantics(
                         child: Icon(Icons.chevron_right),
                       ),
@@ -193,7 +206,7 @@ class SettingsScreen extends ConsumerWidget {
                       child: Icon(Icons.link_off),
                     ),
                     title: Text(l10n.settingsUnpair),
-                    onTap: () => _unpair(context, ref, couple.id),
+                    onTap: () => _unpair(context, ref, couple.id, isGirl: isGirl),
                   ),
                 ),
                 const SizedBox(height: 16),

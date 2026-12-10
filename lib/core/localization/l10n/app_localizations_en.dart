@@ -658,4 +658,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String interactionDeclinedBanner_girl(String name) {
     return '$name: not right now, still close 🤍';
   }
+
+  @override
+  String get statusActivityTitle_girl => 'Activity';
+
+  @override
+  String get notesEmpty_girl =>
+      'No little notes yet. Leave him the first sweet note 🤍';
+
+  @override
+  String get notesQuickPick1_girl => 'Thinking of you 🤍';
+
+  @override
+  String get notesQuickPick4_girl => 'Missing your smile';
+
+  @override
+  String get notesRateLimitError_girl =>
+      'Wait a few seconds before sending another note';
+
+  @override
+  String get interactionRateLimitError_girl =>
+      'Wait a few seconds before sending the same gesture again';
+
+  @override
+  String get sweetJarInputHint_girl => 'Leave a sweet note for later...';
+
+  @override
+  String get settingsNotificationsSubtitle_girl =>
+      'Choose which partner updates notify you';
+
+  @override
+  String get settingsAppearanceSubtitle_girl =>
+      'Choose how your shared space looks';
+
+  @override
+  String get settingsUnpairConfirm_girl =>
+      'Unpair from this couple? Both of you will be free to pair again.';
+
+  @override
+  String get settingsDeleteConfirm_girl =>
+      'Delete your account and all data permanently?';
+
+  @override
+  String get welcomeEnvelopeTapToOpen_girl => 'Tap to open the envelope';
+
+  @override
+  String get welcomeEnvelopeEnterSpace_girl => 'Enter Our Space';
 }

@@ -1291,6 +1291,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: not right now, still close 🤍'**
   String interactionDeclinedBanner_girl(String name);
+
+  /// No description provided for @statusActivityTitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get statusActivityTitle_girl;
+
+  /// No description provided for @notesEmpty_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'No little notes yet. Leave him the first sweet note 🤍'**
+  String get notesEmpty_girl;
+
+  /// No description provided for @notesQuickPick1_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking of you 🤍'**
+  String get notesQuickPick1_girl;
+
+  /// No description provided for @notesQuickPick4_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing your smile'**
+  String get notesQuickPick4_girl;
+
+  /// No description provided for @notesRateLimitError_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few seconds before sending another note'**
+  String get notesRateLimitError_girl;
+
+  /// No description provided for @interactionRateLimitError_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait a few seconds before sending the same gesture again'**
+  String get interactionRateLimitError_girl;
+
+  /// No description provided for @sweetJarInputHint_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave a sweet note for later...'**
+  String get sweetJarInputHint_girl;
+
+  /// No description provided for @settingsNotificationsSubtitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which partner updates notify you'**
+  String get settingsNotificationsSubtitle_girl;
+
+  /// No description provided for @settingsAppearanceSubtitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how your shared space looks'**
+  String get settingsAppearanceSubtitle_girl;
+
+  /// No description provided for @settingsUnpairConfirm_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpair from this couple? Both of you will be free to pair again.'**
+  String get settingsUnpairConfirm_girl;
+
+  /// No description provided for @settingsDeleteConfirm_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account and all data permanently?'**
+  String get settingsDeleteConfirm_girl;
+
+  /// No description provided for @welcomeEnvelopeTapToOpen_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open the envelope'**
+  String get welcomeEnvelopeTapToOpen_girl;
+
+  /// No description provided for @welcomeEnvelopeEnterSpace_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Our Space'**
+  String get welcomeEnvelopeEnterSpace_girl;
 }
 
 class _AppLocalizationsDelegate

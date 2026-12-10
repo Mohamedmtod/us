@@ -110,11 +110,16 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
       );
       if (!mounted) return;
       final l10n = AppLocalizations.of(context)!;
+      final isGirl =
+          ref.read(currentProfileProvider).valueOrNull?.avatarType ==
+              AvatarType.girl;
       setState(
         () => _error = localizedErrorMessage(
           l10n,
           e,
-          rateLimitMessage: l10n.interactionRateLimitError,
+          rateLimitMessage: isGirl
+              ? l10n.interactionRateLimitError_girl
+              : l10n.interactionRateLimitError,
         ),
       );
     } finally {

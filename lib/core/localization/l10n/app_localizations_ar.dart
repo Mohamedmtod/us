@@ -91,13 +91,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get interaction_good_night => 'تصبح على خير';
 
   @override
-  String get button_send => 'ابعت';
+  String get button_send => 'إرسال';
 
   @override
   String get button_reply => 'رد';
 
   @override
-  String get button_reply_back => 'ردّها';
+  String get button_reply_back => 'بالمثل';
 
   @override
   String get button_edit => 'تعديل';
@@ -146,10 +146,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get time_stale_indicator => 'متحدّث من شوية';
 
   @override
-  String get authLoginTitle => 'أهلاً بيك تاني';
+  String get authLoginTitle => 'أهلاً تاني 🤍';
 
   @override
-  String get authSignupTitle => 'اعمل مساحتكم الخاصة';
+  String get authSignupTitle => 'مساحتكم الخاصة 🤍';
 
   @override
   String get authEmailLabel => 'البريد الإلكتروني';
@@ -164,17 +164,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authSignupButton => 'إنشاء حساب';
 
   @override
-  String get authSwitchToSignup => 'أول مرة هنا؟ اعمل حساب';
+  String get authSwitchToSignup => 'أول مرة هنا؟ إنشاء حساب';
 
   @override
-  String get authSwitchToLogin => 'عندك حساب بالفعل؟ سجل دخول';
+  String get authSwitchToLogin => 'في حساب بالفعل؟ تسجيل الدخول';
 
   @override
   String get authEmailConfirmNotice =>
-      'افتح إيميلك لتأكيد الحساب وبعدها سجل دخول.';
+      'رسالة التأكيد وصلت على الإيميل — بعد تأكيد الحساب يمكن تسجيل الدخول.';
 
   @override
-  String get onboardingNameTitle => 'تحب شريكك يناديك بإيه؟';
+  String get onboardingNameTitle => 'الاسم اللي يظهر لشريكك إيه؟';
 
   @override
   String get onboardingNameHint => 'اسمك الظاهر';
@@ -192,7 +192,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingContinue => 'متابعة';
 
   @override
-  String get onboardingCharacterTitle => 'اختار شخصيتك';
+  String get onboardingCharacterTitle => 'مين فيكم؟';
 
   @override
   String get characterBoyLabel => 'محمد (شاب)';
@@ -237,7 +237,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pairingRefreshStatus => 'تحديث الحالة';
 
   @override
-  String get pairingEnterCodeHint => 'اكتب كود الدعوة (8 حروف)';
+  String get pairingEnterCodeHint => 'كود الدعوة (8 حروف)';
 
   @override
   String get pairingJoinButton => 'انضمام';
@@ -350,10 +350,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesInputHint => 'سيب لها كلمة حلوة...';
 
   @override
-  String get notesEmpty => 'مفيش رسايل لسه.. سيب أول كلمة حلوة 🤍';
+  String get notesEmpty => 'مفيش رسايل لسه.. سيب لها أول كلمة حلوة 🤍';
 
   @override
-  String get notesQuickPick1 => 'وحشتني 🤍';
+  String get notesQuickPick1 => 'وحشتيني 🤍';
 
   @override
   String get notesQuickPick2 => 'ربنا يهون يومك';
@@ -409,20 +409,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarTitle => 'برطمان الكلام الحلو';
 
   @override
-  String get sweetJarDrawButton => 'اسحب رسالة ✨';
+  String get sweetJarDrawButton => 'سحب رسالة ✨';
 
   @override
-  String get sweetJarDrawAgainButton => 'اسحب رسالة تانية';
+  String get sweetJarDrawAgainButton => 'سحب رسالة تانية';
 
   @override
-  String get sweetJarAddButton => 'أضف رسالة';
+  String get sweetJarAddButton => 'إضافة رسالة';
 
   @override
   String get sweetJarEditTitle => 'تعديل الرسالة';
 
   @override
-  String get sweetJarInputHint =>
-      'سيب رسالة دافية تفتحوها بعدين (بحد أقصى 200 حرف)...';
+  String get sweetJarInputHint => 'سيب كلمة حلوة تفتحوها بعدين...';
 
   @override
   String get sweetJarEmpty => 'برطمان السعادة مستني أول رسالة حلوة منكم.';
@@ -440,7 +439,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarCategoryMissMe => 'لما توحشني 🤍';
 
   @override
-  String get sweetJarCategorySad => 'لما تضايق 🫂';
+  String get sweetJarCategorySad => 'وقت الزعل 🫂';
 
   @override
   String get sweetJarCategoryStudying => 'للمذاكرة 📚';
@@ -530,42 +529,41 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearanceLight => 'فاتح';
 
   @override
-  String get errorInvalidCredentials =>
-      'الإيميل أو كلمة المرور مش مظبوطين، جرّب تاني';
+  String get errorInvalidCredentials => 'الإيميل أو كلمة المرور مش مظبوطين';
 
   @override
-  String get errorEmailTaken => 'الإيميل ده عليه حساب بالفعل، جرّب تسجّل دخول';
+  String get errorEmailTaken =>
+      'الإيميل ده عليه حساب بالفعل — تسجيل الدخول من هنا';
 
   @override
-  String get errorWeakPassword =>
-      'كلمة المرور ضعيفة شوية، جرّب تختار واحدة أطول';
+  String get errorWeakPassword => 'كلمة المرور ضعيفة شوية، محتاجة تكون أطول';
 
   @override
-  String get errorInvalidEmail => 'الإيميل ده شكله مش مظبوط، راجعه';
+  String get errorInvalidEmail => 'الإيميل ده شكله مش مظبوط';
 
   @override
-  String get errorEmailNotConfirmed => 'افتح إيميلك وأكّد الحساب الأول';
+  String get errorEmailNotConfirmed => 'محتاج تأكيد الحساب من الإيميل الأول';
 
   @override
-  String get errorAlreadyPaired => 'إنت مربوط بالفعل مع شريك';
+  String get errorAlreadyPaired => 'تم الربط بالفعل مع شريك';
 
   @override
   String get errorInviteInvalid => 'الكود ده مش صالح أو اتستخدم قبل كده';
 
   @override
-  String get errorInviteExpired => 'الكود ده انتهت صلاحيته، اطلب كود جديد';
+  String get errorInviteExpired => 'الكود ده انتهت صلاحيته، محتاج كود جديد';
 
   @override
-  String get errorInviteOwn => 'ده كود الدعوة بتاعك، ادّيه لشريكك';
+  String get errorInviteOwn => 'ده كود الدعوة الخاص بيكم — للمشاركة مع الشريك';
 
   @override
   String get errorCoupleFull => 'المساحة دي فيها شخصين بالفعل';
 
   @override
-  String get errorProfileFirst => 'كمّل ملفك الشخصي الأول وبعدين جرّب تاني';
+  String get errorProfileFirst => 'محتاج استكمال الملف الشخصي الأول';
 
   @override
-  String get errorSessionExpired => 'الجلسة خلصت، سجّل دخول تاني';
+  String get errorSessionExpired => 'الجلسة خلصت، مطلوب تسجيل الدخول تاني';
 
   @override
   String interactionRequestTitle(String gesture) {
@@ -675,4 +673,48 @@ class AppLocalizationsAr extends AppLocalizations {
   String interactionDeclinedBanner_girl(String name) {
     return '$name مشغولة شوية دلوقتي، بس هتجيلك 🤍';
   }
+
+  @override
+  String get statusActivityTitle_girl => 'بتعملي إيه';
+
+  @override
+  String get notesEmpty_girl => 'مفيش رسايل لسه.. سيبي له أول كلمة حلوة 🤍';
+
+  @override
+  String get notesQuickPick1_girl => 'وحشتني 🤍';
+
+  @override
+  String get notesQuickPick4_girl => 'مبسوطة إنك في حياتي';
+
+  @override
+  String get notesRateLimitError_girl =>
+      'استني كام ثانية قبل ما تبعتي رسالة تانية';
+
+  @override
+  String get interactionRateLimitError_girl =>
+      'استني كام ثانية قبل ما تبعتي تاني';
+
+  @override
+  String get sweetJarInputHint_girl => 'سيبي كلمة حلوة تفتحوها بعدين...';
+
+  @override
+  String get settingsNotificationsSubtitle_girl =>
+      'اختاري التحديثات اللي حابة توصلك';
+
+  @override
+  String get settingsAppearanceSubtitle_girl => 'اختاري مظهر مساحة بينكم';
+
+  @override
+  String get settingsUnpairConfirm_girl =>
+      'متأكدة إنك عايزة تفكي الربط؟ تقدروا تربطوا تاني بعدين.';
+
+  @override
+  String get settingsDeleteConfirm_girl =>
+      'متأكدة إنك عايزة تحذفي حسابك وبياناتك نهائياً؟';
+
+  @override
+  String get welcomeEnvelopeTapToOpen_girl => 'اضغطي لفتح الظرف';
+
+  @override
+  String get welcomeEnvelopeEnterSpace_girl => 'ادخلي مساحتكم';
 }

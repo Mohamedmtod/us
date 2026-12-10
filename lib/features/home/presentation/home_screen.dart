@@ -716,7 +716,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ),
                         const SizedBox(height: 12),
                         DimensionChipSelector<ActivityId>(
-                          title: l10n.statusActivityTitle,
+                          title: myAvatar == AvatarType.girl
+                              ? l10n.statusActivityTitle_girl
+                              : l10n.statusActivityTitle,
                           items: ActivityId.values,
                           selectedItem: myActivity,
                           labelBuilder: (item) => localizedActivity(
