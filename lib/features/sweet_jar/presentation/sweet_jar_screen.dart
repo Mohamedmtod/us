@@ -183,16 +183,11 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
 
   Future<void> _confirmDelete(SweetJarNote note) async {
     final l10n = AppLocalizations.of(context)!;
-    final isGirl =
-        ref.read(currentProfileProvider).valueOrNull?.avatarType ==
-        AvatarType.girl;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.sweetJarTitle),
-        content: Text(
-          isGirl ? l10n.sweetJarDeleteConfirm_girl : l10n.sweetJarDeleteConfirm,
-        ),
+        content: Text(l10n.sweetJarDeleteConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -224,7 +219,6 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
     final scheme = Theme.of(context).colorScheme;
     final currentUserId = ref.watch(currentUserIdProvider);
     final myProfile = ref.watch(currentProfileProvider).valueOrNull;
-    final isGirl = myProfile?.avatarType == AvatarType.girl;
     final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
     final notesAsync = ref.watch(sweetJarProvider);
@@ -409,9 +403,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                                         _openEditor(existing: note),
                                   ),
                                   IconButton(
-                                    tooltip: isGirl
-                                        ? l10n.sweetJarDeleteConfirm_girl
-                                        : l10n.sweetJarDeleteConfirm,
+                                    tooltip: l10n.sweetJarDeleteConfirm,
                                     icon: const Icon(Icons.delete_outline),
                                     onPressed: () => _confirmDelete(note),
                                   ),

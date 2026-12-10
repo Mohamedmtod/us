@@ -663,10 +663,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusActivityTitle_girl => 'Activity';
 
   @override
-  String get sweetJarDeleteConfirm_girl =>
-      'Delete this note from your Sweet Jar?';
-
-  @override
   String get notesQuickPick1_girl => 'Thinking of you 🤍';
 
   @override
@@ -692,16 +688,5 @@ class AppLocalizationsEn extends AppLocalizations {
       'Choose how your shared space looks';
 
   @override
-  String get settingsUnpairConfirm_girl =>
-      'Unpair from this couple? Both of you will be free to pair again.';
-
-  @override
-  String get settingsDeleteConfirm_girl =>
-      'Delete your account and all data permanently?';
-
-  @override
   String get welcomeEnvelopeTapToOpen_girl => 'Tap to open the envelope';
-
-  @override
-  String get welcomeEnvelopeEnterSpace_girl => 'Enter Our Space';
 }

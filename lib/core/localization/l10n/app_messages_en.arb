@@ -286,7 +286,6 @@
     }
   },
   "statusActivityTitle_girl": "Activity",
-  "sweetJarDeleteConfirm_girl": "Delete this note from your Sweet Jar?",
   "notesQuickPick1_girl": "Thinking of you 🤍",
   "notesQuickPick4_girl": "Missing your smile",
   "notesRateLimitError_girl": "Wait a few seconds before sending another note",
@@ -294,8 +293,5 @@
   "sweetJarInputHint_girl": "Leave a sweet note for later...",
   "settingsNotificationsSubtitle_girl": "Choose which partner updates notify you",
   "settingsAppearanceSubtitle_girl": "Choose how your shared space looks",
-  "settingsUnpairConfirm_girl": "Unpair from this couple? Both of you will be free to pair again.",
-  "settingsDeleteConfirm_girl": "Delete your account and all data permanently?",
-  "welcomeEnvelopeTapToOpen_girl": "Tap to open the envelope",
-  "welcomeEnvelopeEnterSpace_girl": "Enter Our Space"
+  "welcomeEnvelopeTapToOpen_girl": "Tap to open the envelope"
 }

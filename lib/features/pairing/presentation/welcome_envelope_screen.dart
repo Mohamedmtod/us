@@ -210,15 +210,7 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                     if (_opened)
                       FilledButton(
                         onPressed: _finish,
-                        child: Text(
-                          (ref
-                                      .watch(currentProfileProvider)
-                                      .valueOrNull
-                                      ?.avatarType ==
-                                  AvatarType.girl)
-                              ? l10n.welcomeEnvelopeEnterSpace_girl
-                              : l10n.welcomeEnvelopeEnterSpace,
-                        ),
+                        child: Text(l10n.welcomeEnvelopeEnterSpace),
                       ),
                   ],
                 ),

@@ -163,11 +163,17 @@ void main() {
       expect(ar.notesQuickPick4_girl, 'مبسوطة إنك في حياتي');
       expect(ar.statusActivityTitle, 'بتعمل إيه');
       expect(ar.statusActivityTitle_girl, 'بتعملي إيه');
-      expect(ar.sweetJarDeleteConfirm, 'تحذف الرسالة دي من برطمان الكلام الحلو؟');
+      expect(ar.errorEmailNotConfirmed, 'لازم تأكيد الحساب من الإيميل الأول');
+      expect(ar.errorInviteExpired, 'الكود ده انتهت صلاحيته، لازم كود جديد');
+      expect(ar.errorProfileFirst, 'لازم استكمال الملف الشخصي الأول');
+      expect(ar.sweetJarDeleteConfirm, 'حذف الرسالة دي من برطمان الكلام الحلو؟');
+      expect(ar.sweetJarEmpty, 'برطمان الكلام الحلو مستني أول رسالة منكم.');
       expect(
-        ar.sweetJarDeleteConfirm_girl,
-        'تحذفي الرسالة دي من برطمان الكلام الحلو؟',
+        ar.settingsUnpairConfirm,
+        'فك الربط دلوقتي؟ تقدروا تربطوا تاني بعدين.',
       );
+      expect(ar.settingsDeleteConfirm, 'حذف الحساب وكل البيانات نهائياً؟');
+      expect(ar.welcomeEnvelopeEnterSpace, 'يلا على مساحتكم');
       expect(ar.notesEmpty, 'مفيش رسايل صغيرة لسه 🤍');
       expect(ar.interactionAcceptedBanner('Mohamed'), 'Mohamed قبل 🤍');
       expect(ar.interactionAcceptedBanner_girl('Tasbeeh'), 'Tasbeeh قبلت 🤍');
@@ -291,6 +297,7 @@ void main() {
         'save',
         'settingsAppearance',
         'settingsDeleteAccount',
+        'settingsDeleteConfirm',
         'settingsHideActivity',
         'settingsHideActivitySubtitle',
         'settingsLanguage',
@@ -304,6 +311,7 @@ void main() {
         'settingsTogetherMode',
         'settingsTogetherModeSubtitle',
         'settingsUnpair',
+        'settingsUnpairConfirm',
         'statusMoodTitle',
         'statusMySectionTitle',
         'statusOfflinePending',
@@ -316,6 +324,7 @@ void main() {
         'sweetJarCategoryMorning',
         'sweetJarCategorySad',
         'sweetJarCategoryStudying',
+        'sweetJarDeleteConfirm',
         'sweetJarDrawAgainButton',
         'sweetJarDrawButton',
         'sweetJarEditTitle',
@@ -330,6 +339,7 @@ void main() {
         'time_now',
         'time_stale_indicator',
         'welcomeEnvelopeDefaultMessage',
+        'welcomeEnvelopeEnterSpace',
         'welcomeEnvelopeTitle',
       };
 
@@ -359,8 +369,8 @@ void main() {
         reason: 'Keys with a `_girl` twin must not appear in kReviewedNeutralArbKeys: $overlappingNeutral',
       );
 
-      // Invariant C: All 38 `_girl` keys are actually wired in non-generated `lib/` Dart code.
-      expect(girlKeys.length, 38);
+      // Invariant C: All 34 `_girl` keys are actually wired in non-generated `lib/` Dart code.
+      expect(girlKeys.length, 34);
       final normalizedL10nDir = '${Platform.pathSeparator}core${Platform.pathSeparator}localization${Platform.pathSeparator}l10n${Platform.pathSeparator}';
       final appDartContents = Directory('lib')
           .listSync(recursive: true)

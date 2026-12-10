@@ -165,14 +165,14 @@
 ---
 
 ### ADR-ENV-18: Avatar-Aware Natural Egyptian L10n & Explicit Allowlist Guard
-**Status:** Approved (Day 12, owner-requested). Extends `CONTRACTS.md §8` with 38 avatar-aware `*_girl` ARB twins (`212` keys total in strict AR/EN parity); keeps all DB enums frozen.
+**Status:** Approved (Day 12, owner-requested). Extends `CONTRACTS.md §8` with 34 avatar-aware `*_girl` ARB twins (`208` keys total in strict AR/EN parity); keeps all DB enums frozen.
 **Why:** Generic Arabic wording felt robotic, pre-avatar auth/onboarding/error copy defaulted to masculine addressing, and partial `_girl` coverage mixed masculine and feminine grammar on Tasbeeh's screens.
 **What:**
 - **Strict naming convention:** Base keys always represent the **Boy (`AvatarType.boy`)** subject/speaker; `_girl` suffix keys represent the **Girl (`AvatarType.girl`)** subject/speaker (zero `_boy` suffixes).
-- **Scoped coverage (honest boundary):** Pre-avatar auth/onboarding/pairing/error strings, shared action buttons, and calm empty states (`notesEmpty`) are gender-neutral; **38 key post-avatar UI strings** with gendered addressing have explicit `_girl` twins wired across Home, Quick Presets, Notes, Interactions, Sweet Jar (including delete confirmation `sweetJarDeleteConfirm_girl`), Settings, Profile, Welcome Envelope, and Native Widgets.
+- **Scoped coverage (honest boundary):** Pre-avatar auth/onboarding/pairing strings, error strings (including neutralized `errorEmailNotConfirmed`, `errorInviteExpired`, `errorProfileFirst`), confirmation dialogs (`sweetJarDeleteConfirm`, `settingsUnpairConfirm`, `settingsDeleteConfirm`), `welcomeEnvelopeEnterSpace`, shared action buttons, and calm empty states (`notesEmpty`) are gender-neutral; **34 key post-avatar UI strings** with gendered addressing have explicit `_girl` twins wired across Home, Quick Presets, Notes, Interactions, Sweet Jar (`sweetJarInputHint_girl`), Settings, Welcome Envelope (`welcomeEnvelopeTapToOpen_girl`), and Native Widgets.
 - **Automated Guards (honest scope):**
-  - `day12_phase1_fixes_test.dart` enforces strict AR/EN parity (`212 == 212`), zero `_boy` suffixes, 38/38 `_girl` UI wiring in non-generated `lib/` files, and an **explicit neutral classification allowlist (`kReviewedNeutralArbKeys`, 136 keys)** so any newly added ARB key fails CI until human-reviewed into the neutral allowlist or paired with a `${key}_girl` twin (avoiding false confidence from an incomplete Arabic imperative regex).
-  - `day12_girl_copy_widget_test.dart` renders live `HomeScreen`, `LittleNotesSection`, and `SweetJarScreen` widgets with `AvatarType.girl` in `Locale('ar')` to verify female-addressed copy renders in the actual UI.
+  - `day12_phase1_fixes_test.dart` enforces strict AR/EN parity (`208 == 208`), zero `_boy` suffixes, 34/34 `_girl` UI wiring in non-generated `lib/` files, and an **explicit neutral classification allowlist (`kReviewedNeutralArbKeys`, 140 keys)** so any newly added ARB key fails CI until human-reviewed into the neutral allowlist or paired with a `${key}_girl` twin (avoiding false confidence from an incomplete Arabic imperative regex).
+  - `day12_girl_copy_widget_test.dart` renders live `HomeScreen`, `LittleNotesSection`, and `SweetJarScreen` widgets with `AvatarType.girl` in `Locale('ar')` to verify female-addressed and neutralized copy in the actual UI.
 
 ---
 

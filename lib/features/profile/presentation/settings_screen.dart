@@ -17,17 +17,14 @@ class SettingsScreen extends ConsumerWidget {
   Future<void> _unpair(
     BuildContext context,
     WidgetRef ref,
-    String coupleId, {
-    required bool isGirl,
-  }) async {
+    String coupleId,
+  ) async {
     final l10n = AppLocalizations.of(context)!;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(l10n.settingsUnpair),
-        content: Text(
-          isGirl ? l10n.settingsUnpairConfirm_girl : l10n.settingsUnpairConfirm,
-        ),
+        content: Text(l10n.settingsUnpairConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
@@ -206,7 +203,7 @@ class SettingsScreen extends ConsumerWidget {
                       child: Icon(Icons.link_off),
                     ),
                     title: Text(l10n.settingsUnpair),
-                    onTap: () => _unpair(context, ref, couple.id, isGirl: isGirl),
+                    onTap: () => _unpair(context, ref, couple.id),
                   ),
                 ),
                 const SizedBox(height: 16),

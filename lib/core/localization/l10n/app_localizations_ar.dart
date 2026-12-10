@@ -271,14 +271,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsUnpairConfirm =>
-      'متأكد إنك عايز تفك الربط؟ تقدروا تربطوا تاني بعدين.';
+      'فك الربط دلوقتي؟ تقدروا تربطوا تاني بعدين.';
 
   @override
   String get settingsDeleteAccount => 'حذف الحساب';
 
   @override
-  String get settingsDeleteConfirm =>
-      'متأكد إنك عايز تحذف حسابك وبياناتك نهائياً؟';
+  String get settingsDeleteConfirm => 'حذف الحساب وكل البيانات نهائياً؟';
 
   @override
   String get settingsSignOut => 'تسجيل الخروج';
@@ -334,7 +333,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeEnvelopeTapToOpen => 'اضغط لفتح الظرف';
 
   @override
-  String get welcomeEnvelopeEnterSpace => 'ادخل مساحتكم';
+  String get welcomeEnvelopeEnterSpace => 'يلا على مساحتكم';
 
   @override
   String get welcomeEnvelopeDefaultMessage =>
@@ -424,7 +423,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarInputHint => 'سيب كلمة حلوة تفتحوها بعدين...';
 
   @override
-  String get sweetJarEmpty => 'برطمان السعادة مستني أول رسالة حلوة منكم.';
+  String get sweetJarEmpty => 'برطمان الكلام الحلو مستني أول رسالة منكم.';
 
   @override
   String get sweetJarEmptyCategory => 'مفيش رسايل في التصنيف ده لسه.';
@@ -448,7 +447,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarCategoryMorning => 'الصباح ☀️';
 
   @override
-  String get sweetJarDeleteConfirm => 'تحذف الرسالة دي من برطمان الكلام الحلو؟';
+  String get sweetJarDeleteConfirm => 'حذف الرسالة دي من برطمان الكلام الحلو؟';
 
   @override
   String get syncMagicLabel => 'نفس الإحساس دلوقتي 🤍';
@@ -542,7 +541,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorInvalidEmail => 'الإيميل ده شكله مش مظبوط';
 
   @override
-  String get errorEmailNotConfirmed => 'محتاج تأكيد الحساب من الإيميل الأول';
+  String get errorEmailNotConfirmed => 'لازم تأكيد الحساب من الإيميل الأول';
 
   @override
   String get errorAlreadyPaired => 'تم الربط بالفعل مع شريك';
@@ -551,7 +550,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorInviteInvalid => 'الكود ده مش صالح أو اتستخدم قبل كده';
 
   @override
-  String get errorInviteExpired => 'الكود ده انتهت صلاحيته، محتاج كود جديد';
+  String get errorInviteExpired => 'الكود ده انتهت صلاحيته، لازم كود جديد';
 
   @override
   String get errorInviteOwn => 'ده كود الدعوة الخاص بيكم — للمشاركة مع الشريك';
@@ -560,7 +559,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorCoupleFull => 'المساحة دي فيها شخصين بالفعل';
 
   @override
-  String get errorProfileFirst => 'محتاج استكمال الملف الشخصي الأول';
+  String get errorProfileFirst => 'لازم استكمال الملف الشخصي الأول';
 
   @override
   String get errorSessionExpired => 'الجلسة خلصت، مطلوب تسجيل الدخول تاني';
@@ -678,10 +677,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusActivityTitle_girl => 'بتعملي إيه';
 
   @override
-  String get sweetJarDeleteConfirm_girl =>
-      'تحذفي الرسالة دي من برطمان الكلام الحلو؟';
-
-  @override
   String get notesQuickPick1_girl => 'وحشتني 🤍';
 
   @override
@@ -706,16 +701,5 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAppearanceSubtitle_girl => 'اختاري مظهر مساحة بينكم';
 
   @override
-  String get settingsUnpairConfirm_girl =>
-      'متأكدة إنك عايزة تفكي الربط؟ تقدروا تربطوا تاني بعدين.';
-
-  @override
-  String get settingsDeleteConfirm_girl =>
-      'متأكدة إنك عايزة تحذفي حسابك وبياناتك نهائياً؟';
-
-  @override
   String get welcomeEnvelopeTapToOpen_girl => 'اضغطي لفتح الظرف';
-
-  @override
-  String get welcomeEnvelopeEnterSpace_girl => 'ادخلي مساحتكم';
 }

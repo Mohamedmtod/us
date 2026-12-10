@@ -1298,12 +1298,6 @@ abstract class AppLocalizations {
   /// **'Activity'**
   String get statusActivityTitle_girl;
 
-  /// No description provided for @sweetJarDeleteConfirm_girl.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this note from your Sweet Jar?'**
-  String get sweetJarDeleteConfirm_girl;
-
   /// No description provided for @notesQuickPick1_girl.
   ///
   /// In en, this message translates to:
@@ -1346,29 +1340,11 @@ abstract class AppLocalizations {
   /// **'Choose how your shared space looks'**
   String get settingsAppearanceSubtitle_girl;
 
-  /// No description provided for @settingsUnpairConfirm_girl.
-  ///
-  /// In en, this message translates to:
-  /// **'Unpair from this couple? Both of you will be free to pair again.'**
-  String get settingsUnpairConfirm_girl;
-
-  /// No description provided for @settingsDeleteConfirm_girl.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete your account and all data permanently?'**
-  String get settingsDeleteConfirm_girl;
-
   /// No description provided for @welcomeEnvelopeTapToOpen_girl.
   ///
   /// In en, this message translates to:
   /// **'Tap to open the envelope'**
   String get welcomeEnvelopeTapToOpen_girl;
-
-  /// No description provided for @welcomeEnvelopeEnterSpace_girl.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter Our Space'**
-  String get welcomeEnvelopeEnterSpace_girl;
 }
 
 class _AppLocalizationsDelegate

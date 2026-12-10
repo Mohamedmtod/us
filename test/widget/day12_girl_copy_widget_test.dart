@@ -371,7 +371,7 @@ void main() {
   });
 
   testWidgets(
-      'SweetJarScreen renders Girl-addressed Egyptian delete confirmation dialog for AvatarType.girl',
+      'SweetJarScreen renders neutral delete confirmation and Girl-addressed input hint for AvatarType.girl',
       (tester) async {
     SharedPreferences.setMockInitialValues({});
     final notes = [
@@ -432,9 +432,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
 
-    final deleteButton = find.byTooltip(
-      'تحذفي الرسالة دي من برطمان الكلام الحلو؟',
-    );
+    final deleteButton = find.byTooltip('حذف الرسالة دي من برطمان الكلام الحلو؟');
     expect(deleteButton, findsOneWidget);
     expect(
       find.byTooltip('تحذف الرسالة دي من برطمان الكلام الحلو؟'),
@@ -446,12 +444,23 @@ void main() {
     await tester.pump(const Duration(milliseconds: 150));
 
     expect(
-      find.text('تحذفي الرسالة دي من برطمان الكلام الحلو؟'),
+      find.text('حذف الرسالة دي من برطمان الكلام الحلو؟'),
       findsOneWidget,
     );
     expect(
       find.text('تحذف الرسالة دي من برطمان الكلام الحلو؟'),
       findsNothing,
     );
+
+    await tester.tap(find.text('إلغاء'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+
+    await tester.tap(find.byIcon(Icons.add_rounded));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 150));
+
+    final jarField = tester.widget<TextField>(find.byType(TextField));
+    expect(jarField.decoration?.hintText, 'سيبي كلمة حلوة تفتحوها بعدين...');
   });
 }

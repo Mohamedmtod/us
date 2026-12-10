@@ -269,15 +269,16 @@ preset_studying_label (بذاكر)
 preset_work_label (في الشغل) / preset_work_label_girl (في الجامعة)
 preset_free_label (فاضيلك) / preset_free_label_girl (فاضيالك)
 
-// Avatar-Aware Egyptian L10n Rule (ADR-ENV-18 — 38 *_girl twins, zero *_boy suffixes)
+// Avatar-Aware Egyptian L10n Rule (ADR-ENV-18 — 34 *_girl twins, zero *_boy suffixes)
 // Base key = AvatarType.boy subject/speaker; `_girl` suffix = AvatarType.girl subject/speaker.
-// Pre-avatar/shared screens, generic buttons, and `notesEmpty` are gender-neutral.
+// Pre-avatar/shared screens, errors, confirmation dialogs, `welcomeEnvelopeEnterSpace`, generic buttons,
+// and `notesEmpty` are gender-neutral.
 // `_girl` twins cover: activity_{at_work,working,relaxing,sleeping}, mood_{happy,calm,sad,upset,missing_you},
 // availability_{available,do_not_disturb}, status{Activity,Availability}Title,
 // ambience{Morning,Afternoon,Sunset,Night}Greeting, interactionsSectionTitle, interactionRateLimitError,
 // notes{InputHint,QuickPick1,QuickPick3,QuickPick4,RateLimitError}, statusPartnerEmpty,
-// sweetJar{InputHint,DeleteConfirm}, settings{NotificationsSubtitle,AppearanceSubtitle,UnpairConfirm,DeleteConfirm},
-// welcomeEnvelope{TapToOpen,EnterSpace}, interaction{Accepted,Declined}Banner.
+// sweetJarInputHint, settings{NotificationsSubtitle,AppearanceSubtitle},
+// welcomeEnvelopeTapToOpen, interaction{Accepted,Declined}Banner.
 
 // Interactions
 interaction_hug
