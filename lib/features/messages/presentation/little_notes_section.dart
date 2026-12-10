@@ -6,6 +6,7 @@ import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/message_model.dart';
+import '../../../data/models/user_model.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
@@ -76,13 +77,14 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
     final myProfile = ref.watch(currentProfileProvider).valueOrNull;
     final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
     final currentUserId = ref.watch(currentUserIdProvider);
+    final isGirl = myProfile?.avatarType == AvatarType.girl;
     ref.watch(currentCoupleProvider);
     final notesAsync = ref.watch(messagesProvider);
 
     final quickPicks = [
       l10n.notesQuickPick1,
       l10n.notesQuickPick2,
-      l10n.notesQuickPick3,
+      isGirl ? l10n.notesQuickPick3 : l10n.notesQuickPick3_boy,
       l10n.notesQuickPick4,
     ];
 
@@ -128,7 +130,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
               maxLines: 2,
               onChanged: (_) => setState(() {}),
               decoration: InputDecoration(
-                hintText: l10n.notesInputHint,
+                hintText: isGirl ? l10n.notesInputHint_girl : l10n.notesInputHint,
                 suffixIcon: IconButton(
                   tooltip: l10n.button_send,
                   onPressed: _isSending || _controller.text.trim().isEmpty

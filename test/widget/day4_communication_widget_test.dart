@@ -168,7 +168,10 @@ void main() {
     await tester.tap(find.text('اضغط لفتح الظرف'));
     await tester.pumpAndSettle();
 
-    expect(find.text('وجودك هنا مخلّي كل حاجة أحلى 🤍'), findsOneWidget);
+    expect(
+      find.text('عملتلك المكان ده عشان نفضل قريبين حتى لو مشغولين 🤍'),
+      findsOneWidget,
+    );
     expect(fakeCoupleRepo.markSeenCalls, 0);
   });
 

@@ -521,13 +521,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeDay1Title.
   ///
   /// In en, this message translates to:
-  /// **'Your Shared Space'**
+  /// **'Between Us 🤍'**
   String get homeDay1Title;
 
   /// No description provided for @homePairedWith.
   ///
   /// In en, this message translates to:
-  /// **'Connected with {name}'**
+  /// **'With {name} 🤍'**
   String homePairedWith(String name);
 
   /// No description provided for @homeWaitingPartnerCard.
@@ -677,7 +677,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeEnvelopeDefaultMessage.
   ///
   /// In en, this message translates to:
-  /// **'وجودك هنا مخلّي كل حاجة أحلى 🤍'**
+  /// **'I built this little place so we always stay close, even on busy days 🤍'**
   String get welcomeEnvelopeDefaultMessage;
 
   /// No description provided for @settingsReplayWelcome.
@@ -695,7 +695,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesInputHint.
   ///
   /// In en, this message translates to:
-  /// **'Write a warm little note (max 200 chars)...'**
+  /// **'Leave her a sweet note...'**
   String get notesInputHint;
 
   /// No description provided for @notesEmpty.
@@ -1141,6 +1141,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On the head'**
   String get kissVariantHead;
+
+  /// No description provided for @activity_at_work_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'At university'**
+  String get activity_at_work_girl;
+
+  /// No description provided for @activity_working_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy at home'**
+  String get activity_working_girl;
+
+  /// No description provided for @activity_relaxing_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxing'**
+  String get activity_relaxing_girl;
+
+  /// No description provided for @activity_sleeping_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleeping'**
+  String get activity_sleeping_girl;
+
+  /// No description provided for @mood_happy_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy'**
+  String get mood_happy_girl;
+
+  /// No description provided for @mood_calm_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get mood_calm_girl;
+
+  /// No description provided for @mood_sad_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Sad'**
+  String get mood_sad_girl;
+
+  /// No description provided for @mood_upset_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Upset'**
+  String get mood_upset_girl;
+
+  /// No description provided for @mood_missing_you_boy.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing You'**
+  String get mood_missing_you_boy;
+
+  /// No description provided for @availability_available_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get availability_available_girl;
+
+  /// No description provided for @availability_do_not_disturb_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit busy'**
+  String get availability_do_not_disturb_girl;
+
+  /// No description provided for @statusAvailabilityTitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Can you reply?'**
+  String get statusAvailabilityTitle_girl;
+
+  /// No description provided for @preset_sleeping_label_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Going to sleep'**
+  String get preset_sleeping_label_girl;
+
+  /// No description provided for @preset_work_label_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'At university'**
+  String get preset_work_label_girl;
+
+  /// No description provided for @preset_free_label_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Free for you'**
+  String get preset_free_label_girl;
+
+  /// No description provided for @ambienceMorningGreeting_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, lovely ☀️'**
+  String get ambienceMorningGreeting_girl;
+
+  /// No description provided for @ambienceAfternoonGreeting_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Hope your day is light and sweet 🌤️'**
+  String get ambienceAfternoonGreeting_girl;
+
+  /// No description provided for @ambienceSunsetGreeting_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost done with your day 🌇'**
+  String get ambienceSunsetGreeting_girl;
+
+  /// No description provided for @ambienceNightGreeting_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Still up or heading to sleep? 🌙'**
+  String get ambienceNightGreeting_girl;
+
+  /// No description provided for @interactionsSectionTitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Send him something'**
+  String get interactionsSectionTitle_girl;
+
+  /// No description provided for @notesInputHint_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave him a sweet note...'**
+  String get notesInputHint_girl;
+
+  /// No description provided for @notesQuickPick3_boy.
+  ///
+  /// In en, this message translates to:
+  /// **'Drink some water 💧'**
+  String get notesQuickPick3_boy;
+
+  /// No description provided for @statusPartnerEmpty_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'No status shared yet'**
+  String get statusPartnerEmpty_girl;
+
+  /// No description provided for @interactionAcceptedBanner_boy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} accepted 🤍'**
+  String interactionAcceptedBanner_boy(String name);
+
+  /// No description provided for @interactionDeclinedBanner_boy.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is a bit busy right now, still close 🤍'**
+  String interactionDeclinedBanner_boy(String name);
 }
 
 class _AppLocalizationsDelegate

@@ -189,9 +189,9 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     expect(find.text('داخل أنام 🌙'), findsOneWidget);
-    expect(find.text('في العمل 💼'), findsOneWidget);
+    expect(find.text('في الشغل 💼'), findsOneWidget);
     expect(find.text('حزين'), findsOneWidget);
-    expect(find.text('مش عايز إزعاج'), findsOneWidget);
+    expect(find.text('مشغول شوية'), findsOneWidget);
     expect(find.text('Tasbeeh'), findsOneWidget);
     expect(find.text('لسه دلوقتي'), findsOneWidget);
 
@@ -203,7 +203,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     await tester.drag(find.byType(ListView), const Offset(0, 400));
     await tester.pump(const Duration(milliseconds: 200));
-    expect(find.text('مسترخي · حزين'), findsOneWidget);
+    expect(find.text('رايق · حزين'), findsOneWidget);
   });
 
   testWidgets('HomeScreen fits 375px phone in Light mode without overflow', (

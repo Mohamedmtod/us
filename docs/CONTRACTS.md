@@ -218,9 +218,9 @@ pending_request     ('' | 'kiss' | 'hug' -- ADR-ENV-16)
 
 ### Scene Files
 ```
-{avatar_type}_{activity_id}_{mood_id}.png  (Tier 1 — exact)
-{avatar_type}_{activity_id}_normal.png     (Tier 2 — activity default)
-{avatar_type}_base.png                     (Tier 3 — always fallback)
+{avatar_type}_{activity_id}_{mood_id}.png        (Tier 1 — exact)
+{avatar_type}_{activity_id}_{activity_default}   (Tier 2 — smart per-activity default: sleeping→calm, break→upset?sad:happy, relaxing→happy, others→normal; then legacy _normal)
+{avatar_type}_base.png                           (Tier 3 — always fallback)
 together_{activity_id}.png                 (Optional — together scenes)
 gestures/together_{gesture}.png            (Optional — gesture moment scenes: kiss_cheek, kiss_head, hug, sad)
 ```

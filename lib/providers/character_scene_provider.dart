@@ -40,16 +40,37 @@ class CharacterSceneResolver {
     }
   }
 
+  static String _tier2FallbackMood(ActivityId activity, MoodId mood) {
+    switch (activity) {
+      case ActivityId.sleeping:
+        return MoodId.calm.id;
+      case ActivityId.onBreak:
+        return mood == MoodId.upset ? MoodId.sad.id : MoodId.happy.id;
+      case ActivityId.relaxing:
+        return MoodId.happy.id;
+      case ActivityId.studying:
+      case ActivityId.atWork:
+      case ActivityId.working:
+        return MoodId.normal.id;
+    }
+  }
+
   static List<String> candidateKeys({
     required AvatarType avatarType,
     required ActivityId activity,
     required MoodId mood,
   }) {
     final avatar = avatarType.id;
-    return [
-      '${avatar}_${activity.id}_${mood.id}', // Tier 1 (exact)
-      '${avatar}_${activity.id}_normal', // Tier 2 (activity default)
-      '${avatar}_base', // Tier 3 (guaranteed base)
+    final tier1 = '${avatar}_${activity.id}_${mood.id}';
+    final tier2Smart =
+        '${avatar}_${activity.id}_${_tier2FallbackMood(activity, mood)}';
+    final tier2Legacy = '${avatar}_${activity.id}_normal';
+    final tier3 = '${avatar}_base';
+    return <String>[
+      tier1,
+      if (tier2Smart != tier1) tier2Smart,
+      if (tier2Legacy != tier1 && tier2Legacy != tier2Smart) tier2Legacy,
+      tier3,
     ];
   }
 

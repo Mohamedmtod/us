@@ -68,22 +68,56 @@ object BetweenUsWidgetHelper {
         )
     }
 
+    private fun tier2FallbackMood(activity: String, mood: String): String = when (activity) {
+        "sleeping" -> "calm"
+        "break" -> if (mood == "upset") "sad" else "happy"
+        "relaxing" -> "happy"
+        else -> "normal"
+    }
+
+    private fun drawableForScene(sceneKey: String): Int? = when (sceneKey) {
+        "boy_base" -> R.drawable.boy_base
+        "boy_studying_normal" -> R.drawable.boy_studying_normal
+        "boy_studying_missing_you" -> R.drawable.boy_studying_missing_you
+        "boy_at_work_normal" -> R.drawable.boy_at_work_normal
+        "boy_working_normal" -> R.drawable.boy_working_normal
+        "boy_break_happy" -> R.drawable.boy_break_happy
+        "boy_break_sad" -> R.drawable.boy_break_sad
+        "boy_sleeping_calm" -> R.drawable.boy_sleeping_calm
+        "boy_sleeping_missing_you" -> R.drawable.boy_sleeping_missing_you
+        "boy_relaxing_happy" -> R.drawable.boy_relaxing_happy
+        "girl_base" -> R.drawable.girl_base
+        "girl_studying_normal" -> R.drawable.girl_studying_normal
+        "girl_studying_missing_you" -> R.drawable.girl_studying_missing_you
+        "girl_at_work_normal" -> R.drawable.girl_at_work_normal
+        "girl_working_normal" -> R.drawable.girl_working_normal
+        "girl_break_happy" -> R.drawable.girl_break_happy
+        "girl_break_sad" -> R.drawable.girl_break_sad
+        "girl_sleeping_calm" -> R.drawable.girl_sleeping_calm
+        "girl_sleeping_missing_you" -> R.drawable.girl_sleeping_missing_you
+        "girl_relaxing_happy" -> R.drawable.girl_relaxing_happy
+        "together_studying" -> R.drawable.together_studying
+        "together_sleeping" -> R.drawable.together_sleeping
+        else -> null
+    }
+
     fun resolveDrawableId(
-        context: Context,
+        @Suppress("UNUSED_PARAMETER") context: Context,
         avatar: String,
         activity: String,
         mood: String
     ): Int {
         val candidates = listOf(
             "${avatar}_${activity}_${mood}",
+            "${avatar}_${activity}_${tier2FallbackMood(activity, mood)}",
             "${avatar}_${activity}_normal",
             "${avatar}_base"
         )
         for (name in candidates) {
-            val id = context.resources.getIdentifier(name, "drawable", context.packageName)
-            if (id != 0) return id
+            val id = drawableForScene(name)
+            if (id != null) return id
         }
-        return R.drawable.boy_base
+        return if (avatar == "girl") R.drawable.girl_base else R.drawable.boy_base
     }
 
     fun availabilityDotDrawable(availability: String): Int {
@@ -94,22 +128,28 @@ object BetweenUsWidgetHelper {
         }
     }
 
-    fun activityLabel(activity: String): String = when (activity) {
-        "studying" -> "بذاكر"
-        "at_work" -> "في العمل"
-        "working" -> "بشتغل"
-        "break" -> "استراحة"
-        "sleeping" -> "نايم"
-        else -> "مسترخي"
+    fun activityLabel(activity: String, avatar: String = "boy"): String {
+        val isGirl = avatar == "girl"
+        return when (activity) {
+            "studying" -> "بذاكر"
+            "at_work" -> if (isGirl) "في الجامعة" else "في الشغل"
+            "working" -> if (isGirl) "مشغولة في البيت" else "شغال على حاجة"
+            "break" -> "باخد بريك"
+            "sleeping" -> if (isGirl) "نايمة" else "نايم"
+            else -> if (isGirl) "رايقة" else "رايق"
+        }
     }
 
-    fun moodLabel(mood: String): String = when (mood) {
-        "happy" -> "مبسوط"
-        "calm" -> "هادي"
-        "sad" -> "حزين"
-        "upset" -> "متضايق"
-        "missing_you" -> "وحشتني"
-        else -> "عادي"
+    fun moodLabel(mood: String, avatar: String = "boy"): String {
+        val isGirl = avatar == "girl"
+        return when (mood) {
+            "happy" -> if (isGirl) "مبسوطة" else "مبسوط"
+            "calm" -> if (isGirl) "هادية" else "هادي"
+            "sad" -> if (isGirl) "حزينة" else "حزين"
+            "upset" -> if (isGirl) "متضايقة" else "متضايق"
+            "missing_you" -> if (isGirl) "وحشتني" else "وحشتيني"
+            else -> "عادي"
+        }
     }
 
     fun pendingRequestLabel(pending: String): String = when (pending) {
@@ -210,11 +250,11 @@ object BetweenUsWidgetHelper {
         if (isMedium) {
             views.setTextViewText(
                 R.id.my_status_text,
-                "${activityLabel(snapshot.myActivity)} · ${moodLabel(snapshot.myMood)}"
+                "${activityLabel(snapshot.myActivity, snapshot.myAvatar)} · ${moodLabel(snapshot.myMood, snapshot.myAvatar)}"
             )
             views.setTextViewText(
                 R.id.partner_status_text,
-                "${activityLabel(snapshot.partnerActivity)} · ${moodLabel(snapshot.partnerMood)}"
+                "${activityLabel(snapshot.partnerActivity, snapshot.partnerAvatar)} · ${moodLabel(snapshot.partnerMood, snapshot.partnerAvatar)}"
             )
             val (syncText, stale) = formatSyncLabel(snapshot.lastSyncAtMillis)
             views.setTextViewText(R.id.sync_time_text, syncText)

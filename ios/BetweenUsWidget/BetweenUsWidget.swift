@@ -204,7 +204,7 @@ struct BetweenUsWidgetEntryView: View {
             }
 
             if showLabels {
-                Text("\(activityLabel(activity)) · \(moodLabel(mood))")
+                Text("\(activityLabel(activity, avatar: avatar)) · \(moodLabel(mood, avatar: avatar))")
                     .font(.system(size: 10))
                     .foregroundColor(Color(hex: 0xD5D1EC))
                     .lineLimit(1)
@@ -213,9 +213,19 @@ struct BetweenUsWidgetEntryView: View {
         .frame(maxWidth: .infinity)
     }
 
+    private func tier2FallbackMood(activity: String, mood: String) -> String {
+        switch activity {
+        case "sleeping": return "calm"
+        case "break": return mood == "upset" ? "sad" : "happy"
+        case "relaxing": return "happy"
+        default: return "normal"
+        }
+    }
+
     private func resolveAssetName(avatar: String, activity: String, mood: String) -> String {
         let candidates = [
             "\(avatar)_\(activity)_\(mood)",
+            "\(avatar)_\(activity)_\(tier2FallbackMood(activity: activity, mood: mood))",
             "\(avatar)_\(activity)_normal",
             "\(avatar)_base",
         ]
@@ -233,24 +243,26 @@ struct BetweenUsWidgetEntryView: View {
         }
     }
 
-    private func activityLabel(_ id: String) -> String {
+    private func activityLabel(_ id: String, avatar: String) -> String {
+        let isGirl = avatar == "girl"
         switch id {
         case "studying": return "بذاكر"
-        case "at_work": return "في العمل"
-        case "working": return "بشتغل"
-        case "break": return "استراحة"
-        case "sleeping": return "نايم"
-        default: return "مسترخي"
+        case "at_work": return isGirl ? "في الجامعة" : "في الشغل"
+        case "working": return isGirl ? "مشغولة في البيت" : "شغال على حاجة"
+        case "break": return "باخد بريك"
+        case "sleeping": return isGirl ? "نايمة" : "نايم"
+        default: return isGirl ? "رايقة" : "رايق"
         }
     }
 
-    private func moodLabel(_ id: String) -> String {
+    private func moodLabel(_ id: String, avatar: String) -> String {
+        let isGirl = avatar == "girl"
         switch id {
-        case "happy": return "مبسوط"
-        case "calm": return "هادي"
-        case "sad": return "حزين"
-        case "upset": return "متضايق"
-        case "missing_you": return "وحشتني"
+        case "happy": return isGirl ? "مبسوطة" : "مبسوط"
+        case "calm": return isGirl ? "هادية" : "هادي"
+        case "sad": return isGirl ? "حزينة" : "حزين"
+        case "upset": return isGirl ? "متضايقة" : "متضايق"
+        case "missing_you": return isGirl ? "وحشتني" : "وحشتيني"
         default: return "عادي"
         }
     }

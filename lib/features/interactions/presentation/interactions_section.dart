@@ -9,6 +9,7 @@ import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../core/utils/timestamp_formatter.dart';
 import '../../../data/models/interaction_model.dart';
+import '../../../data/models/user_model.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
@@ -179,7 +180,10 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  l10n.interactionsSectionTitle,
+                  (ref.watch(currentProfileProvider).valueOrNull?.avatarType ==
+                          AvatarType.girl)
+                      ? l10n.interactionsSectionTitle_girl
+                      : l10n.interactionsSectionTitle,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),

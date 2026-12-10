@@ -19,19 +19,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activity_studying => 'بذاكر';
 
   @override
-  String get activity_at_work => 'في العمل';
+  String get activity_at_work => 'في الشغل';
 
   @override
-  String get activity_working => 'بشتغل على حاجة';
+  String get activity_working => 'شغال على حاجة';
 
   @override
-  String get activity_break => 'باخد استراحة';
+  String get activity_break => 'باخد بريك';
 
   @override
   String get activity_sleeping => 'نايم';
 
   @override
-  String get activity_relaxing => 'مسترخي';
+  String get activity_relaxing => 'رايق';
 
   @override
   String get mood_normal => 'عادي';
@@ -52,13 +52,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mood_missing_you => 'وحشتني';
 
   @override
-  String get availability_available => 'متاح';
+  String get availability_available => 'فاضي';
 
   @override
   String get availability_reply_later => 'هرد بعدين';
 
   @override
-  String get availability_do_not_disturb => 'مش عايز إزعاج';
+  String get availability_do_not_disturb => 'مشغول شوية';
 
   @override
   String get preset_sleeping_label => 'داخل أنام';
@@ -67,7 +67,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preset_studying_label => 'بذاكر';
 
   @override
-  String get preset_work_label => 'في العمل';
+  String get preset_work_label => 'في الشغل';
 
   @override
   String get preset_free_label => 'فاضيلك';
@@ -243,11 +243,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pairingJoinButton => 'انضمام';
 
   @override
-  String get homeDay1Title => 'مساحتكم المشتركة';
+  String get homeDay1Title => 'بينّا 🤍';
 
   @override
   String homePairedWith(String name) {
-    return 'مربوط مع $name';
+    return 'مع $name 🤍';
   }
 
   @override
@@ -305,13 +305,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusMoodTitle => 'المود';
 
   @override
-  String get statusAvailabilityTitle => 'الاستعداد للرد';
+  String get statusAvailabilityTitle => 'تقدر ترد؟';
 
   @override
   String get statusOfflinePending => 'محفوظ محلياً · هيتزامن أول ما النت يرجع';
 
   @override
-  String get statusPartnerEmpty => 'لسه مفيش حالة متشاركة';
+  String get statusPartnerEmpty => 'لسه محطتش حالة';
 
   @override
   String time_hours_ago(int count) {
@@ -337,7 +337,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get welcomeEnvelopeEnterSpace => 'ادخل مساحتكم';
 
   @override
-  String get welcomeEnvelopeDefaultMessage => 'وجودك هنا مخلّي كل حاجة أحلى 🤍';
+  String get welcomeEnvelopeDefaultMessage =>
+      'عملتلك المكان ده عشان نفضل قريبين حتى لو مشغولين 🤍';
 
   @override
   String get settingsReplayWelcome => 'إعادة عرض ظرف الترحيب';
@@ -346,10 +347,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesSectionTitle => 'رسايل صغيرة';
 
   @override
-  String get notesInputHint => 'اكتب كلمة لطيفة (بحد أقصى 200 حرف)...';
+  String get notesInputHint => 'سيب لها كلمة حلوة...';
 
   @override
-  String get notesEmpty => 'مفيش رسايل صغيرة لسه. ابعت أول كلمة دافية.';
+  String get notesEmpty => 'مفيش رسايل لسه.. سيب أول كلمة حلوة 🤍';
 
   @override
   String get notesQuickPick1 => 'وحشتني 🤍';
@@ -367,7 +368,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesRateLimitError => 'استنى كام ثانية قبل ما تبعت رسالة تانية';
 
   @override
-  String get interactionsSectionTitle => 'ابعت إحساس';
+  String get interactionsSectionTitle => 'ابعتلها حاجة';
 
   @override
   String interactionsIncomingTitle(String gesture) {
@@ -375,8 +376,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get interactionRateLimitError =>
-      'استنى كام ثانية قبل ما تبعت نفس الإحساس تاني';
+  String get interactionRateLimitError => 'استنى كام ثانية قبل ما تبعت تاني';
 
   @override
   String get interactionDetailTitle => 'لحظة بينكم';
@@ -389,16 +389,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'إيقاف حركات التنفس والنجوم والمؤثرات المتحركة';
 
   @override
-  String get ambienceMorningGreeting => 'صباح الخير ☀️';
+  String get ambienceMorningGreeting => 'صباح الفل ☀️';
 
   @override
-  String get ambienceAfternoonGreeting => 'يومك هادي ولطيف 🌤️';
+  String get ambienceAfternoonGreeting => 'يومك يعدي على خير 🌤️';
 
   @override
-  String get ambienceSunsetGreeting => 'غروب دافي 🌇';
+  String get ambienceSunsetGreeting => 'قربت تخلص يومك 🌇';
 
   @override
-  String get ambienceNightGreeting => 'ليلة هادية بينكم 🌙';
+  String get ambienceNightGreeting => 'سهران ولا داخل تنام؟ 🌙';
 
   @override
   String takeoverReceivedBanner(String name, String gesture) {
@@ -406,7 +406,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get sweetJarTitle => 'برطمان السعادة';
+  String get sweetJarTitle => 'برطمان الكلام الحلو';
 
   @override
   String get sweetJarDrawButton => 'اسحب رسالة ✨';
@@ -580,12 +580,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String interactionAcceptedBanner(String name) {
-    return '$name قبلت طلبك 🤍';
+    return '$name قبلت 🤍';
   }
 
   @override
   String interactionDeclinedBanner(String name) {
-    return '$name مش دلوقتي، بس لسه بينكم 🤍';
+    return '$name مشغولة شوية دلوقتي، بس هتجيلك 🤍';
   }
 
   @override
@@ -596,4 +596,83 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get kissVariantHead => 'على الرأس';
+
+  @override
+  String get activity_at_work_girl => 'في الجامعة';
+
+  @override
+  String get activity_working_girl => 'مشغولة في البيت';
+
+  @override
+  String get activity_relaxing_girl => 'رايقة';
+
+  @override
+  String get activity_sleeping_girl => 'نايمة';
+
+  @override
+  String get mood_happy_girl => 'مبسوطة';
+
+  @override
+  String get mood_calm_girl => 'هادية';
+
+  @override
+  String get mood_sad_girl => 'حزينة';
+
+  @override
+  String get mood_upset_girl => 'متضايقة';
+
+  @override
+  String get mood_missing_you_boy => 'وحشتيني';
+
+  @override
+  String get availability_available_girl => 'فاضية';
+
+  @override
+  String get availability_do_not_disturb_girl => 'مشغولة شوية';
+
+  @override
+  String get statusAvailabilityTitle_girl => 'تقدري تردي؟';
+
+  @override
+  String get preset_sleeping_label_girl => 'داخلة أنام';
+
+  @override
+  String get preset_work_label_girl => 'في الجامعة';
+
+  @override
+  String get preset_free_label_girl => 'فاضيالك';
+
+  @override
+  String get ambienceMorningGreeting_girl => 'صباح الفل يا جميلة ☀️';
+
+  @override
+  String get ambienceAfternoonGreeting_girl => 'يا رب يومك يبقى خفيف وحلو 🌤️';
+
+  @override
+  String get ambienceSunsetGreeting_girl => 'قربت تخلصي يومك 🌇';
+
+  @override
+  String get ambienceNightGreeting_girl => 'سهرانة ولا داخلة تنامي؟ 🌙';
+
+  @override
+  String get interactionsSectionTitle_girl => 'ابعتيله حاجة';
+
+  @override
+  String get notesInputHint_girl => 'سيبي له كلمة حلوة...';
+
+  @override
+  String get notesQuickPick3_boy => 'اشربي مية 💧';
+
+  @override
+  String get statusPartnerEmpty_girl => 'لسه محطش حالة';
+
+  @override
+  String interactionAcceptedBanner_boy(String name) {
+    return '$name قبل 🤍';
+  }
+
+  @override
+  String interactionDeclinedBanner_boy(String name) {
+    return '$name مشغول شوية دلوقتي، بس هيجيلك 🤍';
+  }
 }

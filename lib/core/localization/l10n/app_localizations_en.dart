@@ -227,11 +227,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairingJoinButton => 'Join Couple';
 
   @override
-  String get homeDay1Title => 'Your Shared Space';
+  String get homeDay1Title => 'Between Us 🤍';
 
   @override
   String homePairedWith(String name) {
-    return 'Connected with $name';
+    return 'With $name 🤍';
   }
 
   @override
@@ -313,7 +313,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeEnvelopeEnterSpace => 'Enter Our Space';
 
   @override
-  String get welcomeEnvelopeDefaultMessage => 'وجودك هنا مخلّي كل حاجة أحلى 🤍';
+  String get welcomeEnvelopeDefaultMessage =>
+      'I built this little place so we always stay close, even on busy days 🤍';
 
   @override
   String get settingsReplayWelcome => 'Replay Welcome Envelope';
@@ -322,7 +323,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesSectionTitle => 'Little Notes';
 
   @override
-  String get notesInputHint => 'Write a warm little note (max 200 chars)...';
+  String get notesInputHint => 'Leave her a sweet note...';
 
   @override
   String get notesEmpty => 'No little notes yet. Send the first warm note.';
@@ -577,4 +578,84 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get kissVariantHead => 'On the head';
+
+  @override
+  String get activity_at_work_girl => 'At university';
+
+  @override
+  String get activity_working_girl => 'Busy at home';
+
+  @override
+  String get activity_relaxing_girl => 'Relaxing';
+
+  @override
+  String get activity_sleeping_girl => 'Sleeping';
+
+  @override
+  String get mood_happy_girl => 'Happy';
+
+  @override
+  String get mood_calm_girl => 'Calm';
+
+  @override
+  String get mood_sad_girl => 'Sad';
+
+  @override
+  String get mood_upset_girl => 'Upset';
+
+  @override
+  String get mood_missing_you_boy => 'Missing You';
+
+  @override
+  String get availability_available_girl => 'Available';
+
+  @override
+  String get availability_do_not_disturb_girl => 'A bit busy';
+
+  @override
+  String get statusAvailabilityTitle_girl => 'Can you reply?';
+
+  @override
+  String get preset_sleeping_label_girl => 'Going to sleep';
+
+  @override
+  String get preset_work_label_girl => 'At university';
+
+  @override
+  String get preset_free_label_girl => 'Free for you';
+
+  @override
+  String get ambienceMorningGreeting_girl => 'Good morning, lovely ☀️';
+
+  @override
+  String get ambienceAfternoonGreeting_girl =>
+      'Hope your day is light and sweet 🌤️';
+
+  @override
+  String get ambienceSunsetGreeting_girl => 'Almost done with your day 🌇';
+
+  @override
+  String get ambienceNightGreeting_girl => 'Still up or heading to sleep? 🌙';
+
+  @override
+  String get interactionsSectionTitle_girl => 'Send him something';
+
+  @override
+  String get notesInputHint_girl => 'Leave him a sweet note...';
+
+  @override
+  String get notesQuickPick3_boy => 'Drink some water 💧';
+
+  @override
+  String get statusPartnerEmpty_girl => 'No status shared yet';
+
+  @override
+  String interactionAcceptedBanner_boy(String name) {
+    return '$name accepted 🤍';
+  }
+
+  @override
+  String interactionDeclinedBanner_boy(String name) {
+    return '$name is a bit busy right now, still close 🤍';
+  }
 }

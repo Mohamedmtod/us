@@ -85,13 +85,24 @@ void main() {
         'assets/characters/rendered/boy_studying_normal.png',
       );
 
-      // Tier 3: girl_break_upset & girl_break_normal absent -> falls back to girl_base
+      // Tier 2 smart fallback: girl_break_upset -> girl_break_sad (never base!)
       expect(
         CharacterSceneResolver.resolveAssetFromManifestKeys(
           avatarType: AvatarType.girl,
           activity: ActivityId.onBreak,
           mood: MoodId.upset,
           manifestKeys: keys,
+        ),
+        'assets/characters/rendered/girl_break_sad.png',
+      );
+
+      // Tier 3: when activity scenes are absent -> falls back to girl_base
+      expect(
+        CharacterSceneResolver.resolveAssetFromManifestKeys(
+          avatarType: AvatarType.girl,
+          activity: ActivityId.onBreak,
+          mood: MoodId.upset,
+          manifestKeys: const {'girl_base'},
         ),
         'assets/characters/rendered/girl_base.png',
       );

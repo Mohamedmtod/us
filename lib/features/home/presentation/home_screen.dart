@@ -79,7 +79,22 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _noteBannerDedupe = InAppBannerDeduplicator();
   final _interactionBannerDedupe = InAppBannerDeduplicator();
   final _statusBannerDedupe = InAppBannerDeduplicator();
+  final GlobalKey _heroCardKey = GlobalKey();
   ({String message, IconData icon})? _inAppBanner;
+
+  void _ensureHeroCardVisible() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final ctx = _heroCardKey.currentContext;
+      if (ctx != null) {
+        Scrollable.ensureVisible(
+          ctx,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
 
   void _showInAppBanner(String message, IconData icon) {
     HapticFeedback.lightImpact();
@@ -90,16 +105,29 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     });
   }
 
-  String _ambienceGreeting(AppLocalizations l10n, DateTime localNow) {
+  String _ambienceGreeting(
+    AppLocalizations l10n,
+    DateTime localNow,
+    AvatarType avatarType,
+  ) {
+    final isGirl = avatarType == AvatarType.girl;
     switch (DayNightAmbience.phaseForHour(localNow.hour)) {
       case DayPhase.morning:
-        return l10n.ambienceMorningGreeting;
+        return isGirl
+            ? l10n.ambienceMorningGreeting_girl
+            : l10n.ambienceMorningGreeting;
       case DayPhase.afternoon:
-        return l10n.ambienceAfternoonGreeting;
+        return isGirl
+            ? l10n.ambienceAfternoonGreeting_girl
+            : l10n.ambienceAfternoonGreeting;
       case DayPhase.sunset:
-        return l10n.ambienceSunsetGreeting;
+        return isGirl
+            ? l10n.ambienceSunsetGreeting_girl
+            : l10n.ambienceSunsetGreeting;
       case DayPhase.night:
-        return l10n.ambienceNightGreeting;
+        return isGirl
+            ? l10n.ambienceNightGreeting_girl
+            : l10n.ambienceNightGreeting;
     }
   }
 
@@ -132,6 +160,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       : MomentKind.reject,
                 );
               });
+              _ensureHeroCardVisible();
             });
           }
           break;
@@ -279,6 +308,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       },
     );
 
+    final myAvatar = myProfile?.avatarType ?? AvatarType.boy;
+    final partnerAvatar = partnerProfile?.avatarType ??
+        (myAvatar == AvatarType.boy ? AvatarType.girl : AvatarType.boy);
+
     final myStatus = myStatusState.status;
     final myActivity = myStatus?.effectiveActivityAt(_now) ?? ActivityId.relaxing;
     final myMood = myStatus?.moodId ?? MoodId.normal;
@@ -353,7 +386,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           const SizedBox(width: 8),
                           Expanded(
                             child: Text(
-                              _ambienceGreeting(l10n, _now.toLocal()),
+                              _ambienceGreeting(l10n, _now.toLocal(), myAvatar),
                               style: Theme.of(context)
                                   .textTheme
                                   .titleSmall
@@ -394,6 +427,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
                 Card(
+                  key: _heroCardKey,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       vertical: 16,
@@ -478,13 +512,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               Expanded(
                                 child: _PartnerCompactSummary(
                                   name: myProfile?.displayName ?? '...',
-                                  activityLabel:
-                                      localizedActivity(l10n, myActivity),
-                                  moodLabel: localizedMood(l10n, myMood),
+                                  activityLabel: localizedActivity(
+                                    l10n,
+                                    myActivity,
+                                    avatarType: myAvatar,
+                                  ),
+                                  moodLabel: localizedMood(
+                                    l10n,
+                                    myMood,
+                                    avatarType: myAvatar,
+                                  ),
                                   availability: myAvailability,
                                   availabilityLabel: localizedAvailability(
                                     l10n,
                                     myAvailability,
+                                    avatarType: myAvatar,
                                   ),
                                   updatedAt: myStatus?.updatedAt,
                                   now: _now,
@@ -494,13 +536,21 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               Expanded(
                                 child: _PartnerCompactSummary(
                                   name: partnerProfile?.displayName ?? '...',
-                                  activityLabel:
-                                      localizedActivity(l10n, partnerActivity),
-                                  moodLabel: localizedMood(l10n, partnerMood),
+                                  activityLabel: localizedActivity(
+                                    l10n,
+                                    partnerActivity,
+                                    avatarType: partnerAvatar,
+                                  ),
+                                  moodLabel: localizedMood(
+                                    l10n,
+                                    partnerMood,
+                                    avatarType: partnerAvatar,
+                                  ),
                                   availability: partnerAvailability,
                                   availabilityLabel: localizedAvailability(
                                     l10n,
                                     partnerAvailability,
+                                    avatarType: partnerAvatar,
                                   ),
                                   updatedAt: partnerStatus?.updatedAt,
                                   now: _now,
@@ -516,17 +566,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               Expanded(
                                 child: _CharacterStatusColumn(
                                   name: myProfile?.displayName ?? '...',
-                                  avatarType:
-                                      myProfile?.avatarType ?? AvatarType.boy,
+                                  avatarType: myAvatar,
                                   activity: myActivity,
                                   mood: myMood,
                                   availability: myAvailability,
-                                  activityLabel:
-                                      localizedActivity(l10n, myActivity),
-                                  moodLabel: localizedMood(l10n, myMood),
+                                  activityLabel: localizedActivity(
+                                    l10n,
+                                    myActivity,
+                                    avatarType: myAvatar,
+                                  ),
+                                  moodLabel: localizedMood(
+                                    l10n,
+                                    myMood,
+                                    avatarType: myAvatar,
+                                  ),
                                   availabilityLabel: localizedAvailability(
                                     l10n,
                                     myAvailability,
+                                    avatarType: myAvatar,
                                   ),
                                   updatedAt: myStatus?.updatedAt,
                                   now: _now,
@@ -544,25 +601,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               Expanded(
                                 child: _CharacterStatusColumn(
                                   name: partnerProfile?.displayName ?? '...',
-                                  avatarType: partnerProfile?.avatarType ??
-                                      (myProfile?.avatarType == AvatarType.boy
-                                          ? AvatarType.girl
-                                          : AvatarType.boy),
+                                  avatarType: partnerAvatar,
                                   activity: partnerActivity,
                                   mood: partnerMood,
                                   availability: partnerAvailability,
                                   activityLabel: partnerStatus == null
-                                      ? l10n.statusPartnerEmpty
+                                      ? (partnerAvatar == AvatarType.boy
+                                          ? l10n.statusPartnerEmpty_girl
+                                          : l10n.statusPartnerEmpty)
                                       : localizedActivity(
                                           l10n,
                                           partnerActivity,
+                                          avatarType: partnerAvatar,
                                         ),
                                   moodLabel: partnerStatus == null
                                       ? ''
-                                      : localizedMood(l10n, partnerMood),
+                                      : localizedMood(
+                                          l10n,
+                                          partnerMood,
+                                          avatarType: partnerAvatar,
+                                        ),
                                   availabilityLabel: localizedAvailability(
                                     l10n,
                                     partnerAvailability,
+                                    avatarType: partnerAvatar,
                                   ),
                                   updatedAt: partnerStatus?.updatedAt,
                                   now: _now,
@@ -597,10 +659,44 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
+                if (ref.watch(pendingIncomingRequestProvider) case final req?) ...[
+                  InteractionRequestBanner(
+                    request: req,
+                    onResponded: (status) {
+                      if (!mounted) return;
+                      final momentId = 'local_${req.id}';
+                      if (_playedMomentIds.contains(momentId)) return;
+                      _playedMomentIds.add(momentId);
+                      setState(() {
+                        _activeMoment = _MomentPlan(
+                          playOnceId: momentId,
+                          type: req.interactionType,
+                          variant: req.variant,
+                          kind: status == InteractionRequestStatus.accepted
+                              ? MomentKind.accept
+                              : MomentKind.reject,
+                        );
+                      });
+                      _ensureHeroCardVisible();
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                if (_activeResponseBanner case final resp?) ...[
+                  InteractionRequestStatusBanner(
+                    partnerName: partnerProfile?.displayName ?? '',
+                    partnerAvatarType: partnerAvatar,
+                    status: resp.status,
+                    onDismiss: () =>
+                        setState(() => _activeResponseBanner = null),
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 QuickPresetsBar(
                   activeActivity: myActivity,
                   activeMood: myMood,
                   activeAvailability: myAvailability,
+                  avatarType: myAvatar,
                   onSelectPreset: (preset) =>
                       ref.read(userStatusProvider.notifier).applyPreset(preset),
                 ),
@@ -623,7 +719,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           title: l10n.statusActivityTitle,
                           items: ActivityId.values,
                           selectedItem: myActivity,
-                          labelBuilder: (item) => localizedActivity(l10n, item),
+                          labelBuilder: (item) => localizedActivity(
+                            l10n,
+                            item,
+                            avatarType: myAvatar,
+                          ),
                           onSelected: (activity) => ref
                               .read(userStatusProvider.notifier)
                               .updateActivity(activity),
@@ -633,18 +733,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           title: l10n.statusMoodTitle,
                           items: MoodId.values,
                           selectedItem: myMood,
-                          labelBuilder: (item) => localizedMood(l10n, item),
+                          labelBuilder: (item) => localizedMood(
+                            l10n,
+                            item,
+                            avatarType: myAvatar,
+                          ),
                           onSelected: (mood) => ref
                               .read(userStatusProvider.notifier)
                               .updateMood(mood),
                         ),
                         const SizedBox(height: 16),
                         DimensionChipSelector<AvailabilityId>(
-                          title: l10n.statusAvailabilityTitle,
+                          title: myAvatar == AvatarType.girl
+                              ? l10n.statusAvailabilityTitle_girl
+                              : l10n.statusAvailabilityTitle,
                           items: AvailabilityId.values,
                           selectedItem: myAvailability,
-                          labelBuilder: (item) =>
-                              localizedAvailability(l10n, item),
+                          labelBuilder: (item) => localizedAvailability(
+                            l10n,
+                            item,
+                            avatarType: myAvatar,
+                          ),
                           onSelected: (availability) => ref
                               .read(userStatusProvider.notifier)
                               .updateAvailability(availability),
@@ -654,37 +763,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                 ),
                 const SizedBox(height: 16),
-                if (ref.watch(pendingIncomingRequestProvider) case final req?) ...[
-                  InteractionRequestBanner(
-                    request: req,
-                    onResponded: (status) {
-                      if (!mounted) return;
-                      final momentId = 'local_${req.id}';
-                      if (_playedMomentIds.contains(momentId)) return;
-                      _playedMomentIds.add(momentId);
-                      setState(() {
-                        _activeMoment = _MomentPlan(
-                          playOnceId: momentId,
-                          type: req.interactionType,
-                          variant: req.variant,
-                          kind: status == InteractionRequestStatus.accepted
-                              ? MomentKind.accept
-                              : MomentKind.reject,
-                        );
-                      });
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                ],
-                if (_activeResponseBanner case final resp?) ...[
-                  InteractionRequestStatusBanner(
-                    partnerName: partnerProfile?.displayName ?? '',
-                    status: resp.status,
-                    onDismiss: () =>
-                        setState(() => _activeResponseBanner = null),
-                  ),
-                  const SizedBox(height: 12),
-                ],
                 InteractionsSection(now: _now),
                 const SizedBox(height: 16),
                 LittleNotesSection(now: _now),

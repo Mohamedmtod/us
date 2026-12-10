@@ -84,8 +84,8 @@
   "pairingRefreshStatus": "Check if joined",
   "pairingEnterCodeHint": "Enter 8-character invite code",
   "pairingJoinButton": "Join Couple",
-  "homeDay1Title": "Your Shared Space",
-  "homePairedWith": "Connected with {name}",
+  "homeDay1Title": "Between Us 🤍",
+  "homePairedWith": "With {name} 🤍",
   "@homePairedWith": {
     "placeholders": {
       "name": {
@@ -124,10 +124,10 @@
   "welcomeEnvelopeTitle": "A Note Waiting For You",
   "welcomeEnvelopeTapToOpen": "Tap to open the envelope",
   "welcomeEnvelopeEnterSpace": "Enter Our Space",
-  "welcomeEnvelopeDefaultMessage": "وجودك هنا مخلّي كل حاجة أحلى 🤍",
+  "welcomeEnvelopeDefaultMessage": "I built this little place so we always stay close, even on busy days 🤍",
   "settingsReplayWelcome": "Replay Welcome Envelope",
   "notesSectionTitle": "Little Notes",
-  "notesInputHint": "Write a warm little note (max 200 chars)...",
+  "notesInputHint": "Leave her a sweet note...",
   "notesEmpty": "No little notes yet. Send the first warm note.",
   "notesQuickPick1": "Thinking of you 🤍",
   "notesQuickPick2": "Hope your day is gentle",
@@ -245,5 +245,44 @@
   },
   "interactionRequestExpired": "This request has expired",
   "kissVariantCheek": "On the cheek",
-  "kissVariantHead": "On the head"
+  "kissVariantHead": "On the head",
+  "activity_at_work_girl": "At university",
+  "activity_working_girl": "Busy at home",
+  "activity_relaxing_girl": "Relaxing",
+  "activity_sleeping_girl": "Sleeping",
+  "mood_happy_girl": "Happy",
+  "mood_calm_girl": "Calm",
+  "mood_sad_girl": "Sad",
+  "mood_upset_girl": "Upset",
+  "mood_missing_you_boy": "Missing You",
+  "availability_available_girl": "Available",
+  "availability_do_not_disturb_girl": "A bit busy",
+  "statusAvailabilityTitle_girl": "Can you reply?",
+  "preset_sleeping_label_girl": "Going to sleep",
+  "preset_work_label_girl": "At university",
+  "preset_free_label_girl": "Free for you",
+  "ambienceMorningGreeting_girl": "Good morning, lovely ☀️",
+  "ambienceAfternoonGreeting_girl": "Hope your day is light and sweet 🌤️",
+  "ambienceSunsetGreeting_girl": "Almost done with your day 🌇",
+  "ambienceNightGreeting_girl": "Still up or heading to sleep? 🌙",
+  "interactionsSectionTitle_girl": "Send him something",
+  "notesInputHint_girl": "Leave him a sweet note...",
+  "notesQuickPick3_boy": "Drink some water 💧",
+  "statusPartnerEmpty_girl": "No status shared yet",
+  "interactionAcceptedBanner_boy": "{name} accepted 🤍",
+  "@interactionAcceptedBanner_boy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "interactionDeclinedBanner_boy": "{name} is a bit busy right now, still close 🤍",
+  "@interactionDeclinedBanner_boy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
 }

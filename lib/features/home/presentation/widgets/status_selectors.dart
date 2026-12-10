@@ -7,53 +7,82 @@ import '../../../../core/constants/quick_presets.dart';
 import '../../../../core/localization/l10n/app_localizations.dart';
 import '../../../../core/theme/starry_tokens.dart';
 import '../../../../core/utils/expiration_helper.dart';
+import '../../../../data/models/user_model.dart';
 
-String localizedActivity(AppLocalizations l10n, ActivityId activity) {
+String localizedActivity(
+  AppLocalizations l10n,
+  ActivityId activity, {
+  AvatarType avatarType = AvatarType.boy,
+}) {
+  final isGirl = avatarType == AvatarType.girl;
   return StatusLabelHelper.activityLabel(
     activity,
     studying: l10n.activity_studying,
-    atWork: l10n.activity_at_work,
-    working: l10n.activity_working,
+    atWork: isGirl ? l10n.activity_at_work_girl : l10n.activity_at_work,
+    working: isGirl ? l10n.activity_working_girl : l10n.activity_working,
     onBreak: l10n.activity_break,
-    sleeping: l10n.activity_sleeping,
-    relaxing: l10n.activity_relaxing,
+    sleeping: isGirl ? l10n.activity_sleeping_girl : l10n.activity_sleeping,
+    relaxing: isGirl ? l10n.activity_relaxing_girl : l10n.activity_relaxing,
   );
 }
 
-String localizedMood(AppLocalizations l10n, MoodId mood) {
+String localizedMood(
+  AppLocalizations l10n,
+  MoodId mood, {
+  AvatarType avatarType = AvatarType.boy,
+}) {
+  final isGirl = avatarType == AvatarType.girl;
   return StatusLabelHelper.moodLabel(
     mood,
     normal: l10n.mood_normal,
-    happy: l10n.mood_happy,
-    calm: l10n.mood_calm,
-    sad: l10n.mood_sad,
-    upset: l10n.mood_upset,
-    missingYou: l10n.mood_missing_you,
+    happy: isGirl ? l10n.mood_happy_girl : l10n.mood_happy,
+    calm: isGirl ? l10n.mood_calm_girl : l10n.mood_calm,
+    sad: isGirl ? l10n.mood_sad_girl : l10n.mood_sad,
+    upset: isGirl ? l10n.mood_upset_girl : l10n.mood_upset,
+    missingYou: isGirl ? l10n.mood_missing_you : l10n.mood_missing_you_boy,
   );
 }
 
 String localizedAvailability(
   AppLocalizations l10n,
-  AvailabilityId availability,
-) {
+  AvailabilityId availability, {
+  AvatarType avatarType = AvatarType.boy,
+}) {
+  final isGirl = avatarType == AvatarType.girl;
   return StatusLabelHelper.availabilityLabel(
     availability,
-    available: l10n.availability_available,
+    available: isGirl
+        ? l10n.availability_available_girl
+        : l10n.availability_available,
     replyLater: l10n.availability_reply_later,
-    doNotDisturb: l10n.availability_do_not_disturb,
+    doNotDisturb: isGirl
+        ? l10n.availability_do_not_disturb_girl
+        : l10n.availability_do_not_disturb,
   );
 }
 
-String localizedPreset(AppLocalizations l10n, QuickPresetId preset) {
+String localizedPreset(
+  AppLocalizations l10n,
+  QuickPresetId preset, {
+  AvatarType avatarType = AvatarType.boy,
+}) {
+  final isGirl = avatarType == AvatarType.girl;
   switch (preset) {
     case QuickPresetId.sleeping:
-      return '${l10n.preset_sleeping_label} ${preset.emoji}';
+      final label = isGirl
+          ? l10n.preset_sleeping_label_girl
+          : l10n.preset_sleeping_label;
+      return '$label ${preset.emoji}';
     case QuickPresetId.studying:
       return '${l10n.preset_studying_label} ${preset.emoji}';
     case QuickPresetId.atWork:
-      return '${l10n.preset_work_label} ${preset.emoji}';
+      final label =
+          isGirl ? l10n.preset_work_label_girl : l10n.preset_work_label;
+      return '$label ${preset.emoji}';
     case QuickPresetId.freeForYou:
-      return '${l10n.preset_free_label} ${preset.emoji}';
+      final label =
+          isGirl ? l10n.preset_free_label_girl : l10n.preset_free_label;
+      return '$label ${preset.emoji}';
   }
 }
 
@@ -64,12 +93,14 @@ class QuickPresetsBar extends StatelessWidget {
     this.activeActivity,
     this.activeMood,
     this.activeAvailability,
+    this.avatarType = AvatarType.boy,
   });
 
   final ValueChanged<QuickPresetId> onSelectPreset;
   final ActivityId? activeActivity;
   final MoodId? activeMood;
   final AvailabilityId? activeAvailability;
+  final AvatarType avatarType;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +137,7 @@ class QuickPresetsBar extends StatelessWidget {
                     width: isActive ? 2 : 1,
                   ),
                   label: Text(
-                    localizedPreset(l10n, preset),
+                    localizedPreset(l10n, preset, avatarType: avatarType),
                     style: TextStyle(color: scheme.onSurface),
                   ),
                   onPressed: () => onSelectPreset(preset),
