@@ -442,6 +442,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             variant: _activeMoment!.variant,
                             kind: _activeMoment!.kind,
                             animate: shouldAnimate,
+                            playOnceId: _activeMoment!.playOnceId,
                             drawnSceneAsset: () {
                               final gesture =
                                   CharacterSceneResolver.gestureNameForMoment(
@@ -464,7 +465,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     AvatarType.boy,
                                 activity: myActivity,
                                 mood: myMood,
-                                size: 92,
+                                size: 116,
                                 animate: shouldAnimate,
                               ),
                             ),
@@ -477,7 +478,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                         : AvatarType.boy),
                                 activity: partnerActivity,
                                 mood: partnerMood,
-                                size: 92,
+                                size: 116,
                                 animate: shouldAnimate,
                               ),
                             ),

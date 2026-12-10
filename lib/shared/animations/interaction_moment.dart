@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../../core/constants/interaction_types.dart';
 import '../../core/theme/starry_tokens.dart';
+import 'celebration_burst.dart';
 import 'lottie_fx.dart';
 
 enum MomentKind { request, accept, reject }
@@ -23,6 +24,7 @@ class InteractionMomentStage extends StatefulWidget {
     required this.girl,
     this.variant,
     this.drawnSceneAsset,
+    this.playOnceId,
     this.onCompleted,
   });
 
@@ -33,6 +35,7 @@ class InteractionMomentStage extends StatefulWidget {
   final Widget boy;
   final Widget girl;
   final String? drawnSceneAsset;
+  final String? playOnceId;
   final VoidCallback? onCompleted;
 
   @override
@@ -58,6 +61,15 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
       _startAnimation();
     } else {
       _scheduleStaticComplete();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final asset = widget.drawnSceneAsset;
+    if (asset != null) {
+      unawaited(precacheImage(AssetImage(asset), context));
     }
   }
 
@@ -95,8 +107,7 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
     } else if (!widget.animate && planChanged) {
       _scheduleStaticComplete();
     } else if (widget.animate && planChanged) {
-      _controller?.dispose();
-      _controller = null;
+      _controller?.stop();
       _startAnimation();
     }
   }
@@ -105,17 +116,20 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
     _contactHapticFired = false;
     _hapticTimer?.cancel();
     _staticCompleteTimer?.cancel();
+    final isNew = _controller == null;
     final controller = _controller ??= AnimationController(
       vsync: this,
       duration: _duration,
     );
     controller.duration = _duration;
-    controller.addListener(_onTick);
-    controller.addStatusListener((status) {
-      if (status == AnimationStatus.completed) {
-        _fireCompletedOnce();
-      }
-    });
+    if (isNew) {
+      controller.addListener(_onTick);
+      controller.addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          _fireCompletedOnce();
+        }
+      });
+    }
 
     _triggerInitialHaptic();
     controller.forward(from: 0.0);
@@ -290,16 +304,59 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
     final stageContent = showDrawn
         ? Image.asset(
             widget.drawnSceneAsset!,
-            width: 136,
-            height: 136,
+            width: 176,
+            height: 176,
             fit: BoxFit.contain,
+            gaplessPlayback: true,
             errorBuilder: (_, _, _) => programmaticRow,
           )
         : programmaticRow;
 
+    final ringProgress =
+        (!isReject && t >= 0.50) ? ((t - 0.50) / 0.45).clamp(0.0, 1.0) : 0.0;
+    final glowRadiusAlpha =
+        isReject ? 0.16 : glowAlpha.clamp(0.0, 0.45);
+
     return Stack(
       alignment: Alignment.center,
       children: [
+        IgnorePointer(
+          child: Container(
+            width: 240,
+            height: 200,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: RadialGradient(
+                colors: [
+                  tokens.glow.withValues(alpha: glowRadiusAlpha),
+                  tokens.accent.withValues(alpha: glowRadiusAlpha * 0.45),
+                  Colors.transparent,
+                ],
+                stops: const [0.0, 0.55, 1.0],
+              ),
+            ),
+          ),
+        ),
+        if (ringProgress > 0.01 && ringProgress < 0.99 && widget.animate)
+          IgnorePointer(
+            child: SizedBox(
+              width: 220,
+              height: 220,
+              child: CustomPaint(
+                painter: _ConcentricRingPainter(
+                  progress: ringProgress,
+                  ringColor: tokens.accent,
+                  glowColor: tokens.glow,
+                ),
+              ),
+            ),
+          ),
+        if (widget.kind == MomentKind.accept && widget.animate)
+          CelebrationBurst(
+            animate: widget.animate,
+            playOnceId: widget.playOnceId,
+            size: 220,
+          ),
         Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
@@ -324,12 +381,51 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
                 assetPath: isReject
                     ? 'assets/lottie/cloud.json'
                     : 'assets/lottie/hearts.json',
-                size: isReject ? 44 : 56,
+                size: isReject ? 56 : 80,
                 animate: widget.animate,
               ),
             ),
           ),
       ],
     );
+  }
+}
+
+class _ConcentricRingPainter extends CustomPainter {
+  const _ConcentricRingPainter({
+    required this.progress,
+    required this.ringColor,
+    required this.glowColor,
+  });
+
+  final double progress;
+  final Color ringColor;
+  final Color glowColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final eased = Curves.easeOutCubic.transform(progress);
+    final alpha = (1.0 - progress).clamp(0.0, 1.0) * 0.55;
+    if (alpha <= 0.01) return;
+
+    final maxR = size.shortestSide * 0.48;
+    final outerPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3.0 * (1.0 - progress * 0.5)
+      ..color = ringColor.withValues(alpha: alpha);
+    canvas.drawCircle(center, 36.0 + (maxR - 36.0) * eased, outerPaint);
+
+    final innerEased = Curves.easeOut.transform((progress * 0.85).clamp(0.0, 1.0));
+    final innerPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.0
+      ..color = glowColor.withValues(alpha: alpha * 0.7);
+    canvas.drawCircle(center, 24.0 + (maxR * 0.72 - 24.0) * innerEased, innerPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _ConcentricRingPainter oldDelegate) {
+    return oldDelegate.progress != progress;
   }
 }

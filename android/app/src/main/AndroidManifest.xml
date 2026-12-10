@@ -3,10 +3,11 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <application
-        android:label="Between Us"
+        android:label="بينّا"
         android:allowBackup="false"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -39,7 +40,7 @@
         <receiver
             android:name=".widget.BetweenUsSmallWidgetProvider"
             android:exported="true"
-            android:label="Between Us (Small)">
+            android:label="بينّا (صغير)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
@@ -51,7 +52,7 @@
         <receiver
             android:name=".widget.BetweenUsMediumWidgetProvider"
             android:exported="true"
-            android:label="Between Us (Medium)">
+            android:label="بينّا (متوسط)">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

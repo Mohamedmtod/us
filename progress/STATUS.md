@@ -1,14 +1,14 @@
 # STATUS.md — Current Project Status
 
-**Last Updated:** Day 12 done (`day-12-done`, 2026-12-10)
+**Last Updated:** Day 13 done (`day-13-done`, 2026-12-10)
 
 ---
 
 ## Current Day
-- **Day:** Day 12 (Transparent Art Polish, Phase 1 UX/Fallback/Widget Fixes & Full Avatar-Aware Egyptian Copy — `ADR-ENV-17` & `ADR-ENV-18`) complete
-- **Status:** ✅ `day-12-done`: all 26 scenes transparent & frameless (`RadialGradient` halo), `ADR-ENV-17` (`36/36` smart fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc` & live on `RMX2170`, top Request Banner + `ensureVisible`, Reduce Motion hero-card lock fixed), `ADR-ENV-18` (208 AR/EN keys in parity, neutral pre-avatar/error/dialog/action copy, 34 `_girl` twins + explicit `kReviewedNeutralArbKeys` allowlist of 140 keys + live Girl-UI widget tests), `flutter analyze` clean (0 issues), **241/241** unit/widget tests pass, fresh Release APK rebuilt.
-- **Deferred / Paused:** Phase 2 In-App Outfit Color Switcher (`ADR-ENV-19`, paused pending Gate 0 skin-bleed proof), iOS build/sideload/verification (no Mac/iPhone), Confirm-email re-enable.
-- **Active Agent:** Main Orchestrator (Day 12 closed cleanly; ready for Phase 2 Gate 0 or personalized Waist-Up art when requested)
+- **Day:** Day 13 (Arabic Brand Identity `بينّا`, Adaptive Icon, Android 12+ Splash, Adaptive Widget, Enlarged Moments + `CelebrationBurst` + 7 Real Lottie JSONs, `1.0.0+2` `debug-signed release`) complete
+- **Status:** ✅ `day-13-done`: Rollback APK preserved (`build/.tmp/rollback/app-release-49770f7.apk`), Arabic labels & SDF twilight icon + API 31+ `#082674` splash verified on device (`a_emu_drawer.png`, `a_emu_splash.png`), enlarged `176px`/`116dp` moment + `CelebrationBurst` + 7 keyframed Lottie JSONs tested & live-verified, `/sweet_jar`, `/settings`, `/notifications` persistence, `/profile`, `betweenus://home` verified live (`progress/qa-evidence-day13.md`), `flutter analyze` clean (0 issues), **247/247** unit/widget tests pass, Release APK `1.0.0+2` (`68.2MB`, `resources.arsc` 22/22 core + icon/preview assets), QA accounts deleted via `/profile` (`HTTP 400 invalid_credentials`).
+- **Remaining for Owner / Deferred:** (1) Re-enable **Confirm email** in Supabase Auth; (2) iOS build/WidgetKit/AppIcon verification on Mac (`unverified`); (3) Manual re-pin & resize check of `بينّا` widget on `RMX2170`; (4) Release keystore before Play Store (currently `debug-signed release`); (5) Deferred: Shake gesture (gravity filtering + `EventChannel` lifecycle), Phase 2 Gate 0 skin-bleed proof (`ADR-ENV-19`), optional waist-up personalized art.
+- **Active Agent:** Main Orchestrator (Day 13 closed cleanly; ready to deliver to Tasbeeh or polish remaining deferred items if desired)
 
 ---
 
@@ -29,6 +29,7 @@
 | Day 10 | ✅ Done | qa-agent + all | Diagnostics live in production (RLS proven), design system + contrast/responsive tests, release APK + checklist + `codemagic.yaml`; fixes: missing `INTERNET` in release, FCM token before profile (`day-10-done`) |
 | Day 11 | ✅ Done | Orchestrator | ADR-ENV-15 & ADR-ENV-16, migration `20261208000100` live, Request/Accept/Reject banners, `InteractionMomentStage`, `gestures/` sync pipeline, `ART_PROMPTS.md` v1 system + **26/26 art synced**, `pending_request` widget indicator, 235 tests + 8/8 live E2E (`day-11-ready`) |
 | Day 12 | ✅ Done | Orchestrator | Transparent 22 core scenes + frameless `RadialGradient` halo + `72dp` widget & lavender pill, `ADR-ENV-17` (`36/36` fallback, static 22/22 `R.drawable.*` widget map verified in `resources.arsc`, top Request Banner + `ensureVisible`, Reduce Motion lock fix), `ADR-ENV-18` (208 AR/EN keys, 34 `_girl` twins, `kReviewedNeutralArbKeys` guard + Girl-UI tests), 241 tests pass (`day-12-done`) |
+| Day 13 | ✅ Done | Orchestrator | Arabic name `بينّا`, SDF twilight icon (legacy+adaptive+monochrome+iOS unverified), Android 12+ `values-v31` splash, adaptive widget sizing (`onAppWidgetOptionsChanged`), enlarged `176px`/`116dp` moment + `CelebrationBurst` + 7 real Lottie JSONs, `1.0.0+2` `debug-signed release`, 247/247 tests pass, committed `qa-evidence-day13.md` (`day-13-done`) |
 
 ---
 

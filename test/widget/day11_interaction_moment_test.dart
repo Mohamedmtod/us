@@ -161,4 +161,34 @@ void main() {
     await tester.pump(const Duration(milliseconds: 700));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+      'InteractionMomentStage fires onCompleted once across mid-flight rebuilds and keeps CelebrationBurst single-shot',
+      (tester) async {
+    var completions = 0;
+    Widget buildStage({required Key key, required bool animate}) => _wrapStage(
+          InteractionMomentStage(
+            key: key,
+            type: InteractionType.kiss,
+            variant: KissVariant.cheek,
+            kind: MomentKind.accept,
+            animate: animate,
+            playOnceId: 'moment_rebuild_once',
+            boy: const SizedBox(width: 40, height: 40),
+            girl: const SizedBox(width: 40, height: 40),
+            onCompleted: () => completions++,
+          ),
+        );
+
+    await tester.pumpWidget(buildStage(key: const ValueKey('m_r1'), animate: true));
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpWidget(buildStage(key: const ValueKey('m_r1'), animate: true));
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(completions, 1);
+
+    // Re-pumping after completion with same key does not double-fire or restart.
+    await tester.pumpWidget(buildStage(key: const ValueKey('m_r1'), animate: true));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(completions, 1);
+  });
 }

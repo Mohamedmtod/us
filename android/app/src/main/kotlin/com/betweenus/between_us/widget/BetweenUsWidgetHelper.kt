@@ -9,6 +9,8 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.os.Build
+import android.os.Bundle
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import com.betweenus.between_us.MainActivity
@@ -232,7 +234,26 @@ object BetweenUsWidgetHelper {
         }
     }
 
-    fun bindCommonViews(context: Context, views: RemoteViews, snapshot: WidgetSnapshot, isMedium: Boolean) {
+    fun bindCommonViews(
+        context: Context,
+        views: RemoteViews,
+        snapshot: WidgetSnapshot,
+        isMedium: Boolean,
+        options: Bundle? = null
+    ) {
+        val wDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0) ?: 0
+        val hDp = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0) ?: 0
+        val avatarDp = if (wDp > 0 && hDp > 0) {
+            (minOf(wDp, hDp) * 0.42f).coerceIn(56f, 112f)
+        } else {
+            if (isMedium) 92f else 68f
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            views.setViewLayoutWidth(R.id.my_avatar_img, avatarDp, TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutHeight(R.id.my_avatar_img, avatarDp, TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutWidth(R.id.partner_avatar_img, avatarDp, TypedValue.COMPLEX_UNIT_DIP)
+            views.setViewLayoutHeight(R.id.partner_avatar_img, avatarDp, TypedValue.COMPLEX_UNIT_DIP)
+        }
         views.setOnClickPendingIntent(R.id.widget_root, launchPendingIntent(context))
         views.setImageViewResource(
             R.id.my_avatar_img,

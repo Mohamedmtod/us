@@ -11,7 +11,7 @@ import 'diagnostics_sanitizer.dart';
 class AppInfo {
   AppInfo._();
 
-  static const String version = '1.0.0+1';
+  static const String version = '1.0.0+2';
 }
 
 /// Callback services use to report a failure without depending on Riverpod.
