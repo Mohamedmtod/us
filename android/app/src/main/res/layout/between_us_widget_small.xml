@@ -6,7 +6,7 @@
     android:background="@drawable/between_us_widget_bg"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -24,8 +24,8 @@
 
         <ImageView
             android:id="@+id/my_avatar_img"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:contentDescription="My character"
             android:scaleType="fitCenter"
             android:src="@drawable/boy_base" />
@@ -67,8 +67,8 @@
 
         <ImageView
             android:id="@+id/partner_avatar_img"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
             android:contentDescription="Partner character"
             android:scaleType="fitCenter"
             android:src="@drawable/girl_base" />
@@ -108,11 +108,16 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="2dp"
+        android:background="@drawable/between_us_pending_pill"
         android:ellipsize="end"
         android:maxLines="1"
+        android:paddingStart="8dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="2dp"
         android:text=""
         android:textColor="#F5F3FF"
-        android:textSize="10sp"
+        android:textSize="11sp"
         android:textStyle="bold"
         android:visibility="gone" />
 </LinearLayout>

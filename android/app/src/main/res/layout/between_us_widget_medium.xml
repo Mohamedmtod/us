@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/between_us_widget_bg"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -23,8 +23,8 @@
 
             <ImageView
                 android:id="@+id/my_avatar_img"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:contentDescription="My character"
                 android:scaleType="fitCenter"
                 android:src="@drawable/boy_base" />
@@ -77,8 +77,8 @@
 
             <ImageView
                 android:id="@+id/partner_avatar_img"
-                android:layout_width="64dp"
-                android:layout_height="64dp"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:contentDescription="Partner character"
                 android:scaleType="fitCenter"
                 android:src="@drawable/girl_base" />
@@ -146,18 +146,24 @@
             android:textColor="#D5D1EC"
             android:textSize="10sp"
             android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/pending_request_badge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:text=""
-            android:textColor="#F5F3FF"
-            android:textSize="10sp"
-            android:textStyle="bold"
-            android:visibility="gone" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/pending_request_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/between_us_pending_pill"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:paddingStart="10dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="3dp"
+        android:text=""
+        android:textColor="#F5F3FF"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 </LinearLayout>

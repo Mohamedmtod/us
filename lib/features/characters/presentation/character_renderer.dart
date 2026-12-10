@@ -114,31 +114,25 @@ class TogetherCharacterRenderer extends StatelessWidget {
           height: size,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: context.starry.secondaryAccent.withValues(alpha: 0.25),
-                blurRadius: 24,
-                spreadRadius: 2,
-              ),
-              BoxShadow(
-                color: context.starry.accent.withValues(alpha: 0.22),
-                blurRadius: 28,
-                spreadRadius: 1,
-              ),
-            ],
+            gradient: RadialGradient(
+              colors: [
+                context.starry.secondaryAccent.withValues(alpha: 0.25),
+                context.starry.accent.withValues(alpha: 0.14),
+                context.starry.accent.withValues(alpha: 0.0),
+              ],
+              stops: const [0.0, 0.55, 1.0],
+            ),
           ),
-          child: ClipOval(
-            child: Image.asset(
-              path,
+          child: Image.asset(
+            path,
+            width: size,
+            height: size,
+            fit: BoxFit.contain,
+            errorBuilder: (_, _, _) => Image.asset(
+              CharacterSceneResolver.baseAsset(AvatarType.boy),
               width: size,
               height: size,
               fit: BoxFit.contain,
-              errorBuilder: (_, _, _) => Image.asset(
-                CharacterSceneResolver.baseAsset(AvatarType.boy),
-                width: size,
-                height: size,
-                fit: BoxFit.contain,
-              ),
             ),
           ),
         ),
@@ -182,26 +176,24 @@ class _CharacterFrame extends StatelessWidget {
               height: size,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: haloColor.withValues(alpha: 0.28),
-                    blurRadius: 24,
-                    spreadRadius: 2,
-                  ),
-                ],
+                gradient: RadialGradient(
+                  colors: [
+                    haloColor.withValues(alpha: 0.28),
+                    haloColor.withValues(alpha: 0.0),
+                  ],
+                  stops: const [0.35, 1.0],
+                ),
               ),
-              child: ClipOval(
-                child: Image.asset(
-                  assetPath,
+              child: Image.asset(
+                assetPath,
+                width: size,
+                height: size,
+                fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => Image.asset(
+                  fallbackAsset,
                   width: size,
                   height: size,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, _, _) => Image.asset(
-                    fallbackAsset,
-                    width: size,
-                    height: size,
-                    fit: BoxFit.contain,
-                  ),
                 ),
               ),
             ),
