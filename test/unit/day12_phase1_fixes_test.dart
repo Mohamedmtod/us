@@ -163,6 +163,12 @@ void main() {
       expect(ar.notesQuickPick4_girl, 'مبسوطة إنك في حياتي');
       expect(ar.statusActivityTitle, 'بتعمل إيه');
       expect(ar.statusActivityTitle_girl, 'بتعملي إيه');
+      expect(ar.sweetJarDeleteConfirm, 'تحذف الرسالة دي من برطمان الكلام الحلو؟');
+      expect(
+        ar.sweetJarDeleteConfirm_girl,
+        'تحذفي الرسالة دي من برطمان الكلام الحلو؟',
+      );
+      expect(ar.notesEmpty, 'مفيش رسايل صغيرة لسه 🤍');
       expect(ar.interactionAcceptedBanner('Mohamed'), 'Mohamed قبل 🤍');
       expect(ar.interactionAcceptedBanner_girl('Tasbeeh'), 'Tasbeeh قبلت 🤍');
 
@@ -182,33 +188,191 @@ void main() {
         reason: 'Use base = boy, _girl = girl naming (ADR-ENV-18); no _boy suffixes',
       );
 
-      // Guard 2 (coverage): any base key with masculine 2nd/1st-person Arabic address
-      // MUST have a `${key}_girl` twin so female users never read masculine copy.
-      final masculineAddressPattern = RegExp(
-        r'(?:^|\s|\.\.|؟|!)(?:افتح|اختار|اكتب|اضغط|استنى|سيب|بتعمل|تقدر(?!وا)|'
-        r'مبسوط(?!ة)|متأكد(?!ة)|حابب|عايز(?!ة)|جرّب|سجّل|سجل|كمّل|ادّيه|اطلب|'
-        r'راجع|بيك(?!م)|اعمل|مربوط(?!ة)|تضايق|تبعت(?!ي)|تخلص(?!ي)|'
-        r'داخل(?=\s+أنام)|سهران(?!ة)|وحشتيني|فاضي(?!ة|الك)|رايق(?!ة)|نايم(?!ة)|'
-        r'هادي(?!ة)|حزين(?!ة)|متضايق(?!ة)|مشغول(?!ة|ين)|شغال(?!ة)|اشربي|محطش|'
-        r'قبل 🤍|ابعتلها|ابعت(?!ي)|تحب|ادخل|إنت|اسحب|أضف|ردّها)',
-      );
-      // Confirm helper regex catches real masculine phrasing (non-vacuous check).
-      expect(masculineAddressPattern.hasMatch('بتعمل إيه'), isTrue);
-      expect(masculineAddressPattern.hasMatch('اكتب الكود'), isTrue);
-      expect(masculineAddressPattern.hasMatch('إيميل أو باسورد'), isFalse);
+      // Guard 2 (explicit classification gate):
+      // Every non-`_girl` key in `app_messages_ar.arb` MUST either:
+      //   (a) have an explicit `${key}_girl` twin, OR
+      //   (b) be listed in `kReviewedNeutralArbKeys` after human review.
+      // This prevents newly added masculine-addressed keys from slipping in silently
+      // without claiming automated NLP grammar detection.
+      const kReviewedNeutralArbKeys = <String>{
+        'activity_break',
+        'activity_studying',
+        'appearanceDark',
+        'appearanceLight',
+        'appSubtitle',
+        'appTitle',
+        'authEmailConfirmNotice',
+        'authEmailLabel',
+        'authLoginButton',
+        'authLoginTitle',
+        'authPasswordLabel',
+        'authSignupButton',
+        'authSignupTitle',
+        'authSwitchToLogin',
+        'authSwitchToSignup',
+        'availability_reply_later',
+        'bannerNewNote',
+        'bannerStatusUpdated',
+        'button_accept_request',
+        'button_decline_request',
+        'button_delete',
+        'button_edit',
+        'button_reply',
+        'button_reply_back',
+        'button_send',
+        'cancel',
+        'characterBoyLabel',
+        'characterGirlLabel',
+        'error_offline',
+        'error_sync_failed',
+        'errorAlreadyPaired',
+        'errorCoupleFull',
+        'errorEmailNotConfirmed',
+        'errorEmailTaken',
+        'errorInvalidCredentials',
+        'errorInvalidEmail',
+        'errorInviteExpired',
+        'errorInviteInvalid',
+        'errorInviteOwn',
+        'errorProfileFirst',
+        'errorSessionExpired',
+        'errorWeakPassword',
+        'homeDay1Banner',
+        'homeDay1Title',
+        'homePairedWith',
+        'homeWaitingPartnerCard',
+        'interaction_cheer_up',
+        'interaction_good_night',
+        'interaction_hug',
+        'interaction_im_here',
+        'interaction_kiss',
+        'interaction_thinking_of_you',
+        'interactionDetailTitle',
+        'interactionRequestExpired',
+        'interactionRequestTitle',
+        'interactionsIncomingTitle',
+        'kissVariantCheek',
+        'kissVariantHead',
+        'mood_normal',
+        'notesEmpty',
+        'notesQuickPick2',
+        'notesSectionTitle',
+        'notificationsChannelAndroid',
+        'notificationsChannelIos',
+        'notificationsIndependentHint',
+        'notificationsInteractionsSubtitle',
+        'notificationsInteractionsTitle',
+        'notificationsNotesSubtitle',
+        'notificationsNotesTitle',
+        'notificationsStatusSubtitle',
+        'notificationsStatusTitle',
+        'onboardingBirthDateClear',
+        'onboardingBirthDateLabel',
+        'onboardingBirthDatePick',
+        'onboardingCharacterTitle',
+        'onboardingContinue',
+        'onboardingNameHint',
+        'onboardingNameTitle',
+        'pairingCodeCopied',
+        'pairingCodeHint',
+        'pairingCodeLabel',
+        'pairingCopyCode',
+        'pairingCreateButton',
+        'pairingCreateTab',
+        'pairingEnterCodeHint',
+        'pairingJoinButton',
+        'pairingJoinTab',
+        'pairingRefreshStatus',
+        'pairingRegenerateCode',
+        'pairingTitle',
+        'pairingWaitingPartner',
+        'pairingWelcomeHint',
+        'preset_studying_label',
+        'save',
+        'settingsAppearance',
+        'settingsDeleteAccount',
+        'settingsHideActivity',
+        'settingsHideActivitySubtitle',
+        'settingsLanguage',
+        'settingsNotificationsTitle',
+        'settingsProfile',
+        'settingsReduceMotion',
+        'settingsReduceMotionSubtitle',
+        'settingsReplayWelcome',
+        'settingsSignOut',
+        'settingsTitle',
+        'settingsTogetherMode',
+        'settingsTogetherModeSubtitle',
+        'settingsUnpair',
+        'statusMoodTitle',
+        'statusMySectionTitle',
+        'statusOfflinePending',
+        'statusPartnerSectionTitle',
+        'statusQuickPresetsTitle',
+        'sweetJarAddButton',
+        'sweetJarAllCategories',
+        'sweetJarCategoryGeneral',
+        'sweetJarCategoryMissMe',
+        'sweetJarCategoryMorning',
+        'sweetJarCategorySad',
+        'sweetJarCategoryStudying',
+        'sweetJarDrawAgainButton',
+        'sweetJarDrawButton',
+        'sweetJarEditTitle',
+        'sweetJarEmpty',
+        'sweetJarEmptyCategory',
+        'sweetJarTitle',
+        'syncMagicLabel',
+        'takeoverReceivedBanner',
+        'time_days_ago',
+        'time_hours_ago',
+        'time_minutes_ago',
+        'time_now',
+        'time_stale_indicator',
+        'welcomeEnvelopeDefaultMessage',
+        'welcomeEnvelopeTitle',
+      };
 
-      final missingGirlTwins = <String>[];
-      for (final key in arKeys) {
-        if (key.endsWith('_girl')) continue;
-        final text = arMap[key] as String;
-        if (masculineAddressPattern.hasMatch(text) && !arKeys.contains('${key}_girl')) {
-          missingGirlTwins.add('$key: "$text"');
-        }
-      }
+      final baseKeys = arKeys.where((k) => !k.endsWith('_girl')).toSet();
+      final girlKeys = arKeys.where((k) => k.endsWith('_girl')).toSet();
+
+      // Invariant A: Every non-_girl key is either paired with _girl or explicitly reviewed neutral.
+      final unclassifiedKeys = baseKeys
+          .where((k) => !arKeys.contains('${k}_girl') && !kReviewedNeutralArbKeys.contains(k))
+          .toList();
       expect(
-        missingGirlTwins,
+        unclassifiedKeys,
         isEmpty,
-        reason: 'Every masculine-addressed Arabic key must have a _girl twin or be neutral: $missingGirlTwins',
+        reason:
+            'New ARB keys must either define a `_girl` twin or be explicitly reviewed into kReviewedNeutralArbKeys: $unclassifiedKeys',
+      );
+
+      // Invariant B: No stale or overlapping entries in kReviewedNeutralArbKeys.
+      final staleNeutral = kReviewedNeutralArbKeys.where((k) => !baseKeys.contains(k)).toList();
+      final overlappingNeutral = kReviewedNeutralArbKeys
+          .where((k) => arKeys.contains('${k}_girl'))
+          .toList();
+      expect(staleNeutral, isEmpty, reason: 'Remove deleted keys from kReviewedNeutralArbKeys: $staleNeutral');
+      expect(
+        overlappingNeutral,
+        isEmpty,
+        reason: 'Keys with a `_girl` twin must not appear in kReviewedNeutralArbKeys: $overlappingNeutral',
+      );
+
+      // Invariant C: All 38 `_girl` keys are actually wired in non-generated `lib/` Dart code.
+      expect(girlKeys.length, 38);
+      final normalizedL10nDir = '${Platform.pathSeparator}core${Platform.pathSeparator}localization${Platform.pathSeparator}l10n${Platform.pathSeparator}';
+      final appDartContents = Directory('lib')
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart') && !f.path.contains(normalizedL10nDir))
+          .map((f) => f.readAsStringSync())
+          .join('\n');
+      final unwiredGirlKeys = girlKeys.where((k) => !appDartContents.contains(k)).toList();
+      expect(
+        unwiredGirlKeys,
+        isEmpty,
+        reason: 'Every `_girl` ARB key must be referenced in `lib/`: $unwiredGirlKeys',
       );
     });
   });

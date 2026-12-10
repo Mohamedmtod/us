@@ -271,12 +271,12 @@ preset_free_label (فاضيلك) / preset_free_label_girl (فاضيالك)
 
 // Avatar-Aware Egyptian L10n Rule (ADR-ENV-18 — 38 *_girl twins, zero *_boy suffixes)
 // Base key = AvatarType.boy subject/speaker; `_girl` suffix = AvatarType.girl subject/speaker.
-// Pre-avatar & shared screens (auth, onboarding, pairing, errors, generic buttons) are neutral.
+// Pre-avatar/shared screens, generic buttons, and `notesEmpty` are gender-neutral.
 // `_girl` twins cover: activity_{at_work,working,relaxing,sleeping}, mood_{happy,calm,sad,upset,missing_you},
 // availability_{available,do_not_disturb}, status{Activity,Availability}Title,
 // ambience{Morning,Afternoon,Sunset,Night}Greeting, interactionsSectionTitle, interactionRateLimitError,
-// notes{InputHint,Empty,QuickPick1,QuickPick3,QuickPick4,RateLimitError}, statusPartnerEmpty,
-// sweetJarInputHint, settings{NotificationsSubtitle,AppearanceSubtitle,UnpairConfirm,DeleteConfirm},
+// notes{InputHint,QuickPick1,QuickPick3,QuickPick4,RateLimitError}, statusPartnerEmpty,
+// sweetJar{InputHint,DeleteConfirm}, settings{NotificationsSubtitle,AppearanceSubtitle,UnpairConfirm,DeleteConfirm},
 // welcomeEnvelope{TapToOpen,EnterSpace}, interaction{Accepted,Declined}Banner.
 
 // Interactions

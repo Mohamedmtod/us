@@ -166,7 +166,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
               data: (notes) {
                 if (notes.isEmpty) {
                   return Text(
-                    isGirl ? l10n.notesEmpty_girl : l10n.notesEmpty,
+                    l10n.notesEmpty,
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
                           color: scheme.onSurfaceVariant,
                         ),

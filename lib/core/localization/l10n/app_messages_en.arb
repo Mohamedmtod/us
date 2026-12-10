@@ -128,7 +128,7 @@
   "settingsReplayWelcome": "Replay Welcome Envelope",
   "notesSectionTitle": "Little Notes",
   "notesInputHint": "Leave her a sweet note...",
-  "notesEmpty": "No little notes yet. Send the first warm note.",
+  "notesEmpty": "No little notes yet 🤍",
   "notesQuickPick1": "Thinking of you 🤍",
   "notesQuickPick2": "Hope your day is gentle",
   "notesQuickPick3": "Drink some water 💧",
@@ -286,7 +286,7 @@
     }
   },
   "statusActivityTitle_girl": "Activity",
-  "notesEmpty_girl": "No little notes yet. Leave him the first sweet note 🤍",
+  "sweetJarDeleteConfirm_girl": "Delete this note from your Sweet Jar?",
   "notesQuickPick1_girl": "Thinking of you 🤍",
   "notesQuickPick4_girl": "Missing your smile",
   "notesRateLimitError_girl": "Wait a few seconds before sending another note",

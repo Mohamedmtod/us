@@ -326,7 +326,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesInputHint => 'Leave her a sweet note...';
 
   @override
-  String get notesEmpty => 'No little notes yet. Send the first warm note.';
+  String get notesEmpty => 'No little notes yet 🤍';
 
   @override
   String get notesQuickPick1 => 'Thinking of you 🤍';
@@ -663,8 +663,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusActivityTitle_girl => 'Activity';
 
   @override
-  String get notesEmpty_girl =>
-      'No little notes yet. Leave him the first sweet note 🤍';
+  String get sweetJarDeleteConfirm_girl =>
+      'Delete this note from your Sweet Jar?';
 
   @override
   String get notesQuickPick1_girl => 'Thinking of you 🤍';

@@ -701,7 +701,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesEmpty.
   ///
   /// In en, this message translates to:
-  /// **'No little notes yet. Send the first warm note.'**
+  /// **'No little notes yet 🤍'**
   String get notesEmpty;
 
   /// No description provided for @notesQuickPick1.
@@ -1298,11 +1298,11 @@ abstract class AppLocalizations {
   /// **'Activity'**
   String get statusActivityTitle_girl;
 
-  /// No description provided for @notesEmpty_girl.
+  /// No description provided for @sweetJarDeleteConfirm_girl.
   ///
   /// In en, this message translates to:
-  /// **'No little notes yet. Leave him the first sweet note 🤍'**
-  String get notesEmpty_girl;
+  /// **'Delete this note from your Sweet Jar?'**
+  String get sweetJarDeleteConfirm_girl;
 
   /// No description provided for @notesQuickPick1_girl.
   ///

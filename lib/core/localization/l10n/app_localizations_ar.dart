@@ -350,7 +350,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesInputHint => 'سيب لها كلمة حلوة...';
 
   @override
-  String get notesEmpty => 'مفيش رسايل لسه.. سيب لها أول كلمة حلوة 🤍';
+  String get notesEmpty => 'مفيش رسايل صغيرة لسه 🤍';
 
   @override
   String get notesQuickPick1 => 'وحشتيني 🤍';
@@ -448,7 +448,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarCategoryMorning => 'الصباح ☀️';
 
   @override
-  String get sweetJarDeleteConfirm => 'تحذف الرسالة دي من برطمان السعادة؟';
+  String get sweetJarDeleteConfirm => 'تحذف الرسالة دي من برطمان الكلام الحلو؟';
 
   @override
   String get syncMagicLabel => 'نفس الإحساس دلوقتي 🤍';
@@ -678,7 +678,8 @@ class AppLocalizationsAr extends AppLocalizations {
   String get statusActivityTitle_girl => 'بتعملي إيه';
 
   @override
-  String get notesEmpty_girl => 'مفيش رسايل لسه.. سيبي له أول كلمة حلوة 🤍';
+  String get sweetJarDeleteConfirm_girl =>
+      'تحذفي الرسالة دي من برطمان الكلام الحلو؟';
 
   @override
   String get notesQuickPick1_girl => 'وحشتني 🤍';
