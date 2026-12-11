@@ -43,8 +43,8 @@
 
             <ImageView
                 android:id="@+id/my_avatar_img"
-                android:layout_width="68dp"
-                android:layout_height="68dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:contentDescription="My character"
                 android:scaleType="fitCenter"
                 android:src="@drawable/boy_base" />
@@ -70,7 +70,7 @@
                     android:layout_marginStart="4dp"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="Me"
+                    android:text="أنا"
                     android:textColor="#F5F3FF"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -86,8 +86,8 @@
 
             <ImageView
                 android:id="@+id/partner_avatar_img"
-                android:layout_width="68dp"
-                android:layout_height="68dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:contentDescription="Partner character"
                 android:scaleType="fitCenter"
                 android:src="@drawable/girl_base" />
@@ -113,7 +113,7 @@
                     android:layout_marginStart="4dp"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="Partner"
+                    android:text="شريكك"
                     android:textColor="#F5F3FF"
                     android:textSize="11sp"
                     android:textStyle="bold" />

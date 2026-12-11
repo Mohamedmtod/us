@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/between_us_widget_bg"
     android:orientation="vertical"
-    android:padding="10dp">
+    android:padding="8dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -23,8 +23,8 @@
 
             <ImageView
                 android:id="@+id/my_avatar_img"
-                android:layout_width="92dp"
-                android:layout_height="92dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:contentDescription="My character"
                 android:scaleType="fitCenter"
                 android:src="@drawable/boy_base" />
@@ -50,7 +50,7 @@
                     android:layout_marginStart="5dp"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="Me"
+                    android:text="أنا"
                     android:textColor="#F5F3FF"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -63,7 +63,7 @@
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="مسترخي · عادي"
+                android:text="بذاكر · عادي"
                 android:textColor="#D5D1EC"
                 android:textSize="11sp" />
         </LinearLayout>
@@ -77,8 +77,8 @@
 
             <ImageView
                 android:id="@+id/partner_avatar_img"
-                android:layout_width="92dp"
-                android:layout_height="92dp"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
                 android:contentDescription="Partner character"
                 android:scaleType="fitCenter"
                 android:src="@drawable/girl_base" />
@@ -104,7 +104,7 @@
                     android:layout_marginStart="5dp"
                     android:ellipsize="end"
                     android:maxLines="1"
-                    android:text="Partner"
+                    android:text="شريكك"
                     android:textColor="#F5F3FF"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -117,7 +117,7 @@
                 android:layout_marginTop="2dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="مسترخي · عادي"
+                android:text="رايقة · عادي"
                 android:textColor="#D5D1EC"
                 android:textSize="11sp" />
         </LinearLayout>

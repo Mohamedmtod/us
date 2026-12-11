@@ -246,7 +246,7 @@ object BetweenUsWidgetHelper {
         val avatarDp = if (wDp > 0 && hDp > 0) {
             (minOf(wDp, hDp) * 0.42f).coerceIn(56f, 112f)
         } else {
-            if (isMedium) 92f else 68f
+            56f
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             views.setViewLayoutWidth(R.id.my_avatar_img, avatarDp, TypedValue.COMPLEX_UNIT_DIP)

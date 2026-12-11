@@ -298,25 +298,87 @@ void _writeWidgetPreviews() {
   final boy = boyFile.existsSync() ? img.decodePng(boyFile.readAsBytesSync()) : null;
   final girl = girlFile.existsSync() ? img.decodePng(girlFile.readAsBytesSync()) : null;
 
+  // Medium 4x2 preview: soft radial halos + avatars + availability dots + frosted text pills
   final med = _roundedTwilightCard(500, 250, 28);
+  _drawSoftHalo(med, cx: 136, cy: 96, r: 78, color: img.ColorRgba8(150, 129, 217, 52));
+  _drawSoftHalo(med, cx: 364, cy: 96, r: 78, color: img.ColorRgba8(244, 165, 196, 48));
   if (boy != null && girl != null) {
-    final bResized = img.copyResize(boy, width: 145, height: 145, interpolation: img.Interpolation.cubic);
-    final gResized = img.copyResize(girl, width: 145, height: 145, interpolation: img.Interpolation.cubic);
-    img.compositeImage(med, bResized, dstX: 64, dstY: 36);
-    img.compositeImage(med, gResized, dstX: 291, dstY: 36);
+    final bResized = img.copyResize(boy, width: 126, height: 126, interpolation: img.Interpolation.cubic);
+    final gResized = img.copyResize(girl, width: 126, height: 126, interpolation: img.Interpolation.cubic);
+    img.compositeImage(med, bResized, dstX: 73, dstY: 26);
+    img.compositeImage(med, gResized, dstX: 301, dstY: 26);
   }
+  // Availability dots + name & status indicator pills (matches live widget proportions)
+  img.fillCircle(med, x: 96, y: 169, radius: 5, color: img.ColorRgba8(52, 211, 153, 255));
+  _fillPill(med, x: 109, y: 164, w: 68, h: 10, color: img.ColorRgba8(245, 243, 255, 225));
+  _fillPill(med, x: 98, y: 182, w: 78, h: 7, color: img.ColorRgba8(213, 209, 236, 155));
+
+  img.fillCircle(med, x: 324, y: 169, radius: 5, color: img.ColorRgba8(251, 191, 36, 255));
+  _fillPill(med, x: 337, y: 164, w: 68, h: 10, color: img.ColorRgba8(245, 243, 255, 225));
+  _fillPill(med, x: 326, y: 182, w: 78, h: 7, color: img.ColorRgba8(213, 209, 236, 155));
+
+  // Bottom sync timestamp indicator pill
+  _fillPill(med, x: 215, y: 214, w: 70, h: 7, color: img.ColorRgba8(213, 209, 236, 120));
   File('android/app/src/main/res/drawable-nodpi/widget_preview_medium.png')
       .writeAsBytesSync(img.encodePng(med));
 
+  // Small 2x2 preview: compact avatars + dots + name pills
   final small = _roundedTwilightCard(260, 260, 28);
+  _drawSoftHalo(small, cx: 74, cy: 108, r: 58, color: img.ColorRgba8(150, 129, 217, 52));
+  _drawSoftHalo(small, cx: 186, cy: 108, r: 58, color: img.ColorRgba8(244, 165, 196, 48));
   if (boy != null && girl != null) {
-    final bSmall = img.copyResize(boy, width: 108, height: 108, interpolation: img.Interpolation.cubic);
-    final gSmall = img.copyResize(girl, width: 108, height: 108, interpolation: img.Interpolation.cubic);
-    img.compositeImage(small, bSmall, dstX: 18, dstY: 64);
-    img.compositeImage(small, gSmall, dstX: 134, dstY: 64);
+    final bSmall = img.copyResize(boy, width: 100, height: 100, interpolation: img.Interpolation.cubic);
+    final gSmall = img.copyResize(girl, width: 100, height: 100, interpolation: img.Interpolation.cubic);
+    img.compositeImage(small, bSmall, dstX: 24, dstY: 52);
+    img.compositeImage(small, gSmall, dstX: 136, dstY: 52);
   }
+  img.fillCircle(small, x: 46, y: 174, radius: 4, color: img.ColorRgba8(52, 211, 153, 255));
+  _fillPill(small, x: 56, y: 170, w: 44, h: 8, color: img.ColorRgba8(245, 243, 255, 225));
+  img.fillCircle(small, x: 158, y: 174, radius: 4, color: img.ColorRgba8(251, 191, 36, 255));
+  _fillPill(small, x: 168, y: 170, w: 44, h: 8, color: img.ColorRgba8(245, 243, 255, 225));
   File('android/app/src/main/res/drawable-nodpi/widget_preview_small.png')
       .writeAsBytesSync(img.encodePng(small));
+}
+
+void _drawSoftHalo(
+  img.Image target, {
+  required int cx,
+  required int cy,
+  required int r,
+  required img.ColorRgba8 color,
+}) {
+  final minX = (cx - r).clamp(0, target.width - 1);
+  final maxX = (cx + r).clamp(0, target.width - 1);
+  final minY = (cy - r).clamp(0, target.height - 1);
+  final maxY = (cy + r).clamp(0, target.height - 1);
+  for (var y = minY; y <= maxY; y++) {
+    for (var x = minX; x <= maxX; x++) {
+      final d = math.sqrt((x - cx) * (x - cx) + (y - cy) * (y - cy)) / r;
+      if (d >= 1.0) continue;
+      final fade = (1.0 - d) * (1.0 - d);
+      _blendPixel(target, x, y, color, fade);
+    }
+  }
+}
+
+void _fillPill(
+  img.Image target, {
+  required int x,
+  required int y,
+  required int w,
+  required int h,
+  required img.ColorRgba8 color,
+}) {
+  final rad = h / 2.0;
+  for (var py = y; py < y + h && py < target.height; py++) {
+    for (var px = x; px < x + w && px < target.width; px++) {
+      final dx = math.max(0.0, math.max(rad - (px - x), (px - x) - (w - 1 - rad)));
+      final dy = (py - y) - (h - 1) / 2.0;
+      if (dx * dx + dy * dy <= rad * rad) {
+        _blendPixel(target, px, py, color, 1.0);
+      }
+    }
+  }
 }
 
 img.Image _roundedTwilightCard(int w, int h, int radius) {
