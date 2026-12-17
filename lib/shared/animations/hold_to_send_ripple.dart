@@ -13,6 +13,7 @@ class HoldToSendRippleChip extends StatefulWidget {
     required this.label,
     required this.onSend,
     required this.animate,
+    this.icon,
     this.enabled = true,
     this.holdThreshold = const Duration(milliseconds: 380),
   });
@@ -20,6 +21,7 @@ class HoldToSendRippleChip extends StatefulWidget {
   final String label;
   final VoidCallback onSend;
   final bool animate;
+  final IconData? icon;
   final bool enabled;
   final Duration holdThreshold;
 
@@ -146,13 +148,30 @@ class _HoldToSendRippleChipState extends State<HoldToSendRippleChip>
               child: Padding(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
-                child: Text(
-                  widget.label,
-                  style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                        color: widget.enabled
-                            ? scheme.onSurface
-                            : scheme.onSurface.withValues(alpha: 0.45),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (widget.icon != null) ...[
+                      ExcludeSemantics(
+                        child: Icon(
+                          widget.icon,
+                          size: 18,
+                          color: widget.enabled
+                              ? tokens.accentOnSurface
+                              : scheme.onSurface.withValues(alpha: 0.45),
+                        ),
                       ),
+                      const SizedBox(width: AppSpacing.s8),
+                    ],
+                    Text(
+                      widget.label,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: widget.enabled
+                                ? scheme.onSurface
+                                : scheme.onSurface.withValues(alpha: 0.45),
+                          ),
+                    ),
+                  ],
                 ),
               ),
             ),

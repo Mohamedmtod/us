@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -22,20 +21,27 @@ import '../../../providers/couple_provider.dart';
 import '../../../providers/interactions_provider.dart';
 import '../../../providers/messages_provider.dart';
 import '../../../providers/notifications_provider.dart';
+import '../../../providers/outfit_color_provider.dart';
 import '../../../providers/partner_status_provider.dart';
 import '../../../providers/user_status_provider.dart';
 import '../../../providers/widget_payload_provider.dart';
 import '../../../shared/animations/day_night_ambience.dart';
+import '../../../shared/animations/floating_feedback_burst.dart';
 import '../../../shared/animations/interaction_moment.dart';
 import '../../../shared/animations/interaction_takeover_overlay.dart';
 import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/animations/sync_magic_connector.dart';
+import '../../../shared/utils/app_haptics.dart';
 import '../../interactions/presentation/interaction_request_banner.dart';
 import '../../interactions/presentation/interaction_request_status_banner.dart';
 import '../../../shared/widgets/availability_badge.dart';
+import '../../../shared/widgets/fading_horizontal_scroll.dart';
 import '../../../shared/widgets/in_app_banner_overlay.dart';
+import '../../../shared/widgets/note_speech_bubble.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
+import '../../characters/data/outfit_recolor_service.dart';
 import '../../characters/presentation/character_renderer.dart';
+import '../../characters/presentation/outfit_color_sheet.dart';
 import '../../interactions/presentation/interactions_section.dart';
 import '../../messages/presentation/little_notes_section.dart';
 import 'widgets/status_selectors.dart';
@@ -58,12 +64,14 @@ class _MomentPlan {
     required this.type,
     required this.variant,
     required this.kind,
+    this.requesterAvatar,
   });
 
   final String playOnceId;
   final InteractionType type;
   final KissVariant? variant;
   final MomentKind kind;
+  final AvatarType? requesterAvatar;
 }
 
 class _HomeScreenState extends ConsumerState<HomeScreen> {
@@ -80,7 +88,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   final _interactionBannerDedupe = InAppBannerDeduplicator();
   final _statusBannerDedupe = InAppBannerDeduplicator();
   final GlobalKey _heroCardKey = GlobalKey();
+  int _presetBurstCount = 0;
+  bool _wasInSync = false;
+  VoidCallback? _cancelHaptic;
   ({String message, IconData icon})? _inAppBanner;
+  String? _lastPrewarmedOutfitSig;
 
   void _ensureHeroCardVisible() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -97,7 +109,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   }
 
   void _showInAppBanner(String message, IconData icon) {
-    HapticFeedback.lightImpact();
+    AppHaptics.softImpact();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {
         setState(() => _inAppBanner = (message: message, icon: icon));
@@ -158,6 +170,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   kind: item.status == InteractionRequestStatus.accepted
                       ? MomentKind.accept
                       : MomentKind.reject,
+                  requesterAvatar: ref.read(currentProfileProvider).valueOrNull?.avatarType,
                 );
               });
               _ensureHeroCardVisible();
@@ -206,6 +219,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (!mounted) return;
         setState(() => _now = DateTime.now().toUtc());
         ref.read(userStatusProvider.notifier).syncFromServerOrFlushPending();
+        ref.invalidate(partnerProfileProvider);
         ref.invalidate(partnerStatusProvider);
         ref.invalidate(interactionsProvider);
         final payload = ref.read(widgetPayloadProvider);
@@ -216,6 +230,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   void dispose() {
+    _cancelHaptic?.call();
     _expirationTicker?.cancel();
     _lifecycleListener.dispose();
     super.dispose();
@@ -279,10 +294,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (_noteBannerDedupe.shouldShowEvent(latestPartnerNote?.id) &&
             latestPartnerNote != null &&
             ref.read(notificationPrefsProvider).notesEnabled) {
-          final name =
-              ref.read(partnerProfileProvider).valueOrNull?.displayName ?? '...';
+          final partner = ref.read(partnerProfileProvider).valueOrNull;
+          final name = partner?.displayName ?? '...';
+          final isPartnerGirl = partner?.avatarType == AvatarType.girl;
           _showInAppBanner(
-            l10n.bannerNewNote(name),
+            isPartnerGirl
+                ? l10n.bannerNewNote_girl(name)
+                : l10n.bannerNewNote(name),
             Icons.edit_note_rounded,
           );
         }
@@ -298,10 +316,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         if (_statusBannerDedupe.shouldShowEvent(sig) &&
             status != null &&
             ref.read(notificationPrefsProvider).statusNotificationsEnabled) {
-          final name =
-              ref.read(partnerProfileProvider).valueOrNull?.displayName ?? '...';
+          final partner = ref.read(partnerProfileProvider).valueOrNull;
+          final name = partner?.displayName ?? '...';
+          final isPartnerGirl = partner?.avatarType == AvatarType.girl;
           _showInAppBanner(
-            l10n.bannerStatusUpdated(name),
+            isPartnerGirl
+                ? l10n.bannerStatusUpdated_girl(name)
+                : l10n.bannerStatusUpdated(name),
             Icons.auto_awesome_outlined,
           );
         }
@@ -311,6 +332,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final myAvatar = myProfile?.avatarType ?? AvatarType.boy;
     final partnerAvatar = partnerProfile?.avatarType ??
         (myAvatar == AvatarType.boy ? AvatarType.girl : AvatarType.boy);
+    final myOutfitColors = ref.watch(myOutfitColorsProvider);
+    final partnerOutfitColors = ref.watch(partnerOutfitColorsProvider);
+    final boyOutfitColors =
+        myAvatar == AvatarType.boy ? myOutfitColors : partnerOutfitColors;
+    final girlOutfitColors =
+        myAvatar == AvatarType.girl ? myOutfitColors : partnerOutfitColors;
+    _lastPrewarmedOutfitSig = OutfitRecolorService.prewarmIfCustom(
+      boyOutfit: boyOutfitColors,
+      girlOutfit: girlOutfitColors,
+      lastSignature: _lastPrewarmedOutfitSig,
+    );
+
+    final notes = ref.watch(messagesProvider).valueOrNull ?? const <LittleNote>[];
+    final latestNote = notes.isEmpty ? null : notes.first;
+    final hasFreshBubble = latestNote != null &&
+        _now.difference(latestNote.createdAt.toUtc()).abs() <
+            const Duration(hours: 6);
+    final myUserId = myProfile?.id ?? ref.watch(currentUserIdProvider);
+    final myBubbleText =
+        hasFreshBubble && latestNote.senderId == myUserId
+            ? latestNote.content
+            : null;
+    final partnerBubbleText =
+        hasFreshBubble && latestNote.senderId != myUserId
+            ? latestNote.content
+            : null;
 
     final myStatus = myStatusState.status;
     final myActivity = myStatus?.effectiveActivityAt(_now) ?? ActivityId.relaxing;
@@ -337,6 +384,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       partnerStatus: partnerStatus,
       now: _now,
     );
+    if (inSync && !_wasInSync) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        _cancelHaptic?.call();
+        _cancelHaptic = AppHaptics.heartbeat();
+      });
+    }
+    _wasInSync = inSync;
 
     return Stack(
       children: [
@@ -344,15 +399,30 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           appBar: AppBar(
             title: Text(l10n.homeDay1Title),
             actions: [
+              if (myProfile != null)
+                IconButton(
+                  tooltip: l10n.outfitColorsTitle,
+                  icon: const Icon(Icons.checkroom_rounded),
+                  onPressed: () {
+                    AppHaptics.softImpact();
+                    showOutfitColorSheet(context, profile: myProfile);
+                  },
+                ),
               IconButton(
                 tooltip: l10n.sweetJarTitle,
                 icon: const Icon(Icons.auto_awesome_outlined),
-                onPressed: () => context.push('/sweet_jar'),
+                onPressed: () {
+                  AppHaptics.softImpact();
+                  context.push('/sweet_jar');
+                },
               ),
               IconButton(
                 tooltip: l10n.settingsTitle,
                 icon: const Icon(Icons.settings_outlined),
-                onPressed: () => context.push('/settings'),
+                onPressed: () {
+                  AppHaptics.softImpact();
+                  context.push('/settings');
+                },
               ),
             ],
           ),
@@ -379,7 +449,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.nights_stay_outlined,
+                            ambienceGreetingIcon(_now.toLocal()),
                             size: 18,
                             color: scheme.primary,
                           ),
@@ -443,6 +513,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             kind: _activeMoment!.kind,
                             animate: shouldAnimate,
                             playOnceId: _activeMoment!.playOnceId,
+                            skipLabel: l10n.button_skip,
+                            boyOutfit: boyOutfitColors,
+                            girlOutfit: girlOutfitColors,
                             drawnSceneAsset: () {
                               final gesture =
                                   CharacterSceneResolver.gestureNameForMoment(
@@ -450,6 +523,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 variant: _activeMoment!.variant,
                                 isReject:
                                     _activeMoment!.kind == MomentKind.reject,
+                                requesterAvatar:
+                                    _activeMoment!.requesterAvatar,
                               );
                               if (gesture == null) return null;
                               return CharacterSceneResolver
@@ -467,6 +542,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 mood: myMood,
                                 size: 116,
                                 animate: shouldAnimate,
+                                outfitColors: myOutfitColors,
                               ),
                             ),
                             girl: ExcludeSemantics(
@@ -480,6 +556,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 mood: partnerMood,
                                 size: 116,
                                 animate: shouldAnimate,
+                                outfitColors: partnerOutfitColors,
                               ),
                             ),
                             onCompleted: () {
@@ -494,6 +571,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               activity: myActivity,
                               size: 136,
                               animate: shouldAnimate,
+                              boyOutfit: boyOutfitColors,
+                              girlOutfit: girlOutfitColors,
                             ),
                           ),
                           if (inSync) ...[
@@ -559,7 +638,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                               ),
                             ],
                           ),
-                        ] else
+                        ] else ...[
+                          if (myBubbleText != null ||
+                              partnerBubbleText != null) ...[
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Expanded(
+                                  child: Center(
+                                    child: myBubbleText != null
+                                        ? NoteSpeechBubble(
+                                            text: myBubbleText,
+                                            animate: shouldAnimate,
+                                            isPartner: false,
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
+                                ),
+                                const SizedBox(width: 48),
+                                Expanded(
+                                  child: Center(
+                                    child: partnerBubbleText != null
+                                        ? NoteSpeechBubble(
+                                            text: partnerBubbleText,
+                                            animate: shouldAnimate,
+                                            isPartner: true,
+                                          )
+                                        : const SizedBox.shrink(),
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 8),
+                          ],
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -589,6 +700,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   updatedAt: myStatus?.updatedAt,
                                   now: _now,
                                   animate: shouldAnimate,
+                                  outfitColors: myOutfitColors,
+                                  onCharacterTap: myProfile == null
+                                      ? null
+                                      : () => showOutfitColorSheet(
+                                            context,
+                                            profile: myProfile,
+                                          ),
                                 ),
                               ),
                               Padding(
@@ -630,31 +748,57 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                   updatedAt: partnerStatus?.updatedAt,
                                   now: _now,
                                   animate: shouldAnimate,
+                                  outfitColors: partnerOutfitColors,
                                 ),
                               ),
                             ],
                           ),
+                        ],
                         if (togetherAsset == null && inSync) ...[
-                          const SizedBox(height: 8),
-                          SyncMagicConnector(
-                            inSync: true,
-                            animate: shouldAnimate,
-                            horizontal: false,
-                            syncLabel: l10n.syncMagicLabel,
+                          const SizedBox(height: 12),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: AppSpacing.s12,
+                              vertical: AppSpacing.s8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: context.starry.pillSurface,
+                              borderRadius:
+                                  BorderRadius.circular(AppRadius.pill),
+                              border: Border.all(
+                                color: context.starry.glassBorder,
+                              ),
+                            ),
+                            child: Text(
+                              l10n.syncMagicLabel,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .labelMedium
+                                  ?.copyWith(
+                                    color: context.starry.accentOnSurface,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                            ),
                           ),
                         ],
-                        const SizedBox(height: 12),
-                        Text(
-                          partnerProfile != null
-                              ? l10n.homePairedWith(partnerProfile.displayName)
-                              : (couple?.isPaired == true
-                                  ? l10n.homeDay1Title
-                                  : l10n.homeWaitingPartnerCard),
-                          style:
-                              Theme.of(context).textTheme.bodySmall?.copyWith(
-                                    color: scheme.onSurfaceVariant,
-                                  ),
-                        ),
+                        if (_activeMoment != null || partnerProfile == null) ...[
+                          const SizedBox(height: 12),
+                          Text(
+                            partnerProfile != null
+                                ? l10n.homePairedWith(partnerProfile.displayName)
+                                : (couple?.isPaired == true
+                                    ? l10n.homeDay1Title
+                                    : (myAvatar == AvatarType.girl
+                                        ? l10n.homeWaitingPartnerCard_girl
+                                        : l10n.homeWaitingPartnerCard)),
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(
+                                  color: scheme.onSurfaceVariant,
+                                ),
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -663,8 +807,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 if (ref.watch(pendingIncomingRequestProvider) case final req?) ...[
                   InteractionRequestBanner(
                     request: req,
+                    senderIsGirl: partnerAvatar == AvatarType.girl,
                     onResponded: (status) {
                       if (!mounted) return;
+                      _cancelHaptic?.call();
+                      _cancelHaptic = status == InteractionRequestStatus.accepted
+                          ? AppHaptics.heartbeat()
+                          : AppHaptics.gentleDecline();
                       final momentId = 'local_${req.id}';
                       if (_playedMomentIds.contains(momentId)) return;
                       _playedMomentIds.add(momentId);
@@ -676,6 +825,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           kind: status == InteractionRequestStatus.accepted
                               ? MomentKind.accept
                               : MomentKind.reject,
+                          requesterAvatar: partnerAvatar,
                         );
                       });
                       _ensureHeroCardVisible();
@@ -693,13 +843,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   const SizedBox(height: 12),
                 ],
-                QuickPresetsBar(
-                  activeActivity: myActivity,
-                  activeMood: myMood,
-                  activeAvailability: myAvailability,
-                  avatarType: myAvatar,
-                  onSelectPreset: (preset) =>
-                      ref.read(userStatusProvider.notifier).applyPreset(preset),
+                FloatingFeedbackBurst(
+                  triggerCount: _presetBurstCount,
+                  animate: shouldAnimate,
+                  child: QuickPresetsBar(
+                    activeActivity: myActivity,
+                    activeMood: myMood,
+                    activeAvailability: myAvailability,
+                    avatarType: myAvatar,
+                    onSelectPreset: (preset) {
+                      AppHaptics.softImpact();
+                      setState(() => _presetBurstCount++);
+                      ref.read(userStatusProvider.notifier).applyPreset(preset);
+                    },
+                  ),
                 ),
                 const SizedBox(height: 16),
                 Card(
@@ -720,16 +877,19 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           title: myAvatar == AvatarType.girl
                               ? l10n.statusActivityTitle_girl
                               : l10n.statusActivityTitle,
-                          items: ActivityId.values,
+                          items: ActivityId.forAvatar(myAvatar),
                           selectedItem: myActivity,
                           labelBuilder: (item) => localizedActivity(
                             l10n,
                             item,
                             avatarType: myAvatar,
                           ),
-                          onSelected: (activity) => ref
-                              .read(userStatusProvider.notifier)
-                              .updateActivity(activity),
+                          onSelected: (activity) {
+                            AppHaptics.softImpact();
+                            ref
+                                .read(userStatusProvider.notifier)
+                                .updateActivity(activity);
+                          },
                         ),
                         const SizedBox(height: 16),
                         DimensionChipSelector<MoodId>(
@@ -741,25 +901,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             item,
                             avatarType: myAvatar,
                           ),
-                          onSelected: (mood) => ref
-                              .read(userStatusProvider.notifier)
-                              .updateMood(mood),
+                          onSelected: (mood) {
+                            AppHaptics.softImpact();
+                            ref.read(userStatusProvider.notifier).updateMood(mood);
+                          },
                         ),
                         const SizedBox(height: 16),
-                        DimensionChipSelector<AvailabilityId>(
+                        AvailabilityGridSelector(
                           title: myAvatar == AvatarType.girl
                               ? l10n.statusAvailabilityTitle_girl
                               : l10n.statusAvailabilityTitle,
-                          items: AvailabilityId.values,
                           selectedItem: myAvailability,
                           labelBuilder: (item) => localizedAvailability(
                             l10n,
                             item,
                             avatarType: myAvatar,
                           ),
-                          onSelected: (availability) => ref
-                              .read(userStatusProvider.notifier)
-                              .updateAvailability(availability),
+                          onSelected: (availability) {
+                            AppHaptics.softImpact();
+                            ref
+                                .read(userStatusProvider.notifier)
+                                .updateAvailability(availability);
+                          },
                         ),
                       ],
                     ),
@@ -819,6 +982,8 @@ class _CharacterStatusColumn extends StatelessWidget {
     required this.updatedAt,
     required this.now,
     this.animate = false,
+    this.outfitColors = const OutfitColorSet(),
+    this.onCharacterTap,
   });
 
   final String name;
@@ -832,6 +997,8 @@ class _CharacterStatusColumn extends StatelessWidget {
   final DateTime? updatedAt;
   final DateTime now;
   final bool animate;
+  final OutfitColorSet outfitColors;
+  final VoidCallback? onCharacterTap;
 
   @override
   Widget build(BuildContext context) {
@@ -844,6 +1011,8 @@ class _CharacterStatusColumn extends StatelessWidget {
             mood: mood,
             size: 92,
             animate: animate,
+            outfitColors: outfitColors,
+            onTap: onCharacterTap,
           ),
         ),
         const SizedBox(height: 8),

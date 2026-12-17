@@ -75,10 +75,12 @@ class StarrySkyOverlay extends StatefulWidget {
     super.key,
     required this.animate,
     required this.isDark,
+    this.showStars = true,
   });
 
   final bool animate;
   final bool isDark;
+  final bool showStars;
 
   @override
   State<StarrySkyOverlay> createState() => _StarrySkyOverlayState();
@@ -93,7 +95,7 @@ class _StarrySkyOverlayState extends State<StarrySkyOverlay>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 4),
+      duration: const Duration(seconds: 6),
     );
     _sync();
   }
@@ -109,7 +111,7 @@ class _StarrySkyOverlayState extends State<StarrySkyOverlay>
   void _sync() {
     if (widget.animate) {
       if (!_controller.isAnimating) {
-        _controller.repeat(reverse: true);
+        _controller.repeat();
       }
     } else {
       if (_controller.isAnimating) {
@@ -129,6 +131,7 @@ class _StarrySkyOverlayState extends State<StarrySkyOverlay>
 
   @override
   Widget build(BuildContext context) {
+    final tokens = widget.isDark ? StarryTokens.dark : StarryTokens.light;
     return RepaintBoundary(
       child: IgnorePointer(
         child: AnimatedBuilder(
@@ -137,9 +140,12 @@ class _StarrySkyOverlayState extends State<StarrySkyOverlay>
             return CustomPaint(
               painter: _StarsPainter(
                 phase: widget.animate ? _controller.value : 0.35,
-                starColor: (widget.isDark ? StarryTokens.dark : StarryTokens.light)
-                    .star,
-                baseAlpha: widget.isDark ? 0.55 : 0.22,
+                starColor: tokens.star,
+                glowColor: tokens.glow,
+                baseAlpha: widget.showStars
+                    ? (widget.isDark ? 0.62 : 0.25)
+                    : (widget.isDark ? 0.24 : 0.16),
+                showShootingStar: widget.showStars && widget.animate,
               ),
               size: Size.infinite,
             );
@@ -154,12 +160,16 @@ class _StarsPainter extends CustomPainter {
   const _StarsPainter({
     required this.phase,
     required this.starColor,
+    required this.glowColor,
     required this.baseAlpha,
+    required this.showShootingStar,
   });
 
   final double phase;
   final Color starColor;
+  final Color glowColor;
   final double baseAlpha;
+  final bool showShootingStar;
 
   static const _stars = [
     Offset(0.12, 0.09),
@@ -174,6 +184,9 @@ class _StarsPainter extends CustomPainter {
     Offset(0.59, 0.36),
     Offset(0.37, 0.22),
     Offset(0.83, 0.46),
+    Offset(0.24, 0.64),
+    Offset(0.73, 0.72),
+    Offset(0.49, 0.81),
   ];
 
   @override
@@ -182,13 +195,35 @@ class _StarsPainter extends CustomPainter {
     for (var i = 0; i < _stars.length; i++) {
       final point = _stars[i];
       final twinkle = 0.5 + 0.5 * math.sin((phase * math.pi * 2) + i * 0.9);
-      paint.color = starColor.withValues(alpha: baseAlpha * (0.45 + 0.55 * twinkle));
-      final radius = (i % 3 == 0) ? 1.8 : 1.2;
+      final driftY = 0.008 * math.sin((phase * math.pi * 2) + i * 1.3);
+      paint.color = starColor.withValues(alpha: baseAlpha * (0.4 + 0.6 * twinkle));
+      final radius = (i % 4 == 0) ? 2.4 : ((i % 3 == 0) ? 1.8 : 1.2);
       canvas.drawCircle(
-        Offset(point.dx * size.width, point.dy * size.height),
+        Offset(point.dx * size.width, (point.dy + driftY) * size.height),
         radius,
         paint,
       );
+    }
+
+    // Gentle shooting star once per 6s cycle during evening/night.
+    if (showShootingStar && phase >= 0.72 && phase <= 0.92) {
+      final p = (phase - 0.72) / 0.20;
+      final fade = math.sin(p * math.pi).clamp(0.0, 1.0);
+      final head = Offset(
+        size.width * (0.82 - 0.52 * p),
+        size.height * (0.08 + 0.14 * p),
+      );
+      final tail = Offset(head.dx + 42, head.dy - 14);
+      final streakPaint = Paint()
+        ..strokeWidth = 2.0
+        ..strokeCap = StrokeCap.round
+        ..shader = LinearGradient(
+          colors: [
+            starColor.withValues(alpha: fade * 0.85),
+            glowColor.withValues(alpha: 0.0),
+          ],
+        ).createShader(Rect.fromPoints(head, tail));
+      canvas.drawLine(head, tail, streakPaint);
     }
   }
 
@@ -196,6 +231,8 @@ class _StarsPainter extends CustomPainter {
   bool shouldRepaint(covariant _StarsPainter oldDelegate) {
     return oldDelegate.phase != phase ||
         oldDelegate.starColor != starColor ||
-        oldDelegate.baseAlpha != baseAlpha;
+        oldDelegate.glowColor != glowColor ||
+        oldDelegate.baseAlpha != baseAlpha ||
+        oldDelegate.showShootingStar != showShootingStar;
   }
 }

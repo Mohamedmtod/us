@@ -13,7 +13,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'بينّا';
 
   @override
-  String get appSubtitle => 'عالم صغير ليكم انتو الاتنين';
+  String get appSubtitle => 'عالمنا الصغير إحنا الاتنين 🤍';
 
   @override
   String get activity_studying => 'بذاكر';
@@ -23,6 +23,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get activity_working => 'شغال على حاجة';
+
+  @override
+  String get activity_coding => 'ببرمج';
+
+  @override
+  String get activity_homework => 'بكتب ملاحظات';
 
   @override
   String get activity_break => 'باخد بريك';
@@ -55,6 +61,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get availability_available => 'فاضي';
 
   @override
+  String get availability_can_call => 'تقدري ترني عليّ';
+
+  @override
   String get availability_reply_later => 'هرد بعدين';
 
   @override
@@ -70,7 +79,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preset_work_label => 'في الشغل';
 
   @override
-  String get preset_free_label => 'فاضيلك';
+  String get preset_free_label => 'فاضي';
 
   @override
   String get interaction_hug => 'حضن';
@@ -79,16 +88,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get interaction_kiss => 'بوسة';
 
   @override
-  String get interaction_cheer_up => 'فرفش';
+  String get interaction_cheer_up => 'فرفشي';
 
   @override
   String get interaction_im_here => 'أنا هنا جنبك';
 
   @override
-  String get interaction_thinking_of_you => 'بفكر فيك';
+  String get interaction_thinking_of_you => 'بفكر فيكي';
 
   @override
-  String get interaction_good_night => 'تصبح على خير';
+  String get interaction_good_night => 'تصبحي على خير';
 
   @override
   String get button_send => 'إرسال';
@@ -106,10 +115,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get button_delete => 'حذف';
 
   @override
-  String get error_offline => 'مفيش اتصال بالإنترنت دلوقتي';
+  String get button_skip => 'تخطي';
 
   @override
-  String get error_sync_failed => 'التحديث متزامنش لسه، هنجرب تاني بهدوء';
+  String get error_offline => 'مفيش نت عندي دلوقتي';
+
+  @override
+  String get error_sync_failed => 'لسه التحديث متبعتش، هنجرب تاني بهدوء';
 
   @override
   String get time_now => 'لسه دلوقتي';
@@ -149,7 +161,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authLoginTitle => 'أهلاً تاني 🤍';
 
   @override
-  String get authSignupTitle => 'مساحتكم الخاصة 🤍';
+  String get authSignupTitle => 'مساحتنا الخاصة 🤍';
 
   @override
   String get authEmailLabel => 'البريد الإلكتروني';
@@ -174,10 +186,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'رسالة التأكيد وصلت على الإيميل — بعد تأكيد الحساب يمكن تسجيل الدخول.';
 
   @override
-  String get onboardingNameTitle => 'الاسم اللي يظهر لشريكك إيه؟';
+  String get onboardingNameTitle => 'نكتب الاسم إيه هنا؟';
 
   @override
-  String get onboardingNameHint => 'اسمك الظاهر';
+  String get onboardingNameHint => 'الاسم الظاهر';
 
   @override
   String get onboardingBirthDateLabel => 'تاريخ الميلاد (اختياري)';
@@ -192,7 +204,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingContinue => 'متابعة';
 
   @override
-  String get onboardingCharacterTitle => 'مين فيكم؟';
+  String get onboardingCharacterTitle => 'مين فينا دلوقتي؟';
 
   @override
   String get characterBoyLabel => 'محمد (شاب)';
@@ -201,16 +213,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get characterGirlLabel => 'تسبيح (بنت)';
 
   @override
-  String get pairingTitle => 'اربطوا حساباتكم';
+  String get pairingTitle => 'نربط حساباتنا 🤍';
 
   @override
-  String get pairingCreateTab => 'إنشاء مساحة';
+  String get pairingCreateTab => 'إنشاء مساحتنا';
 
   @override
-  String get pairingJoinTab => 'انضمام بكود';
+  String get pairingJoinTab => 'انضمام بالكود';
 
   @override
-  String get pairingWelcomeHint => 'رسالة ترحيب اختيارية لشريكك...';
+  String get pairingWelcomeHint => 'رسالة ترحيب نبدأ بيها مساحتنا...';
 
   @override
   String get pairingCreateButton => 'إنشاء كود الدعوة';
@@ -231,7 +243,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get pairingRegenerateCode => 'كود جديد';
 
   @override
-  String get pairingWaitingPartner => 'في انتظار شريكك يدخل الكود...';
+  String get pairingWaitingPartner => 'مستنيك تدخلي الكود...';
 
   @override
   String get pairingRefreshStatus => 'تحديث الحالة';
@@ -251,11 +263,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeWaitingPartnerCard => 'في انتظار انضمام شريكك';
+  String get homeWaitingPartnerCard => 'مستنيك تنضمي ليا هنا 🤍';
 
   @override
-  String get homeDay1Banner =>
-      'أساس اليوم 1 جاهز · الحالات المباشرة والودجت جايين في الأيام الجاية';
+  String get homeDay1Banner => 'مساحتنا جاهزة 🤍';
 
   @override
   String get settingsTitle => 'الإعدادات';
@@ -271,7 +282,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsUnpairConfirm =>
-      'فك الربط دلوقتي؟ تقدروا تربطوا تاني بعدين.';
+      'نفك الربط دلوقتي؟ نقدر نربط تاني في أي وقت.';
 
   @override
   String get settingsDeleteAccount => 'حذف الحساب';
@@ -289,25 +300,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get save => 'حفظ';
 
   @override
-  String get statusMySectionTitle => 'حالتك دلوقتي';
+  String get statusMySectionTitle => 'حالتي دلوقتي';
 
   @override
-  String get statusPartnerSectionTitle => 'حالة شريكك';
+  String get statusPartnerSectionTitle => 'حالتها دلوقتي';
 
   @override
   String get statusQuickPresetsTitle => 'اختصارات سريعة';
 
   @override
-  String get statusActivityTitle => 'بتعمل إيه';
+  String get statusActivityTitle => 'بعمل إيه';
 
   @override
   String get statusMoodTitle => 'المود';
 
   @override
-  String get statusAvailabilityTitle => 'تقدر ترد؟';
+  String get statusAvailabilityTitle => 'أقدر أرد؟';
 
   @override
-  String get statusOfflinePending => 'محفوظ محلياً · هيتزامن أول ما النت يرجع';
+  String get statusOfflinePending => 'محفوظ هنا · هيتبعت أول ما النت يرجع';
 
   @override
   String get statusPartnerEmpty => 'لسه محطش حالة';
@@ -327,13 +338,13 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get welcomeEnvelopeTitle => 'رسالة مستنياك';
+  String get welcomeEnvelopeTitle => 'رسالة مستنياني 🤍';
 
   @override
   String get welcomeEnvelopeTapToOpen => 'اضغط لفتح الظرف';
 
   @override
-  String get welcomeEnvelopeEnterSpace => 'يلا على مساحتكم';
+  String get welcomeEnvelopeEnterSpace => 'يلا على مساحتنا 🤍';
 
   @override
   String get welcomeEnvelopeDefaultMessage =>
@@ -346,7 +357,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notesSectionTitle => 'رسايل صغيرة';
 
   @override
-  String get notesInputHint => 'سيب لها كلمة حلوة...';
+  String get notesInputHint => 'سيبلها كلمة حلوة...';
 
   @override
   String get notesEmpty => 'مفيش رسايل صغيرة لسه 🤍';
@@ -378,26 +389,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get interactionRateLimitError => 'استنى كام ثانية قبل ما تبعت تاني';
 
   @override
-  String get interactionDetailTitle => 'لحظة بينكم';
+  String get interactionDetailTitle => 'لحظة بينّا 🤍';
 
   @override
   String get settingsReduceMotion => 'تقليل الحركة';
 
   @override
-  String get settingsReduceMotionSubtitle =>
-      'إيقاف حركات التنفس والنجوم والمؤثرات المتحركة';
+  String get settingsReduceMotionSubtitle => 'إيقاف الحركات والنجوم المتحركة';
 
   @override
-  String get ambienceMorningGreeting => 'صباح الفل ☀️';
+  String get ambienceMorningGreeting => 'صباح الفل';
 
   @override
-  String get ambienceAfternoonGreeting => 'يومك يعدي على خير 🌤️';
+  String get ambienceAfternoonGreeting => 'يومك يعدي على خير';
 
   @override
-  String get ambienceSunsetGreeting => 'قربت تخلص يومك 🌇';
+  String get ambienceSunsetGreeting => 'قربت تخلص يومك';
 
   @override
-  String get ambienceNightGreeting => 'سهران ولا داخل تنام؟ 🌙';
+  String get ambienceNightGreeting => 'سهران ولا داخل تنام؟';
 
   @override
   String takeoverReceivedBanner(String name, String gesture) {
@@ -420,10 +430,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarEditTitle => 'تعديل الرسالة';
 
   @override
-  String get sweetJarInputHint => 'سيب كلمة حلوة تفتحوها بعدين...';
+  String get sweetJarInputHint => 'سيبلها كلمة حلوة نفتحها بعدين...';
 
   @override
-  String get sweetJarEmpty => 'برطمان الكلام الحلو مستني أول رسالة منكم.';
+  String get sweetJarEmpty => 'برطمان كلامنا الحلو مستني أول رسالة مننا 🤍';
 
   @override
   String get sweetJarEmptyCategory => 'مفيش رسايل في التصنيف ده لسه.';
@@ -432,19 +442,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarAllCategories => 'الكل';
 
   @override
-  String get sweetJarCategoryGeneral => 'عام 💛';
+  String get sweetJarCategoryGeneral => 'عام';
 
   @override
-  String get sweetJarCategoryMissMe => 'لما توحشني 🤍';
+  String get sweetJarCategoryMissMe => 'لما توحشيني';
 
   @override
-  String get sweetJarCategorySad => 'وقت الزعل 🫂';
+  String get sweetJarCategorySad => 'وقت الزعل';
 
   @override
-  String get sweetJarCategoryStudying => 'للمذاكرة 📚';
+  String get sweetJarCategoryStudying => 'للمذاكرة';
 
   @override
-  String get sweetJarCategoryMorning => 'الصباح ☀️';
+  String get sweetJarCategoryMorning => 'الصباح';
 
   @override
   String get sweetJarDeleteConfirm => 'حذف الرسالة دي من برطمان الكلام الحلو؟';
@@ -453,53 +463,53 @@ class AppLocalizationsAr extends AppLocalizations {
   String get syncMagicLabel => 'نفس الإحساس دلوقتي 🤍';
 
   @override
-  String get settingsTogetherMode => 'وضع مع بعض (Together)';
+  String get settingsTogetherMode => 'وضع مع بعض';
 
   @override
-  String get settingsTogetherModeSubtitle =>
-      'دمج الشخصيتين في مشهد واحد لما تعملوا نفس النشاط';
+  String get settingsTogetherModeSubtitle => 'مشهد واحد لما نعمل نفس الحاجة';
 
   @override
   String get settingsNotificationsTitle => 'الإشعارات';
 
   @override
-  String get settingsNotificationsSubtitle => 'اختار التحديثات اللي حابب توصلك';
+  String get settingsNotificationsSubtitle => 'اختار الإشعارات اللي تحب توصلك';
 
   @override
   String get settingsHideActivity => 'إخفاء النشاط مؤقتًا';
 
   @override
-  String get settingsHideActivitySubtitle =>
-      'يظهر لشريكك إنك مسترخي مع إبقاء المود والاستعداد ظاهرين';
+  String get settingsHideActivitySubtitle => 'يبان إني رايق مع إظهار المود';
 
   @override
   String get notificationsIndependentHint =>
-      'التفضيلات دي مستقلة تمامًا عن حالتك (متاح / رد لاحقًا / عدم إزعاج).';
+      'التفضيلات دي مستقلة تمامًا عن حالتك (فاضي / هرد بعدين / مشغول).';
+
+  @override
+  String get notificationsIndependentHint_girl =>
+      'التفضيلات دي مستقلة تمامًا عن حالتك (فاضية / هرد بعدين / مشغولة).';
 
   @override
   String get notificationsNotesTitle => 'الرسايل الصغيرة';
 
   @override
   String get notificationsNotesSubtitle =>
-      'إشعار لطيف عند وصول رسالة جديدة (بدون عرض نص الرسالة على شاشة القفل)';
+      'إشعار لما تسيبلي كلمة حلوة (من غير ما الكلام يبان على القفل)';
 
   @override
   String get notificationsInteractionsTitle => 'التفاعلات والمشاعر';
 
   @override
   String get notificationsInteractionsSubtitle =>
-      'إشعار عند إرسال حضن أو لمسة اهتمام';
+      'إشعار لما تبعتلي حضن أو بوسة أو لمسة اهتمام';
 
   @override
   String get notificationsStatusTitle => 'تحديثات الحالة';
 
   @override
-  String get notificationsStatusSubtitle =>
-      'إشعار لما شريكك يغيّر نشاطه أو موده';
+  String get notificationsStatusSubtitle => 'إشعار لما تغيّر حالتها أو مودها';
 
   @override
-  String get notificationsChannelAndroid =>
-      'إشعارات أندرويد مفعّلة عبر Firebase (FCM)';
+  String get notificationsChannelAndroid => 'الإشعارات شغّالة على موبايلك 🤍';
 
   @override
   String get notificationsChannelIos =>
@@ -507,7 +517,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String bannerNewNote(String name) {
-    return '$name بعتلك رسالة صغيرة 🤍';
+    return '$name سابلك كلمة حلوة 💌';
   }
 
   @override
@@ -519,13 +529,64 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAppearance => 'المظهر';
 
   @override
-  String get settingsAppearanceSubtitle => 'اختار مظهر مساحة بينكم';
+  String get settingsAppearanceSubtitle => 'نختار شكل مساحتنا';
 
   @override
   String get appearanceDark => 'داكن';
 
   @override
   String get appearanceLight => 'فاتح';
+
+  @override
+  String get appearanceModernTwilight => 'توايلايت مودرن';
+
+  @override
+  String get appearanceDarkSubtitle => 'ليلي دافي بألوان بينّا';
+
+  @override
+  String get appearanceLightSubtitle => 'صباحي ناعم ومريح للعين';
+
+  @override
+  String get appearanceModernTwilightSubtitle => 'نيلي زجاجي عصري وهادي';
+
+  @override
+  String get settingsAccountSection => 'الحساب';
+
+  @override
+  String get interactionSendBack => 'رد بالمثل 🤍';
+
+  @override
+  String get outfitColorsTitle => 'ألوان اللبس';
+
+  @override
+  String get outfitColorsSubtitle => 'غيّر لون الهودي والبنطلون في أي وقت';
+
+  @override
+  String get outfitCustomHexLabel => 'كود اللون (HEX)';
+
+  @override
+  String get outfitHexHint => '#1F6F5B';
+
+  @override
+  String get outfitInvalidHex => 'اكتب كود لون صحيح زي #1F6F5B';
+
+  @override
+  String get outfitResetDefault => 'الرجوع للون الافتراضي';
+
+  @override
+  String get outfitPieceBoyHoodie => 'الهودي';
+
+  @override
+  String get outfitPieceBoyPants => 'البنطلون';
+
+  @override
+  String get outfitPieceGirlHijab => 'الطرحة';
+
+  @override
+  String get outfitPieceGirlTop => 'البلوفر';
+
+  @override
+  String get outfitPieceGirlSkirt => 'التنورة';
 
   @override
   String get errorInvalidCredentials => 'الإيميل أو كلمة المرور مش مظبوطين';
@@ -544,7 +605,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorEmailNotConfirmed => 'لازم تأكيد الحساب من الإيميل الأول';
 
   @override
-  String get errorAlreadyPaired => 'تم الربط بالفعل مع شريك';
+  String get errorAlreadyPaired => 'إحنا مربوطين ببعض بالفعل 🤍';
 
   @override
   String get errorInviteInvalid => 'الكود ده مش صالح أو اتستخدم قبل كده';
@@ -553,10 +614,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errorInviteExpired => 'الكود ده انتهت صلاحيته، لازم كود جديد';
 
   @override
-  String get errorInviteOwn => 'ده كود الدعوة الخاص بيكم — للمشاركة مع الشريك';
+  String get errorInviteOwn => 'ده كودنا — ابعتهولها عشان نربط';
 
   @override
-  String get errorCoupleFull => 'المساحة دي فيها شخصين بالفعل';
+  String get errorCoupleFull => 'مساحتنا مربوطة بينّا بالفعل 🤍';
 
   @override
   String get errorProfileFirst => 'لازم استكمال الملف الشخصي الأول';
@@ -566,7 +627,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String interactionRequestTitle(String gesture) {
-    return 'طلب منك $gesture 🤍';
+    return 'طالب منك $gesture 🤍';
   }
 
   @override
@@ -598,7 +659,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get activity_at_work_girl => 'في الجامعة';
 
   @override
-  String get activity_working_girl => 'مشغولة في البيت';
+  String get activity_working_girl => 'بنضّف البيت';
+
+  @override
+  String get activity_coding_girl => 'ببرمج';
+
+  @override
+  String get activity_homework_girl => 'بكتب واجبات';
 
   @override
   String get activity_relaxing_girl => 'رايقة';
@@ -625,6 +692,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get availability_available_girl => 'فاضية';
 
   @override
+  String get availability_can_call_girl => 'تقدر ترن عليّ';
+
+  @override
   String get availability_do_not_disturb_girl => 'مشغولة شوية';
 
   @override
@@ -637,31 +707,81 @@ class AppLocalizationsAr extends AppLocalizations {
   String get preset_work_label_girl => 'في الجامعة';
 
   @override
-  String get preset_free_label_girl => 'فاضيالك';
+  String get preset_free_label_girl => 'فاضية';
 
   @override
-  String get ambienceMorningGreeting_girl => 'صباح الفل يا جميلة ☀️';
+  String get ambienceMorningGreeting_girl => 'صباح الفل يا جميلة';
 
   @override
-  String get ambienceAfternoonGreeting_girl => 'يا رب يومك يبقى خفيف وحلو 🌤️';
+  String get ambienceAfternoonGreeting_girl => 'يا رب يومك يبقى خفيف وحلو';
 
   @override
-  String get ambienceSunsetGreeting_girl => 'قربت تخلصي يومك 🌇';
+  String get ambienceSunsetGreeting_girl => 'قربت تخلصي يومك';
 
   @override
-  String get ambienceNightGreeting_girl => 'سهرانة ولا داخلة تنامي؟ 🌙';
+  String get ambienceNightGreeting_girl => 'سهرانة ولا داخلة تنامي؟';
 
   @override
-  String get interactionsSectionTitle_girl => 'ابعتيله حاجة';
+  String get interactionsSectionTitle_girl => 'ابعتيلي حاجة';
 
   @override
-  String get notesInputHint_girl => 'سيبي له كلمة حلوة...';
+  String get notesInputHint_girl => 'سيبيلي كلمة حلوة...';
 
   @override
   String get notesQuickPick3_girl => 'اشرب مية 💧';
 
   @override
   String get statusPartnerEmpty_girl => 'لسه محطتش حالة';
+
+  @override
+  String get pairingWaitingPartner_girl => 'مستنياه يدخل الكود...';
+
+  @override
+  String get homeWaitingPartnerCard_girl => 'مستنياه ينضم لينا هنا 🤍';
+
+  @override
+  String get welcomeEnvelopeTitle_girl => 'رسالة مني ليكي 🤍';
+
+  @override
+  String get welcomeEnvelopeTapToOpen_girl => 'اضغطي لفتح الظرف';
+
+  @override
+  String get outfitColorsSubtitle_girl =>
+      'غيّري ألوان الطرحة والبلوفر والتنورة في أي وقت';
+
+  @override
+  String bannerNewNote_girl(String name) {
+    return '$name سابتلك كلمة حلوة 💌';
+  }
+
+  @override
+  String bannerStatusUpdated_girl(String name) {
+    return '$name حدّثت حالتها دلوقتي ✨';
+  }
+
+  @override
+  String get settingsHideActivitySubtitle_girl =>
+      'يبان إني رايقة مع إظهار المود';
+
+  @override
+  String get notificationsNotesSubtitle_girl =>
+      'إشعار لما أسيبلك كلمة حلوة (من غير ما الكلام يبان على القفل)';
+
+  @override
+  String get notificationsInteractionsSubtitle_girl =>
+      'إشعار لما أبعتلك حضن أو بوسة أو لمسة اهتمام';
+
+  @override
+  String get notificationsStatusSubtitle_girl =>
+      'إشعار لما أغيّر حالتي أو مودي';
+
+  @override
+  String get errorInviteOwn_girl => 'ده كودنا — ابعتيهولي عشان نربط';
+
+  @override
+  String interactionRequestTitle_girl(String gesture) {
+    return 'طالبة منك $gesture 🤍';
+  }
 
   @override
   String interactionAcceptedBanner_girl(String name) {
@@ -691,15 +811,110 @@ class AppLocalizationsAr extends AppLocalizations {
       'استني كام ثانية قبل ما تبعتي تاني';
 
   @override
-  String get sweetJarInputHint_girl => 'سيبي كلمة حلوة تفتحوها بعدين...';
+  String get sweetJarInputHint_girl => 'سيبيلي كلمة حلوة نفتحها بعدين...';
 
   @override
   String get settingsNotificationsSubtitle_girl =>
-      'اختاري التحديثات اللي حابة توصلك';
+      'اختاري الإشعارات اللي تحبي توصلك';
 
   @override
-  String get settingsAppearanceSubtitle_girl => 'اختاري مظهر مساحة بينكم';
+  String get settingsAppearanceSubtitle_girl => 'اختاري شكل مساحتنا';
 
   @override
-  String get welcomeEnvelopeTapToOpen_girl => 'اضغطي لفتح الظرف';
+  String get interaction_cheer_up_girl => 'فرفش';
+
+  @override
+  String get interaction_thinking_of_you_girl => 'بفكر فيك';
+
+  @override
+  String get interaction_good_night_girl => 'تصبح على خير';
+
+  @override
+  String interactionsIncomingTitle_girl(String gesture) {
+    return 'بعتتلك $gesture';
+  }
+
+  @override
+  String get sweetJarCategoryMissMe_girl => 'لما توحشني';
+
+  @override
+  String get kissVariantSheetTitle => 'تختار بوسة فين؟';
+
+  @override
+  String get kissVariantSheetTitle_girl => 'تختاري بوسة فين؟';
+
+  @override
+  String get outfitSliderHue => 'اللون';
+
+  @override
+  String get outfitSliderSaturation => 'قوة اللون';
+
+  @override
+  String get outfitSliderLightness => 'فاتح / غامق';
+
+  @override
+  String get outfitResetShort => 'الافتراضي';
+
+  @override
+  String get interactionActionHug => 'احضنها 🤍';
+
+  @override
+  String get interactionActionHug_girl => 'احضنيه 🤍';
+
+  @override
+  String get interactionActionKissCheek => 'بوسها 🤍';
+
+  @override
+  String get interactionActionKissCheek_girl => 'بوسيه 🤍';
+
+  @override
+  String get interactionActionKissHead => 'بوس راسها 🤍';
+
+  @override
+  String get interactionActionKissHead_girl => 'بوسي راسه 🤍';
+
+  @override
+  String get interactionActionCheerUp => 'فرفشها 🤍';
+
+  @override
+  String get interactionActionCheerUp_girl => 'فرفشيه 🤍';
+
+  @override
+  String get interactionActionImHere => 'أنا هنا جنبك 🤍';
+
+  @override
+  String get interactionActionThinkingOfYou => 'بفكر فيكي 🤍';
+
+  @override
+  String get interactionActionThinkingOfYou_girl => 'بفكر فيك 🤍';
+
+  @override
+  String get interactionActionGoodNight => 'تصبحي على خير 🤍';
+
+  @override
+  String get interactionActionGoodNight_girl => 'تصبح على خير 🤍';
+
+  @override
+  String get interactionActionSent => 'تم الإرسال 🤍';
+
+  @override
+  String get quickNotesManageTitle => 'الرسائل السريعة';
+
+  @override
+  String get quickNotesAddHint => 'رسالة سريعة جديدة...';
+
+  @override
+  String get quickNotesAddButton => 'إضافة';
+
+  @override
+  String get quickNotesEditTitle => 'تعديل الرسالة السريعة';
+
+  @override
+  String get quickNotesSaveButton => 'حفظ';
+
+  @override
+  String get quickNotesResetButton => 'استعادة الافتراضي';
+
+  @override
+  String get quickNotesManageTooltip => 'إضافة أو تعديل الرسائل السريعة';
 }

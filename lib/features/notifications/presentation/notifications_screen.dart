@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
+import '../../../data/models/user_model.dart';
+import '../../../providers/auth_provider.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/notifications_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
@@ -48,6 +50,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final prefs = ref.watch(notificationPrefsProvider);
+    final isGirl =
+        ref.watch(currentProfileProvider).valueOrNull?.avatarType ==
+            AvatarType.girl;
     final isAndroid = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
     return Scaffold(
@@ -71,7 +76,9 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
-                          l10n.notificationsIndependentHint,
+                          isGirl
+                              ? l10n.notificationsIndependentHint_girl
+                              : l10n.notificationsIndependentHint,
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ),
@@ -88,7 +95,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         child: Icon(Icons.edit_note_rounded),
                       ),
                       title: Text(l10n.notificationsNotesTitle),
-                      subtitle: Text(l10n.notificationsNotesSubtitle),
+                      subtitle: Text(
+                        isGirl
+                            ? l10n.notificationsNotesSubtitle_girl
+                            : l10n.notificationsNotesSubtitle,
+                      ),
                       value: prefs.notesEnabled,
                       onChanged: (value) => _update(notesEnabled: value),
                     ),
@@ -98,7 +109,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         child: Icon(Icons.favorite_border_rounded),
                       ),
                       title: Text(l10n.notificationsInteractionsTitle),
-                      subtitle: Text(l10n.notificationsInteractionsSubtitle),
+                      subtitle: Text(
+                        isGirl
+                            ? l10n.notificationsInteractionsSubtitle_girl
+                            : l10n.notificationsInteractionsSubtitle,
+                      ),
                       value: prefs.interactionsEnabled,
                       onChanged: (value) =>
                           _update(interactionsEnabled: value),
@@ -109,7 +124,11 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         child: Icon(Icons.auto_awesome_outlined),
                       ),
                       title: Text(l10n.notificationsStatusTitle),
-                      subtitle: Text(l10n.notificationsStatusSubtitle),
+                      subtitle: Text(
+                        isGirl
+                            ? l10n.notificationsStatusSubtitle_girl
+                            : l10n.notificationsStatusSubtitle,
+                      ),
                       value: prefs.statusNotificationsEnabled,
                       onChanged: (value) => _update(statusEnabled: value),
                     ),
@@ -121,22 +140,32 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                 InlineErrorBanner(message: _error!),
               ],
               const SizedBox(height: 16),
-              Card(
-                child: ListTile(
-                  leading: ExcludeSemantics(
-                    child: Icon(
-                      isAndroid
-                          ? Icons.notifications_active_outlined
-                          : Icons.notifications_none_rounded,
-                      color: context.starry.accentOnSurface,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    ExcludeSemantics(
+                      child: Icon(
+                        isAndroid
+                            ? Icons.notifications_active_outlined
+                            : Icons.notifications_none_rounded,
+                        size: 16,
+                        color: context.starry.accentOnSurface,
+                      ),
                     ),
-                  ),
-                  title: Text(
-                    isAndroid
-                        ? l10n.notificationsChannelAndroid
-                        : l10n.notificationsChannelIos,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: Text(
+                        isAndroid
+                            ? l10n.notificationsChannelAndroid
+                            : l10n.notificationsChannelIos,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: context.starry.textSecondary,
+                            ),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

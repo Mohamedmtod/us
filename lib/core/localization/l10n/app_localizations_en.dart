@@ -13,16 +13,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Between Us';
 
   @override
-  String get appSubtitle => 'A little world for two';
+  String get appSubtitle => 'Our little world for just the two of us 🤍';
 
   @override
   String get activity_studying => 'Studying';
 
   @override
-  String get activity_at_work => 'At Work';
+  String get activity_at_work => 'At work';
 
   @override
   String get activity_working => 'Working on something';
+
+  @override
+  String get activity_coding => 'Coding';
+
+  @override
+  String get activity_homework => 'Writing Notes';
 
   @override
   String get activity_break => 'Taking a Break';
@@ -55,6 +61,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availability_available => 'Available';
 
   @override
+  String get availability_can_call => 'Call anytime';
+
+  @override
   String get availability_reply_later => 'Reply Later';
 
   @override
@@ -70,7 +79,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preset_work_label => 'At work';
 
   @override
-  String get preset_free_label => 'Free for you';
+  String get preset_free_label => 'Available';
 
   @override
   String get interaction_hug => 'Hug';
@@ -106,10 +115,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get button_delete => 'Delete';
 
   @override
-  String get error_offline => 'You\'re offline right now';
+  String get button_skip => 'Skip';
 
   @override
-  String get error_sync_failed => 'Couldn\'t sync just yet, will retry gently';
+  String get error_offline => 'No internet connection right now';
+
+  @override
+  String get error_sync_failed => 'Not synced yet, will retry gently';
 
   @override
   String get time_now => 'Just now';
@@ -128,10 +140,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get time_stale_indicator => 'Updated a while ago';
 
   @override
-  String get authLoginTitle => 'Welcome Back';
+  String get authLoginTitle => 'Welcome Back 🤍';
 
   @override
-  String get authSignupTitle => 'Create Your Space';
+  String get authSignupTitle => 'Our Private Space 🤍';
 
   @override
   String get authEmailLabel => 'Email';
@@ -153,13 +165,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authEmailConfirmNotice =>
-      'Check your email to confirm your account, then sign in.';
+      'Confirmation link sent by email — confirm to sign in.';
 
   @override
-  String get onboardingNameTitle => 'What should your partner call you?';
+  String get onboardingNameTitle => 'What name should we show here?';
 
   @override
-  String get onboardingNameHint => 'Your display name';
+  String get onboardingNameHint => 'Display name';
 
   @override
   String get onboardingBirthDateLabel => 'Birth date (optional)';
@@ -174,7 +186,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingContinue => 'Continue';
 
   @override
-  String get onboardingCharacterTitle => 'Choose your character';
+  String get onboardingCharacterTitle => 'Who is signing in?';
 
   @override
   String get characterBoyLabel => 'Mohamed (Boy)';
@@ -183,23 +195,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get characterGirlLabel => 'Tasbeeh (Girl)';
 
   @override
-  String get pairingTitle => 'Connect Together';
+  String get pairingTitle => 'Link Our Accounts 🤍';
 
   @override
-  String get pairingCreateTab => 'Create Space';
+  String get pairingCreateTab => 'Create Our Space';
 
   @override
-  String get pairingJoinTab => 'Join Partner';
+  String get pairingJoinTab => 'Join With Code';
 
   @override
-  String get pairingWelcomeHint =>
-      'Optional welcome message for your partner...';
+  String get pairingWelcomeHint => 'Leave a warm welcome note for us...';
 
   @override
-  String get pairingCreateButton => 'Create Couple & Get Code';
+  String get pairingCreateButton => 'Create Invite Code';
 
   @override
-  String get pairingCodeLabel => 'Your Invite Code';
+  String get pairingCodeLabel => 'Invite Code';
 
   @override
   String get pairingCodeHint => 'Single-use · Expires in 24 hours';
@@ -214,17 +225,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pairingRegenerateCode => 'New Code';
 
   @override
-  String get pairingWaitingPartner =>
-      'Waiting for your partner to enter the code...';
+  String get pairingWaitingPartner => 'Waiting for you to enter our code...';
 
   @override
-  String get pairingRefreshStatus => 'Check if joined';
+  String get pairingRefreshStatus => 'Check Status';
 
   @override
-  String get pairingEnterCodeHint => 'Enter 8-character invite code';
+  String get pairingEnterCodeHint => '8-character invite code';
 
   @override
-  String get pairingJoinButton => 'Join Couple';
+  String get pairingJoinButton => 'Join';
 
   @override
   String get homeDay1Title => 'Between Us 🤍';
@@ -235,11 +245,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeWaitingPartnerCard => 'Waiting for your partner to join';
+  String get homeWaitingPartnerCard => 'Waiting for you to join me here 🤍';
 
   @override
-  String get homeDay1Banner =>
-      'Day 1 Foundation Ready · Live status & widgets arrive next';
+  String get homeDay1Banner => 'Our space is ready 🤍';
 
   @override
   String get settingsTitle => 'Settings';
@@ -251,18 +260,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsProfile => 'Profile';
 
   @override
-  String get settingsUnpair => 'Unpair Couple';
+  String get settingsUnpair => 'Unpair';
 
   @override
   String get settingsUnpairConfirm =>
-      'Unpair from this couple? Both of you will be free to pair again.';
+      'Unpair right now? We can always pair back anytime.';
 
   @override
   String get settingsDeleteAccount => 'Delete Account';
 
   @override
   String get settingsDeleteConfirm =>
-      'Delete your account and all data permanently?';
+      'Delete this account and all data permanently?';
 
   @override
   String get settingsSignOut => 'Sign Out';
@@ -274,26 +283,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get save => 'Save';
 
   @override
-  String get statusMySectionTitle => 'Your Status';
+  String get statusMySectionTitle => 'My Status Right Now';
 
   @override
-  String get statusPartnerSectionTitle => 'Partner Status';
+  String get statusPartnerSectionTitle => 'Her Status';
 
   @override
   String get statusQuickPresetsTitle => 'Quick Presets';
 
   @override
-  String get statusActivityTitle => 'Activity';
+  String get statusActivityTitle => 'What I\'m Doing';
 
   @override
   String get statusMoodTitle => 'Mood';
 
   @override
-  String get statusAvailabilityTitle => 'Availability';
+  String get statusAvailabilityTitle => 'Can You Reply?';
 
   @override
-  String get statusOfflinePending =>
-      'Saved offline · will sync when back online';
+  String get statusOfflinePending => 'Saved here · will sync once online';
 
   @override
   String get statusPartnerEmpty => 'No status shared yet';
@@ -304,17 +312,17 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get welcomeEnvelopeTitle => 'A Note Waiting For You';
+  String get welcomeEnvelopeTitle => 'A Note Waiting For Me 🤍';
 
   @override
   String get welcomeEnvelopeTapToOpen => 'Tap to open the envelope';
 
   @override
-  String get welcomeEnvelopeEnterSpace => 'Enter Our Space';
+  String get welcomeEnvelopeEnterSpace => 'Enter Our Space 🤍';
 
   @override
   String get welcomeEnvelopeDefaultMessage =>
-      'I built this little place so we always stay close, even on busy days 🤍';
+      'I built this little place for us so we stay close even on busy days 🤍';
 
   @override
   String get settingsReplayWelcome => 'Replay Welcome Envelope';
@@ -329,23 +337,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notesEmpty => 'No little notes yet 🤍';
 
   @override
-  String get notesQuickPick1 => 'Thinking of you 🤍';
+  String get notesQuickPick1 => 'Missing you 🤍';
 
   @override
-  String get notesQuickPick2 => 'Hope your day is gentle';
+  String get notesQuickPick2 => 'May your day be gentle';
 
   @override
   String get notesQuickPick3 => 'Drink some water 💧';
 
   @override
-  String get notesQuickPick4 => 'Missing your smile';
+  String get notesQuickPick4 => 'So glad you\'re in my life';
 
   @override
   String get notesRateLimitError =>
       'Wait a few seconds before sending another note';
 
   @override
-  String get interactionsSectionTitle => 'Send a Gesture';
+  String get interactionsSectionTitle => 'Send Her Something';
 
   @override
   String interactionsIncomingTitle(String gesture) {
@@ -354,29 +362,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interactionRateLimitError =>
-      'Wait a few seconds before sending the same gesture again';
+      'Wait a few seconds before sending again';
 
   @override
-  String get interactionDetailTitle => 'Shared Moment';
+  String get interactionDetailTitle => 'A Moment Between Us 🤍';
 
   @override
   String get settingsReduceMotion => 'Reduce Motion';
 
   @override
-  String get settingsReduceMotionSubtitle =>
-      'Pause breathing, sparkles, and overlay motion';
+  String get settingsReduceMotionSubtitle => 'Pause ambient & moment motion';
 
   @override
-  String get ambienceMorningGreeting => 'Good morning ☀️';
+  String get ambienceMorningGreeting => 'Good morning';
 
   @override
-  String get ambienceAfternoonGreeting => 'Gentle afternoon 🌤️';
+  String get ambienceAfternoonGreeting => 'Hope your day goes gently';
 
   @override
-  String get ambienceSunsetGreeting => 'Cozy sunset 🌇';
+  String get ambienceSunsetGreeting => 'Cozy sunset';
 
   @override
-  String get ambienceNightGreeting => 'Starry night 🌙';
+  String get ambienceNightGreeting => 'Up late or heading to bed?';
 
   @override
   String takeoverReceivedBanner(String name, String gesture) {
@@ -399,11 +406,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sweetJarEditTitle => 'Edit Note';
 
   @override
-  String get sweetJarInputHint =>
-      'Leave a warm note for later (max 200 chars)...';
+  String get sweetJarInputHint => 'Leave her a warm note for us later...';
 
   @override
-  String get sweetJarEmpty => 'Your Sweet Jar is waiting for the first note.';
+  String get sweetJarEmpty => 'Our Sweet Jar is waiting for our first note 🤍';
 
   @override
   String get sweetJarEmptyCategory => 'No notes in this category yet.';
@@ -412,75 +418,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sweetJarAllCategories => 'All';
 
   @override
-  String get sweetJarCategoryGeneral => 'General 💛';
+  String get sweetJarCategoryGeneral => 'General';
 
   @override
-  String get sweetJarCategoryMissMe => 'Miss Me 🤍';
+  String get sweetJarCategoryMissMe => 'Miss Me';
 
   @override
-  String get sweetJarCategorySad => 'When Sad 🫂';
+  String get sweetJarCategorySad => 'When Sad';
 
   @override
-  String get sweetJarCategoryStudying => 'Studying 📚';
+  String get sweetJarCategoryStudying => 'Studying';
 
   @override
-  String get sweetJarCategoryMorning => 'Morning ☀️';
+  String get sweetJarCategoryMorning => 'Morning';
 
   @override
-  String get sweetJarDeleteConfirm => 'Delete this note from your Sweet Jar?';
+  String get sweetJarDeleteConfirm => 'Delete this note from our Sweet Jar?';
 
   @override
-  String get syncMagicLabel => 'In sync right now 🤍';
+  String get syncMagicLabel => 'Feeling the same right now 🤍';
 
   @override
-  String get settingsTogetherMode => 'Together Mode';
+  String get settingsTogetherMode => 'Together mode';
 
   @override
   String get settingsTogetherModeSubtitle =>
-      'Combine your characters into a shared scene when doing the same activity';
+      'One shared scene for same activity';
 
   @override
   String get settingsNotificationsTitle => 'Notifications';
 
   @override
-  String get settingsNotificationsSubtitle =>
-      'Choose which partner updates notify you';
+  String get settingsNotificationsSubtitle => 'Choose which updates reach you';
 
   @override
   String get settingsHideActivity => 'Hide Activity Temporarily';
 
   @override
-  String get settingsHideActivitySubtitle =>
-      'Shows Relaxing to your partner while keeping Mood and Availability visible';
+  String get settingsHideActivitySubtitle => 'Show relaxing; keep mood visible';
 
   @override
   String get notificationsIndependentHint =>
-      'These toggles work independently of your Availability status.';
+      'These settings work independently of availability.';
+
+  @override
+  String get notificationsIndependentHint_girl =>
+      'These settings work independently of availability.';
 
   @override
   String get notificationsNotesTitle => 'Little Notes';
 
   @override
   String get notificationsNotesSubtitle =>
-      'Notify gently when your partner sends a new note (text stays private on lock screen)';
+      'Notify when you leave me a sweet note (text stays hidden on lock screen)';
 
   @override
   String get notificationsInteractionsTitle => 'Interactions & Gestures';
 
   @override
   String get notificationsInteractionsSubtitle =>
-      'Notify when your partner sends a hug, kiss, or gesture';
+      'Notify when you send me a hug, kiss, or gesture';
 
   @override
   String get notificationsStatusTitle => 'Status Changes';
 
   @override
   String get notificationsStatusSubtitle =>
-      'Notify when your partner updates their activity or mood';
+      'Notify when she updates her activity or mood';
 
   @override
   String get notificationsChannelAndroid =>
-      'Android push active via Firebase (FCM HTTP v1)';
+      'Notifications are active on your phone 🤍';
 
   @override
   String get notificationsChannelIos =>
@@ -488,19 +496,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bannerNewNote(String name) {
-    return '$name sent a new little note 🤍';
+    return '$name left you a sweet note 💌';
   }
 
   @override
   String bannerStatusUpdated(String name) {
-    return '$name updated their status ✨';
+    return '$name updated his status ✨';
   }
 
   @override
   String get settingsAppearance => 'Appearance';
 
   @override
-  String get settingsAppearanceSubtitle => 'Choose how your shared space looks';
+  String get settingsAppearanceSubtitle => 'Choose how our space looks';
 
   @override
   String get appearanceDark => 'Dark';
@@ -509,49 +517,98 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceLight => 'Light';
 
   @override
+  String get appearanceModernTwilight => 'Modern Twilight';
+
+  @override
+  String get appearanceDarkSubtitle => 'Warm starry night';
+
+  @override
+  String get appearanceLightSubtitle => 'Soft lavender daylight';
+
+  @override
+  String get appearanceModernTwilightSubtitle => 'Sleek obsidian-indigo glass';
+
+  @override
+  String get settingsAccountSection => 'Account';
+
+  @override
+  String get interactionSendBack => 'Send back 🤍';
+
+  @override
+  String get outfitColorsTitle => 'Outfit Colors';
+
+  @override
+  String get outfitColorsSubtitle => 'Customize hoodie & pants colors anytime';
+
+  @override
+  String get outfitCustomHexLabel => 'Color HEX Code';
+
+  @override
+  String get outfitHexHint => '#1F6F5B';
+
+  @override
+  String get outfitInvalidHex => 'Enter a valid HEX color like #1F6F5B';
+
+  @override
+  String get outfitResetDefault => 'Reset to Default';
+
+  @override
+  String get outfitPieceBoyHoodie => 'Hoodie';
+
+  @override
+  String get outfitPieceBoyPants => 'Pants';
+
+  @override
+  String get outfitPieceGirlHijab => 'Hijab';
+
+  @override
+  String get outfitPieceGirlTop => 'Sweater';
+
+  @override
+  String get outfitPieceGirlSkirt => 'Skirt';
+
+  @override
   String get errorInvalidCredentials =>
-      'That email or password doesn\'t look right, try again';
+      'Email or password doesn\'t match, try again';
 
   @override
-  String get errorEmailTaken =>
-      'This email already has an account, try signing in';
+  String get errorEmailTaken => 'This email already has an account — sign in';
 
   @override
-  String get errorWeakPassword =>
-      'That password is a little weak, try a longer one';
+  String get errorWeakPassword => 'That password needs to be a bit longer';
 
   @override
-  String get errorInvalidEmail =>
-      'That email doesn\'t look right, please check it';
+  String get errorInvalidEmail => 'That email doesn\'t look right';
 
   @override
-  String get errorEmailNotConfirmed => 'Please confirm your email first';
+  String get errorEmailNotConfirmed =>
+      'Please confirm your account from email first';
 
   @override
-  String get errorAlreadyPaired => 'You\'re already paired with a partner';
+  String get errorAlreadyPaired => 'We\'re already linked together 🤍';
 
   @override
   String get errorInviteInvalid => 'That code isn\'t valid or was already used';
 
   @override
-  String get errorInviteExpired => 'That code has expired, ask for a new one';
+  String get errorInviteExpired => 'That code expired — generate a new one';
 
   @override
   String get errorInviteOwn =>
-      'That\'s your own invite code, share it with your partner';
+      'That\'s our invite code — send it to her to link up';
 
   @override
-  String get errorCoupleFull => 'This space already has two people';
+  String get errorCoupleFull => 'Our space already has the two of us 🤍';
 
   @override
-  String get errorProfileFirst => 'Finish your profile first, then try again';
+  String get errorProfileFirst => 'Please finish setting up the profile first';
 
   @override
-  String get errorSessionExpired => 'Your session ended, please sign in again';
+  String get errorSessionExpired => 'Session ended — please sign in again';
 
   @override
   String interactionRequestTitle(String gesture) {
-    return 'Sent you a $gesture request 🤍';
+    return 'Asking you for a $gesture 🤍';
   }
 
   @override
@@ -562,12 +619,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String interactionAcceptedBanner(String name) {
-    return '$name accepted your request 🤍';
+    return '$name accepted 🤍';
   }
 
   @override
   String interactionDeclinedBanner(String name) {
-    return '$name: not right now, still close 🤍';
+    return '$name is busy right now, will come back to you 🤍';
   }
 
   @override
@@ -583,7 +640,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activity_at_work_girl => 'At university';
 
   @override
-  String get activity_working_girl => 'Busy at home';
+  String get activity_working_girl => 'Cleaning at home';
+
+  @override
+  String get activity_coding_girl => 'Coding';
+
+  @override
+  String get activity_homework_girl => 'Doing Homework';
 
   @override
   String get activity_relaxing_girl => 'Relaxing';
@@ -610,6 +673,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get availability_available_girl => 'Available';
 
   @override
+  String get availability_can_call_girl => 'Call anytime';
+
+  @override
   String get availability_do_not_disturb_girl => 'A bit busy';
 
   @override
@@ -622,26 +688,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get preset_work_label_girl => 'At university';
 
   @override
-  String get preset_free_label_girl => 'Free for you';
+  String get preset_free_label_girl => 'Available';
 
   @override
-  String get ambienceMorningGreeting_girl => 'Good morning, lovely ☀️';
+  String get ambienceMorningGreeting_girl => 'Good morning, lovely';
 
   @override
   String get ambienceAfternoonGreeting_girl =>
-      'Hope your day is light and sweet 🌤️';
+      'Hope your day is light and sweet';
 
   @override
-  String get ambienceSunsetGreeting_girl => 'Almost done with your day 🌇';
+  String get ambienceSunsetGreeting_girl => 'Almost done with your day';
 
   @override
-  String get ambienceNightGreeting_girl => 'Still up or heading to sleep? 🌙';
+  String get ambienceNightGreeting_girl => 'Still up or heading to sleep?';
 
   @override
-  String get interactionsSectionTitle_girl => 'Send him something';
+  String get interactionsSectionTitle_girl => 'Send me something';
 
   @override
-  String get notesInputHint_girl => 'Leave him a sweet note...';
+  String get notesInputHint_girl => 'Leave me a sweet note...';
 
   @override
   String get notesQuickPick3_girl => 'Drink some water 💧';
@@ -650,23 +716,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statusPartnerEmpty_girl => 'No status shared yet';
 
   @override
+  String get pairingWaitingPartner_girl =>
+      'Waiting for him to enter the code...';
+
+  @override
+  String get homeWaitingPartnerCard_girl =>
+      'Waiting for him to join us here 🤍';
+
+  @override
+  String get welcomeEnvelopeTitle_girl => 'A Note From Me To You 🤍';
+
+  @override
+  String get welcomeEnvelopeTapToOpen_girl => 'Tap to open the envelope';
+
+  @override
+  String get outfitColorsSubtitle_girl =>
+      'Customize hijab, sweater & skirt colors anytime';
+
+  @override
+  String bannerNewNote_girl(String name) {
+    return '$name left you a sweet note 💌';
+  }
+
+  @override
+  String bannerStatusUpdated_girl(String name) {
+    return '$name updated her status ✨';
+  }
+
+  @override
+  String get settingsHideActivitySubtitle_girl =>
+      'Show relaxing; keep mood visible';
+
+  @override
+  String get notificationsNotesSubtitle_girl =>
+      'Notify when I leave you a sweet note (text stays hidden on lock screen)';
+
+  @override
+  String get notificationsInteractionsSubtitle_girl =>
+      'Notify when I send you a hug, kiss, or gesture';
+
+  @override
+  String get notificationsStatusSubtitle_girl =>
+      'Notify when I update my activity or mood';
+
+  @override
+  String get errorInviteOwn_girl =>
+      'That\'s our invite code — send it to me to link up';
+
+  @override
+  String interactionRequestTitle_girl(String gesture) {
+    return 'Asking you for a $gesture 🤍';
+  }
+
+  @override
   String interactionAcceptedBanner_girl(String name) {
-    return '$name accepted your request 🤍';
+    return '$name accepted 🤍';
   }
 
   @override
   String interactionDeclinedBanner_girl(String name) {
-    return '$name: not right now, still close 🤍';
+    return '$name is busy right now, will come back to you 🤍';
   }
 
   @override
-  String get statusActivityTitle_girl => 'Activity';
+  String get statusActivityTitle_girl => 'What Are You Doing';
 
   @override
-  String get notesQuickPick1_girl => 'Thinking of you 🤍';
+  String get notesQuickPick1_girl => 'Missing you 🤍';
 
   @override
-  String get notesQuickPick4_girl => 'Missing your smile';
+  String get notesQuickPick4_girl => 'So glad you\'re in my life';
 
   @override
   String get notesRateLimitError_girl =>
@@ -674,19 +793,113 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get interactionRateLimitError_girl =>
-      'Wait a few seconds before sending the same gesture again';
+      'Wait a few seconds before sending again';
 
   @override
-  String get sweetJarInputHint_girl => 'Leave a sweet note for later...';
+  String get sweetJarInputHint_girl => 'Leave me a sweet note for us later...';
 
   @override
   String get settingsNotificationsSubtitle_girl =>
-      'Choose which partner updates notify you';
+      'Choose which updates reach you';
 
   @override
-  String get settingsAppearanceSubtitle_girl =>
-      'Choose how your shared space looks';
+  String get settingsAppearanceSubtitle_girl => 'Choose how our space looks';
 
   @override
-  String get welcomeEnvelopeTapToOpen_girl => 'Tap to open the envelope';
+  String get interaction_cheer_up_girl => 'Cheer Up';
+
+  @override
+  String get interaction_thinking_of_you_girl => 'Thinking of You';
+
+  @override
+  String get interaction_good_night_girl => 'Good Night';
+
+  @override
+  String interactionsIncomingTitle_girl(String gesture) {
+    return 'Sent you $gesture';
+  }
+
+  @override
+  String get sweetJarCategoryMissMe_girl => 'Miss Me';
+
+  @override
+  String get kissVariantSheetTitle => 'Choose a kiss';
+
+  @override
+  String get kissVariantSheetTitle_girl => 'Choose a kiss';
+
+  @override
+  String get outfitSliderHue => 'Color';
+
+  @override
+  String get outfitSliderSaturation => 'Vividness';
+
+  @override
+  String get outfitSliderLightness => 'Light / Dark';
+
+  @override
+  String get outfitResetShort => 'Default';
+
+  @override
+  String get interactionActionHug => 'Hug her back 🤍';
+
+  @override
+  String get interactionActionHug_girl => 'Hug him back 🤍';
+
+  @override
+  String get interactionActionKissCheek => 'Kiss her 🤍';
+
+  @override
+  String get interactionActionKissCheek_girl => 'Kiss him 🤍';
+
+  @override
+  String get interactionActionKissHead => 'Kiss her forehead 🤍';
+
+  @override
+  String get interactionActionKissHead_girl => 'Kiss his forehead 🤍';
+
+  @override
+  String get interactionActionCheerUp => 'Cheer her up 🤍';
+
+  @override
+  String get interactionActionCheerUp_girl => 'Cheer him up 🤍';
+
+  @override
+  String get interactionActionImHere => 'I\'m right here 🤍';
+
+  @override
+  String get interactionActionThinkingOfYou => 'Thinking of you 🤍';
+
+  @override
+  String get interactionActionThinkingOfYou_girl => 'Thinking of you 🤍';
+
+  @override
+  String get interactionActionGoodNight => 'Good night 🤍';
+
+  @override
+  String get interactionActionGoodNight_girl => 'Good night 🤍';
+
+  @override
+  String get interactionActionSent => 'Sent 🤍';
+
+  @override
+  String get quickNotesManageTitle => 'Quick notes';
+
+  @override
+  String get quickNotesAddHint => 'New quick note...';
+
+  @override
+  String get quickNotesAddButton => 'Add';
+
+  @override
+  String get quickNotesEditTitle => 'Edit quick note';
+
+  @override
+  String get quickNotesSaveButton => 'Save';
+
+  @override
+  String get quickNotesResetButton => 'Reset to defaults';
+
+  @override
+  String get quickNotesManageTooltip => 'Add or edit quick notes';
 }

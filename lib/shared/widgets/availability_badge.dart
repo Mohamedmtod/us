@@ -22,6 +22,7 @@ class AvailabilityBadge extends StatelessWidget {
     final tokens = context.starry;
     final dotColor = switch (availability) {
       AvailabilityId.available => tokens.available,
+      AvailabilityId.canCall => tokens.canCall,
       AvailabilityId.replyLater => tokens.replyLater,
       AvailabilityId.doNotDisturb => tokens.doNotDisturb,
     };

@@ -110,7 +110,7 @@ void main() {
       }
     });
 
-    test('Generation-Ready prompts have zero unexpanded [MACRO] tokens and exact 22 Core + 4 Gestures = 26 count', () {
+    test('Generation-Ready prompts have zero unexpanded [MACRO] tokens and exact 25 Core + 7 Gestures = 32 count', () {
       final sceneMatches = RegExp(
         r'^### \d+\. `((?:boy_|girl_|together_)[a-z0-9_]+)\.png`',
         multiLine: true,
@@ -119,17 +119,20 @@ void main() {
       final sceneIds = sceneMatches.map((m) => m.group(1)!).toList();
       const gestureIds = <String>{
         'together_kiss_cheek',
+        'together_kiss_cheek_girl',
         'together_kiss_head',
+        'together_kiss_head_girl',
         'together_hug',
         'together_sad',
+        'together_im_here',
       };
 
       final gestureCount = sceneIds.where(gestureIds.contains).length;
       final coreCount = sceneIds.length - gestureCount;
 
-      expect(coreCount, 22, reason: 'Expected 22 Core scenes, found $coreCount');
-      expect(gestureCount, 4, reason: 'Expected 4 Gesture scenes, found $gestureCount');
-      expect(sceneIds.length, 26);
+      expect(coreCount, 25, reason: 'Expected 25 Core scenes, found $coreCount');
+      expect(gestureCount, 7, reason: 'Expected 7 Gesture scenes, found $gestureCount');
+      expect(sceneIds.length, 32);
 
       final genReadyMatches = RegExp(
         r'\*\*Generation-Ready:\*\*\s*\r?\n+\s*>\s*([^\r\n]+)',
@@ -137,8 +140,8 @@ void main() {
 
       expect(
         genReadyMatches.length,
-        26,
-        reason: 'Expected 26 Generation-Ready prompts, found ${genReadyMatches.length}',
+        32,
+        reason: 'Expected 29 Generation-Ready prompts, found ${genReadyMatches.length}',
       );
 
       final macroTokenRegex = RegExp(r'\[[A-Z][A-Z0-9_]{2,}\]');

@@ -93,3 +93,34 @@ final pendingIncomingRequestProvider = Provider<CoupleInteraction?>((ref) {
 
   return pending.isEmpty ? null : pending.first;
 });
+
+/// Picks the newest active widget moment (within 3 minutes):
+/// - accepted or rejected `kiss` / `hug` (for either sender or receiver), OR
+/// - incoming warm interaction (`cheer_up`, `im_here`, `thinking_of_you`, `good_night`).
+final activeWidgetMomentProvider = Provider<CoupleInteraction?>((ref) {
+  final userId = ref.watch(currentUserIdProvider);
+  if (userId == null) return null;
+  final items = ref.watch(interactionsProvider).valueOrNull;
+  if (items == null || items.isEmpty) return null;
+
+  final now = DateTime.now().toUtc();
+  final cutoff = now.subtract(const Duration(minutes: 3));
+  final candidates = items.where((i) {
+    if (i.interactionType.isRequestable) {
+      if (i.status != InteractionRequestStatus.accepted &&
+          i.status != InteractionRequestStatus.rejected) {
+        return false;
+      }
+      final at = (i.respondedAt ?? i.createdAt).toUtc();
+      return !at.isBefore(cutoff);
+    }
+    return i.receiverId == userId && !i.createdAt.toUtc().isBefore(cutoff);
+  }).toList()
+    ..sort((a, b) {
+      final atA = (a.respondedAt ?? a.createdAt).toUtc();
+      final atB = (b.respondedAt ?? b.createdAt).toUtc();
+      return atB.compareTo(atA);
+    });
+
+  return candidates.isEmpty ? null : candidates.first;
+});

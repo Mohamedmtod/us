@@ -60,11 +60,27 @@ class NotificationsRepository {
     }
   }
 
-  Future<void> dispatchPush(String eventType) async {
+  Future<void> dispatchPush(
+    String eventType, {
+    String? subtype,
+    String? interactionId,
+    String? interactionType,
+    String? variant,
+    String? status,
+  }) async {
     try {
       await _client.functions.invoke(
         'push-dispatch',
-        body: {'event_type': eventType},
+        body: {
+          'event_type': eventType,
+          if (subtype != null && subtype.trim().isNotEmpty) 'subtype': subtype,
+          if (interactionId != null && interactionId.trim().isNotEmpty)
+            'interaction_id': interactionId,
+          if (interactionType != null && interactionType.trim().isNotEmpty)
+            'interaction_type': interactionType,
+          if (variant != null && variant.trim().isNotEmpty) 'variant': variant,
+          if (status != null && status.trim().isNotEmpty) 'status': status,
+        },
       );
     } catch (_) {
       // Push dispatch is best-effort; Realtime & In-App delivery remain primary.

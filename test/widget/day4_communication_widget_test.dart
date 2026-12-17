@@ -232,9 +232,9 @@ void main() {
     await tester.pump();
     await tester.pumpAndSettle();
 
-    // Tap 1-Tap Reply Back
-    await tester.ensureVisible(find.text('بالمثل 🤍'));
-    await tester.tap(find.text('بالمثل 🤍'));
+    // Tap 1-Tap Action CTA (boy responding to incoming hug -> احضنها 🤍)
+    await tester.ensureVisible(find.text('احضنها 🤍'));
+    await tester.tap(find.text('احضنها 🤍'));
     await tester.pumpAndSettle();
     expect(fakeIntRepo.sentTypes, contains(InteractionType.hug));
 

@@ -14,6 +14,7 @@ void main() {
     'cloud.json': _buildCloud,
     'zzz.json': _buildZzz,
     'steam.json': _buildSteam,
+    'sparkles.json': _buildSparkles,
   };
 
   for (final entry in generators.entries) {
@@ -709,6 +710,77 @@ Map<String, dynamic> _buildSteam() {
         _kf(10, [0], [80]),
         _kf(35, [80], [0]),
         _kf(60, [0], [0], hold: true),
+      ]),
+    ),
+  ]);
+}
+
+Map<String, dynamic> _buildSparkles() {
+  const gold = [0.99, 0.87, 0.56, 1];
+  const lavender = [0.588, 0.506, 0.851, 1];
+  const cream = [0.96, 0.95, 1.0, 1];
+
+  return _doc('sparkles', [
+    _shapeLayer(
+      ind: 1,
+      nm: 'sparkle_main',
+      shapes: [_starGroup(gold, 15, 5)],
+      pos: _kfList([
+        _kf(0, [58, 66, 0], [60, 56, 0]),
+        _kf(30, [60, 56, 0], [58, 48, 0]),
+        _kf(60, [58, 48, 0], [58, 66, 0]),
+      ]),
+      scale: _kfList([
+        _kf(0, [70, 70, 100], [115, 115, 100]),
+        _kf(30, [115, 115, 100], [75, 75, 100]),
+        _kf(60, [75, 75, 100], [70, 70, 100]),
+      ]),
+      rotation: _kfList([
+        _kf(0, [0], [18]),
+        _kf(60, [18], [0]),
+      ]),
+      opacity: _kfList([
+        _kf(0, [45], [100]),
+        _kf(30, [100], [55]),
+        _kf(60, [55], [45]),
+      ]),
+    ),
+    _shapeLayer(
+      ind: 2,
+      nm: 'sparkle_top_right',
+      shapes: [_starGroup(lavender, 10, 3.5)],
+      pos: _kfList([
+        _kf(10, [86, 46, 0], [88, 32, 0]),
+        _kf(60, [88, 32, 0], [86, 46, 0]),
+      ]),
+      scale: _kfList([
+        _kf(10, [40, 40, 100], [105, 105, 100]),
+        _kf(40, [105, 105, 100], [50, 50, 100]),
+        _kf(60, [50, 50, 100], [40, 40, 100]),
+      ]),
+      opacity: _kfList([
+        _kf(10, [0], [95]),
+        _kf(35, [95], [20]),
+        _kf(60, [20], [0]),
+      ]),
+    ),
+    _shapeLayer(
+      ind: 3,
+      nm: 'sparkle_left',
+      shapes: [_starGroup(cream, 9, 3)],
+      pos: _kfList([
+        _kf(0, [34, 54, 0], [30, 40, 0]),
+        _kf(60, [30, 40, 0], [34, 54, 0]),
+      ]),
+      scale: _kfList([
+        _kf(0, [50, 50, 100], [100, 100, 100]),
+        _kf(30, [100, 100, 100], [50, 50, 100]),
+        _kf(60, [50, 50, 100], [50, 50, 100]),
+      ]),
+      opacity: _kfList([
+        _kf(0, [25], [90]),
+        _kf(30, [90], [25]),
+        _kf(60, [25], [25]),
       ]),
     ),
   ]);

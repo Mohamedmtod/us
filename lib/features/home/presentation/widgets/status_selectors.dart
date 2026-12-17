@@ -20,6 +20,8 @@ String localizedActivity(
     studying: l10n.activity_studying,
     atWork: isGirl ? l10n.activity_at_work_girl : l10n.activity_at_work,
     working: isGirl ? l10n.activity_working_girl : l10n.activity_working,
+    coding: isGirl ? l10n.activity_coding_girl : l10n.activity_coding,
+    homework: isGirl ? l10n.activity_homework_girl : l10n.activity_homework,
     onBreak: l10n.activity_break,
     sleeping: isGirl ? l10n.activity_sleeping_girl : l10n.activity_sleeping,
     relaxing: isGirl ? l10n.activity_relaxing_girl : l10n.activity_relaxing,
@@ -54,6 +56,9 @@ String localizedAvailability(
     available: isGirl
         ? l10n.availability_available_girl
         : l10n.availability_available,
+    canCall: isGirl
+        ? l10n.availability_can_call_girl
+        : l10n.availability_can_call,
     replyLater: l10n.availability_reply_later,
     doNotDisturb: isGirl
         ? l10n.availability_do_not_disturb_girl
@@ -69,20 +74,30 @@ String localizedPreset(
   final isGirl = avatarType == AvatarType.girl;
   switch (preset) {
     case QuickPresetId.sleeping:
-      final label = isGirl
+      return isGirl
           ? l10n.preset_sleeping_label_girl
           : l10n.preset_sleeping_label;
-      return '$label ${preset.emoji}';
     case QuickPresetId.studying:
-      return '${l10n.preset_studying_label} ${preset.emoji}';
+      return l10n.preset_studying_label;
     case QuickPresetId.atWork:
-      final label =
-          isGirl ? l10n.preset_work_label_girl : l10n.preset_work_label;
-      return '$label ${preset.emoji}';
+      return isGirl ? l10n.preset_work_label_girl : l10n.preset_work_label;
     case QuickPresetId.freeForYou:
-      final label =
-          isGirl ? l10n.preset_free_label_girl : l10n.preset_free_label;
-      return '$label ${preset.emoji}';
+      return isGirl ? l10n.preset_free_label_girl : l10n.preset_free_label;
+  }
+}
+
+IconData _presetIcon(QuickPresetId preset, AvatarType avatarType) {
+  switch (preset) {
+    case QuickPresetId.sleeping:
+      return Icons.bedtime_outlined;
+    case QuickPresetId.studying:
+      return Icons.menu_book_rounded;
+    case QuickPresetId.atWork:
+      return avatarType == AvatarType.girl
+          ? Icons.school_outlined
+          : Icons.storefront_outlined;
+    case QuickPresetId.freeForYou:
+      return Icons.favorite_outline_rounded;
   }
 }
 
@@ -118,33 +133,34 @@ class QuickPresetsBar extends StatelessWidget {
               ),
         ),
         const SizedBox(height: 8),
-        SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
-            children: QuickPresetId.values.map((preset) {
-              final isActive = activeActivity == preset.activity &&
-                  activeMood == preset.mood &&
-                  activeAvailability == preset.availability;
-              return Padding(
-                padding: const EdgeInsetsDirectional.only(end: 8),
-                child: ActionChip(
-                  materialTapTargetSize: MaterialTapTargetSize.padded,
-                  backgroundColor: isActive
-                      ? tokens.accent.withValues(alpha: 0.35)
-                      : tokens.glassSurface,
-                  side: BorderSide(
-                    color: isActive ? tokens.accent : tokens.controlBorder,
-                    width: isActive ? 2 : 1,
-                  ),
-                  label: Text(
-                    localizedPreset(l10n, preset, avatarType: avatarType),
-                    style: TextStyle(color: scheme.onSurface),
-                  ),
-                  onPressed: () => onSelectPreset(preset),
-                ),
-              );
-            }).toList(),
-          ),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: QuickPresetId.values.map((preset) {
+            final isActive = activeActivity == preset.activity &&
+                activeMood == preset.mood &&
+                activeAvailability == preset.availability;
+            return ActionChip(
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+              avatar: Icon(
+                _presetIcon(preset, avatarType),
+                size: 18,
+                color: isActive ? tokens.accentOnSurface : scheme.onSurfaceVariant,
+              ),
+              backgroundColor: isActive
+                  ? tokens.accent.withValues(alpha: 0.35)
+                  : tokens.glassSurface,
+              side: BorderSide(
+                color: isActive ? tokens.accent : tokens.controlBorder,
+                width: isActive ? 2 : 1,
+              ),
+              label: Text(
+                localizedPreset(l10n, preset, avatarType: avatarType),
+                style: TextStyle(color: scheme.onSurface),
+              ),
+              onPressed: () => onSelectPreset(preset),
+            );
+          }).toList(),
         ),
       ],
     );
@@ -207,6 +223,108 @@ class DimensionChipSelector<T> extends StatelessWidget {
             );
           }).toList(),
         ),
+      ],
+    );
+  }
+}
+
+/// Balanced 2x2 availability grid (`available`, `can_call`, `reply_later`, `do_not_disturb`).
+class AvailabilityGridSelector extends StatelessWidget {
+  const AvailabilityGridSelector({
+    super.key,
+    required this.title,
+    required this.selectedItem,
+    required this.labelBuilder,
+    required this.onSelected,
+  });
+
+  final String title;
+  final AvailabilityId selectedItem;
+  final String Function(AvailabilityId item) labelBuilder;
+  final ValueChanged<AvailabilityId> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final tokens = context.starry;
+    final items = AvailabilityId.values;
+    final textScale = MediaQuery.textScalerOf(context).scale(14) / 14;
+    final useWrap = textScale > 1.35;
+
+    Widget buildChip(AvailabilityId item) {
+      final selected = item == selectedItem;
+      final dotColor = tokens.availabilityColor(item.id);
+      return ChoiceChip(
+        materialTapTargetSize: MaterialTapTargetSize.padded,
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        labelPadding: EdgeInsets.zero,
+        showCheckmark: false,
+        avatar: item == AvailabilityId.canCall
+            ? Icon(Icons.call_outlined, size: 16, color: dotColor)
+            : Container(
+                width: 10,
+                height: 10,
+                decoration: BoxDecoration(color: dotColor, shape: BoxShape.circle),
+              ),
+        label: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(
+            labelBuilder(item),
+            maxLines: 1,
+            style: TextStyle(
+              color: scheme.onSurface,
+              fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+            ),
+          ),
+        ),
+        selected: selected,
+        selectedColor: tokens.accent.withValues(alpha: 0.35),
+        backgroundColor: tokens.glassSurface,
+        side: BorderSide(
+          color: selected ? tokens.accent : tokens.controlBorder,
+          width: selected ? 2 : 1,
+        ),
+        onSelected: (_) => onSelected(item),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+        ),
+        const SizedBox(height: 8),
+        if (useWrap)
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: items.map(buildChip).toList(),
+          )
+        else
+          Column(
+            children: [
+              Row(
+                children: [
+                  Expanded(child: buildChip(items[0])),
+                  const SizedBox(width: 8),
+                  Expanded(child: buildChip(items[1])),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(child: buildChip(items[2])),
+                  const SizedBox(width: 8),
+                  Expanded(child: buildChip(items[3])),
+                ],
+              ),
+            ],
+          ),
       ],
     );
   }

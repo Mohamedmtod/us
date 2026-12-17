@@ -8,6 +8,7 @@ import 'character_scene_provider.dart';
 import 'couple_provider.dart';
 import 'diagnostics_provider.dart';
 import 'interactions_provider.dart';
+import 'messages_provider.dart';
 import 'partner_status_provider.dart';
 import 'user_status_provider.dart';
 
@@ -16,7 +17,7 @@ final homeWidgetServiceProvider = Provider<HomeWidgetService>(
 );
 
 /// Matches `CONTRACTS.md` section 5 (`widgetPayloadProvider`) and auto-syncs
-/// whenever local status, Realtime partner status, or profile changes.
+/// whenever local status, Realtime partner status, notes, or profile changes.
 final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
   final myProfile = ref.watch(currentProfileProvider).valueOrNull;
   final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
@@ -25,6 +26,9 @@ final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
   final manifestKeys =
       ref.watch(characterManifestKeysProvider).valueOrNull ?? const <String>{};
   final pendingRequest = ref.watch(pendingIncomingRequestProvider);
+  final activeMoment = ref.watch(activeWidgetMomentProvider);
+  final notes = ref.watch(messagesProvider).valueOrNull;
+  final latestNote = (notes != null && notes.isNotEmpty) ? notes.first : null;
 
   final payload = WidgetPayloadBuilder.build(
     myProfile: myProfile,
@@ -33,6 +37,8 @@ final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
     partnerStatus: partnerStatus,
     manifestKeys: manifestKeys,
     pendingIncomingRequest: pendingRequest,
+    activeMoment: activeMoment,
+    latestNote: latestNote,
   );
 
   if (myProfile != null) {

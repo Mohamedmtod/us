@@ -176,6 +176,118 @@
 
 ---
 
+## ADR-ENV-19: First-Person Personalization, Extended Activities, Multi-Piece Outfit Colors, Slow Moments, Speech-Bubble Widget & Warm Push Copy
+**Date:** Day 14 (2026-12-11) · **Status:** Approved by Owner · **Replaces/Extends:** ADR-ENV-03, ADR-ENV-15, ADR-ENV-16, ADR-ENV-18
+
+**Why:**
+Live two-device QA (`RMX2170` + `emulator-5554`) and owner UX review revealed five high-impact personalization gaps:
+1. Third-person Arabic copy felt like an outside observer rather than Mohamed talking directly to Tasbeeh / "us", and `preset_free_label` used `فاضيلك`/`فاضيالك` instead of `فاضي`/`فاضية`.
+2. Real-life work/study routines lacked dedicated scenes & selectors: Mohamed works in a perfume shop (`at_work`) or coding (`coding`), while Tasbeeh is at university (`at_work`), coding (`coding`), writing homework (`homework`), or homemaking (`working`).
+3. Interaction moments (`1.2s`) were too fast for hugs/kisses and lacked an instant skip button; app-wide animations needed richer ambient motion.
+4. Multi-piece garment color customization (`#RRGGBB` presets + open HEX input synced between partners) lacked masked rendering and automated face/skin bleed proof (`Gate 0`).
+5. Push notifications (`push-dispatch`) and Home Widgets felt plain compared to the in-app experience (needed warm first-person notifications and a canvas-rendered widget with a sender speech bubble, rounded Arabic display typography, and synced outfit colors).
+
+**What:**
+- **Schema Extension (`20261211000100_adr_env_19_personalization.sql`):**
+  - Expand `public.user_statuses.activity_id` CHECK to include `'coding'` and `'homework'`, with role-filtered activity chips in the UI (`ActivityId.forAvatar`).
+  - Add 3 nullable hex columns on `public.profiles`: `outfit_color_hex`, `outfit_secondary_hex`, `outfit_tertiary_hex` (strict `^#[0-9A-Fa-f]{6}$` check) so Boy (Hoodie, Pants) and Girl (Hijab, Top, Skirt) recolor independently and sync live.
+- **Zero-Bleed Outfit Masks (`Gate 0`):** Precomputed per-garment masks in `assets/characters/masks/` filtered by HSL + explicit skin/hair exclusion + connected components (`< 0.5%` face/skin/hair bleed threshold verified via contact sheet), applied runtime via `OutfitRecolorService` and shared into Android native widget assets.
+- **Interaction & App Motion:** `accept` moment duration extended to `11.2s` (`reject` `3.2s`, `request` `2.4s`) with an instant `تخطي` (`Skip`) button; MotionPolicy-safe ambient sky, heartbeat sync connector, Lottie FX (`sparkles.json`, `cloud` on `upset`), feedback bursts, and Hero speech bubble.
+- **Warm First-Person Push (`push-dispatch`) & Rich Widget:** Lock-screen-safe warm Egyptian notifications (`سيبتلك كلمة حلوة.. افتحي شوفيها 💌` / `عايز حضن منك دلوقتي 🫂🤍` etc.) with sender `display_name` + `subtype`; Android widget renders a sharp `RemoteViews` Canvas bitmap with rounded Arabic font, speech bubble beside the note sender's head (auto-hides after 6h), and synced garment colors (`25` widget payload keys).
+
+---
+
+## ADR-ENV-20: Interactive Animated Home-Screen Widget (Accept/Decline Actions, ViewFlipper Gesture Animations & Background FCM Widget Sync)
+**Date:** Day 15 (2026-12-12) · **Status:** Approved & Implemented · **Extends:** ADR-ENV-08, ADR-ENV-15, ADR-ENV-16, ADR-ENV-19
+
+**Why:**
+After deploying Day 14, incoming hugs/kisses, declines, and warm interactions (`cheer_up` / `im_here` / `thinking_of_you` / `good_night`) only rendered a static text pill on the Android widget and only updated while the app was open — leaving the home-screen widget un-interactive when a partner was outside the app and without visual animation inside the widget itself.
+
+**What:**
+- **Additive Widget Payload Extension (`CONTRACTS.md` §6, `25 → 31` keys, zero DB schema changes):**
+  - `pending_request_id` (UUID or `''`), `pending_request_variant` (`'cheek' | 'head' | ''`)
+  - `active_moment_type` (`'hug' | 'kiss' | 'cheer_up' | 'im_here' | 'thinking_of_you' | 'good_night' | ''`), `active_moment_variant` (`'cheek' | 'head' | ''`), `active_moment_status` (`'accepted' | 'rejected' | 'sent' | ''`), `active_moment_expires_at` (ISO-8601 UTC string, 3-minute TTL, or `''`).
+- **Interactive Widget Actions (`BetweenUsWidgetActionReceiver` + `home_widget` background worker):**
+  - Pending incoming `hug`/`kiss` requests reveal **Accept (`قبول 🤍`)** and **Decline (`مش دلوقتي`)** buttons directly inside the Android launcher widget (`between_us_widget_{small,medium}.xml`).
+  - Tapping Accept/Decline updates SharedPreferences immediately (0ms visual transition) and dispatches `HomeWidgetBackgroundWorker` → `widgetInteractivityCallback` (`betweenus://widget_respond?...`) to persist `respondToInteraction` in Supabase and trigger `push-dispatch`. Tapping `✕` dismisses an active moment cleanly.
+- **3-Frame Animated `<ViewFlipper>` Moments Inside Android Widget:**
+  - `between_us_widget_{small,medium}.xml` embed a 3-frame `<ViewFlipper>` (`flipInterval="520"`), with `between_us_widget_*` frame bitmaps capped `<= 240 KB/frame` (`<= 720 KB` total < Android 1MB Binder limit).
+  - Accepted `hug`/`kiss` animate recolored `together_hug` / `together_kiss_cheek` / `together_kiss_head` gestures; declined requests animate recolored `together_sad`; warm interactions (`cheer_up` فرفش, `im_here`, `thinking_of_you`, `good_night`) animate both recolored characters with warm particle overlays.
+- **Background FCM Widget Sync (`push-dispatch` v6 + `FirebaseMessaging.onBackgroundMessage`):**
+  - `push-dispatch` fixes `case "rejected":` alongside `"declined"` and forwards non-PII `interaction_id`, `interaction_type`, `variant`, `status`, `subtype` in `message.data` so Android wakes the widget live even when the app is backgrounded/closed on the launcher.
+
+---
+
+## ADR-ENV-21: UI/UX Audit Polish, Gender-Aware Interactions, Opaque Sheets & Widget Parity (Day 16)
+- **Context:** A 34-screenshot full-app & widget audit (`UIUX/`) surfaced 13 P0/P1/P2 findings: incomplete recolor masks on `together_studying` sleeves & `together_hug` hijab tail; masculine interaction/jar/banner labels shown to the wrong partner (`فرفش`/`بفكر فيك`/`تصبح على خير`/`بعتلك`/`لما توحشني`); translucent bottom sheets bleeding background text; unlabeled Outfit Customizer sliders & invisible dark swatch checkmarks; Light-mode black chip borders & mismatched FAB/button contrast; redundant hero heart circle & static night greeting icon; unstyled destructive actions; and non-RTL widget buttons / bitmap-drawn pending pills / missing widget Together Mode.
+- **Decision (Zero DB Schema Changes):**
+  - Extend `CONTRACTS.md §8` with `_girl` twins for `interaction_cheer_up`, `interaction_thinking_of_you`, `interaction_good_night`, `interactionsIncomingTitle`, `sweetJarCategoryMissMe`, `kissVariantSheetTitle`, plus neutral keys `outfitSliderHue`, `outfitSliderLightness`, `outfitResetShort`, and polish `statusAvailabilityTitle`, `notificationsChannelAndroid`, and `settingsTogetherMode`.
+  - Expand `tool/build_outfit_masks.dart` bands for `together_studying` sleeves and `together_hug` hijab tail while preserving Gate 0 (`<= 0.50%` bleed).
+  - Add opaque `sheetSurface`, soft Light-mode `chipTheme`, unified `floatingActionButtonTheme`, and luminance-aware swatch checkmarks in `lib/core/theme/`.
+  - Enforce `android:layoutDirection="rtl"` on `widget_request_actions`, move pending request badges to native `widget_moment_badge` with semantic teal/slate backgrounds, and render `together_{activity}` scenes in Android widgets when both partners share an activity.
+
+---
+
+## ADR-ENV-22: Audit-Driven UI/UX Polish, `can_call` Availability, `Modern Twilight` Theme & `together_im_here` Art (Day 17)
+**Date:** Day 17 (2026-12-16) · **Status:** Approved by Owner · **Extends:** ADR-ENV-17, ADR-ENV-18, ADR-ENV-20, ADR-ENV-21
+
+**Why:**
+A 26-screenshot AUDIT-FIRST inspection (`reports/ui-ux-audit.md`) across `RMX2170`, `emulator-5554`, Dark/Light modes, and Android Launcher widgets surfaced P0–P3 craft gaps alongside three owner-approved enhancements:
+1. `StarryTokens.dark.sheetSurface` (`#463181`) clashed visually with the `#082674 → #0F4456` Dark-mode backdrop; Language/Appearance rows toggled on 1-tap without pickers; `Delete Account` lacked destructive styling.
+2. Horizontal chip strips clipped mid-word; greeting headers showed duplicate sun/moon icons; structural emojis mixed with vector icons; `together_sad` Lottie raincloud overlapped faces; `/interaction_detail/:id` (`أنا هنا جنبك`) and `WelcomeEnvelopeScreen` felt sparse; `HomeScreen` watched 16 providers at root; Android widget Together labels touched the desk edge.
+3. Owner requested: (A) dedicated comforting `together_im_here` V3 illustration, (B) 4th availability state `can_call` (`تقدري ترني عليّ` / `تقدر ترن عليّ`) in a balanced 2×2 grid, and (C) optional sleek `Modern Twilight` theme preset.
+
+**What:**
+- **Schema Extension (`20261216000100_adr_env_22_can_call_availability.sql`):** Expand `public.user_statuses.availability_id` CHECK to `('available', 'can_call', 'reply_later', 'do_not_disturb')`.
+- **Theme & Tokens:** Unify `StarryTokens.dark.sheetSurface` (`#102854`), add `StarryTokens.modernTwilight` (`#061338 → #0D1B44` obsidian-indigo glassmorphic preset), and add `canCall` semantic colors (`#4DD0A1` dark / `#147A58` light).
+- **V3 Gesture Art (`together_im_here`):** Add transparent 512×512 / 256×256 scene + Gate 0 garment masks + `InteractionDetailScreen` (`رد بالمثل 🤍`) + `WelcomeEnvelopeScreen` localization/art + widget `together_im_here` support.
+- **Widget & Performance:** Lift Android Together scene & add desk spacing, preserve Together Mode during pending requests, expand `✕` target, and scope `HomeScreen` rebuilds with `.select()` + `RepaintBoundary`.
+
+---
+
+## ADR-ENV-23: Directional Kiss Scenes & `active_moment_requester` Widget Key
+**Date:** 2026-12-16 · **Status:** Approved by Owner · **Extends:** ADR-ENV-20, ADR-ENV-22
+
+**Why:**
+Existing kiss gesture scenes (`together_kiss_cheek`, `together_kiss_head`) only depicted Boy kissing Girl. Owner rule **«اللي بيطلب هو اللي بيتباس»** ("whoever requests the kiss gets kissed") requires Girl kissing Boy when Boy is the requester.
+
+**What:**
+- **New Gesture Scenes (32 total = 25 Core + 7 Gestures):** Added 512×512 / 256×256 transparent RGBA scenes `together_kiss_cheek_girl` and `together_kiss_head_girl` plus Gate 0 garment masks (`max overlap 0.35%`).
+- **Direction Resolution (`CharacterSceneResolver.gestureNameForMoment`):** Accepts `AvatarType? requesterAvatar`; when `requesterAvatar == AvatarType.boy`, returns `${base}_girl` (`together_kiss_cheek_girl` / `together_kiss_head_girl`); when `requesterAvatar == AvatarType.girl`, returns `base` (`together_kiss_cheek` / `together_kiss_head`).
+- **32nd Widget Contract Key (`active_moment_requester`):** Added `'boy' | 'girl' | ''` to `WidgetPayloadBuilder`, `applyFcmDataToWidget`, `BetweenUsWidgetActionReceiver`, and `BetweenUsWidgetHelper` (`girlKissesBoy = snapshot.activeMomentRequester == "boy"`).
+- **Platform Status:** Android widget & in-app screens verified live on `RMX2170` + `emulator-5554`; iOS `BetweenUsWidget.swift` parity remains **unverified** (no macOS/iPhone).
+
+---
+
+## ADR-ENV-24: Lifestyle Art Upgrades, Customizable Quick Little Notes & Action-Specific Verb CTAs
+**Date:** 2026-12-16 · **Status:** Approved by Owner · **Extends:** ADR-ENV-18, ADR-ENV-19, ADR-ENV-22
+
+**Why:**
+Owner reviewed live lifestyle accuracy and communication flows and requested:
+1. Refreshing three lifestyle scenes to match real daily routines: `boy_at_work_normal` (authentic perfume shop counter with minimalist glass bottles, no bow), `boy_relaxing_happy` (sitting relaxed on bed during free time), and `girl_relaxing_happy` (watching a movie on laptop instead of reading a book).
+2. Letting either partner customize Quick Little Notes (`+` manager sheet to add without a hard cap, edit/replace any preset such as «اشرب مية», delete, or reset to defaults, persisted locally in `SharedPreferences`).
+3. Replacing generic «بالمثل» / «رد بالمثل» reply CTAs with action-specific, gender-aware verb CTAs (e.g., `احضنها 🤍` / `احضنيه 🤍`, `بوسها 🤍` / `بوسيه 🤍`, `بوس راسها 🤍` / `بوسي راسه 🤍`, `فرفشها 🤍` / `فرفشيه 🤍`).
+
+**What:**
+- **Art Refresh (`docs/art/ART_PROMPTS.md` + Gate 0 masks):** Updated `boy_at_work_normal.png`, `boy_relaxing_happy.png`, and `girl_relaxing_happy.png` (still 32 synced scenes) and regenerated per-garment masks.
+- **Quick Notes Persistence (`lib/providers/quick_notes_provider.dart`):** Added `QuickNotesNotifier` (`custom_quick_notes_v1` in `SharedPreferences`) and `+` manager bottom sheet + long-press edit dialog in `LittleNotesSection`.
+- **Action-Specific CTAs (`interactions_section.dart`, `interaction_detail_screen.dart`):** Added `localizedInteractionActionCta(...)` backed by 14 new ARB keys, keeping legacy `button_reply_back` / `interactionSendBack` keys intact.
+
+---
+
+## ADR-ENV-25: Full 32-Scene Mask Completeness, Android HSL Parity & RTL-Aligned Integrated Outfit Sliders
+**Date:** 2026-12-17 · **Status:** Approved by Owner · **Extends:** ADR-ENV-19, ADR-ENV-21
+
+**Why:**
+A full 32-scene pixel audit of `assets/characters/masks/` and `OutfitColorSheet` surfaced partial-coloring bugs (hardcoded `together_*` waist-up lists omitting `together_im_here` / `together_kiss_*_girl`, `together_sad` split slicing the boy's right sleeve, `girl_relaxing_happy` left sleeve cutoff, `girl_at_work_normal` missing skirt, `boy_at_work_normal` false-positive pants mask on perfume bottles, floating hearts in `girl_hijab`, and Flutter/Android mask hash drift), HSV vs HSL divergence on the Android widget, and detached, confusing `Slider` tracks in Arabic RTL.
+
+**What:**
+- **Mask Completeness (`tool/build_outfit_masks.dart`):** Replaced hardcoded `together_*` lists with `(isTogether && !isSleeping)`, fixed `together_sad` split (`0.54`), widened `girl_relaxing_happy` sweater band (`nx >= 0.13`), enabled `girl_at_work_normal` skirt (`ny >= 0.83`), suppressed `boy_at_work_normal` pants, added `_dropFloatingHijabProps`, added `_growAndFillBoyHoodie`/`_growAndFillBoyPants`/`_growAndFillGirlSkirt`, enforced mutual exclusivity across garments, and mirrored all 89 masks to `android/app/src/main/assets/masks/`.
+- **Android Widget HSL Parity (`BetweenUsWidgetHelper.kt`):** Replaced HSV recoloring with luminance-preserving HSL (`rgbToHsl` / `hslToRgb`) matching Flutter's `recolorRawRgbaBytes`.
+- **Integrated RTL/LTR Gradient Sliders (`outfit_color_sheet.dart`, `outfit_palette.dart`):** Added 3 `28px` `_GradientColorSlider` bars (`اللون`, `قوة اللون`, `فاتح / غامق`) using `AlignmentDirectional` gradients + `_ColorRingThumbShape`, explicit HSL state, Obsidian Black & Crisp White presets, and opaque `sheetSurface` modal background.
+
+---
+
 ## Open Questions (Needs User Input)
 
 ### Character Art Details
@@ -223,10 +335,17 @@
 | ADR-ENV-16 | Home Widget Pending Request Indicator (`pending_request`) | ✓ | Approved & Active |
 | ADR-ENV-17 | Smart Tier-2 Character Fallback & Static Widget Drawable Map | ✓ | Approved & Active |
 | ADR-ENV-18 | Avatar-Aware Natural Egyptian L10n & Explicit Allowlist Guard | ✓ | Approved & Active |
+| ADR-ENV-19 | First-Person Personalization, Coding/Homework, Outfit HEX & Rich Widget/Push | ✓ | Approved & Active |
+| ADR-ENV-20 | Interactive Animated Home-Screen Widget & Background FCM Widget Sync | ✓ | Approved & Active |
+| ADR-ENV-21 | UI/UX Audit Polish, Gender-Aware Interactions, Opaque Sheets & Widget Parity | ✓ | Approved & Active |
+| ADR-ENV-22 | Audit-Driven UI/UX Polish, `can_call` Availability, `Modern Twilight` Theme & `together_im_here` Art | ✓ | Approved & Active |
+| ADR-ENV-23 | Directional Kiss Scenes & `active_moment_requester` Widget Key | ✓ | Approved & Active |
+| ADR-ENV-24 | Lifestyle Art Upgrades, Customizable Quick Little Notes & Action-Specific Verb CTAs | ✓ | Approved & Active |
+| ADR-ENV-25 | Full 32-Scene Mask Completeness, Android HSL Parity & RTL-Aligned Integrated Outfit Sliders | ✓ | Approved & Active |
 
 ### Documentation Change Log (Non-ADR)
 - **2026-12-08:** Restructured `docs/art/ART_PROMPTS.md` into `IDENTITY_LOCK_*` / `OUTFIT_SHAPE_*` / `PALETTE_LOCK` (`default-v1`), added neutral outfit reference sheets (`*_master_sheet_neutral.jfif`), dual Template + Generation-Ready modes for all 26 scenes (22 core + 4 gestures), and `CONSISTENCY_VALIDATION` pilot/atomic rules.
 
 ---
 
-**Last Updated:** Day 12 (2026-12-10)
+**Last Updated:** Day 16 (2026-12-16)

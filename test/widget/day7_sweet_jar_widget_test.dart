@@ -277,7 +277,14 @@ class _NoOpAdapter implements HomeWidgetAdapter {
 
 class _StubNotificationsRepo implements NotificationsRepository {
   @override
-  Future<void> dispatchPush(String eventType) async {}
+  Future<void> dispatchPush(
+    String eventType, {
+    String? subtype,
+    String? interactionId,
+    String? interactionType,
+    String? variant,
+    String? status,
+  }) async {}
 
   @override
   Future<NotificationPreferences> fetchPreferences(String userId) async =>
@@ -359,7 +366,8 @@ void main() {
     expect(find.byIcon(Icons.delete_outline), findsOneWidget);
 
     await tester.tap(find.text('Draw a Note ✨'));
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Draw Another'), findsOneWidget);
   });
 
@@ -491,8 +499,10 @@ void main() {
     );
 
     await tester.pumpAndSettle();
-    final toggle = find.widgetWithText(SwitchListTile, 'Together Mode');
+    final toggle = find.widgetWithText(SwitchListTile, 'Together mode');
     expect(toggle, findsOneWidget);
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
     await tester.tap(toggle);
     await tester.pumpAndSettle();
 

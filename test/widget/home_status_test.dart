@@ -6,6 +6,7 @@ import 'package:between_us/core/localization/l10n/app_localizations.dart';
 import 'package:between_us/core/theme/theme.dart';
 import 'package:between_us/data/datasources/local_storage.dart';
 import 'package:between_us/data/models/couple_model.dart';
+import 'package:between_us/data/models/message_model.dart';
 import 'package:between_us/data/models/notification_preferences_model.dart';
 import 'package:between_us/data/models/status_model.dart';
 import 'package:between_us/data/models/user_model.dart';
@@ -104,7 +105,14 @@ class _NoOpAdapter implements HomeWidgetAdapter {
 
 class _StubNotificationsRepo implements NotificationsRepository {
   @override
-  Future<void> dispatchPush(String eventType) async {}
+  Future<void> dispatchPush(
+    String eventType, {
+    String? subtype,
+    String? interactionId,
+    String? interactionType,
+    String? variant,
+    String? status,
+  }) async {}
 
   @override
   Future<NotificationPreferences> fetchPreferences(String userId) async =>
@@ -188,8 +196,8 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    expect(find.text('داخل أنام 🌙'), findsOneWidget);
-    expect(find.text('في الشغل 💼'), findsOneWidget);
+    expect(find.text('داخل أنام'), findsOneWidget);
+    expect(find.text('في الشغل'), findsWidgets);
     expect(find.text('حزين'), findsOneWidget);
     expect(find.text('مشغول شوية'), findsOneWidget);
     expect(find.text('Tasbeeh'), findsOneWidget);
@@ -352,5 +360,87 @@ void main() {
     expect(find.byType(Image), findsOneWidget);
     expect(find.text('Mohamed'), findsOneWidget);
     expect(find.text('Tasbeeh'), findsOneWidget);
+  });
+
+  testWidgets('NoteSpeechBubble over one partner keeps both CharacterRenderers vertically aligned',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final repo = _StubStatusRepository();
+    const myProfile = UserProfile(
+      id: 'u1',
+      displayName: 'Tasbeeh',
+      avatarType: AvatarType.girl,
+    );
+    const partnerProfile = UserProfile(
+      id: 'u2',
+      displayName: 'Mohamed',
+      avatarType: AvatarType.boy,
+    );
+    const couple = Couple(id: 'c1', memberOne: 'u1', memberTwo: 'u2');
+    final partnerStatus = UserStatus(
+      userId: 'u2',
+      coupleId: 'c1',
+      activityId: ActivityId.relaxing,
+      moodId: MoodId.upset,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    final freshNote = LittleNote(
+      id: 'n1',
+      coupleId: 'c1',
+      senderId: 'u2',
+      content: 'وحشتيني أوي 🤍',
+      createdAt: DateTime.now().toUtc(),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          homeWidgetServiceProvider.overrideWithValue(_NoOpWidgetService()),
+          notificationsRepositoryProvider
+              .overrideWithValue(_StubNotificationsRepo()),
+          currentUserIdProvider.overrideWithValue('u1'),
+          messagesProvider.overrideWith((ref) => Stream.value([freshNote])),
+          interactionsProvider.overrideWith((ref) => Stream.value(const [])),
+          currentProfileProvider.overrideWith((ref) async => myProfile),
+          partnerProfileProvider.overrideWith((ref) async => partnerProfile),
+          currentCoupleProvider.overrideWith((ref) async => couple),
+          characterManifestKeysProvider.overrideWith(
+            (ref) async => {'boy_base', 'girl_base'},
+          ),
+          partnerStatusProvider.overrideWith(
+            (ref) => Stream.value(partnerStatus),
+          ),
+          userStatusProvider.overrideWith(
+            (ref) => UserStatusNotifier(
+              repo: repo,
+              storage: LocalStatusStorage(),
+              userId: 'u1',
+              coupleId: 'c1',
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          theme: AppTheme.dark(),
+          locale: const Locale('ar'),
+          supportedLocales: const [Locale('ar'), Locale('en')],
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const HomeScreen(),
+        ),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    expect(find.text('وحشتيني أوي 🤍'), findsNWidgets(2));
+    final charFinder = find.byType(CharacterRenderer);
+    expect(charFinder, findsNWidgets(2));
+    final topA = tester.getTopLeft(charFinder.at(0)).dy;
+    final topB = tester.getTopLeft(charFinder.at(1)).dy;
+    expect((topA - topB).abs(), lessThan(0.5));
   });
 }

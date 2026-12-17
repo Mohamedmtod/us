@@ -40,9 +40,13 @@ class StarryBackdrop extends StatelessWidget {
           ),
           child: child,
         ),
-        if (config.showStars)
+        if (config.showStars || animate)
           Positioned.fill(
-            child: StarrySkyOverlay(animate: animate, isDark: isDark),
+            child: StarrySkyOverlay(
+              animate: animate,
+              isDark: isDark,
+              showStars: config.showStars,
+            ),
           ),
       ],
     );

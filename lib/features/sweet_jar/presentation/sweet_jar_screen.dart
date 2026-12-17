@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/sweet_jar_categories.dart';
@@ -14,18 +14,39 @@ import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/sweet_jar_provider.dart';
+import '../../../shared/animations/celebration_burst.dart';
+import '../../../shared/animations/motion_policy.dart';
+import '../../../shared/utils/app_haptics.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 
+IconData _sweetJarCategoryIcon(SweetJarCategory category) {
+  switch (category) {
+    case SweetJarCategory.general:
+      return Icons.auto_awesome_outlined;
+    case SweetJarCategory.missMe:
+      return Icons.favorite_outline_rounded;
+    case SweetJarCategory.sad:
+      return Icons.volunteer_activism_outlined;
+    case SweetJarCategory.studying:
+      return Icons.menu_book_rounded;
+    case SweetJarCategory.morning:
+      return Icons.wb_sunny_outlined;
+  }
+}
+
 String localizedSweetJarCategory(
   AppLocalizations l10n,
-  SweetJarCategory category,
-) {
+  SweetJarCategory category, {
+  bool isGirl = false,
+}) {
   switch (category) {
     case SweetJarCategory.general:
       return l10n.sweetJarCategoryGeneral;
     case SweetJarCategory.missMe:
-      return l10n.sweetJarCategoryMissMe;
+      return isGirl
+          ? l10n.sweetJarCategoryMissMe_girl
+          : l10n.sweetJarCategoryMissMe;
     case SweetJarCategory.sad:
       return l10n.sweetJarCategorySad;
     case SweetJarCategory.studying:
@@ -46,7 +67,15 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
   SweetJarCategory? _selectedFilter;
   SweetJarNote? _drawnNote;
   String? _lastDrawnId;
+  int _drawCount = 0;
   String? _error;
+  VoidCallback? _cancelHaptic;
+
+  @override
+  void dispose() {
+    _cancelHaptic?.call();
+    super.dispose();
+  }
 
   String _authorLabel({
     required String authorId,
@@ -59,15 +88,21 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
   }
 
   void _drawRandom(List<SweetJarNote> notes) {
-    HapticFeedback.mediumImpact();
     final picked = SweetJarDrawHelper.drawRandomNote(
       notes: notes,
       categoryFilter: _selectedFilter,
       lastDrawnId: _lastDrawnId,
     );
+    _cancelHaptic?.call();
+    if (picked != null) {
+      _cancelHaptic = AppHaptics.celebrate();
+    } else {
+      AppHaptics.softImpact();
+    }
     setState(() {
       _drawnNote = picked;
       _lastDrawnId = picked?.id;
+      if (picked != null) _drawCount++;
     });
   }
 
@@ -112,9 +147,15 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                 children: SweetJarCategory.values.map((cat) {
                   return ChoiceChip(
                     materialTapTargetSize: MaterialTapTargetSize.padded,
-                    label: Text(localizedSweetJarCategory(l10n, cat)),
+                    avatar: Icon(_sweetJarCategoryIcon(cat), size: 18),
+                    label: Text(
+                      localizedSweetJarCategory(l10n, cat, isGirl: isGirl),
+                    ),
                     selected: category == cat,
-                    onSelected: (_) => setModalState(() => category = cat),
+                    onSelected: (_) {
+                      AppHaptics.tap();
+                      setModalState(() => category = cat);
+                    },
                   );
                 }).toList(),
               ),
@@ -162,6 +203,8 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                             );
                           }
                           ref.invalidate(sweetJarProvider);
+                          _cancelHaptic?.call();
+                          _cancelHaptic = AppHaptics.confirm();
                           if (ctx.mounted) Navigator.of(ctx).pop();
                         } catch (e, st) {
                           ref.reportError('jar.save', e, stack: st);
@@ -201,6 +244,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
       ),
     );
     if (confirmed != true) return;
+    AppHaptics.softImpact();
     try {
       await ref.read(sweetJarRepositoryProvider).deleteNote(note.id);
       if (_drawnNote?.id == note.id && mounted) {
@@ -221,6 +265,12 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
     final myProfile = ref.watch(currentProfileProvider).valueOrNull;
     final partnerProfile = ref.watch(partnerProfileProvider).valueOrNull;
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
+    final shouldAnimate = MotionPolicy.shouldAnimate(
+      context,
+      profileReduceMotion: myProfile?.reduceMotion ?? false,
+      appResumed: ref.watch(appLifecycleResumedProvider),
+    );
+    final isGirl = myProfile?.avatarType == AvatarType.girl;
     final notesAsync = ref.watch(sweetJarProvider);
     final allNotes = notesAsync.valueOrNull ?? const <SweetJarNote>[];
     final filteredNotes = _selectedFilter == null
@@ -231,96 +281,133 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(l10n.sweetJarTitle),
-        actions: [
-          if (couple != null && couple.isPaired)
-            IconButton(
-              tooltip: l10n.sweetJarAddButton,
-              icon: const Icon(Icons.add_rounded),
-              onPressed: () => _openEditor(),
-            ),
-        ],
       ),
       body: StarryBackdrop(
         child: SafeArea(
           child: ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(end: 8),
-                      child: ChoiceChip(
-                        materialTapTargetSize: MaterialTapTargetSize.padded,
-                        label: Text(l10n.sweetJarAllCategories),
-                        selected: _selectedFilter == null,
-                        onSelected: (_) => setState(() {
-                          _selectedFilter = null;
-                          _drawnNote = null;
-                        }),
-                      ),
-                    ),
-                    ...SweetJarCategory.values.map((cat) {
-                      return Padding(
-                        padding: const EdgeInsetsDirectional.only(end: 8),
-                        child: ChoiceChip(
-                          materialTapTargetSize: MaterialTapTargetSize.padded,
-                          label: Text(localizedSweetJarCategory(l10n, cat)),
-                          selected: _selectedFilter == cat,
-                          onSelected: (_) => setState(() {
-                            _selectedFilter = cat;
-                            _drawnNote = null;
-                          }),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  ChoiceChip(
+                    materialTapTargetSize: MaterialTapTargetSize.padded,
+                    label: Text(l10n.sweetJarAllCategories),
+                    selected: _selectedFilter == null,
+                    onSelected: (_) {
+                      AppHaptics.tap();
+                      setState(() {
+                        _selectedFilter = null;
+                        _drawnNote = null;
+                      });
+                    },
+                  ),
+                  ...SweetJarCategory.values.map((cat) {
+                    return ChoiceChip(
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      avatar: Icon(_sweetJarCategoryIcon(cat), size: 18),
+                      label: Text(
+                        localizedSweetJarCategory(
+                          l10n,
+                          cat,
+                          isGirl: isGirl,
                         ),
-                      );
-                    }),
-                  ],
-                ),
+                      ),
+                      selected: _selectedFilter == cat,
+                      onSelected: (_) {
+                        AppHaptics.tap();
+                        setState(() {
+                          _selectedFilter = cat;
+                          _drawnNote = null;
+                        });
+                      },
+                    );
+                  }),
+                ],
               ),
               const SizedBox(height: 16),
               Card(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                  child: Stack(
+                    alignment: Alignment.center,
                     children: [
-                      if (_drawnNote != null) ...[
-                        Text(
-                          localizedSweetJarCategory(l10n, _drawnNote!.category),
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(color: context.starry.accentOnSurface),
+                      if (_drawnNote != null && shouldAnimate)
+                        CelebrationBurst(
+                          animate: shouldAnimate,
+                          playOnceId: 'jar_$_drawCount',
+                          size: 180,
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          _drawnNote!.content,
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w600),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          '${_authorLabel(authorId: _drawnNote!.authorId, currentUserId: currentUserId, myName: myProfile?.displayName, partnerName: partnerProfile?.displayName)} · ${TimestampFormatter.formatAge(createdAt: _drawnNote!.createdAt, nowLabel: l10n.time_now, minutesAgo: l10n.time_minutes_ago, hoursAgo: l10n.time_hours_ago, daysAgo: l10n.time_days_ago, now: now)}',
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.copyWith(color: scheme.onSurfaceVariant),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
-                      FilledButton.icon(
-                        onPressed: filteredNotes.isEmpty
-                            ? null
-                            : () => _drawRandom(allNotes),
-                        icon: const Icon(Icons.auto_awesome_rounded),
-                        label: Text(
-                          _drawnNote == null
-                              ? l10n.sweetJarDrawButton
-                              : l10n.sweetJarDrawAgainButton,
-                        ),
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (_drawnNote != null) ...[
+                            Builder(
+                              builder: (context) {
+                                final drawnCard = Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    Text(
+                                      localizedSweetJarCategory(
+                                        l10n,
+                                        _drawnNote!.category,
+                                        isGirl: isGirl,
+                                      ),
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                            color: context.starry.accentOnSurface,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      _drawnNote!.content,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      '${_authorLabel(authorId: _drawnNote!.authorId, currentUserId: currentUserId, myName: myProfile?.displayName, partnerName: partnerProfile?.displayName)} · ${TimestampFormatter.formatAge(createdAt: _drawnNote!.createdAt, nowLabel: l10n.time_now, minutesAgo: l10n.time_minutes_ago, hoursAgo: l10n.time_hours_ago, daysAgo: l10n.time_days_ago, now: now)}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall
+                                          ?.copyWith(
+                                            color: scheme.onSurfaceVariant,
+                                          ),
+                                    ),
+                                  ],
+                                );
+                                if (!shouldAnimate) return drawnCard;
+                                return drawnCard
+                                    .animate(key: ValueKey('draw_$_drawCount'))
+                                    .fadeIn(duration: 300.ms)
+                                    .scale(
+                                      begin: const Offset(0.92, 0.92),
+                                      end: const Offset(1.0, 1.0),
+                                      duration: 360.ms,
+                                      curve: Curves.easeOutBack,
+                                    );
+                              },
+                            ),
+                            const SizedBox(height: 12),
+                          ],
+                          FilledButton(
+                            onPressed: filteredNotes.isEmpty
+                                ? null
+                                : () => _drawRandom(allNotes),
+                            child: Text(
+                              _drawnNote == null
+                                  ? l10n.sweetJarDrawButton
+                                  : l10n.sweetJarDrawAgainButton,
+                            ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -385,25 +472,42 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                                     borderRadius:
                                         BorderRadius.circular(AppRadius.pill),
                                   ),
-                                  child: Text(
-                                    localizedSweetJarCategory(
-                                      l10n,
-                                      note.category,
-                                    ),
-                                    style:
-                                        Theme.of(context).textTheme.labelSmall,
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        _sweetJarCategoryIcon(note.category),
+                                        size: 14,
+                                        color: context.starry.accentOnSurface,
+                                      ),
+                                      const SizedBox(width: AppSpacing.s8),
+                                      Text(
+                                        localizedSweetJarCategory(
+                                          l10n,
+                                          note.category,
+                                          isGirl: isGirl,
+                                        ),
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall,
+                                      ),
+                                    ],
                                   ),
                                 ),
                                 const Spacer(),
                                 if (isAuthor) ...[
                                   IconButton(
                                     tooltip: l10n.sweetJarEditTitle,
+                                    color: context.starry.textSecondary
+                                        .withValues(alpha: 0.78),
                                     icon: const Icon(Icons.edit_outlined),
                                     onPressed: () =>
                                         _openEditor(existing: note),
                                   ),
                                   IconButton(
                                     tooltip: l10n.sweetJarDeleteConfirm,
+                                    color: context.starry.textSecondary
+                                        .withValues(alpha: 0.78),
                                     icon: const Icon(Icons.delete_outline),
                                     onPressed: () => _confirmDelete(note),
                                   ),
@@ -413,7 +517,13 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                             const SizedBox(height: 8),
                             Text(
                               note.content,
-                              style: Theme.of(context).textTheme.bodyLarge,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium
+                                  ?.copyWith(
+                                    height: 1.45,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                             ),
                             const SizedBox(height: 8),
                             Text(

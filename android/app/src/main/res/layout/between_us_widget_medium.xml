@@ -1,169 +1,118 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/between_us_widget_bg"
-    android:orientation="vertical"
-    android:padding="8dp">
+    android:background="@drawable/between_us_widget_bg">
 
-    <LinearLayout
+    <ImageView
+        android:id="@+id/widget_canvas_img"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
+        android:layout_height="match_parent"
+        android:contentDescription="بينّا"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_preview_medium" />
+
+    <ViewFlipper
+        android:id="@+id/widget_anim_flipper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:autoStart="true"
+        android:flipInterval="620"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_anim_frame_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="بينّا"
+            android:scaleType="fitCenter" />
+
+        <ImageView
+            android:id="@+id/widget_anim_frame_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="بينّا"
+            android:scaleType="fitCenter" />
+    </ViewFlipper>
+
+    <TextView
+        android:id="@+id/widget_moment_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginStart="42dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="42dp"
+        android:background="@drawable/widget_btn_accept_bg"
+        android:ellipsize="end"
         android:gravity="center"
-        android:orientation="horizontal">
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:id="@+id/my_avatar_img"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:contentDescription="My character"
-                android:scaleType="fitCenter"
-                android:src="@drawable/boy_base" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/my_avail_dot"
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:contentDescription="My availability"
-                    android:src="@drawable/between_us_dot_available" />
-
-                <TextView
-                    android:id="@+id/my_name_text"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="أنا"
-                    android:textColor="#F5F3FF"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/my_status_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="بذاكر · عادي"
-                android:textColor="#D5D1EC"
-                android:textSize="11sp" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:orientation="vertical">
-
-            <ImageView
-                android:id="@+id/partner_avatar_img"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
-                android:contentDescription="Partner character"
-                android:scaleType="fitCenter"
-                android:src="@drawable/girl_base" />
-
-            <LinearLayout
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:id="@+id/partner_avail_dot"
-                    android:layout_width="9dp"
-                    android:layout_height="9dp"
-                    android:contentDescription="Partner availability"
-                    android:src="@drawable/between_us_dot_available" />
-
-                <TextView
-                    android:id="@+id/partner_name_text"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:text="شريكك"
-                    android:textColor="#F5F3FF"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/partner_status_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="رايقة · عادي"
-                android:textColor="#D5D1EC"
-                android:textSize="11sp" />
-        </LinearLayout>
-    </LinearLayout>
+        android:maxLines="1"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="4dp"
+        android:textColor="#F5F3FF"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
 
     <LinearLayout
+        android:id="@+id/widget_request_actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="7dp"
         android:gravity="center"
-        android:orientation="horizontal">
+        android:layoutDirection="rtl"
+        android:orientation="horizontal"
+        android:visibility="gone">
 
         <TextView
-            android:id="@+id/sync_time_text"
-            android:layout_width="wrap_content"
+            android:id="@+id/widget_btn_accept"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="لسه دلوقتي"
-            android:textColor="#D5D1EC"
-            android:textSize="10sp" />
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1.15"
+            android:background="@drawable/widget_btn_accept_bg"
+            android:gravity="center"
+            android:minHeight="34dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="5dp"
+            android:text="قبول 🤍"
+            android:textColor="#FFFFFF"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/stale_badge"
-            android:layout_width="wrap_content"
+            android:id="@+id/widget_btn_decline"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
-            android:text="·"
+            android:layout_weight="1"
+            android:background="@drawable/widget_btn_decline_bg"
+            android:gravity="center"
+            android:minHeight="34dp"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="5dp"
+            android:text="مش دلوقتي"
             android:textColor="#D5D1EC"
-            android:textSize="10sp"
-            android:visibility="gone" />
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <TextView
-        android:id="@+id/pending_request_badge"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:layout_marginTop="4dp"
-        android:background="@drawable/between_us_pending_pill"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:paddingStart="10dp"
-        android:paddingTop="3dp"
-        android:paddingEnd="10dp"
-        android:paddingBottom="3dp"
-        android:text=""
+        android:id="@+id/widget_btn_dismiss_moment"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="top|end"
+        android:layout_margin="6dp"
+        android:background="@drawable/widget_btn_dismiss_bg"
+        android:contentDescription="إغلاق"
+        android:gravity="center"
+        android:text="✕"
         android:textColor="#F5F3FF"
-        android:textSize="12sp"
+        android:textSize="13sp"
         android:textStyle="bold"
         android:visibility="gone" />
-</LinearLayout>
+</FrameLayout>

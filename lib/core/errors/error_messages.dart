@@ -15,6 +15,7 @@ String localizedErrorMessage(
   AppLocalizations l10n,
   Object error, {
   String? rateLimitMessage,
+  bool isGirl = false,
 }) {
   if (error is TimeoutException || error is SocketException) {
     return l10n.error_offline;
@@ -58,7 +59,9 @@ String localizedErrorMessage(
     return l10n.errorAlreadyPaired;
   }
   if (has('invite code has expired')) return l10n.errorInviteExpired;
-  if (has('cannot redeem your own')) return l10n.errorInviteOwn;
+  if (has('cannot redeem your own')) {
+    return isGirl ? l10n.errorInviteOwn_girl : l10n.errorInviteOwn;
+  }
   if (has('invalid or already used invite code') ||
       has('invite code is required')) {
     return l10n.errorInviteInvalid;

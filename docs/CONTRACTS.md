@@ -9,11 +9,13 @@
 | ID | English | Arabic | Default Expiry |
 |---|---|---|---|
 | `studying` | Studying | بذاكر | 2 hours |
-| `at_work` | At Work | في العمل | 4 hours |
-| `working` | Working on something | بشتغل على حاجة | 2 hours |
-| `break` | Taking a Break | باخد استراحة | 30 minutes |
-| `sleeping` | Sleeping | نايم | 8 hours |
-| `relaxing` | Relaxing | مسترخي | Until changed (Safe Default) |
+| `at_work` | Perfume Shop (Boy) / At University (Girl) | في الشغل / في الجامعة | 4 hours |
+| `working` | Working / Home Chores (Girl) | بنضّف البيت | 2 hours |
+| `coding` | Coding (ADR-ENV-19) | ببرمج | 2 hours |
+| `homework` | Homework (ADR-ENV-19) | بكتب ملاحظات / بكتب واجبات | 2 hours |
+| `break` | Taking a Break | باخد بريك | 30 minutes |
+| `sleeping` | Sleeping | نايم / نايمة | 8 hours |
+| `relaxing` | Relaxing | رايق / رايقة | Until changed (Safe Default) |
 
 ---
 
@@ -35,6 +37,7 @@
 | ID | English | Arabic |
 |---|---|---|
 | `available` | Available | متاح |
+| `can_call` | Call anytime (ADR-ENV-22) | تقدري ترني عليّ / تقدر ترن عليّ |
 | `reply_later` | Reply Later | هرد بعدين |
 | `do_not_disturb` | Do Not Disturb | مش عايز إزعاج |
 
@@ -50,6 +53,9 @@ avatar_type TEXT NOT NULL (enum: 'boy', 'girl')
 birth_date DATE NULL (nullable, editable from Settings)
 hide_activity BOOLEAN DEFAULT false
 reduce_motion BOOLEAN DEFAULT false
+outfit_color_hex TEXT NULL -- ADR-ENV-19: ^#[0-9A-Fa-f]{6}$ (Boy hoodie / Girl hijab)
+outfit_secondary_hex TEXT NULL -- ADR-ENV-19: ^#[0-9A-Fa-f]{6}$ (Boy pants / Girl top)
+outfit_tertiary_hex TEXT NULL -- ADR-ENV-19: ^#[0-9A-Fa-f]{6}$ (Girl skirt)
 created_at TIMESTAMPTZ
 ```
 
@@ -210,6 +216,24 @@ partner_activity_expires_at
 
 last_sync_at
 pending_request     ('' | 'kiss' | 'hug' -- ADR-ENV-16)
+
+latest_note_text    -- ADR-ENV-19 ('' if none or > 6h old)
+latest_note_sender  -- ADR-ENV-19 ('me' | 'partner' | '')
+latest_note_at      -- ADR-ENV-19 (ISO-8601 UTC or '')
+my_outfit_primary   -- ADR-ENV-19 ('#RRGGBB' or '')
+my_outfit_secondary -- ADR-ENV-19 ('#RRGGBB' or '')
+my_outfit_tertiary  -- ADR-ENV-19 ('#RRGGBB' or '')
+partner_outfit_primary   -- ADR-ENV-19 ('#RRGGBB' or '')
+partner_outfit_secondary -- ADR-ENV-19 ('#RRGGBB' or '')
+partner_outfit_tertiary  -- ADR-ENV-19 ('#RRGGBB' or '')
+
+pending_request_id       -- ADR-ENV-20 (UUID string or '')
+pending_request_variant  -- ADR-ENV-20 ('cheek' | 'head' | '')
+active_moment_type       -- ADR-ENV-20 ('hug' | 'kiss' | 'cheer_up' | 'im_here' | 'thinking_of_you' | 'good_night' | '')
+active_moment_variant    -- ADR-ENV-20 ('cheek' | 'head' | '')
+active_moment_status     -- ADR-ENV-20 ('accepted' | 'rejected' | 'sent' | '')
+active_moment_expires_at -- ADR-ENV-20 (ISO-8601 UTC or '', 3-minute TTL)
+active_moment_requester  -- ADR-ENV-23 ('boy' | 'girl' | '')
 ```
 
 ---
@@ -222,7 +246,7 @@ pending_request     ('' | 'kiss' | 'hug' -- ADR-ENV-16)
 {avatar_type}_{activity_id}_{activity_default}   (Tier 2 — smart per-activity default: sleeping→calm, break→upset?sad:happy, relaxing→happy, others→normal; then legacy _normal)
 {avatar_type}_base.png                           (Tier 3 — always fallback)
 together_{activity_id}.png                 (Optional — together scenes)
-gestures/together_{gesture}.png            (Optional — gesture moment scenes: kiss_cheek, kiss_head, hug, sad)
+gestures/together_{gesture}.png            (Optional — gesture moment scenes: kiss_cheek, kiss_cheek_girl, kiss_head, kiss_head_girl, hug, sad, im_here)
 ```
 
 ### Sizes
@@ -263,22 +287,26 @@ availability_available
 availability_reply_later
 availability_do_not_disturb
 
-// Quick Presets (ADR-ENV-18: base = boy, _girl = girl)
+// Quick Presets (ADR-ENV-18 / ADR-ENV-19: base = boy, _girl = girl)
 preset_sleeping_label (داخل أنام) / preset_sleeping_label_girl (داخلة أنام)
 preset_studying_label (بذاكر)
-preset_work_label (في الشغل) / preset_work_label_girl (في الجامعة)
-preset_free_label (فاضيلك) / preset_free_label_girl (فاضيالك)
+preset_work_label (في محل العطور) / preset_work_label_girl (في الجامعة)
+preset_coding_label (شغال برمجة) / preset_coding_label_girl (شغالة برمجة)
+preset_free_label (فاضي) / preset_free_label_girl (فاضية)
 
-// Avatar-Aware Egyptian L10n Rule (ADR-ENV-18 — 34 *_girl twins, zero *_boy suffixes)
-// Base key = AvatarType.boy subject/speaker; `_girl` suffix = AvatarType.girl subject/speaker.
+// First-Person Voice & Avatar-Aware Egyptian L10n Rule (ADR-ENV-18 + ADR-ENV-19)
+// Base key = AvatarType.boy subject/speaker (Mohamed -> Tasbeeh / Us);
+// `_girl` suffix = AvatarType.girl subject/speaker (zero *_boy suffixes).
 // Pre-avatar/shared screens, errors, confirmation dialogs, `welcomeEnvelopeEnterSpace`, generic buttons,
 // and `notesEmpty` are gender-neutral.
 // `_girl` twins cover: activity_{at_work,working,relaxing,sleeping}, mood_{happy,calm,sad,upset,missing_you},
 // availability_{available,do_not_disturb}, status{Activity,Availability}Title,
 // ambience{Morning,Afternoon,Sunset,Night}Greeting, interactionsSectionTitle, interactionRateLimitError,
-// notes{InputHint,QuickPick1,QuickPick3,QuickPick4,RateLimitError}, statusPartnerEmpty,
+// interaction_{cheer_up,thinking_of_you,good_night}, interactionsIncomingTitle, kissVariantSheetTitle,
+// sweetJarCategoryMissMe, notes{InputHint,QuickPick1,QuickPick3,QuickPick4,RateLimitError}, statusPartnerEmpty,
 // sweetJarInputHint, settings{NotificationsSubtitle,AppearanceSubtitle},
 // welcomeEnvelopeTapToOpen, interaction{Accepted,Declined}Banner.
+// Neutral UI polish keys (ADR-ENV-21): outfitSliderHue, outfitSliderLightness, outfitResetShort.
 
 // Interactions
 interaction_hug
@@ -373,8 +401,10 @@ time_stale_indicator (Updated a while ago)
 - **Deep Pine Teal:** `#0F4456` (Dark mode surfaces + widget night)
 
 ### Modes
-- **Dark (Default):** Gradient `#082674` → `#0F4456`, semi-transparent surfaces, text `#F5F3FF`, buttons `#9681D9`
+- **Dark (Default):** Gradient `#082674` → `#0F4456`, semi-transparent surfaces, unified sheet `#102854`, text `#F5F3FF`, buttons `#9681D9`
 - **Light:** Pastel background `#F6F4FC`, white cards `#FFFFFF`, text `#1B1438` / `#463181`, buttons `#9681D9` + `#2C7B91`
+- **Modern Twilight (Optional, ADR-ENV-22):** Obsidian-indigo gradient `#061338` → `#0D1B44`, glass `#13214E`, sheet `#152456`, accent `#A794F0`, text `#F5F3FF`
+- **Availability Status Colors:** `available` (`#2C7B91` / `#76AABF`), `can_call` (`#4DD0A1` dark / `#147A58` light), `reply_later` (`#FFD54F` / `#9A5B00`), `do_not_disturb` (`#F08FA1` / `#A83250`)
 
 ### Character Halos
 - **Tasbeeh:** Gradients `#9681D9` / `#463181`

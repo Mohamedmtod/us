@@ -18,23 +18,33 @@ class CharacterSceneResolver {
   static const String assetPrefix = 'assets/characters/rendered/';
 
   static Future<Set<String>>? _cachedManifestKeys;
+  static Set<String>? _loadedManifestKeys;
+
+  static Set<String>? get cachedManifestKeys => _loadedManifestKeys;
 
   static Future<Set<String>> loadManifestKeys({AssetBundle? bundle}) {
     if (bundle != null) {
       return _readManifestKeys(bundle);
     }
-    return _cachedManifestKeys ??= _readManifestKeys(rootBundle);
+    return _cachedManifestKeys ??= _readManifestKeys(rootBundle, cacheSync: true);
   }
 
-  static Future<Set<String>> _readManifestKeys(AssetBundle bundle) async {
+  static Future<Set<String>> _readManifestKeys(
+    AssetBundle bundle, {
+    bool cacheSync = false,
+  }) async {
     try {
       final raw = await bundle.loadString(manifestPath);
       final jsonMap = jsonDecode(raw) as Map<String, dynamic>;
       final scenes = jsonMap['scenes'] as List<dynamic>? ?? const [];
-      return scenes
+      final keys = scenes
           .map((item) => (item as Map<String, dynamic>)['key'] as String?)
           .whereType<String>()
           .toSet();
+      if (cacheSync && keys.isNotEmpty) {
+        _loadedManifestKeys = keys;
+      }
+      return keys;
     } catch (_) {
       return const <String>{};
     }
@@ -51,6 +61,8 @@ class CharacterSceneResolver {
       case ActivityId.studying:
       case ActivityId.atWork:
       case ActivityId.working:
+      case ActivityId.coding:
+      case ActivityId.homework:
         return MoodId.normal.id;
     }
   }
@@ -70,6 +82,9 @@ class CharacterSceneResolver {
       tier1,
       if (tier2Smart != tier1) tier2Smart,
       if (tier2Legacy != tier1 && tier2Legacy != tier2Smart) tier2Legacy,
+      if (activity == ActivityId.coding) '${avatar}_working_normal',
+      if (activity == ActivityId.homework || activity == ActivityId.coding)
+        '${avatar}_studying_normal',
       tier3,
     ];
   }
@@ -89,15 +104,24 @@ class CharacterSceneResolver {
   /// Maps an interaction moment (`type`, `variant`, `isReject`) to its
   /// gesture identifier (`kiss_cheek`, `kiss_head`, `hug`, `sad`), or `null`
   /// if the interaction has no gesture scene.
+  /// Maps an interaction moment (`type`, `variant`, `isReject`, `requesterAvatar`)
+  /// to its gesture identifier (`kiss_cheek`, `kiss_cheek_girl`, `kiss_head`,
+  /// `kiss_head_girl`, `hug`, `im_here`, `sad`), or `null` if none.
+  ///
+  /// Rule ("اللي بيطلب هو اللي بيتباس"): when [AvatarType.boy] requests a kiss,
+  /// the girl kisses the boy (`*_girl`); otherwise the boy kisses the girl.
   static String? gestureNameForMoment({
     required InteractionType type,
     KissVariant? variant,
     required bool isReject,
+    AvatarType? requesterAvatar,
   }) {
     if (isReject) return 'sad';
     if (type == InteractionType.hug) return 'hug';
+    if (type == InteractionType.imHere) return 'im_here';
     if (type == InteractionType.kiss) {
-      return variant == KissVariant.head ? 'kiss_head' : 'kiss_cheek';
+      final base = variant == KissVariant.head ? 'kiss_head' : 'kiss_cheek';
+      return requesterAvatar == AvatarType.boy ? '${base}_girl' : base;
     }
     return null;
   }

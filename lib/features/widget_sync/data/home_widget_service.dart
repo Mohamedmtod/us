@@ -5,11 +5,12 @@ import '../../../core/constants/availability_ids.dart';
 import '../../../core/constants/interaction_types.dart';
 import '../../../core/constants/mood_ids.dart';
 import '../../../data/models/interaction_model.dart';
+import '../../../data/models/message_model.dart';
 import '../../../data/models/status_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/character_scene_provider.dart';
 
-/// Pure builder producing the exact 16 frozen keys from `docs/CONTRACTS.md` §6 (ADR-ENV-16).
+/// Pure builder producing the exact 25 keys from `docs/CONTRACTS.md` §6 (ADR-ENV-16 + ADR-ENV-19).
 class WidgetPayloadBuilder {
   WidgetPayloadBuilder._();
 
@@ -30,7 +31,25 @@ class WidgetPayloadBuilder {
     'partner_activity_expires_at',
     'last_sync_at',
     'pending_request',
+    'latest_note_text',
+    'latest_note_sender',
+    'latest_note_at',
+    'my_outfit_primary',
+    'my_outfit_secondary',
+    'my_outfit_tertiary',
+    'partner_outfit_primary',
+    'partner_outfit_secondary',
+    'partner_outfit_tertiary',
+    'pending_request_id',
+    'pending_request_variant',
+    'active_moment_type',
+    'active_moment_variant',
+    'active_moment_status',
+    'active_moment_expires_at',
+    'active_moment_requester',
   ];
+
+  static const Duration defaultMomentTtl = Duration(minutes: 3);
 
   static Map<String, String> build({
     required UserProfile? myProfile,
@@ -39,7 +58,10 @@ class WidgetPayloadBuilder {
     required UserStatus? partnerStatus,
     required Set<String> manifestKeys,
     CoupleInteraction? pendingIncomingRequest,
+    CoupleInteraction? activeMoment,
+    LittleNote? latestNote,
     DateTime? now,
+    Duration momentTtl = defaultMomentTtl,
   }) {
     final current = (now ?? DateTime.now()).toUtc();
 
@@ -83,10 +105,45 @@ class WidgetPayloadBuilder {
       fallback: current,
     );
 
-    final pendingRequestValue = (pendingIncomingRequest != null &&
-            pendingIncomingRequest.interactionType.isRequestable)
-        ? pendingIncomingRequest.interactionType.id
-        : '';
+    final hasPendingRequest = pendingIncomingRequest != null &&
+        pendingIncomingRequest.interactionType.isRequestable;
+    final pendingRequestValue =
+        hasPendingRequest ? pendingIncomingRequest.interactionType.id : '';
+    final pendingRequestId =
+        hasPendingRequest ? pendingIncomingRequest.id : '';
+    final pendingRequestVariant =
+        hasPendingRequest ? (pendingIncomingRequest.variant?.id ?? '') : '';
+
+    var activeMomentType = '';
+    var activeMomentVariant = '';
+    var activeMomentStatus = '';
+    var activeMomentExpiresAt = '';
+    var activeMomentRequester = '';
+    if (activeMoment != null) {
+      final momentAt =
+          (activeMoment.respondedAt ?? activeMoment.createdAt).toUtc();
+      final age = current.difference(momentAt);
+      if (age >= Duration.zero && age < momentTtl) {
+        activeMomentType = activeMoment.interactionType.id;
+        activeMomentVariant = activeMoment.variant?.id ?? '';
+        activeMomentStatus = activeMoment.status.id;
+        activeMomentExpiresAt = momentAt.add(momentTtl).toIso8601String();
+        activeMomentRequester =
+            activeMoment.senderId == myProfile?.id
+                ? myAvatar.id
+                : partnerAvatar.id;
+      }
+    }
+
+    final hasFreshNote = latestNote != null &&
+        current.difference(latestNote.createdAt.toUtc()).abs() <
+            const Duration(hours: 6);
+    final latestNoteText = hasFreshNote ? latestNote.content.trim() : '';
+    final latestNoteSender = (!hasFreshNote || myProfile == null)
+        ? ''
+        : (latestNote.senderId == myProfile.id ? 'me' : 'partner');
+    final latestNoteAt =
+        hasFreshNote ? latestNote.createdAt.toUtc().toIso8601String() : '';
 
     return {
       'my_name': myProfile?.displayName ?? '',
@@ -105,6 +162,22 @@ class WidgetPayloadBuilder {
       'partner_activity_expires_at': partnerExpires,
       'last_sync_at': latestUpdated.toUtc().toIso8601String(),
       'pending_request': pendingRequestValue,
+      'latest_note_text': latestNoteText,
+      'latest_note_sender': latestNoteSender,
+      'latest_note_at': latestNoteAt,
+      'my_outfit_primary': myProfile?.outfitColorHex ?? '',
+      'my_outfit_secondary': myProfile?.outfitSecondaryHex ?? '',
+      'my_outfit_tertiary': myProfile?.outfitTertiaryHex ?? '',
+      'partner_outfit_primary': partnerProfile?.outfitColorHex ?? '',
+      'partner_outfit_secondary': partnerProfile?.outfitSecondaryHex ?? '',
+      'partner_outfit_tertiary': partnerProfile?.outfitTertiaryHex ?? '',
+      'pending_request_id': pendingRequestId,
+      'pending_request_variant': pendingRequestVariant,
+      'active_moment_type': activeMomentType,
+      'active_moment_variant': activeMomentVariant,
+      'active_moment_status': activeMomentStatus,
+      'active_moment_expires_at': activeMomentExpiresAt,
+      'active_moment_requester': activeMomentRequester,
     };
   }
 

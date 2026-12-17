@@ -41,6 +41,8 @@ class StatusLabelHelper {
     required String studying,
     required String atWork,
     required String working,
+    String coding = '',
+    String homework = '',
     required String onBreak,
     required String sleeping,
     required String relaxing,
@@ -52,6 +54,10 @@ class StatusLabelHelper {
         return atWork;
       case ActivityId.working:
         return working;
+      case ActivityId.coding:
+        return coding;
+      case ActivityId.homework:
+        return homework;
       case ActivityId.onBreak:
         return onBreak;
       case ActivityId.sleeping:
@@ -89,12 +95,15 @@ class StatusLabelHelper {
   static String availabilityLabel(
     AvailabilityId availability, {
     required String available,
+    String canCall = '',
     required String replyLater,
     required String doNotDisturb,
   }) {
     switch (availability) {
       case AvailabilityId.available:
         return available;
+      case AvailabilityId.canCall:
+        return canCall;
       case AvailabilityId.replyLater:
         return replyLater;
       case AvailabilityId.doNotDisturb:

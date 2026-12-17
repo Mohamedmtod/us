@@ -44,7 +44,14 @@ class _TrackingNotificationsRepo implements NotificationsRepository {
   NotificationPreferences stored = NotificationPreferences.defaultsFor('u1');
 
   @override
-  Future<void> dispatchPush(String eventType) async {}
+  Future<void> dispatchPush(
+    String eventType, {
+    String? subtype,
+    String? interactionId,
+    String? interactionType,
+    String? variant,
+    String? status,
+  }) async {}
 
   @override
   Future<NotificationPreferences> fetchPreferences(String userId) async =>
@@ -388,7 +395,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.byType(InAppBannerOverlay), findsOneWidget);
-    expect(find.text('Tasbeeh بعتلك رسالة صغيرة 🤍'), findsOneWidget);
+    expect(find.text('Tasbeeh سابتلك كلمة حلوة 💌'), findsOneWidget);
 
     await tester.pump(const Duration(seconds: 4));
   });

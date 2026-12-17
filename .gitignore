@@ -68,3 +68,6 @@ supabase/.branches/
 
 # Agent local worktrees
 .claude/worktrees/
+
+# Local UI/UX screenshot review exports
+UIUX_*/

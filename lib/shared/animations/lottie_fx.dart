@@ -14,8 +14,14 @@ String? ambientLottieForStatus(ActivityId activity, MoodId mood) {
   if (mood == MoodId.happy || mood == MoodId.missingYou) {
     return 'assets/lottie/hearts.json';
   }
-  if (mood == MoodId.calm || mood == MoodId.sad) {
+  if (mood == MoodId.calm || mood == MoodId.sad || mood == MoodId.upset) {
     return 'assets/lottie/cloud.json';
+  }
+  if (activity == ActivityId.studying ||
+      activity == ActivityId.coding ||
+      activity == ActivityId.homework ||
+      activity == ActivityId.working) {
+    return 'assets/lottie/sparkles.json';
   }
   return null;
 }

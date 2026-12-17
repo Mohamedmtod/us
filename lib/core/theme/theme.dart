@@ -12,6 +12,9 @@ class AppTheme {
   /// Bundled Arabic font family (`assets/fonts/`, declared in pubspec.yaml).
   static const String arabicFontFamily = 'Tajawal';
 
+  /// Playful rounded Arabic font for speech bubbles, titles, and widgets.
+  static const String cuteArabicFontFamily = 'BalooBhaijaan2';
+
   /// Font to use for a locale: Tajawal for Arabic, system default otherwise.
   static String? fontFamilyFor(Locale locale) =>
       locale.languageCode == 'ar' ? arabicFontFamily : null;
@@ -40,6 +43,37 @@ class AppTheme {
       scaffold: AppColors.midnightNavy,
       appBarForeground: tokens.textPrimary,
       inputFill: AppColors.midnightNavy.withValues(alpha: 0.62),
+      outlinedForeground: tokens.textPrimary,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.dark),
+    );
+  }
+
+  static ThemeData modernTwilight({String? fontFamily}) {
+    final tokens = StarryTokens.modernTwilight;
+    final scheme = ColorScheme.dark(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: AppColors.calmTeal,
+      onSecondary: AppColors.darkText,
+      tertiary: AppColors.royalBlue,
+      surface: AppColors.twilightGlassSurface,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      onError: tokens.errorSurface,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.twilightObsidianTop,
+      appBarForeground: tokens.textPrimary,
+      inputFill: AppColors.twilightObsidianTop.withValues(alpha: 0.65),
       outlinedForeground: tokens.textPrimary,
       textButtonForeground: tokens.accentOnSurface,
       elevation: 0,
@@ -191,8 +225,19 @@ class AppTheme {
           side: BorderSide(color: tokens.glassBorder),
         ),
       ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: tokens.accent,
+        foregroundColor: tokens.onAccent,
+        shape: RoundedRectangleBorder(borderRadius: controlRadius),
+      ),
+      chipTheme: ChipThemeData(
+        side: BorderSide(color: tokens.controlBorder),
+        shape: RoundedRectangleBorder(borderRadius: controlRadius),
+      ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: tokens.glassSurfaceStrong,
+        backgroundColor: tokens.sheetSurface,
+        showDragHandle: true,
+        dragHandleColor: tokens.controlBorder,
         elevation: elevation,
         shape: RoundedRectangleBorder(
           borderRadius: const BorderRadius.vertical(

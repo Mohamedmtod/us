@@ -18,10 +18,12 @@ class InteractionRequestBanner extends ConsumerStatefulWidget {
   const InteractionRequestBanner({
     super.key,
     required this.request,
+    this.senderIsGirl = false,
     this.onResponded,
   });
 
   final CoupleInteraction request;
+  final bool senderIsGirl;
   final void Function(InteractionRequestStatus status)? onResponded;
 
   @override
@@ -71,7 +73,14 @@ class _InteractionRequestBannerState
       unawaited(
         ref
             .read(notificationsRepositoryProvider)
-            .dispatchPush('interaction')
+            .dispatchPush(
+              'interaction',
+              subtype: status.id,
+              interactionId: widget.request.id,
+              interactionType: widget.request.interactionType.id,
+              variant: widget.request.variant?.id,
+              status: status.id,
+            )
             .catchError((_) {}),
       );
       if (_responded) return;
@@ -118,7 +127,9 @@ class _InteractionRequestBannerState
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              l10n.interactionRequestTitle(_gestureLabel(context)),
+              (widget.senderIsGirl
+                      ? l10n.interactionRequestTitle_girl
+                      : l10n.interactionRequestTitle)(_gestureLabel(context)),
               style: theme.textTheme.titleMedium?.copyWith(
                 color: tokens.textPrimary,
                 fontWeight: FontWeight.w600,
@@ -145,8 +156,8 @@ class _InteractionRequestBannerState
                         )
                       : Text(l10n.button_accept_request),
                 ),
-                TextButton(
-                  style: TextButton.styleFrom(
+                OutlinedButton(
+                  style: OutlinedButton.styleFrom(
                     minimumSize: const Size(0, 48),
                     foregroundColor: tokens.textSecondary,
                   ),

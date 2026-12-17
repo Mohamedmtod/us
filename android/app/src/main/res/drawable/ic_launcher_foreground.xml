@@ -4,36 +4,42 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Subtle twilight stars safely inside central 66dp zone [24..84] -->
-    <path
-        android:fillColor="#F5F3FF"
-        android:fillAlpha="0.92"
-        android:pathData="M34,34 L35.2,37 L38.2,38.2 L35.2,39.4 L34,42.4 L32.8,39.4 L29.8,38.2 L32.8,37 Z" />
-    <path
-        android:fillColor="#E9DDFB"
-        android:fillAlpha="0.85"
-        android:pathData="M73,31 L73.9,33.3 L76.2,34.2 L73.9,35.1 L73,37.4 L72.1,35.1 L69.8,34.2 L72.1,33.3 Z" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillAlpha="0.80"
-        android:pathData="M74,69 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
-    <path
-        android:fillColor="#FFFFFF"
-        android:fillAlpha="0.72"
-        android:pathData="M33,67 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.90"
+        android:scaleY="0.90">
+        <!-- Subtle twilight stars safely inside central 66dp zone [24..84] -->
+        <path
+            android:fillColor="#F5F3FF"
+            android:fillAlpha="0.92"
+            android:pathData="M34,34 L35.2,37 L38.2,38.2 L35.2,39.4 L34,42.4 L32.8,39.4 L29.8,38.2 L32.8,37 Z" />
+        <path
+            android:fillColor="#E9DDFB"
+            android:fillAlpha="0.85"
+            android:pathData="M73,31 L73.9,33.3 L76.2,34.2 L73.9,35.1 L73,37.4 L72.1,35.1 L69.8,34.2 L72.1,33.3 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.80"
+            android:pathData="M74,69 m-1.4,0 a1.4,1.4 0 1,0 2.8,0 a1.4,1.4 0 1,0 -2.8,0" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillAlpha="0.72"
+            android:pathData="M33,67 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
 
-    <!-- Warm crescent moon (left-leaning cradling arc) strictly inside 66dp safe zone -->
-    <path
-        android:fillColor="#F5F3FF"
-        android:pathData="M53.5,27 C40.5,27.3 30.2,37.9 30.2,51 C30.2,64.3 41.0,75 54.3,75 C62.3,75 69.3,71.1 73.7,65.2 C69.9,67.5 65.4,68.8 60.6,68.8 C47.9,68.8 37.6,58.5 37.6,45.8 C37.6,37.7 41.8,30.6 48.2,26.6 C49.9,26.8 51.7,27 53.5,27 Z" />
+        <!-- Warm crescent moon with crisp top & bottom tips inside safe zone -->
+        <path
+            android:fillColor="#F5F3FF"
+            android:pathData="M53.5,27.2 C40.5,27.5 30.2,38.0 30.2,51 C30.2,64.3 41.0,75 54.3,75 C62.3,75 69.3,71.1 73.7,65.2 C69.9,67.5 65.4,68.8 60.6,68.8 C47.9,68.8 37.6,58.5 37.6,45.8 C37.6,37.7 42.2,30.8 49.4,27.7 C50.8,27.3 52.2,27.2 53.5,27.2 Z" />
 
-    <!-- Nestled lavender-purple heart -->
-    <path
-        android:fillColor="#9681D9"
-        android:pathData="M53.0,53.2 C50.8,50.5 46.8,50.5 45.0,53.0 C43.2,55.5 44.0,58.8 47.0,61.4 L53.0,66.4 L59.0,61.4 C62.0,58.8 62.8,55.5 61.0,53.0 C59.2,50.5 55.2,50.5 53.0,53.2 Z" />
+        <!-- Nestled lavender-purple heart -->
+        <path
+            android:fillColor="#9681D9"
+            android:pathData="M53.0,53.2 C50.8,50.5 46.8,50.5 45.0,53.0 C43.2,55.5 44.0,58.8 47.0,61.4 L53.0,66.4 L59.0,61.4 C62.0,58.8 62.8,55.5 61.0,53.0 C59.2,50.5 55.2,50.5 53.0,53.2 Z" />
 
-    <!-- Nestled soft rose companion heart slightly raised to the right -->
-    <path
-        android:fillColor="#F4A5C4"
-        android:pathData="M65.0,45.8 C63.3,43.7 60.2,43.7 58.8,45.7 C57.4,47.7 58.0,50.3 60.4,52.3 L65.0,56.2 L69.6,52.3 C72.0,50.3 72.6,47.7 71.2,45.7 C69.8,43.7 66.7,43.7 65.0,45.8 Z" />
+        <!-- Nestled soft rose companion heart slightly raised to the right -->
+        <path
+            android:fillColor="#F4A5C4"
+            android:pathData="M65.0,45.8 C63.3,43.7 60.2,43.7 58.8,45.7 C57.4,47.7 58.0,50.3 60.4,52.3 L65.0,56.2 L69.6,52.3 C72.0,50.3 72.6,47.7 71.2,45.7 C69.8,43.7 66.7,43.7 65.0,45.8 Z" />
+    </group>
 </vector>

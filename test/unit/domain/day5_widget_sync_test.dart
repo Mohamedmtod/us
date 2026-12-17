@@ -88,7 +88,7 @@ void main() {
       );
 
       expect(payload.keys.toList(), WidgetPayloadBuilder.contractKeys);
-      expect(payload.length, 16);
+      expect(payload.length, 32);
       expect(payload['pending_request'], '');
       expect(payload['my_name'], 'Mohamed');
       expect(payload['my_scene_key'], 'boy_studying_missing_you');

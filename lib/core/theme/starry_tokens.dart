@@ -33,6 +33,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
     required this.backdropBottom,
     required this.glassSurface,
     required this.glassSurfaceStrong,
+    required this.sheetSurface,
     required this.glassBorder,
     required this.controlBorder,
     required this.textPrimary,
@@ -44,6 +45,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
     required this.errorText,
     required this.errorBorder,
     required this.available,
+    required this.canCall,
     required this.replyLater,
     required this.doNotDisturb,
     required this.pillSurface,
@@ -63,6 +65,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
   /// Translucent card/sheet fill and the stronger fill used by banners/overlays.
   final Color glassSurface;
   final Color glassSurfaceStrong;
+  final Color sheetSurface;
 
   /// Decorative 1px translucent border (cards, dividers).
   final Color glassBorder;
@@ -87,6 +90,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
   /// Availability status dot/outline colors (never the only status signal:
   /// every badge also carries its text label).
   final Color available;
+  final Color canCall;
   final Color replyLater;
   final Color doNotDisturb;
   final Color pillSurface;
@@ -114,6 +118,8 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
     switch (id) {
       case 'available':
         return available;
+      case 'can_call':
+        return canCall;
       case 'reply_later':
         return replyLater;
       default:
@@ -127,7 +133,8 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
     backdropTop: AppColors.midnightNavy,
     backdropBottom: AppColors.deepPineTeal,
     glassSurface: AppColors.deepPineTeal.withValues(alpha: 0.88),
-    glassSurfaceStrong: AppColors.deepTwilightPurple.withValues(alpha: 0.96),
+    glassSurfaceStrong: AppColors.darkGlassStrong.withValues(alpha: 0.96),
+    sheetSurface: AppColors.darkSheetNavy,
     glassBorder: AppColors.primaryLavender.withValues(alpha: 0.30),
     controlBorder: AppColors.lightLavenderText.withValues(alpha: 0.65),
     textPrimary: AppColors.darkText,
@@ -139,6 +146,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
     errorText: AppColors.darkErrorText,
     errorBorder: AppColors.darkErrorText.withValues(alpha: 0.40),
     available: _mix(AppColors.calmTeal, AppColors.darkText, 0.35),
+    canCall: AppColors.canCallDark,
     replyLater: const Color(0xFFFFD54F),
     doNotDisturb: const Color(0xFFF08FA1),
     pillSurface: AppColors.midnightNavy.withValues(alpha: 0.72),
@@ -157,17 +165,19 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
         _mix(AppColors.lightBackground, AppColors.primaryLavender, 0.25),
     glassSurface: AppColors.lightCard.withValues(alpha: 0.92),
     glassSurfaceStrong: AppColors.lightCard,
+    sheetSurface: AppColors.lightCard,
     glassBorder: AppColors.lightBorder,
     controlBorder: AppColors.deepTwilightPurple.withValues(alpha: 0.60),
     textPrimary: AppColors.lightText,
     textSecondary: AppColors.lightMutedText,
-    accent: AppColors.primaryLavender,
-    onAccent: AppColors.lightText,
+    accent: AppColors.deepTwilightPurple,
+    onAccent: AppColors.lightCard,
     accentOnSurface: AppColors.deepTwilightPurple,
     errorSurface: _mix(AppColors.lightCard, const Color(0xFFA83250), 0.08),
     errorText: const Color(0xFFA83250),
     errorBorder: const Color(0xFFA83250).withValues(alpha: 0.45),
     available: AppColors.calmTeal,
+    canCall: AppColors.canCallLight,
     replyLater: const Color(0xFF9A5B00),
     doNotDisturb: const Color(0xFFA83250),
     pillSurface: AppColors.lightBackground,
@@ -182,12 +192,44 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
         _mix(AppColors.lightBackground, AppColors.primaryLavender, 0.20),
   );
 
+  static final StarryTokens modernTwilight = StarryTokens(
+    backdropTop: AppColors.twilightObsidianTop,
+    backdropBottom: AppColors.twilightIndigoBottom,
+    glassSurface: AppColors.twilightGlassSurface.withValues(alpha: 0.84),
+    glassSurfaceStrong: AppColors.twilightSheetSurface.withValues(alpha: 0.96),
+    sheetSurface: AppColors.twilightSheetSurface,
+    glassBorder: AppColors.primaryLavender.withValues(alpha: 0.24),
+    controlBorder: AppColors.twilightAccentText.withValues(alpha: 0.60),
+    textPrimary: AppColors.darkText,
+    textSecondary: AppColors.darkMutedText,
+    accent: AppColors.twilightAccent,
+    onAccent: AppColors.lightText,
+    accentOnSurface: AppColors.twilightAccentText,
+    errorSurface: AppColors.darkErrorBg,
+    errorText: AppColors.darkErrorText,
+    errorBorder: AppColors.darkErrorText.withValues(alpha: 0.40),
+    available: _mix(AppColors.calmTeal, AppColors.darkText, 0.35),
+    canCall: AppColors.canCallDark,
+    replyLater: const Color(0xFFFFD54F),
+    doNotDisturb: const Color(0xFFF08FA1),
+    pillSurface: AppColors.twilightObsidianTop.withValues(alpha: 0.78),
+    scrim: AppColors.twilightObsidianTop.withValues(alpha: 0.62),
+    star: AppColors.darkText,
+    glow: AppColors.twilightAccent.withValues(alpha: 0.22),
+    morningTint: _mix(AppColors.twilightObsidianTop, AppColors.royalBlue, 0.22),
+    afternoonTint:
+        _mix(AppColors.twilightObsidianTop, AppColors.deepTwilightPurple, 0.26),
+    sunsetTop: AppColors.twilightSheetSurface,
+    sunsetBottom: AppColors.twilightObsidianTop,
+  );
+
   @override
   StarryTokens copyWith({
     Color? backdropTop,
     Color? backdropBottom,
     Color? glassSurface,
     Color? glassSurfaceStrong,
+    Color? sheetSurface,
     Color? glassBorder,
     Color? controlBorder,
     Color? textPrimary,
@@ -199,6 +241,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
     Color? errorText,
     Color? errorBorder,
     Color? available,
+    Color? canCall,
     Color? replyLater,
     Color? doNotDisturb,
     Color? pillSurface,
@@ -215,6 +258,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
       backdropBottom: backdropBottom ?? this.backdropBottom,
       glassSurface: glassSurface ?? this.glassSurface,
       glassSurfaceStrong: glassSurfaceStrong ?? this.glassSurfaceStrong,
+      sheetSurface: sheetSurface ?? this.sheetSurface,
       glassBorder: glassBorder ?? this.glassBorder,
       controlBorder: controlBorder ?? this.controlBorder,
       textPrimary: textPrimary ?? this.textPrimary,
@@ -226,6 +270,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
       errorText: errorText ?? this.errorText,
       errorBorder: errorBorder ?? this.errorBorder,
       available: available ?? this.available,
+      canCall: canCall ?? this.canCall,
       replyLater: replyLater ?? this.replyLater,
       doNotDisturb: doNotDisturb ?? this.doNotDisturb,
       pillSurface: pillSurface ?? this.pillSurface,
@@ -248,6 +293,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
       backdropBottom: l(backdropBottom, other.backdropBottom),
       glassSurface: l(glassSurface, other.glassSurface),
       glassSurfaceStrong: l(glassSurfaceStrong, other.glassSurfaceStrong),
+      sheetSurface: l(sheetSurface, other.sheetSurface),
       glassBorder: l(glassBorder, other.glassBorder),
       controlBorder: l(controlBorder, other.controlBorder),
       textPrimary: l(textPrimary, other.textPrimary),
@@ -259,6 +305,7 @@ class StarryTokens extends ThemeExtension<StarryTokens> {
       errorText: l(errorText, other.errorText),
       errorBorder: l(errorBorder, other.errorBorder),
       available: l(available, other.available),
+      canCall: l(canCall, other.canCall),
       replyLater: l(replyLater, other.replyLater),
       doNotDisturb: l(doNotDisturb, other.doNotDisturb),
       pillSurface: l(pillSurface, other.pillSurface),

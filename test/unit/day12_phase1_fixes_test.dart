@@ -11,7 +11,7 @@ import 'package:between_us/features/home/presentation/widgets/status_selectors.d
 import 'package:between_us/providers/character_scene_provider.dart';
 
 void main() {
-  group('Phase 1 — 36/36 smart activity fallback', () {
+  group('Phase 1 — 48/48 smart activity fallback', () {
     late Set<String> manifestKeys;
 
     setUpAll(() {
@@ -22,7 +22,7 @@ void main() {
           .toSet();
     });
 
-    test('all 36/36 activity x mood combos resolve to an activity scene (never base) for both avatars', () {
+    test('all 48/48 activity x mood combos resolve to an activity scene (never base) for both avatars', () {
       for (final avatar in AvatarType.values) {
         for (final activity in ActivityId.values) {
           for (final mood in MoodId.values) {
@@ -38,12 +38,15 @@ void main() {
               reason:
                   '${avatar.id} + ${activity.id} + ${mood.id} unexpectedly fell back to base ($asset)',
             );
-            expect(
-              asset,
-              contains('${avatar.id}_${activity.id}_'),
-              reason:
-                  '${avatar.id} + ${activity.id} + ${mood.id} should match activity ${activity.id}, got $asset',
-            );
+            if (activity != ActivityId.coding &&
+                activity != ActivityId.homework) {
+              expect(
+                asset,
+                contains('${avatar.id}_${activity.id}_'),
+                reason:
+                    '${avatar.id} + ${activity.id} + ${mood.id} should match activity ${activity.id}, got $asset',
+              );
+            }
           }
         }
       }
@@ -95,6 +98,33 @@ void main() {
         ),
         'assets/characters/rendered/boy_relaxing_happy.png',
       );
+      expect(
+        CharacterSceneResolver.resolveAssetFromManifestKeys(
+          avatarType: AvatarType.boy,
+          activity: ActivityId.coding,
+          mood: MoodId.normal,
+          manifestKeys: manifestKeys,
+        ),
+        'assets/characters/rendered/boy_coding_normal.png',
+      );
+      expect(
+        CharacterSceneResolver.resolveAssetFromManifestKeys(
+          avatarType: AvatarType.girl,
+          activity: ActivityId.coding,
+          mood: MoodId.normal,
+          manifestKeys: manifestKeys,
+        ),
+        'assets/characters/rendered/girl_coding_normal.png',
+      );
+      expect(
+        CharacterSceneResolver.resolveAssetFromManifestKeys(
+          avatarType: AvatarType.girl,
+          activity: ActivityId.homework,
+          mood: MoodId.normal,
+          manifestKeys: manifestKeys,
+        ),
+        'assets/characters/rendered/girl_homework_normal.png',
+      );
     });
   });
 
@@ -104,16 +134,19 @@ void main() {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
       const gestureKeys = {
         'together_kiss_cheek',
+        'together_kiss_cheek_girl',
         'together_kiss_head',
+        'together_kiss_head_girl',
         'together_hug',
         'together_sad',
+        'together_im_here',
       };
       final coreKeys = (decoded['scenes'] as List<dynamic>)
           .map((e) => (e as Map<String, dynamic>)['key'] as String)
           .where((k) => !gestureKeys.contains(k))
           .toList();
 
-      expect(coreKeys.length, 22);
+      expect(coreKeys.length, 25);
 
       final kotlinSource = File(
         'android/app/src/main/kotlin/com/betweenus/between_us/widget/BetweenUsWidgetHelper.kt',
@@ -125,6 +158,14 @@ void main() {
           contains('R.drawable.$key'),
           reason:
               'BetweenUsWidgetHelper.kt must statically reference R.drawable.$key so AAPT retains it in Release APKs',
+        );
+      }
+      for (final g in gestureKeys) {
+        expect(
+          kotlinSource,
+          contains('R.drawable.$g'),
+          reason:
+              'BetweenUsWidgetHelper.kt must statically reference gesture R.drawable.$g for ADR-ENV-20 interactive widgets',
         );
       }
       expect(
@@ -142,7 +183,10 @@ void main() {
       expect(localizedActivity(ar, ActivityId.atWork, avatarType: AvatarType.boy), 'في الشغل');
       expect(localizedActivity(ar, ActivityId.atWork, avatarType: AvatarType.girl), 'في الجامعة');
       expect(localizedActivity(ar, ActivityId.working, avatarType: AvatarType.boy), 'شغال على حاجة');
-      expect(localizedActivity(ar, ActivityId.working, avatarType: AvatarType.girl), 'مشغولة في البيت');
+      expect(localizedActivity(ar, ActivityId.working, avatarType: AvatarType.girl), 'بنضّف البيت');
+      expect(localizedActivity(ar, ActivityId.coding, avatarType: AvatarType.boy), 'ببرمج');
+      expect(localizedActivity(ar, ActivityId.coding, avatarType: AvatarType.girl), 'ببرمج');
+      expect(localizedActivity(ar, ActivityId.homework, avatarType: AvatarType.girl), 'بكتب واجبات');
       expect(localizedActivity(ar, ActivityId.relaxing, avatarType: AvatarType.boy), 'رايق');
       expect(localizedActivity(ar, ActivityId.relaxing, avatarType: AvatarType.girl), 'رايقة');
       expect(localizedMood(ar, MoodId.missingYou, avatarType: AvatarType.boy), 'وحشتيني');
@@ -150,7 +194,7 @@ void main() {
       expect(localizedAvailability(ar, AvailabilityId.available, avatarType: AvatarType.boy), 'فاضي');
       expect(localizedAvailability(ar, AvailabilityId.available, avatarType: AvatarType.girl), 'فاضية');
 
-      // Consistent naming rule (ADR-ENV-18): base = boy subject/speaker, _girl = girl subject/speaker
+      // Consistent naming rule (ADR-ENV-18 + ADR-ENV-19): base = boy subject/speaker, _girl = girl subject/speaker
       expect(ar.statusPartnerEmpty, 'لسه محطش حالة');
       expect(ar.statusPartnerEmpty_girl, 'لسه محطتش حالة');
       expect(ar.mood_missing_you, 'وحشتيني');
@@ -161,19 +205,22 @@ void main() {
       expect(ar.notesQuickPick3_girl, 'اشرب مية 💧');
       expect(ar.notesQuickPick4, 'مبسوط إنك في حياتي');
       expect(ar.notesQuickPick4_girl, 'مبسوطة إنك في حياتي');
-      expect(ar.statusActivityTitle, 'بتعمل إيه');
+      expect(ar.statusActivityTitle, 'بعمل إيه');
       expect(ar.statusActivityTitle_girl, 'بتعملي إيه');
+      expect(ar.preset_free_label, 'فاضي');
+      expect(ar.preset_free_label_girl, 'فاضية');
+      expect(ar.pairingTitle, 'نربط حساباتنا 🤍');
       expect(ar.errorEmailNotConfirmed, 'لازم تأكيد الحساب من الإيميل الأول');
       expect(ar.errorInviteExpired, 'الكود ده انتهت صلاحيته، لازم كود جديد');
       expect(ar.errorProfileFirst, 'لازم استكمال الملف الشخصي الأول');
       expect(ar.sweetJarDeleteConfirm, 'حذف الرسالة دي من برطمان الكلام الحلو؟');
-      expect(ar.sweetJarEmpty, 'برطمان الكلام الحلو مستني أول رسالة منكم.');
+      expect(ar.sweetJarEmpty, 'برطمان كلامنا الحلو مستني أول رسالة مننا 🤍');
       expect(
         ar.settingsUnpairConfirm,
-        'فك الربط دلوقتي؟ تقدروا تربطوا تاني بعدين.',
+        'نفك الربط دلوقتي؟ نقدر نربط تاني في أي وقت.',
       );
       expect(ar.settingsDeleteConfirm, 'حذف الحساب وكل البيانات نهائياً؟');
-      expect(ar.welcomeEnvelopeEnterSpace, 'يلا على مساحتكم');
+      expect(ar.welcomeEnvelopeEnterSpace, 'يلا على مساحتنا 🤍');
       expect(ar.notesEmpty, 'مفيش رسايل صغيرة لسه 🤍');
       expect(ar.interactionAcceptedBanner('Mohamed'), 'Mohamed قبل 🤍');
       expect(ar.interactionAcceptedBanner_girl('Tasbeeh'), 'Tasbeeh قبلت 🤍');
@@ -204,7 +251,11 @@ void main() {
         'activity_break',
         'activity_studying',
         'appearanceDark',
+        'appearanceDarkSubtitle',
         'appearanceLight',
+        'appearanceLightSubtitle',
+        'appearanceModernTwilight',
+        'appearanceModernTwilightSubtitle',
         'appSubtitle',
         'appTitle',
         'authEmailConfirmNotice',
@@ -217,8 +268,6 @@ void main() {
         'authSwitchToLogin',
         'authSwitchToSignup',
         'availability_reply_later',
-        'bannerNewNote',
-        'bannerStatusUpdated',
         'button_accept_request',
         'button_decline_request',
         'button_delete',
@@ -226,6 +275,7 @@ void main() {
         'button_reply',
         'button_reply_back',
         'button_send',
+        'button_skip',
         'cancel',
         'characterBoyLabel',
         'characterGirlLabel',
@@ -239,38 +289,37 @@ void main() {
         'errorInvalidEmail',
         'errorInviteExpired',
         'errorInviteInvalid',
-        'errorInviteOwn',
         'errorProfileFirst',
         'errorSessionExpired',
         'errorWeakPassword',
         'homeDay1Banner',
         'homeDay1Title',
         'homePairedWith',
-        'homeWaitingPartnerCard',
-        'interaction_cheer_up',
-        'interaction_good_night',
         'interaction_hug',
         'interaction_im_here',
         'interaction_kiss',
-        'interaction_thinking_of_you',
+        'interactionActionImHere',
+        'interactionActionSent',
+        'interactionSendBack',
         'interactionDetailTitle',
         'interactionRequestExpired',
-        'interactionRequestTitle',
-        'interactionsIncomingTitle',
         'kissVariantCheek',
         'kissVariantHead',
         'mood_normal',
         'notesEmpty',
         'notesQuickPick2',
         'notesSectionTitle',
+        'quickNotesManageTitle',
+        'quickNotesAddHint',
+        'quickNotesAddButton',
+        'quickNotesEditTitle',
+        'quickNotesSaveButton',
+        'quickNotesResetButton',
+        'quickNotesManageTooltip',
         'notificationsChannelAndroid',
         'notificationsChannelIos',
-        'notificationsIndependentHint',
-        'notificationsInteractionsSubtitle',
         'notificationsInteractionsTitle',
-        'notificationsNotesSubtitle',
         'notificationsNotesTitle',
-        'notificationsStatusSubtitle',
         'notificationsStatusTitle',
         'onboardingBirthDateClear',
         'onboardingBirthDateLabel',
@@ -279,6 +328,20 @@ void main() {
         'onboardingContinue',
         'onboardingNameHint',
         'onboardingNameTitle',
+        'outfitColorsTitle',
+        'outfitCustomHexLabel',
+        'outfitHexHint',
+        'outfitInvalidHex',
+        'outfitPieceBoyHoodie',
+        'outfitPieceBoyPants',
+        'outfitPieceGirlHijab',
+        'outfitPieceGirlSkirt',
+        'outfitPieceGirlTop',
+        'outfitResetDefault',
+        'outfitResetShort',
+        'outfitSliderHue',
+        'outfitSliderSaturation',
+        'outfitSliderLightness',
         'pairingCodeCopied',
         'pairingCodeHint',
         'pairingCodeLabel',
@@ -291,15 +354,14 @@ void main() {
         'pairingRefreshStatus',
         'pairingRegenerateCode',
         'pairingTitle',
-        'pairingWaitingPartner',
         'pairingWelcomeHint',
         'preset_studying_label',
         'save',
+        'settingsAccountSection',
         'settingsAppearance',
         'settingsDeleteAccount',
         'settingsDeleteConfirm',
         'settingsHideActivity',
-        'settingsHideActivitySubtitle',
         'settingsLanguage',
         'settingsNotificationsTitle',
         'settingsProfile',
@@ -320,7 +382,6 @@ void main() {
         'sweetJarAddButton',
         'sweetJarAllCategories',
         'sweetJarCategoryGeneral',
-        'sweetJarCategoryMissMe',
         'sweetJarCategoryMorning',
         'sweetJarCategorySad',
         'sweetJarCategoryStudying',
@@ -340,7 +401,6 @@ void main() {
         'time_stale_indicator',
         'welcomeEnvelopeDefaultMessage',
         'welcomeEnvelopeEnterSpace',
-        'welcomeEnvelopeTitle',
       };
 
       final baseKeys = arKeys.where((k) => !k.endsWith('_girl')).toSet();
@@ -369,8 +429,8 @@ void main() {
         reason: 'Keys with a `_girl` twin must not appear in kReviewedNeutralArbKeys: $overlappingNeutral',
       );
 
-      // Invariant C: All 34 `_girl` keys are actually wired in non-generated `lib/` Dart code.
-      expect(girlKeys.length, 34);
+      // Invariant C: All 62 `_girl` keys are actually wired in non-generated `lib/` Dart code.
+      expect(girlKeys.length, 62);
       final normalizedL10nDir = '${Platform.pathSeparator}core${Platform.pathSeparator}localization${Platform.pathSeparator}l10n${Platform.pathSeparator}';
       final appDartContents = Directory('lib')
           .listSync(recursive: true)

@@ -7,6 +7,7 @@ import '../../../core/errors/error_messages.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/couple_model.dart';
+import '../../../data/models/user_model.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
@@ -69,8 +70,15 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
   void _showError(Object e, String operation, StackTrace st) {
     ref.reportError(operation, e, stack: st);
     if (!mounted) return;
+    final isGirl =
+        ref.read(currentProfileProvider).valueOrNull?.avatarType ==
+            AvatarType.girl;
     setState(
-      () => _error = localizedErrorMessage(AppLocalizations.of(context)!, e),
+      () => _error = localizedErrorMessage(
+        AppLocalizations.of(context)!,
+        e,
+        isGirl: isGirl,
+      ),
     );
   }
 
@@ -127,6 +135,9 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final coupleAsync = ref.watch(currentCoupleProvider);
+    final isGirl =
+        ref.watch(currentProfileProvider).valueOrNull?.avatarType ==
+            AvatarType.girl;
 
     return Scaffold(
       appBar: AppBar(
@@ -164,7 +175,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
               return TabBarView(
                 controller: _tabController,
                 children: [
-                  _buildCreateTab(l10n, couple),
+                  _buildCreateTab(l10n, couple, isGirl: isGirl),
                   _buildJoinTab(l10n),
                 ],
               );
@@ -175,7 +186,11 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
     );
   }
 
-  Widget _buildCreateTab(AppLocalizations l10n, Couple? couple) {
+  Widget _buildCreateTab(
+    AppLocalizations l10n,
+    Couple? couple, {
+    required bool isGirl,
+  }) {
     final scheme = Theme.of(context).colorScheme;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -277,7 +292,9 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        l10n.pairingWaitingPartner,
+                        isGirl
+                            ? l10n.pairingWaitingPartner_girl
+                            : l10n.pairingWaitingPartner,
                         textAlign: TextAlign.center,
                       ),
                       const SizedBox(height: 12),

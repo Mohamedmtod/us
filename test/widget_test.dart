@@ -60,7 +60,7 @@ void main() {
       _wrapWithApp(const LoginScreen(), locale: const Locale('en')),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Welcome Back'), findsOneWidget);
+    expect(find.text('Welcome Back 🤍'), findsOneWidget);
   });
 
   testWidgets('CharacterSelectScreen allows switching boy and girl', (

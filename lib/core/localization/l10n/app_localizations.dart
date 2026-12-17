@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// No description provided for @appSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'A little world for two'**
+  /// **'Our little world for just the two of us 🤍'**
   String get appSubtitle;
 
   /// No description provided for @activity_studying.
@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @activity_at_work.
   ///
   /// In en, this message translates to:
-  /// **'At Work'**
+  /// **'At work'**
   String get activity_at_work;
 
   /// No description provided for @activity_working.
@@ -127,6 +127,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Working on something'**
   String get activity_working;
+
+  /// No description provided for @activity_coding.
+  ///
+  /// In en, this message translates to:
+  /// **'Coding'**
+  String get activity_coding;
+
+  /// No description provided for @activity_homework.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing Notes'**
+  String get activity_homework;
 
   /// No description provided for @activity_break.
   ///
@@ -188,6 +200,12 @@ abstract class AppLocalizations {
   /// **'Available'**
   String get availability_available;
 
+  /// No description provided for @availability_can_call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call anytime'**
+  String get availability_can_call;
+
   /// No description provided for @availability_reply_later.
   ///
   /// In en, this message translates to:
@@ -221,7 +239,7 @@ abstract class AppLocalizations {
   /// No description provided for @preset_free_label.
   ///
   /// In en, this message translates to:
-  /// **'Free for you'**
+  /// **'Available'**
   String get preset_free_label;
 
   /// No description provided for @interaction_hug.
@@ -290,16 +308,22 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get button_delete;
 
+  /// No description provided for @button_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get button_skip;
+
   /// No description provided for @error_offline.
   ///
   /// In en, this message translates to:
-  /// **'You\'re offline right now'**
+  /// **'No internet connection right now'**
   String get error_offline;
 
   /// No description provided for @error_sync_failed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t sync just yet, will retry gently'**
+  /// **'Not synced yet, will retry gently'**
   String get error_sync_failed;
 
   /// No description provided for @time_now.
@@ -329,13 +353,13 @@ abstract class AppLocalizations {
   /// No description provided for @authLoginTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome Back'**
+  /// **'Welcome Back 🤍'**
   String get authLoginTitle;
 
   /// No description provided for @authSignupTitle.
   ///
   /// In en, this message translates to:
-  /// **'Create Your Space'**
+  /// **'Our Private Space 🤍'**
   String get authSignupTitle;
 
   /// No description provided for @authEmailLabel.
@@ -377,19 +401,19 @@ abstract class AppLocalizations {
   /// No description provided for @authEmailConfirmNotice.
   ///
   /// In en, this message translates to:
-  /// **'Check your email to confirm your account, then sign in.'**
+  /// **'Confirmation link sent by email — confirm to sign in.'**
   String get authEmailConfirmNotice;
 
   /// No description provided for @onboardingNameTitle.
   ///
   /// In en, this message translates to:
-  /// **'What should your partner call you?'**
+  /// **'What name should we show here?'**
   String get onboardingNameTitle;
 
   /// No description provided for @onboardingNameHint.
   ///
   /// In en, this message translates to:
-  /// **'Your display name'**
+  /// **'Display name'**
   String get onboardingNameHint;
 
   /// No description provided for @onboardingBirthDateLabel.
@@ -419,7 +443,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingCharacterTitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose your character'**
+  /// **'Who is signing in?'**
   String get onboardingCharacterTitle;
 
   /// No description provided for @characterBoyLabel.
@@ -437,37 +461,37 @@ abstract class AppLocalizations {
   /// No description provided for @pairingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Connect Together'**
+  /// **'Link Our Accounts 🤍'**
   String get pairingTitle;
 
   /// No description provided for @pairingCreateTab.
   ///
   /// In en, this message translates to:
-  /// **'Create Space'**
+  /// **'Create Our Space'**
   String get pairingCreateTab;
 
   /// No description provided for @pairingJoinTab.
   ///
   /// In en, this message translates to:
-  /// **'Join Partner'**
+  /// **'Join With Code'**
   String get pairingJoinTab;
 
   /// No description provided for @pairingWelcomeHint.
   ///
   /// In en, this message translates to:
-  /// **'Optional welcome message for your partner...'**
+  /// **'Leave a warm welcome note for us...'**
   String get pairingWelcomeHint;
 
   /// No description provided for @pairingCreateButton.
   ///
   /// In en, this message translates to:
-  /// **'Create Couple & Get Code'**
+  /// **'Create Invite Code'**
   String get pairingCreateButton;
 
   /// No description provided for @pairingCodeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Your Invite Code'**
+  /// **'Invite Code'**
   String get pairingCodeLabel;
 
   /// No description provided for @pairingCodeHint.
@@ -497,25 +521,25 @@ abstract class AppLocalizations {
   /// No description provided for @pairingWaitingPartner.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for your partner to enter the code...'**
+  /// **'Waiting for you to enter our code...'**
   String get pairingWaitingPartner;
 
   /// No description provided for @pairingRefreshStatus.
   ///
   /// In en, this message translates to:
-  /// **'Check if joined'**
+  /// **'Check Status'**
   String get pairingRefreshStatus;
 
   /// No description provided for @pairingEnterCodeHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter 8-character invite code'**
+  /// **'8-character invite code'**
   String get pairingEnterCodeHint;
 
   /// No description provided for @pairingJoinButton.
   ///
   /// In en, this message translates to:
-  /// **'Join Couple'**
+  /// **'Join'**
   String get pairingJoinButton;
 
   /// No description provided for @homeDay1Title.
@@ -533,13 +557,13 @@ abstract class AppLocalizations {
   /// No description provided for @homeWaitingPartnerCard.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for your partner to join'**
+  /// **'Waiting for you to join me here 🤍'**
   String get homeWaitingPartnerCard;
 
   /// No description provided for @homeDay1Banner.
   ///
   /// In en, this message translates to:
-  /// **'Day 1 Foundation Ready · Live status & widgets arrive next'**
+  /// **'Our space is ready 🤍'**
   String get homeDay1Banner;
 
   /// No description provided for @settingsTitle.
@@ -563,13 +587,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsUnpair.
   ///
   /// In en, this message translates to:
-  /// **'Unpair Couple'**
+  /// **'Unpair'**
   String get settingsUnpair;
 
   /// No description provided for @settingsUnpairConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Unpair from this couple? Both of you will be free to pair again.'**
+  /// **'Unpair right now? We can always pair back anytime.'**
   String get settingsUnpairConfirm;
 
   /// No description provided for @settingsDeleteAccount.
@@ -581,7 +605,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDeleteConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Delete your account and all data permanently?'**
+  /// **'Delete this account and all data permanently?'**
   String get settingsDeleteConfirm;
 
   /// No description provided for @settingsSignOut.
@@ -605,13 +629,13 @@ abstract class AppLocalizations {
   /// No description provided for @statusMySectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your Status'**
+  /// **'My Status Right Now'**
   String get statusMySectionTitle;
 
   /// No description provided for @statusPartnerSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Partner Status'**
+  /// **'Her Status'**
   String get statusPartnerSectionTitle;
 
   /// No description provided for @statusQuickPresetsTitle.
@@ -623,7 +647,7 @@ abstract class AppLocalizations {
   /// No description provided for @statusActivityTitle.
   ///
   /// In en, this message translates to:
-  /// **'Activity'**
+  /// **'What I\'m Doing'**
   String get statusActivityTitle;
 
   /// No description provided for @statusMoodTitle.
@@ -635,13 +659,13 @@ abstract class AppLocalizations {
   /// No description provided for @statusAvailabilityTitle.
   ///
   /// In en, this message translates to:
-  /// **'Availability'**
+  /// **'Can You Reply?'**
   String get statusAvailabilityTitle;
 
   /// No description provided for @statusOfflinePending.
   ///
   /// In en, this message translates to:
-  /// **'Saved offline · will sync when back online'**
+  /// **'Saved here · will sync once online'**
   String get statusOfflinePending;
 
   /// No description provided for @statusPartnerEmpty.
@@ -659,7 +683,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeEnvelopeTitle.
   ///
   /// In en, this message translates to:
-  /// **'A Note Waiting For You'**
+  /// **'A Note Waiting For Me 🤍'**
   String get welcomeEnvelopeTitle;
 
   /// No description provided for @welcomeEnvelopeTapToOpen.
@@ -671,13 +695,13 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeEnvelopeEnterSpace.
   ///
   /// In en, this message translates to:
-  /// **'Enter Our Space'**
+  /// **'Enter Our Space 🤍'**
   String get welcomeEnvelopeEnterSpace;
 
   /// No description provided for @welcomeEnvelopeDefaultMessage.
   ///
   /// In en, this message translates to:
-  /// **'I built this little place so we always stay close, even on busy days 🤍'**
+  /// **'I built this little place for us so we stay close even on busy days 🤍'**
   String get welcomeEnvelopeDefaultMessage;
 
   /// No description provided for @settingsReplayWelcome.
@@ -707,13 +731,13 @@ abstract class AppLocalizations {
   /// No description provided for @notesQuickPick1.
   ///
   /// In en, this message translates to:
-  /// **'Thinking of you 🤍'**
+  /// **'Missing you 🤍'**
   String get notesQuickPick1;
 
   /// No description provided for @notesQuickPick2.
   ///
   /// In en, this message translates to:
-  /// **'Hope your day is gentle'**
+  /// **'May your day be gentle'**
   String get notesQuickPick2;
 
   /// No description provided for @notesQuickPick3.
@@ -725,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @notesQuickPick4.
   ///
   /// In en, this message translates to:
-  /// **'Missing your smile'**
+  /// **'So glad you\'re in my life'**
   String get notesQuickPick4;
 
   /// No description provided for @notesRateLimitError.
@@ -737,7 +761,7 @@ abstract class AppLocalizations {
   /// No description provided for @interactionsSectionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send a Gesture'**
+  /// **'Send Her Something'**
   String get interactionsSectionTitle;
 
   /// No description provided for @interactionsIncomingTitle.
@@ -749,13 +773,13 @@ abstract class AppLocalizations {
   /// No description provided for @interactionRateLimitError.
   ///
   /// In en, this message translates to:
-  /// **'Wait a few seconds before sending the same gesture again'**
+  /// **'Wait a few seconds before sending again'**
   String get interactionRateLimitError;
 
   /// No description provided for @interactionDetailTitle.
   ///
   /// In en, this message translates to:
-  /// **'Shared Moment'**
+  /// **'A Moment Between Us 🤍'**
   String get interactionDetailTitle;
 
   /// No description provided for @settingsReduceMotion.
@@ -767,31 +791,31 @@ abstract class AppLocalizations {
   /// No description provided for @settingsReduceMotionSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Pause breathing, sparkles, and overlay motion'**
+  /// **'Pause ambient & moment motion'**
   String get settingsReduceMotionSubtitle;
 
   /// No description provided for @ambienceMorningGreeting.
   ///
   /// In en, this message translates to:
-  /// **'Good morning ☀️'**
+  /// **'Good morning'**
   String get ambienceMorningGreeting;
 
   /// No description provided for @ambienceAfternoonGreeting.
   ///
   /// In en, this message translates to:
-  /// **'Gentle afternoon 🌤️'**
+  /// **'Hope your day goes gently'**
   String get ambienceAfternoonGreeting;
 
   /// No description provided for @ambienceSunsetGreeting.
   ///
   /// In en, this message translates to:
-  /// **'Cozy sunset 🌇'**
+  /// **'Cozy sunset'**
   String get ambienceSunsetGreeting;
 
   /// No description provided for @ambienceNightGreeting.
   ///
   /// In en, this message translates to:
-  /// **'Starry night 🌙'**
+  /// **'Up late or heading to bed?'**
   String get ambienceNightGreeting;
 
   /// No description provided for @takeoverReceivedBanner.
@@ -833,13 +857,13 @@ abstract class AppLocalizations {
   /// No description provided for @sweetJarInputHint.
   ///
   /// In en, this message translates to:
-  /// **'Leave a warm note for later (max 200 chars)...'**
+  /// **'Leave her a warm note for us later...'**
   String get sweetJarInputHint;
 
   /// No description provided for @sweetJarEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Your Sweet Jar is waiting for the first note.'**
+  /// **'Our Sweet Jar is waiting for our first note 🤍'**
   String get sweetJarEmpty;
 
   /// No description provided for @sweetJarEmptyCategory.
@@ -857,55 +881,55 @@ abstract class AppLocalizations {
   /// No description provided for @sweetJarCategoryGeneral.
   ///
   /// In en, this message translates to:
-  /// **'General 💛'**
+  /// **'General'**
   String get sweetJarCategoryGeneral;
 
   /// No description provided for @sweetJarCategoryMissMe.
   ///
   /// In en, this message translates to:
-  /// **'Miss Me 🤍'**
+  /// **'Miss Me'**
   String get sweetJarCategoryMissMe;
 
   /// No description provided for @sweetJarCategorySad.
   ///
   /// In en, this message translates to:
-  /// **'When Sad 🫂'**
+  /// **'When Sad'**
   String get sweetJarCategorySad;
 
   /// No description provided for @sweetJarCategoryStudying.
   ///
   /// In en, this message translates to:
-  /// **'Studying 📚'**
+  /// **'Studying'**
   String get sweetJarCategoryStudying;
 
   /// No description provided for @sweetJarCategoryMorning.
   ///
   /// In en, this message translates to:
-  /// **'Morning ☀️'**
+  /// **'Morning'**
   String get sweetJarCategoryMorning;
 
   /// No description provided for @sweetJarDeleteConfirm.
   ///
   /// In en, this message translates to:
-  /// **'Delete this note from your Sweet Jar?'**
+  /// **'Delete this note from our Sweet Jar?'**
   String get sweetJarDeleteConfirm;
 
   /// No description provided for @syncMagicLabel.
   ///
   /// In en, this message translates to:
-  /// **'In sync right now 🤍'**
+  /// **'Feeling the same right now 🤍'**
   String get syncMagicLabel;
 
   /// No description provided for @settingsTogetherMode.
   ///
   /// In en, this message translates to:
-  /// **'Together Mode'**
+  /// **'Together mode'**
   String get settingsTogetherMode;
 
   /// No description provided for @settingsTogetherModeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Combine your characters into a shared scene when doing the same activity'**
+  /// **'One shared scene for same activity'**
   String get settingsTogetherModeSubtitle;
 
   /// No description provided for @settingsNotificationsTitle.
@@ -917,7 +941,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsNotificationsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose which partner updates notify you'**
+  /// **'Choose which updates reach you'**
   String get settingsNotificationsSubtitle;
 
   /// No description provided for @settingsHideActivity.
@@ -929,14 +953,20 @@ abstract class AppLocalizations {
   /// No description provided for @settingsHideActivitySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Shows Relaxing to your partner while keeping Mood and Availability visible'**
+  /// **'Show relaxing; keep mood visible'**
   String get settingsHideActivitySubtitle;
 
   /// No description provided for @notificationsIndependentHint.
   ///
   /// In en, this message translates to:
-  /// **'These toggles work independently of your Availability status.'**
+  /// **'These settings work independently of availability.'**
   String get notificationsIndependentHint;
+
+  /// No description provided for @notificationsIndependentHint_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'These settings work independently of availability.'**
+  String get notificationsIndependentHint_girl;
 
   /// No description provided for @notificationsNotesTitle.
   ///
@@ -947,7 +977,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsNotesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Notify gently when your partner sends a new note (text stays private on lock screen)'**
+  /// **'Notify when you leave me a sweet note (text stays hidden on lock screen)'**
   String get notificationsNotesSubtitle;
 
   /// No description provided for @notificationsInteractionsTitle.
@@ -959,7 +989,7 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsInteractionsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Notify when your partner sends a hug, kiss, or gesture'**
+  /// **'Notify when you send me a hug, kiss, or gesture'**
   String get notificationsInteractionsSubtitle;
 
   /// No description provided for @notificationsStatusTitle.
@@ -971,13 +1001,13 @@ abstract class AppLocalizations {
   /// No description provided for @notificationsStatusSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Notify when your partner updates their activity or mood'**
+  /// **'Notify when she updates her activity or mood'**
   String get notificationsStatusSubtitle;
 
   /// No description provided for @notificationsChannelAndroid.
   ///
   /// In en, this message translates to:
-  /// **'Android push active via Firebase (FCM HTTP v1)'**
+  /// **'Notifications are active on your phone 🤍'**
   String get notificationsChannelAndroid;
 
   /// No description provided for @notificationsChannelIos.
@@ -989,13 +1019,13 @@ abstract class AppLocalizations {
   /// No description provided for @bannerNewNote.
   ///
   /// In en, this message translates to:
-  /// **'{name} sent a new little note 🤍'**
+  /// **'{name} left you a sweet note 💌'**
   String bannerNewNote(String name);
 
   /// No description provided for @bannerStatusUpdated.
   ///
   /// In en, this message translates to:
-  /// **'{name} updated their status ✨'**
+  /// **'{name} updated his status ✨'**
   String bannerStatusUpdated(String name);
 
   /// No description provided for @settingsAppearance.
@@ -1007,7 +1037,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAppearanceSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose how your shared space looks'**
+  /// **'Choose how our space looks'**
   String get settingsAppearanceSubtitle;
 
   /// No description provided for @appearanceDark.
@@ -1022,40 +1052,142 @@ abstract class AppLocalizations {
   /// **'Light'**
   String get appearanceLight;
 
+  /// No description provided for @appearanceModernTwilight.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern Twilight'**
+  String get appearanceModernTwilight;
+
+  /// No description provided for @appearanceDarkSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm starry night'**
+  String get appearanceDarkSubtitle;
+
+  /// No description provided for @appearanceLightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Soft lavender daylight'**
+  String get appearanceLightSubtitle;
+
+  /// No description provided for @appearanceModernTwilightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleek obsidian-indigo glass'**
+  String get appearanceModernTwilightSubtitle;
+
+  /// No description provided for @settingsAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settingsAccountSection;
+
+  /// No description provided for @interactionSendBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Send back 🤍'**
+  String get interactionSendBack;
+
+  /// No description provided for @outfitColorsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Outfit Colors'**
+  String get outfitColorsTitle;
+
+  /// No description provided for @outfitColorsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize hoodie & pants colors anytime'**
+  String get outfitColorsSubtitle;
+
+  /// No description provided for @outfitCustomHexLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Color HEX Code'**
+  String get outfitCustomHexLabel;
+
+  /// No description provided for @outfitHexHint.
+  ///
+  /// In en, this message translates to:
+  /// **'#1F6F5B'**
+  String get outfitHexHint;
+
+  /// No description provided for @outfitInvalidHex.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid HEX color like #1F6F5B'**
+  String get outfitInvalidHex;
+
+  /// No description provided for @outfitResetDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to Default'**
+  String get outfitResetDefault;
+
+  /// No description provided for @outfitPieceBoyHoodie.
+  ///
+  /// In en, this message translates to:
+  /// **'Hoodie'**
+  String get outfitPieceBoyHoodie;
+
+  /// No description provided for @outfitPieceBoyPants.
+  ///
+  /// In en, this message translates to:
+  /// **'Pants'**
+  String get outfitPieceBoyPants;
+
+  /// No description provided for @outfitPieceGirlHijab.
+  ///
+  /// In en, this message translates to:
+  /// **'Hijab'**
+  String get outfitPieceGirlHijab;
+
+  /// No description provided for @outfitPieceGirlTop.
+  ///
+  /// In en, this message translates to:
+  /// **'Sweater'**
+  String get outfitPieceGirlTop;
+
+  /// No description provided for @outfitPieceGirlSkirt.
+  ///
+  /// In en, this message translates to:
+  /// **'Skirt'**
+  String get outfitPieceGirlSkirt;
+
   /// No description provided for @errorInvalidCredentials.
   ///
   /// In en, this message translates to:
-  /// **'That email or password doesn\'t look right, try again'**
+  /// **'Email or password doesn\'t match, try again'**
   String get errorInvalidCredentials;
 
   /// No description provided for @errorEmailTaken.
   ///
   /// In en, this message translates to:
-  /// **'This email already has an account, try signing in'**
+  /// **'This email already has an account — sign in'**
   String get errorEmailTaken;
 
   /// No description provided for @errorWeakPassword.
   ///
   /// In en, this message translates to:
-  /// **'That password is a little weak, try a longer one'**
+  /// **'That password needs to be a bit longer'**
   String get errorWeakPassword;
 
   /// No description provided for @errorInvalidEmail.
   ///
   /// In en, this message translates to:
-  /// **'That email doesn\'t look right, please check it'**
+  /// **'That email doesn\'t look right'**
   String get errorInvalidEmail;
 
   /// No description provided for @errorEmailNotConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'Please confirm your email first'**
+  /// **'Please confirm your account from email first'**
   String get errorEmailNotConfirmed;
 
   /// No description provided for @errorAlreadyPaired.
   ///
   /// In en, this message translates to:
-  /// **'You\'re already paired with a partner'**
+  /// **'We\'re already linked together 🤍'**
   String get errorAlreadyPaired;
 
   /// No description provided for @errorInviteInvalid.
@@ -1067,37 +1199,37 @@ abstract class AppLocalizations {
   /// No description provided for @errorInviteExpired.
   ///
   /// In en, this message translates to:
-  /// **'That code has expired, ask for a new one'**
+  /// **'That code expired — generate a new one'**
   String get errorInviteExpired;
 
   /// No description provided for @errorInviteOwn.
   ///
   /// In en, this message translates to:
-  /// **'That\'s your own invite code, share it with your partner'**
+  /// **'That\'s our invite code — send it to her to link up'**
   String get errorInviteOwn;
 
   /// No description provided for @errorCoupleFull.
   ///
   /// In en, this message translates to:
-  /// **'This space already has two people'**
+  /// **'Our space already has the two of us 🤍'**
   String get errorCoupleFull;
 
   /// No description provided for @errorProfileFirst.
   ///
   /// In en, this message translates to:
-  /// **'Finish your profile first, then try again'**
+  /// **'Please finish setting up the profile first'**
   String get errorProfileFirst;
 
   /// No description provided for @errorSessionExpired.
   ///
   /// In en, this message translates to:
-  /// **'Your session ended, please sign in again'**
+  /// **'Session ended — please sign in again'**
   String get errorSessionExpired;
 
   /// No description provided for @interactionRequestTitle.
   ///
   /// In en, this message translates to:
-  /// **'Sent you a {gesture} request 🤍'**
+  /// **'Asking you for a {gesture} 🤍'**
   String interactionRequestTitle(String gesture);
 
   /// No description provided for @button_accept_request.
@@ -1115,13 +1247,13 @@ abstract class AppLocalizations {
   /// No description provided for @interactionAcceptedBanner.
   ///
   /// In en, this message translates to:
-  /// **'{name} accepted your request 🤍'**
+  /// **'{name} accepted 🤍'**
   String interactionAcceptedBanner(String name);
 
   /// No description provided for @interactionDeclinedBanner.
   ///
   /// In en, this message translates to:
-  /// **'{name}: not right now, still close 🤍'**
+  /// **'{name} is busy right now, will come back to you 🤍'**
   String interactionDeclinedBanner(String name);
 
   /// No description provided for @interactionRequestExpired.
@@ -1151,8 +1283,20 @@ abstract class AppLocalizations {
   /// No description provided for @activity_working_girl.
   ///
   /// In en, this message translates to:
-  /// **'Busy at home'**
+  /// **'Cleaning at home'**
   String get activity_working_girl;
+
+  /// No description provided for @activity_coding_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Coding'**
+  String get activity_coding_girl;
+
+  /// No description provided for @activity_homework_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Doing Homework'**
+  String get activity_homework_girl;
 
   /// No description provided for @activity_relaxing_girl.
   ///
@@ -1202,6 +1346,12 @@ abstract class AppLocalizations {
   /// **'Available'**
   String get availability_available_girl;
 
+  /// No description provided for @availability_can_call_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Call anytime'**
+  String get availability_can_call_girl;
+
   /// No description provided for @availability_do_not_disturb_girl.
   ///
   /// In en, this message translates to:
@@ -1229,43 +1379,43 @@ abstract class AppLocalizations {
   /// No description provided for @preset_free_label_girl.
   ///
   /// In en, this message translates to:
-  /// **'Free for you'**
+  /// **'Available'**
   String get preset_free_label_girl;
 
   /// No description provided for @ambienceMorningGreeting_girl.
   ///
   /// In en, this message translates to:
-  /// **'Good morning, lovely ☀️'**
+  /// **'Good morning, lovely'**
   String get ambienceMorningGreeting_girl;
 
   /// No description provided for @ambienceAfternoonGreeting_girl.
   ///
   /// In en, this message translates to:
-  /// **'Hope your day is light and sweet 🌤️'**
+  /// **'Hope your day is light and sweet'**
   String get ambienceAfternoonGreeting_girl;
 
   /// No description provided for @ambienceSunsetGreeting_girl.
   ///
   /// In en, this message translates to:
-  /// **'Almost done with your day 🌇'**
+  /// **'Almost done with your day'**
   String get ambienceSunsetGreeting_girl;
 
   /// No description provided for @ambienceNightGreeting_girl.
   ///
   /// In en, this message translates to:
-  /// **'Still up or heading to sleep? 🌙'**
+  /// **'Still up or heading to sleep?'**
   String get ambienceNightGreeting_girl;
 
   /// No description provided for @interactionsSectionTitle_girl.
   ///
   /// In en, this message translates to:
-  /// **'Send him something'**
+  /// **'Send me something'**
   String get interactionsSectionTitle_girl;
 
   /// No description provided for @notesInputHint_girl.
   ///
   /// In en, this message translates to:
-  /// **'Leave him a sweet note...'**
+  /// **'Leave me a sweet note...'**
   String get notesInputHint_girl;
 
   /// No description provided for @notesQuickPick3_girl.
@@ -1280,34 +1430,112 @@ abstract class AppLocalizations {
   /// **'No status shared yet'**
   String get statusPartnerEmpty_girl;
 
+  /// No description provided for @pairingWaitingPartner_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for him to enter the code...'**
+  String get pairingWaitingPartner_girl;
+
+  /// No description provided for @homeWaitingPartnerCard_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for him to join us here 🤍'**
+  String get homeWaitingPartnerCard_girl;
+
+  /// No description provided for @welcomeEnvelopeTitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'A Note From Me To You 🤍'**
+  String get welcomeEnvelopeTitle_girl;
+
+  /// No description provided for @welcomeEnvelopeTapToOpen_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to open the envelope'**
+  String get welcomeEnvelopeTapToOpen_girl;
+
+  /// No description provided for @outfitColorsSubtitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize hijab, sweater & skirt colors anytime'**
+  String get outfitColorsSubtitle_girl;
+
+  /// No description provided for @bannerNewNote_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} left you a sweet note 💌'**
+  String bannerNewNote_girl(String name);
+
+  /// No description provided for @bannerStatusUpdated_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} updated her status ✨'**
+  String bannerStatusUpdated_girl(String name);
+
+  /// No description provided for @settingsHideActivitySubtitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Show relaxing; keep mood visible'**
+  String get settingsHideActivitySubtitle_girl;
+
+  /// No description provided for @notificationsNotesSubtitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when I leave you a sweet note (text stays hidden on lock screen)'**
+  String get notificationsNotesSubtitle_girl;
+
+  /// No description provided for @notificationsInteractionsSubtitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when I send you a hug, kiss, or gesture'**
+  String get notificationsInteractionsSubtitle_girl;
+
+  /// No description provided for @notificationsStatusSubtitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify when I update my activity or mood'**
+  String get notificationsStatusSubtitle_girl;
+
+  /// No description provided for @errorInviteOwn_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s our invite code — send it to me to link up'**
+  String get errorInviteOwn_girl;
+
+  /// No description provided for @interactionRequestTitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking you for a {gesture} 🤍'**
+  String interactionRequestTitle_girl(String gesture);
+
   /// No description provided for @interactionAcceptedBanner_girl.
   ///
   /// In en, this message translates to:
-  /// **'{name} accepted your request 🤍'**
+  /// **'{name} accepted 🤍'**
   String interactionAcceptedBanner_girl(String name);
 
   /// No description provided for @interactionDeclinedBanner_girl.
   ///
   /// In en, this message translates to:
-  /// **'{name}: not right now, still close 🤍'**
+  /// **'{name} is busy right now, will come back to you 🤍'**
   String interactionDeclinedBanner_girl(String name);
 
   /// No description provided for @statusActivityTitle_girl.
   ///
   /// In en, this message translates to:
-  /// **'Activity'**
+  /// **'What Are You Doing'**
   String get statusActivityTitle_girl;
 
   /// No description provided for @notesQuickPick1_girl.
   ///
   /// In en, this message translates to:
-  /// **'Thinking of you 🤍'**
+  /// **'Missing you 🤍'**
   String get notesQuickPick1_girl;
 
   /// No description provided for @notesQuickPick4_girl.
   ///
   /// In en, this message translates to:
-  /// **'Missing your smile'**
+  /// **'So glad you\'re in my life'**
   String get notesQuickPick4_girl;
 
   /// No description provided for @notesRateLimitError_girl.
@@ -1319,32 +1547,218 @@ abstract class AppLocalizations {
   /// No description provided for @interactionRateLimitError_girl.
   ///
   /// In en, this message translates to:
-  /// **'Wait a few seconds before sending the same gesture again'**
+  /// **'Wait a few seconds before sending again'**
   String get interactionRateLimitError_girl;
 
   /// No description provided for @sweetJarInputHint_girl.
   ///
   /// In en, this message translates to:
-  /// **'Leave a sweet note for later...'**
+  /// **'Leave me a sweet note for us later...'**
   String get sweetJarInputHint_girl;
 
   /// No description provided for @settingsNotificationsSubtitle_girl.
   ///
   /// In en, this message translates to:
-  /// **'Choose which partner updates notify you'**
+  /// **'Choose which updates reach you'**
   String get settingsNotificationsSubtitle_girl;
 
   /// No description provided for @settingsAppearanceSubtitle_girl.
   ///
   /// In en, this message translates to:
-  /// **'Choose how your shared space looks'**
+  /// **'Choose how our space looks'**
   String get settingsAppearanceSubtitle_girl;
 
-  /// No description provided for @welcomeEnvelopeTapToOpen_girl.
+  /// No description provided for @interaction_cheer_up_girl.
   ///
   /// In en, this message translates to:
-  /// **'Tap to open the envelope'**
-  String get welcomeEnvelopeTapToOpen_girl;
+  /// **'Cheer Up'**
+  String get interaction_cheer_up_girl;
+
+  /// No description provided for @interaction_thinking_of_you_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking of You'**
+  String get interaction_thinking_of_you_girl;
+
+  /// No description provided for @interaction_good_night_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Good Night'**
+  String get interaction_good_night_girl;
+
+  /// No description provided for @interactionsIncomingTitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent you {gesture}'**
+  String interactionsIncomingTitle_girl(String gesture);
+
+  /// No description provided for @sweetJarCategoryMissMe_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Miss Me'**
+  String get sweetJarCategoryMissMe_girl;
+
+  /// No description provided for @kissVariantSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a kiss'**
+  String get kissVariantSheetTitle;
+
+  /// No description provided for @kissVariantSheetTitle_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a kiss'**
+  String get kissVariantSheetTitle_girl;
+
+  /// No description provided for @outfitSliderHue.
+  ///
+  /// In en, this message translates to:
+  /// **'Color'**
+  String get outfitSliderHue;
+
+  /// No description provided for @outfitSliderSaturation.
+  ///
+  /// In en, this message translates to:
+  /// **'Vividness'**
+  String get outfitSliderSaturation;
+
+  /// No description provided for @outfitSliderLightness.
+  ///
+  /// In en, this message translates to:
+  /// **'Light / Dark'**
+  String get outfitSliderLightness;
+
+  /// No description provided for @outfitResetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get outfitResetShort;
+
+  /// No description provided for @interactionActionHug.
+  ///
+  /// In en, this message translates to:
+  /// **'Hug her back 🤍'**
+  String get interactionActionHug;
+
+  /// No description provided for @interactionActionHug_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Hug him back 🤍'**
+  String get interactionActionHug_girl;
+
+  /// No description provided for @interactionActionKissCheek.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiss her 🤍'**
+  String get interactionActionKissCheek;
+
+  /// No description provided for @interactionActionKissCheek_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiss him 🤍'**
+  String get interactionActionKissCheek_girl;
+
+  /// No description provided for @interactionActionKissHead.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiss her forehead 🤍'**
+  String get interactionActionKissHead;
+
+  /// No description provided for @interactionActionKissHead_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Kiss his forehead 🤍'**
+  String get interactionActionKissHead_girl;
+
+  /// No description provided for @interactionActionCheerUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer her up 🤍'**
+  String get interactionActionCheerUp;
+
+  /// No description provided for @interactionActionCheerUp_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheer him up 🤍'**
+  String get interactionActionCheerUp_girl;
+
+  /// No description provided for @interactionActionImHere.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m right here 🤍'**
+  String get interactionActionImHere;
+
+  /// No description provided for @interactionActionThinkingOfYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking of you 🤍'**
+  String get interactionActionThinkingOfYou;
+
+  /// No description provided for @interactionActionThinkingOfYou_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking of you 🤍'**
+  String get interactionActionThinkingOfYou_girl;
+
+  /// No description provided for @interactionActionGoodNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night 🤍'**
+  String get interactionActionGoodNight;
+
+  /// No description provided for @interactionActionGoodNight_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night 🤍'**
+  String get interactionActionGoodNight_girl;
+
+  /// No description provided for @interactionActionSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent 🤍'**
+  String get interactionActionSent;
+
+  /// No description provided for @quickNotesManageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick notes'**
+  String get quickNotesManageTitle;
+
+  /// No description provided for @quickNotesAddHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New quick note...'**
+  String get quickNotesAddHint;
+
+  /// No description provided for @quickNotesAddButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get quickNotesAddButton;
+
+  /// No description provided for @quickNotesEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit quick note'**
+  String get quickNotesEditTitle;
+
+  /// No description provided for @quickNotesSaveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get quickNotesSaveButton;
+
+  /// No description provided for @quickNotesResetButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get quickNotesResetButton;
+
+  /// No description provided for @quickNotesManageTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or edit quick notes'**
+  String get quickNotesManageTooltip;
 }
 
 class _AppLocalizationsDelegate

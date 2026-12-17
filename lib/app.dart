@@ -91,13 +91,24 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
+    final themePreset = ref.watch(themePresetProvider);
     ref.watch(deviceTokenProvider);
+
+    final effectiveThemeMode = themeMode == ThemeMode.light
+        ? ThemeMode.light
+        : (themePreset == AppThemePreset.light
+            ? ThemeMode.light
+            : ThemeMode.dark);
 
     // Diagnostics context (never user content) + flush after sign-in.
     try {
       final diagnostics = ref.read(appDiagnosticsProvider);
       diagnostics.localeCode = locale.languageCode;
-      diagnostics.themeName = themeMode == ThemeMode.light ? 'light' : 'dark';
+      diagnostics.themeName = effectiveThemeMode == ThemeMode.light
+          ? 'light'
+          : (themePreset == AppThemePreset.modernTwilight
+              ? 'modern_twilight'
+              : 'dark');
       diagnostics.routeGetter =
           () => router.routerDelegate.currentConfiguration.uri.path;
     } catch (_) {}
@@ -114,8 +125,10 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
       onGenerateTitle: (context) =>
           AppLocalizations.of(context)?.appTitle ?? 'Between Us',
       theme: AppTheme.light(fontFamily: AppTheme.fontFamilyFor(locale)),
-      darkTheme: AppTheme.dark(fontFamily: AppTheme.fontFamilyFor(locale)),
-      themeMode: themeMode,
+      darkTheme: themePreset == AppThemePreset.modernTwilight
+          ? AppTheme.modernTwilight(fontFamily: AppTheme.fontFamilyFor(locale))
+          : AppTheme.dark(fontFamily: AppTheme.fontFamilyFor(locale)),
+      themeMode: effectiveThemeMode,
       locale: locale,
       supportedLocales: const [
         Locale('ar'),

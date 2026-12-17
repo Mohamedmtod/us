@@ -10,6 +10,8 @@ const Set<String> kValidActivities = {
   'studying',
   'at_work',
   'working',
+  'coding',
+  'homework',
   'break',
   'sleeping',
   'relaxing',
@@ -39,9 +41,12 @@ class SyncResult {
 
 const Set<String> kValidGestureScenes = {
   'together_kiss_cheek',
+  'together_kiss_cheek_girl',
   'together_kiss_head',
+  'together_kiss_head_girl',
   'together_hug',
   'together_sad',
+  'together_im_here',
 };
 
 class CharacterAssetValidator {
@@ -317,6 +322,36 @@ class CharacterAssetSync {
       manifestFile.writeAsStringSync(
         '${const JsonEncoder.withIndent('  ').convert(manifestJson)}\n',
       );
+
+      // Sync 256x256 garment masks into Android assets/masks/ for widget recoloring.
+      final flutterMasksDir = Directory(
+        '${projectRoot.path}${Platform.pathSeparator}assets${Platform.pathSeparator}characters${Platform.pathSeparator}masks',
+      );
+      if (flutterMasksDir.existsSync()) {
+        final androidMasksDir = Directory(
+          '${projectRoot.path}${Platform.pathSeparator}android${Platform.pathSeparator}app${Platform.pathSeparator}src${Platform.pathSeparator}main${Platform.pathSeparator}assets${Platform.pathSeparator}masks',
+        )..createSync(recursive: true);
+        for (final existing in androidMasksDir.listSync().whereType<File>()) {
+          if (existing.path.endsWith('.png')) existing.deleteSync();
+        }
+        for (final entity in flutterMasksDir.listSync().whereType<File>()) {
+          final fname = entity.uri.pathSegments.last;
+          if (!fname.endsWith('.png')) continue;
+          final maskImg = img.decodePng(entity.readAsBytesSync());
+          if (maskImg == null) continue;
+          final resized = (maskImg.width == widgetSize &&
+                  maskImg.height == widgetSize)
+              ? maskImg
+              : img.copyResize(
+                  maskImg,
+                  width: widgetSize,
+                  height: widgetSize,
+                  interpolation: img.Interpolation.nearest,
+                );
+          File('${androidMasksDir.path}${Platform.pathSeparator}$fname')
+              .writeAsBytesSync(img.encodePng(resized));
+        }
+      }
     }
 
     return SyncResult(

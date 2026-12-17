@@ -209,7 +209,14 @@ class _NoOpAdapter implements HomeWidgetAdapter {
 
 class _StubNotificationsRepo implements NotificationsRepository {
   @override
-  Future<void> dispatchPush(String eventType) async {}
+  Future<void> dispatchPush(
+    String eventType, {
+    String? subtype,
+    String? interactionId,
+    String? interactionType,
+    String? variant,
+    String? status,
+  }) async {}
 
   @override
   Future<NotificationPreferences> fetchPreferences(String userId) async =>

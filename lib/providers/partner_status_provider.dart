@@ -53,6 +53,7 @@ final partnerStatusProvider = StreamProvider<UserStatus?>((ref) {
       partnerUserId: couple.partnerIdFor(user.id),
       onStatusChanged: () {
         if (!closed) {
+          ref.invalidate(partnerProfileProvider);
           unawaited(emitFresh());
         }
       },

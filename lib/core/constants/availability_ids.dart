@@ -1,6 +1,7 @@
 /// Frozen availability IDs from `docs/CONTRACTS.md`.
 enum AvailabilityId {
   available('available'),
+  canCall('can_call'),
   replyLater('reply_later'),
   doNotDisturb('do_not_disturb');
 

@@ -124,7 +124,11 @@ void main() {
     expect(find.text('Appearance'), findsOneWidget);
     expect(find.text('Dark'), findsOneWidget);
     await tester.tap(find.text('Appearance'));
-    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pumpAndSettle();
+    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Modern Twilight'), findsOneWidget);
+    await tester.tap(find.text('Light'));
+    await tester.pumpAndSettle();
     expect(container.read(themeModeProvider), ThemeMode.light);
     expect(find.text('Light'), findsOneWidget);
     await tester.runAsync(() async {

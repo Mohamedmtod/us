@@ -11,7 +11,7 @@
       "activity": null,
       "mood": null,
       "source": "boy/boy_base.png",
-      "hash": "8be3da719c164ce5"
+      "hash": "1e6f93c2e98dbade"
     },
     {
       "key": "boy_studying_normal",
@@ -19,7 +19,7 @@
       "activity": "studying",
       "mood": "normal",
       "source": "boy/boy_studying_normal.png",
-      "hash": "c2bd9d15ba47b98f"
+      "hash": "02669a803f2f990e"
     },
     {
       "key": "boy_studying_missing_you",
@@ -35,7 +35,7 @@
       "activity": "at_work",
       "mood": "normal",
       "source": "boy/boy_at_work_normal.png",
-      "hash": "c931b44eafef0fe5"
+      "hash": "40fea4b9fc361557"
     },
     {
       "key": "boy_working_normal",
@@ -43,7 +43,7 @@
       "activity": "working",
       "mood": "normal",
       "source": "boy/boy_working_normal.png",
-      "hash": "de239058f77a8bde"
+      "hash": "37f9c8d30f52c896"
     },
     {
       "key": "boy_break_happy",
@@ -51,7 +51,7 @@
       "activity": "break",
       "mood": "happy",
       "source": "boy/boy_break_happy.png",
-      "hash": "031069fbb0cae173"
+      "hash": "10185276ccff44e5"
     },
     {
       "key": "boy_break_sad",
@@ -67,7 +67,7 @@
       "activity": "sleeping",
       "mood": "calm",
       "source": "boy/boy_sleeping_calm.png",
-      "hash": "5dc241e8722fe9e7"
+      "hash": "6723467f81bb44f9"
     },
     {
       "key": "boy_sleeping_missing_you",
@@ -83,7 +83,15 @@
       "activity": "relaxing",
       "mood": "happy",
       "source": "boy/boy_relaxing_happy.png",
-      "hash": "b4eee0379736f402"
+      "hash": "4c8249ee0eab0dbc"
+    },
+    {
+      "key": "boy_coding_normal",
+      "avatar": "boy",
+      "activity": "coding",
+      "mood": "normal",
+      "source": "boy/boy_coding_normal.png",
+      "hash": "37f44f6c46308a2a"
     },
     {
       "key": "girl_base",
@@ -91,7 +99,7 @@
       "activity": null,
       "mood": null,
       "source": "girl/girl_base.png",
-      "hash": "077b0d56872293e8"
+      "hash": "7a5c347e46a7d634"
     },
     {
       "key": "girl_studying_normal",
@@ -99,7 +107,7 @@
       "activity": "studying",
       "mood": "normal",
       "source": "girl/girl_studying_normal.png",
-      "hash": "fe177fb3347276c1"
+      "hash": "70c33dbb20f191db"
     },
     {
       "key": "girl_studying_missing_you",
@@ -107,7 +115,7 @@
       "activity": "studying",
       "mood": "missing_you",
       "source": "girl/girl_studying_missing_you.png",
-      "hash": "d2d939a3d1146f2e"
+      "hash": "350d6f5cf60df190"
     },
     {
       "key": "girl_at_work_normal",
@@ -115,7 +123,7 @@
       "activity": "at_work",
       "mood": "normal",
       "source": "girl/girl_at_work_normal.png",
-      "hash": "b6984a8ca76518d6"
+      "hash": "aeb73ea7613d7f34"
     },
     {
       "key": "girl_working_normal",
@@ -123,7 +131,7 @@
       "activity": "working",
       "mood": "normal",
       "source": "girl/girl_working_normal.png",
-      "hash": "df8d3b33a5c8e68b"
+      "hash": "ea0afb631bff9321"
     },
     {
       "key": "girl_break_happy",
@@ -131,7 +139,7 @@
       "activity": "break",
       "mood": "happy",
       "source": "girl/girl_break_happy.png",
-      "hash": "e99a31359f773f88"
+      "hash": "0d8d15270023743a"
     },
     {
       "key": "girl_break_sad",
@@ -139,7 +147,7 @@
       "activity": "break",
       "mood": "sad",
       "source": "girl/girl_break_sad.png",
-      "hash": "5828c962c72301f7"
+      "hash": "c626c99424f863df"
     },
     {
       "key": "girl_sleeping_calm",
@@ -163,7 +171,23 @@
       "activity": "relaxing",
       "mood": "happy",
       "source": "girl/girl_relaxing_happy.png",
-      "hash": "c7d62bcdde0c7774"
+      "hash": "2096069d25280371"
+    },
+    {
+      "key": "girl_coding_normal",
+      "avatar": "girl",
+      "activity": "coding",
+      "mood": "normal",
+      "source": "girl/girl_coding_normal.png",
+      "hash": "dbb102e8ce09b2dd"
+    },
+    {
+      "key": "girl_homework_normal",
+      "avatar": "girl",
+      "activity": "homework",
+      "mood": "normal",
+      "source": "girl/girl_homework_normal.png",
+      "hash": "5f60a8739234126b"
     },
     {
       "key": "together_studying",
@@ -216,6 +240,33 @@
       "gesture": "sad",
       "source": "gestures/together_sad.png",
       "hash": "48937c31eef0010e"
+    },
+    {
+      "key": "together_im_here",
+      "avatar": "together",
+      "activity": null,
+      "mood": null,
+      "gesture": "im_here",
+      "source": "gestures/together_im_here.png",
+      "hash": "b415744b54ca5e0f"
+    },
+    {
+      "key": "together_kiss_cheek_girl",
+      "avatar": "together",
+      "activity": null,
+      "mood": null,
+      "gesture": "kiss_cheek_girl",
+      "source": "gestures/together_kiss_cheek_girl.png",
+      "hash": "ca5c6cc091104f3f"
+    },
+    {
+      "key": "together_kiss_head_girl",
+      "avatar": "together",
+      "activity": null,
+      "mood": null,
+      "gesture": "kiss_head_girl",
+      "source": "gestures/together_kiss_head_girl.png",
+      "hash": "ad48ded5539b521d"
     }
   ]
 }

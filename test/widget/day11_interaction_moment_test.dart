@@ -30,7 +30,7 @@ void main() {
       ),
     );
 
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 11400));
     expect(completed, isTrue);
   });
 
@@ -52,12 +52,12 @@ void main() {
         );
 
     await tester.pumpWidget(build('moment_a'));
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 11400));
     expect(completions, 1);
 
     // Rebuilding the same widget with the same key must not restart it.
     await tester.pumpWidget(build('moment_a'));
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 11400));
     expect(completions, 1);
   });
 
@@ -81,7 +81,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
     expect(completed, isFalse);
 
-    await tester.pump(const Duration(milliseconds: 1100));
+    await tester.pump(const Duration(milliseconds: 3500));
     expect(completed, isTrue);
     expect(tester.takeException(), isNull);
   });
@@ -118,7 +118,7 @@ void main() {
         ),
       ),
     );
-    await tester.pump(const Duration(milliseconds: 1300));
+    await tester.pump(const Duration(milliseconds: 3600));
     expect(completed, isTrue);
     expect(tester.takeException(), isNull);
   });
@@ -154,11 +154,11 @@ void main() {
         ),
       ),
     );
-    // Before contact phase (<45%), programmatic row is active; after >=45%, Image appears.
+    // Before drawn transition (<7%), programmatic row is active; after >=7% (~784ms), Image appears.
     expect(find.byType(Image), findsNothing);
-    await tester.pump(const Duration(milliseconds: 650));
+    await tester.pump(const Duration(milliseconds: 950));
     expect(find.byType(Image), findsOneWidget);
-    await tester.pump(const Duration(milliseconds: 700));
+    await tester.pump(const Duration(milliseconds: 10500));
     expect(tester.takeException(), isNull);
   });
 
@@ -181,9 +181,9 @@ void main() {
         );
 
     await tester.pumpWidget(buildStage(key: const ValueKey('m_r1'), animate: true));
-    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pump(const Duration(milliseconds: 1500));
     await tester.pumpWidget(buildStage(key: const ValueKey('m_r1'), animate: true));
-    await tester.pump(const Duration(milliseconds: 800));
+    await tester.pump(const Duration(milliseconds: 10000));
     expect(completions, 1);
 
     // Re-pumping after completion with same key does not double-fire or restart.

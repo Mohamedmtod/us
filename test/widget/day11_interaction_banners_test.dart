@@ -54,7 +54,14 @@ class _FakeNotificationsRepo extends NotificationsRepository {
         );
 
   @override
-  Future<void> dispatchPush(String eventType) async {}
+  Future<void> dispatchPush(
+    String eventType, {
+    String? subtype,
+    String? interactionId,
+    String? interactionType,
+    String? variant,
+    String? status,
+  }) async {}
 }
 
 CoupleInteraction _sampleRequest() => CoupleInteraction(
@@ -205,7 +212,7 @@ void main() {
         const [],
       ),
     );
-    expect(find.textContaining('accepted your request'), findsOneWidget);
-    expect(find.textContaining('not right now'), findsOneWidget);
+    expect(find.textContaining('accepted 🤍'), findsOneWidget);
+    expect(find.textContaining('busy right now'), findsOneWidget);
   });
 }

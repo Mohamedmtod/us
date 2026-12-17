@@ -272,19 +272,20 @@ void main() {
         }),
       );
 
+      final expectedCount = 1 + kValidGestureScenes.length;
       final dryResult = await CharacterAssetSync.runSync(tempDir, dryRun: true);
-      expect(dryResult.syncedCount, 5);
+      expect(dryResult.syncedCount, expectedCount);
       final afterDryManifest =
           jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
       expect(afterDryManifest['scenes'] as List<dynamic>, hasLength(1));
 
       final result = await CharacterAssetSync.runSync(tempDir);
-      expect(result.syncedCount, 5);
+      expect(result.syncedCount, expectedCount);
 
       final updatedManifest =
           jsonDecode(manifestFile.readAsStringSync()) as Map<String, dynamic>;
       final updatedScenes = updatedManifest['scenes'] as List<dynamic>;
-      expect(updatedScenes, hasLength(5));
+      expect(updatedScenes, hasLength(expectedCount));
 
       for (final key in kValidGestureScenes) {
         final entry = updatedScenes
@@ -328,7 +329,7 @@ void main() {
 
       final postSyncDry =
           await CharacterAssetSync.runSync(tempDir, dryRun: true);
-      expect(postSyncDry.syncedCount, 5);
+      expect(postSyncDry.syncedCount, expectedCount);
     });
 
     test('rejects invalid filename inside optional gestures folder', () async {

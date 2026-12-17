@@ -3,11 +3,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
+import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import 'widgets/birth_date_card.dart';
+import '../../characters/data/outfit_recolor_service.dart';
 import '../../characters/presentation/character_renderer.dart';
 
 class ProfileScreen extends ConsumerStatefulWidget {
@@ -110,6 +112,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     child: CharacterRenderer(
                       avatarType: activeAvatar,
                       size: 120,
+                      outfitColors: activeAvatar == profile.avatarType
+                          ? OutfitColorSet.fromProfile(profile)
+                          : const OutfitColorSet(),
                     ),
                   ),
                   const SizedBox(height: 16),
@@ -120,6 +125,20 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ),
                   const SizedBox(height: 16),
                   SegmentedButton<AvatarType>(
+                    style: ButtonStyle(
+                      backgroundColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return context.starry.accent;
+                        }
+                        return context.starry.glassSurface;
+                      }),
+                      foregroundColor: WidgetStateProperty.resolveWith((states) {
+                        if (states.contains(WidgetState.selected)) {
+                          return context.starry.onAccent;
+                        }
+                        return context.starry.textPrimary;
+                      }),
+                    ),
                     segments: [
                       ButtonSegment(
                         value: AvatarType.boy,
@@ -155,8 +174,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     onPressed: _isSaving ? null : () => _save(profile),
                     child: Text(l10n.save),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
                   OutlinedButton.icon(
+                    style: OutlinedButton.styleFrom(
+                      backgroundColor: context.starry.errorSurface,
+                      foregroundColor: context.starry.errorText,
+                      side: BorderSide(color: context.starry.errorBorder),
+                    ),
                     onPressed: _deleteAccount,
                     icon: const ExcludeSemantics(
                       child: Icon(Icons.delete_forever_outlined),

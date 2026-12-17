@@ -1,13 +1,17 @@
 import 'dart:async';
 
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/diagnostics/app_diagnostics.dart';
 import 'env_config.dart';
+import 'features/widget_sync/data/widget_background_handler.dart';
 import 'providers/diagnostics_provider.dart';
 import 'providers/theme_mode_provider.dart';
 
@@ -52,6 +56,24 @@ Future<void> main() async {
   }
 
   final initialThemeMode = await ThemeModeNotifier.load();
+  final initialThemePreset = await ThemePresetNotifier.load();
+
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    try {
+      if (Firebase.apps.isEmpty) {
+        await Firebase.initializeApp();
+      }
+      FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+      FirebaseMessaging.onMessage.listen((message) {
+        unawaited(applyFcmDataToWidget(message.data));
+      });
+    } catch (_) {
+      // Non-blocking if Firebase initialization is unavailable in test/offline envs.
+    }
+    try {
+      await HomeWidget.registerInteractivityCallback(widgetInteractivityCallback);
+    } catch (_) {}
+  }
 
   runApp(
     ProviderScope(
@@ -59,6 +81,9 @@ Future<void> main() async {
         appDiagnosticsProvider.overrideWithValue(diagnostics),
         themeModeProvider.overrideWith(
           (ref) => ThemeModeNotifier(initialThemeMode),
+        ),
+        themePresetProvider.overrideWith(
+          (ref) => ThemePresetNotifier(initialThemePreset),
         ),
       ],
       child: const BetweenUsApp(),

@@ -7,6 +7,7 @@ const corsHeaders = {
 };
 
 type EventType = "note" | "interaction" | "status";
+type AvatarType = "boy" | "girl";
 
 interface ServiceAccount {
   project_id: string;
@@ -120,26 +121,103 @@ async function getFcmAccessToken(sa: ServiceAccount): Promise<string> {
   return tokenJson.access_token;
 }
 
-function safeLockScreenCopy(eventType: EventType): {
+function warmFirstPersonCopy(params: {
+  eventType: EventType;
+  senderName: string;
+  senderAvatar: AvatarType;
+  subtype?: string;
+}): {
   title: string;
   body: string;
 } {
-  // Never leak private note content or redacted activity text onto lock screen.
+  const { eventType, senderName, senderAvatar, subtype } = params;
+  const cleanName = senderName.trim();
+  const title = cleanName.length > 0 ? `${cleanName} 🤍` : "بينّا 🤍";
+  const fromBoy = senderAvatar !== "girl";
+
+  // Lock-screen safe copy: warm first-person Mohamed<->Tasbeeh voice without
+  // leaking private note text onto a locked screen.
   switch (eventType) {
     case "note":
       return {
-        title: "Between Us",
-        body: "وصلك رسالة صغيرة جديدة 🤍",
+        title,
+        body: fromBoy
+          ? "سيبتلك كلمة حلوة.. افتحي شوفيها 💌"
+          : "سيبتلك كلمة حلوة.. افتح شوفها 💌",
       };
     case "interaction":
-      return {
-        title: "Between Us",
-        body: "وصلك إحساس دافي من شريكك 🤍",
-      };
+      switch (subtype) {
+        case "hug":
+          return {
+            title,
+            body: fromBoy
+              ? "عايز حضن منك دلوقتي 🫂🤍"
+              : "عايزة حضن منك دلوقتي 🫂🤍",
+          };
+        case "kiss":
+          return {
+            title,
+            body: fromBoy
+              ? "بعتلك بوسة حلوة 💋🤍"
+              : "بعتلك بوسة 💋🤍",
+          };
+        case "cheer_up":
+          return {
+            title,
+            body: fromBoy
+              ? "ماتفكريش في حاجة.. أنا جنبك وهنعدّيها سوا ✨🤍"
+              : "متضايقش نفسك.. أنا جنبك ✨🤍",
+          };
+        case "im_here":
+          return {
+            title,
+            body: fromBoy
+              ? "أنا هنا جنبك ومش رايح في حتة 🤍"
+              : "أنا هنا جنبك يا حبيبي 🤍",
+          };
+        case "thinking_of_you":
+          return {
+            title,
+            body: fromBoy
+              ? "افتكرتك دلوقتي ووحشتيني 💭🤍"
+              : "افتكرتك دلوقتي ووحشتني 💭🤍",
+          };
+        case "good_night":
+          return {
+            title,
+            body: fromBoy
+              ? "تصبحي على خير يا جميلة 🌙🤍"
+              : "تصبح على خير يا حبيبي 🌙🤍",
+          };
+        case "accepted":
+          return {
+            title,
+            body: fromBoy
+              ? "قبلت طلبك بحب 🤍🫂"
+              : "قبلت طلبك بحب 🤍🫂",
+          };
+        case "rejected":
+        case "declined":
+          return {
+            title,
+            body: fromBoy
+              ? "مشغول ثواني دلوقتي بس هرجعلك 🤍"
+              : "مشغولة ثواني دلوقتي بس هرجعلك 🤍",
+          };
+        default:
+          return {
+            title,
+            body: fromBoy
+              ? "بعتلك إحساس دافي مني ليكي 🤍"
+              : "بعتلك إحساس دافي مني ليك 🤍",
+          };
+      }
     case "status":
       return {
-        title: "Between Us",
-        body: "شريكك حدّث حالته دلوقتي ✨",
+        title,
+        body: fromBoy
+          ? "غيّرت حالتي دلوقتي.. تعالي شوفي بعمل إيه ✨"
+          : "غيّرت حالتي دلوقتي.. تعال شوف بعمل إيه ✨",
       };
   }
 }
@@ -171,8 +249,22 @@ Deno.serve(async (req: Request) => {
 
     const body = (await req.json().catch(() => ({}))) as {
       event_type?: string;
+      subtype?: string;
+      interaction_id?: string;
+      interaction_type?: string;
+      variant?: string;
+      status?: string;
     };
     const eventType = body.event_type;
+    const subtype = typeof body.subtype === "string" ? body.subtype.trim() : undefined;
+    const interactionId =
+      typeof body.interaction_id === "string" ? body.interaction_id.trim() : "";
+    const interactionType =
+      typeof body.interaction_type === "string" ? body.interaction_type.trim() : "";
+    const variant =
+      typeof body.variant === "string" ? body.variant.trim() : "";
+    const interactionStatus =
+      typeof body.status === "string" ? body.status.trim() : "";
     if (
       eventType !== "note" &&
       eventType !== "interaction" &&
@@ -268,7 +360,21 @@ Deno.serve(async (req: Request) => {
       });
     }
     const accessToken = await getFcmAccessToken(sa);
-    const copy = safeLockScreenCopy(eventType);
+    const { data: senderProfile } = await adminClient
+      .from("profiles")
+      .select("display_name, avatar_type")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const senderName = (senderProfile?.display_name as string | undefined) ?? "";
+    const senderAvatar: AvatarType =
+      senderProfile?.avatar_type === "girl" ? "girl" : "boy";
+    const copy = warmFirstPersonCopy({
+      eventType,
+      senderName,
+      senderAvatar,
+      subtype,
+    });
 
     let sentCount = 0;
     let failedCount = 0;
@@ -292,6 +398,13 @@ Deno.serve(async (req: Request) => {
               },
               data: {
                 event_type: eventType,
+                subtype: subtype ?? "",
+                interaction_id: interactionId,
+                interaction_type: interactionType,
+                variant,
+                status: interactionStatus,
+                sender_name: senderName,
+                sender_avatar: senderAvatar,
                 couple_id: couple.id,
                 route: "/home",
               },

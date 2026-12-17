@@ -218,7 +218,14 @@ class _NoOpAdapter implements HomeWidgetAdapter {
 
 class _StubNotificationsRepo implements NotificationsRepository {
   @override
-  Future<void> dispatchPush(String eventType) async {}
+  Future<void> dispatchPush(
+    String eventType, {
+    String? subtype,
+    String? interactionId,
+    String? interactionType,
+    String? variant,
+    String? status,
+  }) async {}
 
   @override
   Future<NotificationPreferences> fetchPreferences(String userId) async =>
@@ -336,17 +343,19 @@ void main() {
       scrollable: scrollable,
     );
     expect(find.text('بتعملي إيه'), findsOneWidget);
-    expect(find.text('في الجامعة'), findsOneWidget);
-    expect(find.text('مشغولة في البيت'), findsOneWidget);
+    expect(find.text('في الجامعة'), findsWidgets);
+    expect(find.text('بنضّف البيت'), findsOneWidget);
+    expect(find.text('ببرمج'), findsOneWidget);
+    expect(find.text('بكتب واجبات'), findsOneWidget);
     expect(find.text('تقدري تردي؟'), findsOneWidget);
     expect(find.textContaining('داخلة أنام'), findsOneWidget);
 
     await tester.scrollUntilVisible(
-      find.text('ابعتيله حاجة'),
+      find.text('ابعتيلي حاجة'),
       300,
       scrollable: scrollable,
     );
-    expect(find.text('ابعتيله حاجة'), findsOneWidget);
+    expect(find.text('ابعتيلي حاجة'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('مفيش رسايل صغيرة لسه 🤍'),
@@ -359,10 +368,10 @@ void main() {
     expect(find.text('مفيش رسايل صغيرة لسه 🤍'), findsOneWidget);
 
     final noteInput = tester.widget<TextField>(find.byType(TextField));
-    expect(noteInput.decoration?.hintText, 'سيبي له كلمة حلوة...');
+    expect(noteInput.decoration?.hintText, 'سيبيلي كلمة حلوة...');
 
     // Verify masculine counterparts for these user-facing selectors do NOT render.
-    expect(find.text('بتعمل إيه'), findsNothing);
+    expect(find.text('بعمل إيه'), findsNothing);
     expect(find.text('في الشغل'), findsNothing);
     expect(find.text('تقدر ترد؟'), findsNothing);
     expect(find.text('ابعتلها حاجة'), findsNothing);
@@ -456,11 +465,11 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
 
-    await tester.tap(find.byIcon(Icons.add_rounded));
+    await tester.tap(find.byIcon(Icons.edit_note_rounded));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
 
     final jarField = tester.widget<TextField>(find.byType(TextField));
-    expect(jarField.decoration?.hintText, 'سيبي كلمة حلوة تفتحوها بعدين...');
+    expect(jarField.decoration?.hintText, 'سيبيلي كلمة حلوة نفتحها بعدين...');
   });
 }

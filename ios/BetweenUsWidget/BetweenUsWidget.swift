@@ -223,12 +223,18 @@ struct BetweenUsWidgetEntryView: View {
     }
 
     private func resolveAssetName(avatar: String, activity: String, mood: String) -> String {
-        let candidates = [
+        var candidates = [
             "\(avatar)_\(activity)_\(mood)",
             "\(avatar)_\(activity)_\(tier2FallbackMood(activity: activity, mood: mood))",
             "\(avatar)_\(activity)_normal",
-            "\(avatar)_base",
         ]
+        if activity == "coding" {
+            candidates.append("\(avatar)_working_normal")
+        }
+        if activity == "homework" || activity == "coding" {
+            candidates.append("\(avatar)_studying_normal")
+        }
+        candidates.append("\(avatar)_base")
         for candidate in candidates where UIImage(named: candidate) != nil {
             return candidate
         }
@@ -239,6 +245,7 @@ struct BetweenUsWidgetEntryView: View {
         switch id {
         case "do_not_disturb": return Color(hex: 0xE07A8D)
         case "reply_later": return .yellow
+        case "can_call": return Color(hex: 0x4DD0A1)
         default: return Color(hex: 0x2C7B91)
         }
     }

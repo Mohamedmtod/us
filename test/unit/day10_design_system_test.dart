@@ -150,12 +150,16 @@ void main() {
     });
   });
 
-  for (final brightness in [Brightness.dark, Brightness.light]) {
-    final isDark = brightness == Brightness.dark;
-    final tokens = isDark ? StarryTokens.dark : StarryTokens.light;
-    final theme = isDark ? AppTheme.dark() : AppTheme.light();
+  for (final mode in [
+    (name: 'dark', brightness: Brightness.dark, tokens: StarryTokens.dark, theme: AppTheme.dark()),
+    (name: 'light', brightness: Brightness.light, tokens: StarryTokens.light, theme: AppTheme.light()),
+    (name: 'modernTwilight', brightness: Brightness.dark, tokens: StarryTokens.modernTwilight, theme: AppTheme.modernTwilight()),
+  ]) {
+    final brightness = mode.brightness;
+    final tokens = mode.tokens;
+    final theme = mode.theme;
 
-    group('measured contrast (${brightness.name})', () {
+    group('measured contrast (${mode.name})', () {
       final backdrops = _backdrops(brightness);
 
       test('text on glass surfaces over every ambience backdrop >= 4.5:1', () {
@@ -208,6 +212,7 @@ void main() {
           expect(contrast(tokens.textPrimary, pill), greaterThanOrEqualTo(4.5));
           for (final dot in [
             tokens.available,
+            tokens.canCall,
             tokens.replyLater,
             tokens.doNotDisturb,
           ]) {
