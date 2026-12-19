@@ -10,6 +10,7 @@ import '../../../providers/character_scene_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../providers/locale_provider.dart';
 import '../../../providers/theme_mode_provider.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/outfit_color_sheet.dart';
 
@@ -223,7 +224,8 @@ class SettingsScreen extends ConsumerWidget {
     final togetherEnabled = ref.watch(togetherModeEnabledProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      extendBodyBehindAppBar: true,
+      appBar: StarryAppBar(title: l10n.settingsTitle),
       body: StarryBackdrop(
         child: SafeArea(
           child: ListView(

@@ -10,6 +10,7 @@ import '../../../providers/auth_provider.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/notifications_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 
 class NotificationsScreen extends ConsumerStatefulWidget {
@@ -56,7 +57,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final isAndroid = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsNotificationsTitle)),
+      extendBodyBehindAppBar: true,
+      appBar: StarryAppBar(title: l10n.settingsNotificationsTitle),
       body: StarryBackdrop(
         child: SafeArea(
           child: ListView(

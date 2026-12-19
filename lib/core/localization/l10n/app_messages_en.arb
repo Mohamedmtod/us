@@ -162,6 +162,13 @@
       "gesture": { "type": "String" }
     }
   },
+  "takeoverReceivedBanner_girl": "{name} sent you {gesture}",
+  "@takeoverReceivedBanner_girl": {
+    "placeholders": {
+      "name": { "type": "String" },
+      "gesture": { "type": "String" }
+    }
+  },
   "sweetJarTitle": "Sweet Jar",
   "sweetJarDrawButton": "Draw a Note ✨",
   "sweetJarDrawAgainButton": "Draw Another",

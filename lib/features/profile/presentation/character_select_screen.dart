@@ -9,6 +9,7 @@ import '../../../data/models/user_model.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
 import 'onboarding_state.dart';
@@ -73,7 +74,8 @@ class _CharacterSelectScreenState extends ConsumerState<CharacterSelectScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppBar(
+      extendBodyBehindAppBar: true,
+      appBar: StarryAppBar(
         leading: IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back),

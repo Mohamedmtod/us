@@ -7,6 +7,7 @@ import '../../../core/theme/starry_tokens.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import 'widgets/birth_date_card.dart';
 import '../../characters/data/outfit_recolor_service.dart';
@@ -92,7 +93,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final profileAsync = ref.watch(currentProfileProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsProfile)),
+      extendBodyBehindAppBar: true,
+      appBar: StarryAppBar(title: l10n.settingsProfile),
       body: StarryBackdrop(
         child: SafeArea(
           child: profileAsync.when(

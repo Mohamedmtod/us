@@ -391,6 +391,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String takeoverReceivedBanner_girl(String name, String gesture) {
+    return '$name sent you $gesture';
+  }
+
+  @override
   String get sweetJarTitle => 'Sweet Jar';
 
   @override

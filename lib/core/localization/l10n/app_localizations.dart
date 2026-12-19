@@ -824,6 +824,12 @@ abstract class AppLocalizations {
   /// **'{name} sent you {gesture}'**
   String takeoverReceivedBanner(String name, String gesture);
 
+  /// No description provided for @takeoverReceivedBanner_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you {gesture}'**
+  String takeoverReceivedBanner_girl(String name, String gesture);
+
   /// No description provided for @sweetJarTitle.
   ///
   /// In en, this message translates to:

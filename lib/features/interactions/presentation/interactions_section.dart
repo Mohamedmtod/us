@@ -391,7 +391,7 @@ class _IncomingInteractionBanner extends StatelessWidget {
     final label = localizedInteraction(
       l10n,
       interaction.interactionType,
-      isGirl: viewerIsGirl,
+      isGirl: partnerIsGirl,
     );
     final relativeTime = TimestampFormatter.formatAge(
       createdAt: interaction.createdAt,

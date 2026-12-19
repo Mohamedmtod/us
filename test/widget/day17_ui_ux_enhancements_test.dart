@@ -495,7 +495,7 @@ void main() {
     await tester.tap(addChip);
     await tester.pumpAndSettle();
 
-    expect(find.text('الرسائل السريعة'), findsOneWidget);
+    expect(find.text('الرسايل السريعة'), findsOneWidget);
     await tester.enterText(find.byType(TextField).last, 'خلي بالك من نفسك');
     await tester.tap(find.text('إضافة'));
     await tester.pumpAndSettle();

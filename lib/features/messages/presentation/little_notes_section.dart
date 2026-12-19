@@ -179,7 +179,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                   ),
                   const SizedBox(height: 12),
                   Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       Expanded(
                         child: TextField(
@@ -187,7 +187,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                           maxLength: LittleNote.maxChars,
                           decoration: InputDecoration(
                             hintText: l10n.quickNotesAddHint,
-                            isDense: true,
+                            counterText: '',
                           ),
                         ),
                       ),

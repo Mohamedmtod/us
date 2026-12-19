@@ -393,7 +393,6 @@ void main() {
         'sweetJarEmptyCategory',
         'sweetJarTitle',
         'syncMagicLabel',
-        'takeoverReceivedBanner',
         'time_days_ago',
         'time_hours_ago',
         'time_minutes_ago',
@@ -429,8 +428,8 @@ void main() {
         reason: 'Keys with a `_girl` twin must not appear in kReviewedNeutralArbKeys: $overlappingNeutral',
       );
 
-      // Invariant C: All 62 `_girl` keys are actually wired in non-generated `lib/` Dart code.
-      expect(girlKeys.length, 62);
+      // Invariant C: All 63 `_girl` keys are actually wired in non-generated `lib/` Dart code.
+      expect(girlKeys.length, 63);
       final normalizedL10nDir = '${Platform.pathSeparator}core${Platform.pathSeparator}localization${Platform.pathSeparator}l10n${Platform.pathSeparator}';
       final appDartContents = Directory('lib')
           .listSync(recursive: true)

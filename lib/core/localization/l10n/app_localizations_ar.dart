@@ -183,7 +183,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authEmailConfirmNotice =>
-      'رسالة التأكيد وصلت على الإيميل — بعد تأكيد الحساب يمكن تسجيل الدخول.';
+      'رسالة التأكيد وصلت على الإيميل — بعد تأكيد الحساب الدخول شغال على طول 🤍';
 
   @override
   String get onboardingNameTitle => 'نكتب الاسم إيه هنا؟';
@@ -412,6 +412,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String takeoverReceivedBanner(String name, String gesture) {
     return '$name بعتلك $gesture';
+  }
+
+  @override
+  String takeoverReceivedBanner_girl(String name, String gesture) {
+    return '$name بعتتلك $gesture';
   }
 
   @override
@@ -716,7 +721,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ambienceAfternoonGreeting_girl => 'يا رب يومك يبقى خفيف وحلو';
 
   @override
-  String get ambienceSunsetGreeting_girl => 'قربت تخلصي يومك';
+  String get ambienceSunsetGreeting_girl => 'قربتي تخلصي يومك';
 
   @override
   String get ambienceNightGreeting_girl => 'سهرانة ولا داخلة تنامي؟';
@@ -898,7 +903,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get interactionActionSent => 'تم الإرسال 🤍';
 
   @override
-  String get quickNotesManageTitle => 'الرسائل السريعة';
+  String get quickNotesManageTitle => 'الرسايل السريعة';
 
   @override
   String get quickNotesAddHint => 'رسالة سريعة جديدة...';
@@ -916,5 +921,5 @@ class AppLocalizationsAr extends AppLocalizations {
   String get quickNotesResetButton => 'استعادة الافتراضي';
 
   @override
-  String get quickNotesManageTooltip => 'إضافة أو تعديل الرسائل السريعة';
+  String get quickNotesManageTooltip => 'إضافة أو تعديل الرسايل السريعة';
 }

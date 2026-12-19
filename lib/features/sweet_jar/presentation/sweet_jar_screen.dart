@@ -18,6 +18,7 @@ import '../../../shared/animations/celebration_burst.dart';
 import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/utils/app_haptics.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 
 IconData _sweetJarCategoryIcon(SweetJarCategory category) {
@@ -145,13 +146,29 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                 spacing: 8,
                 runSpacing: 8,
                 children: SweetJarCategory.values.map((cat) {
+                  final isSelected = category == cat;
                   return ChoiceChip(
                     materialTapTargetSize: MaterialTapTargetSize.padded,
-                    avatar: Icon(_sweetJarCategoryIcon(cat), size: 18),
+                    showCheckmark: false,
+                    selectedColor:
+                        context.starry.accent.withValues(alpha: 0.24),
+                    side: BorderSide(
+                      color: isSelected
+                          ? context.starry.accent
+                          : context.starry.controlBorder,
+                      width: isSelected ? 1.5 : 1,
+                    ),
+                    avatar: Icon(
+                      _sweetJarCategoryIcon(cat),
+                      size: 18,
+                      color: isSelected
+                          ? context.starry.accentOnSurface
+                          : context.starry.textSecondary,
+                    ),
                     label: Text(
                       localizedSweetJarCategory(l10n, cat, isGirl: isGirl),
                     ),
-                    selected: category == cat,
+                    selected: isSelected,
                     onSelected: (_) {
                       AppHaptics.tap();
                       setModalState(() => category = cat);
@@ -279,8 +296,9 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
     final now = DateTime.now().toUtc();
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.sweetJarTitle),
+      extendBodyBehindAppBar: true,
+      appBar: StarryAppBar(
+        title: l10n.sweetJarTitle,
       ),
       body: StarryBackdrop(
         child: SafeArea(
@@ -304,9 +322,25 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                     },
                   ),
                   ...SweetJarCategory.values.map((cat) {
+                    final isSelected = _selectedFilter == cat;
                     return ChoiceChip(
                       materialTapTargetSize: MaterialTapTargetSize.padded,
-                      avatar: Icon(_sweetJarCategoryIcon(cat), size: 18),
+                      showCheckmark: false,
+                      selectedColor:
+                          context.starry.accent.withValues(alpha: 0.24),
+                      side: BorderSide(
+                        color: isSelected
+                            ? context.starry.accent
+                            : context.starry.controlBorder,
+                        width: isSelected ? 1.5 : 1,
+                      ),
+                      avatar: Icon(
+                        _sweetJarCategoryIcon(cat),
+                        size: 18,
+                        color: isSelected
+                            ? context.starry.accentOnSurface
+                            : context.starry.textSecondary,
+                      ),
                       label: Text(
                         localizedSweetJarCategory(
                           l10n,
@@ -314,7 +348,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                           isGirl: isGirl,
                         ),
                       ),
-                      selected: _selectedFilter == cat,
+                      selected: isSelected,
                       onSelected: (_) {
                         AppHaptics.tap();
                         setState(() {

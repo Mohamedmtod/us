@@ -50,7 +50,7 @@
   "authSignupButton": "إنشاء حساب",
   "authSwitchToSignup": "أول مرة هنا؟ إنشاء حساب",
   "authSwitchToLogin": "في حساب بالفعل؟ تسجيل الدخول",
-  "authEmailConfirmNotice": "رسالة التأكيد وصلت على الإيميل — بعد تأكيد الحساب يمكن تسجيل الدخول.",
+  "authEmailConfirmNotice": "رسالة التأكيد وصلت على الإيميل — بعد تأكيد الحساب الدخول شغال على طول 🤍",
   "onboardingNameTitle": "نكتب الاسم إيه هنا؟",
   "onboardingNameHint": "الاسم الظاهر",
   "onboardingBirthDateLabel": "تاريخ الميلاد (اختياري)",
@@ -237,7 +237,7 @@
   "preset_free_label_girl": "فاضية",
   "ambienceMorningGreeting_girl": "صباح الفل يا جميلة",
   "ambienceAfternoonGreeting_girl": "يا رب يومك يبقى خفيف وحلو",
-  "ambienceSunsetGreeting_girl": "قربت تخلصي يومك",
+  "ambienceSunsetGreeting_girl": "قربتي تخلصي يومك",
   "ambienceNightGreeting_girl": "سهرانة ولا داخلة تنامي؟",
   "interactionsSectionTitle_girl": "ابعتيلي حاجة",
   "notesInputHint_girl": "سيبيلي كلمة حلوة...",
@@ -333,11 +333,22 @@
   "interactionActionGoodNight": "تصبحي على خير 🤍",
   "interactionActionGoodNight_girl": "تصبح على خير 🤍",
   "interactionActionSent": "تم الإرسال 🤍",
-  "quickNotesManageTitle": "الرسائل السريعة",
+  "takeoverReceivedBanner_girl": "{name} بعتتلك {gesture}",
+  "@takeoverReceivedBanner_girl": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "gesture": {
+        "type": "String"
+      }
+    }
+  },
+  "quickNotesManageTitle": "الرسايل السريعة",
   "quickNotesAddHint": "رسالة سريعة جديدة...",
   "quickNotesAddButton": "إضافة",
   "quickNotesEditTitle": "تعديل الرسالة السريعة",
   "quickNotesSaveButton": "حفظ",
   "quickNotesResetButton": "استعادة الافتراضي",
-  "quickNotesManageTooltip": "إضافة أو تعديل الرسائل السريعة"
+  "quickNotesManageTooltip": "إضافة أو تعديل الرسايل السريعة"
 }

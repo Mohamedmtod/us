@@ -38,6 +38,7 @@ import '../../../shared/widgets/availability_badge.dart';
 import '../../../shared/widgets/fading_horizontal_scroll.dart';
 import '../../../shared/widgets/in_app_banner_overlay.dart';
 import '../../../shared/widgets/note_speech_bubble.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/data/outfit_recolor_service.dart';
 import '../../characters/presentation/character_renderer.dart';
@@ -396,33 +397,39 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Stack(
       children: [
         Scaffold(
-          appBar: AppBar(
-            title: Text(l10n.homeDay1Title),
+          extendBodyBehindAppBar: true,
+          appBar: StarryAppBar(
+            centerTitle: false,
+            titleWidget: StarryHomeBrandTitle(title: l10n.appTitle),
             actions: [
-              if (myProfile != null)
-                IconButton(
-                  tooltip: l10n.outfitColorsTitle,
-                  icon: const Icon(Icons.checkroom_rounded),
-                  onPressed: () {
-                    AppHaptics.softImpact();
-                    showOutfitColorSheet(context, profile: myProfile);
-                  },
-                ),
-              IconButton(
-                tooltip: l10n.sweetJarTitle,
-                icon: const Icon(Icons.auto_awesome_outlined),
-                onPressed: () {
-                  AppHaptics.softImpact();
-                  context.push('/sweet_jar');
-                },
-              ),
-              IconButton(
-                tooltip: l10n.settingsTitle,
-                icon: const Icon(Icons.settings_outlined),
-                onPressed: () {
-                  AppHaptics.softImpact();
-                  context.push('/settings');
-                },
+              StarryGlassActionCluster(
+                children: [
+                  if (myProfile != null)
+                    IconButton(
+                      tooltip: l10n.outfitColorsTitle,
+                      icon: const Icon(Icons.checkroom_rounded),
+                      onPressed: () {
+                        AppHaptics.softImpact();
+                        showOutfitColorSheet(context, profile: myProfile);
+                      },
+                    ),
+                  IconButton(
+                    tooltip: l10n.sweetJarTitle,
+                    icon: const Icon(Icons.auto_awesome_outlined),
+                    onPressed: () {
+                      AppHaptics.softImpact();
+                      context.push('/sweet_jar');
+                    },
+                  ),
+                  IconButton(
+                    tooltip: l10n.settingsTitle,
+                    icon: const Icon(Icons.settings_outlined),
+                    onPressed: () {
+                      AppHaptics.softImpact();
+                      context.push('/settings');
+                    },
+                  ),
+                ],
               ),
             ],
           ),
@@ -942,10 +949,18 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           InteractionTakeoverOverlay(
             key: ValueKey('takeover_${_activeTakeover!.id}'),
             interaction: _activeTakeover!,
-            message: l10n.takeoverReceivedBanner(
-              partnerProfile?.displayName ?? '...',
-              localizedInteraction(l10n, _activeTakeover!.interactionType),
-            ),
+            message: () {
+              final senderIsGirl = partnerAvatar == AvatarType.girl;
+              final takeoverGesture = localizedInteraction(
+                l10n,
+                _activeTakeover!.interactionType,
+                isGirl: senderIsGirl,
+              );
+              final senderName = partnerProfile?.displayName ?? '...';
+              return senderIsGirl
+                  ? l10n.takeoverReceivedBanner_girl(senderName, takeoverGesture)
+                  : l10n.takeoverReceivedBanner(senderName, takeoverGesture);
+            }(),
             animate: shouldAnimate,
             onDismiss: () {
               if (mounted) {

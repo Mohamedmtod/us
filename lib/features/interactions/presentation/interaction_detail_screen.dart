@@ -22,6 +22,7 @@ import '../../../providers/outfit_color_provider.dart';
 import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/utils/app_haptics.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
 import 'interactions_section.dart';
@@ -148,7 +149,8 @@ class _InteractionDetailScreenState
     final now = DateTime.now().toUtc();
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.interactionDetailTitle)),
+      extendBodyBehindAppBar: true,
+      appBar: StarryAppBar(title: l10n.interactionDetailTitle),
       body: StarryBackdrop(
         child: SafeArea(
           child: Center(
@@ -218,11 +220,20 @@ class _InteractionDetailScreenState
                         const SizedBox(height: AppSpacing.s16),
                         Text(
                           item != null
-                              ? localizedInteraction(
-                                  l10n,
-                                  item.interactionType,
-                                  isGirl: isGirl,
-                                )
+                              ? () {
+                                  final senderIsGirl =
+                                      item.senderId == myProfile?.id
+                                          ? isGirl
+                                          : (partnerProfile?.avatarType ==
+                                                  AvatarType.girl ||
+                                              (partnerProfile == null &&
+                                                  !isGirl));
+                                  return localizedInteraction(
+                                    l10n,
+                                    item.interactionType,
+                                    isGirl: senderIsGirl,
+                                  );
+                                }()
                               : l10n.interactionDetailTitle,
                           style: Theme.of(context)
                               .textTheme

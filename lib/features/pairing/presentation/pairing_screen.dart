@@ -12,6 +12,7 @@ import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import 'welcome_envelope_screen.dart';
 
@@ -140,8 +141,9 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
             AvatarType.girl;
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(l10n.pairingTitle),
+      extendBodyBehindAppBar: true,
+      appBar: StarryAppBar(
+        title: l10n.pairingTitle,
         actions: [
           IconButton(
             tooltip: l10n.settingsSignOut,

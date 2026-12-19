@@ -13,6 +13,7 @@ import '../../../providers/outfit_color_provider.dart';
 import '../../../shared/animations/celebration_burst.dart';
 import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/utils/app_haptics.dart';
+import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
 
@@ -137,7 +138,8 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
     );
 
     return Scaffold(
-      appBar: widget.isReplay ? AppBar(title: Text(titleText)) : null,
+      extendBodyBehindAppBar: true,
+      appBar: widget.isReplay ? StarryAppBar(title: titleText) : null,
       body: StarryBackdrop(
         child: SafeArea(
           child: Center(
