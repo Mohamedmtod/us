@@ -421,7 +421,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   IconButton(
                     tooltip: l10n.sweetJarTitle,
-                    icon: const Icon(AppIcons.sparkles),
+                    icon: const Icon(AppIcons.sweetJar),
                     onPressed: () {
                       AppHaptics.softImpact();
                       context.push('/sweet_jar');

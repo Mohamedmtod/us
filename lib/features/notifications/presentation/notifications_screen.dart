@@ -124,7 +124,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     const Divider(height: 1),
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
-                        child: Icon(AppIcons.sparkles),
+                        child: Icon(AppIcons.sweetJar),
                       ),
                       title: Text(l10n.notificationsStatusTitle),
                       subtitle: Text(

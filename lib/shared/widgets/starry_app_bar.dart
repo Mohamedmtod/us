@@ -26,9 +26,11 @@ class StarryAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final PreferredSizeWidget? bottom;
 
+  static const double toolbarHeight = 64;
+
   @override
   Size get preferredSize =>
-      Size.fromHeight(kToolbarHeight + (bottom?.preferredSize.height ?? 0));
+      Size.fromHeight(toolbarHeight + (bottom?.preferredSize.height ?? 0));
 
   @override
   Widget build(BuildContext context) {
@@ -62,6 +64,8 @@ class StarryAppBar extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           child: AppBar(
+            toolbarHeight: toolbarHeight,
+            titleSpacing: centerTitle ? null : AppSpacing.s16,
             backgroundColor: Colors.transparent,
             elevation: 0,
             scrolledUnderElevation: 0,
@@ -96,8 +100,8 @@ class StarryHomeBrandTitle extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Container(
-          width: 32,
-          height: 32,
+          width: 36,
+          height: 36,
           decoration: BoxDecoration(
             color: tokens.accent.withValues(alpha: 0.22),
             borderRadius: BorderRadius.circular(AppRadius.pill),
@@ -107,7 +111,7 @@ class StarryHomeBrandTitle extends StatelessWidget {
           ),
           child: Icon(
             AppIcons.heartFill,
-            size: 16,
+            size: 18,
             color: tokens.accentOnSurface,
           ),
         ),
@@ -145,17 +149,23 @@ class StarryGlassActionCluster extends StatelessWidget {
   Widget build(BuildContext context) {
     final tokens = context.starry;
 
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(end: AppSpacing.s12),
-      child: Container(
-        decoration: BoxDecoration(
-          color: tokens.glassSurface.withValues(alpha: 0.72),
-          borderRadius: BorderRadius.circular(AppRadius.pill),
-          border: Border.all(color: tokens.glassBorder),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: children,
+    return Center(
+      child: Padding(
+        padding: const EdgeInsetsDirectional.only(end: AppSpacing.s16),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
+          decoration: BoxDecoration(
+            color: tokens.glassSurface.withValues(alpha: 0.72),
+            borderRadius: BorderRadius.circular(AppRadius.pill),
+            border: Border.all(color: tokens.glassBorder),
+          ),
+          child: IconTheme.merge(
+            data: const IconThemeData(size: 22),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: children,
+            ),
+          ),
         ),
       ),
     );

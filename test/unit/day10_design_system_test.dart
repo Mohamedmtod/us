@@ -171,6 +171,7 @@ void main() {
       expect(AppIcons.person.matchTextDirection, isFalse);
       expect(AppIcons.settings.matchTextDirection, isFalse);
       expect(AppIcons.sparkles.matchTextDirection, isFalse);
+      expect(AppIcons.sweetJar.matchTextDirection, isFalse);
       expect(AppIcons.heart.matchTextDirection, isFalse);
       expect(AppIcons.delete.matchTextDirection, isFalse);
       expect(AppIcons.edit.matchTextDirection, isFalse);

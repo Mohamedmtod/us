@@ -464,7 +464,7 @@ void main() {
     expect(find.byType(TogetherCharacterRenderer), findsOneWidget);
     expect(find.byType(SyncMagicConnector), findsOneWidget);
     expect(find.text('نفس الإحساس دلوقتي 🤍'), findsOneWidget);
-    expect(find.byIcon(AppIcons.sparkles), findsOneWidget);
+    expect(find.byIcon(AppIcons.sweetJar), findsOneWidget);
 
     await tester.pumpWidget(buildHome(false));
     await tester.pump();

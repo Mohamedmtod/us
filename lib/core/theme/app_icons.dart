@@ -242,6 +242,12 @@ abstract final class AppIcons {
     fontPackage: _pkg,
     matchTextDirection: false,
   );
+  static const IconData sweetJar = IconData(
+    0xe7e1, // jarLabel (mason jar with note label)
+    fontFamily: _regular,
+    fontPackage: _pkg,
+    matchTextDirection: false,
+  );
   static const IconData handshake = IconData(
     0xe582, // handshake
     fontFamily: _regular,

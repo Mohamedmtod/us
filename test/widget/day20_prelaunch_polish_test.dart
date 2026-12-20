@@ -33,7 +33,7 @@ void main() {
           expect(find.byType(StarryHomeBrandTitle), findsOneWidget);
           expect(find.byType(StarryGlassActionCluster), findsOneWidget);
           expect(find.text('بينّا'), findsOneWidget);
-          expect(find.byIcon(AppIcons.sparkles), findsOneWidget);
+          expect(find.byIcon(AppIcons.sweetJar), findsOneWidget);
           expect(find.byIcon(AppIcons.settings), findsOneWidget);
           expect(tester.takeException(), isNull);
         }
