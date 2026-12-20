@@ -554,40 +554,76 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsAppearanceSubtitle => 'نختار شكل مساحتنا';
 
   @override
-  String get appearanceDark => 'داكن';
+  String get appearanceSectionDark => 'ثيمات ليلية';
 
   @override
-  String get appearanceLight => 'فاتح';
+  String get appearanceSectionLight => 'ثيمات نهارية';
 
   @override
-  String get appearanceModernTwilight => 'توايلايت مودرن';
+  String get appearanceDark => 'ليل بينّا';
 
   @override
-  String get appearanceVelvetRose => 'مخملي وردي';
+  String get appearanceLight => 'غيمة لافندر';
 
   @override
-  String get appearanceWarmIvory => 'حرير دافي';
+  String get appearanceModernTwilight => 'سحر الشفق';
 
   @override
-  String get appearanceSageMorning => 'أخضر صباحي';
+  String get appearanceRoyalNavy => 'كحلي ملكي';
 
   @override
-  String get appearanceDarkSubtitle => 'ليلي دافي بألوان بينّا';
+  String get appearanceOceanNight => 'بحر الليل';
 
   @override
-  String get appearanceLightSubtitle => 'صباحي ناعم ومريح للعين';
+  String get appearanceVelvetRose => 'ورد المخمل';
 
   @override
-  String get appearanceModernTwilightSubtitle => 'نيلي زجاجي عصري وهادي';
+  String get appearanceMochaNight => 'قهوة بالليل';
+
+  @override
+  String get appearanceAzureBreeze => 'نسيم السما';
+
+  @override
+  String get appearanceWarmIvory => 'حرير وكريم';
+
+  @override
+  String get appearanceSageMorning => 'نعناع الصبح';
+
+  @override
+  String get appearancePeachGlow => 'دفا الغروب';
+
+  @override
+  String get appearanceDarkSubtitle => 'ليل هادي ونجوم دافية';
+
+  @override
+  String get appearanceLightSubtitle => 'صباحي ناعم بلمسة بنفسجي هادية';
+
+  @override
+  String get appearanceModernTwilightSubtitle => 'نيلي عميق بلمسة بنفسجي ناعمة';
+
+  @override
+  String get appearanceRoyalNavySubtitle => 'كحلي عميق بلمسة دهبي هادية';
+
+  @override
+  String get appearanceOceanNightSubtitle => 'كحلي أزرق بلمسة سماوي ناعمة';
 
   @override
   String get appearanceVelvetRoseSubtitle => 'دافي ورومانسي بلمسة وردي ناعمة';
 
   @override
+  String get appearanceMochaNightSubtitle => 'بني دافي بلمسة كراميل رايقة';
+
+  @override
+  String get appearanceAzureBreezeSubtitle => 'أزرق سماوي صافي وتفاصيل كحلي';
+
+  @override
   String get appearanceWarmIvorySubtitle => 'فاتح كريمي راقي ومريح للعين';
 
   @override
-  String get appearanceSageMorningSubtitle => 'صباحي هادي بلمسة طبيعية مريحة';
+  String get appearanceSageMorningSubtitle => 'هدوء طبيعي ناعم ومريح للعين';
+
+  @override
+  String get appearancePeachGlowSubtitle => 'خوخي ناعم بلمسة غروب دافية';
 
   @override
   String get settingsAccountSection => 'الحساب';

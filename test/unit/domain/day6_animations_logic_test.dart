@@ -161,6 +161,30 @@ void main() {
       );
       expect(sageNight.colors.first, StarryTokens.sageMorning.backdropTop);
       expect(sageNight.showStars, isFalse);
+
+      final royalNight = DayNightAmbience.resolve(
+        DateTime(2026, 12, 1, 22, 45),
+        brightness: Brightness.dark,
+        tokens: StarryTokens.royalNavy,
+      );
+      expect(royalNight.colors.first, StarryTokens.royalNavy.backdropTop);
+      expect(royalNight.showStars, isTrue);
+
+      final azureNight = DayNightAmbience.resolve(
+        DateTime(2026, 12, 1, 22, 45),
+        brightness: Brightness.light,
+        tokens: StarryTokens.azureBreeze,
+      );
+      expect(azureNight.colors.first, StarryTokens.azureBreeze.backdropTop);
+      expect(azureNight.showStars, isFalse);
+
+      final peachNight = DayNightAmbience.resolve(
+        DateTime(2026, 12, 1, 22, 45),
+        brightness: Brightness.light,
+        tokens: StarryTokens.peachGlow,
+      );
+      expect(peachNight.colors.first, StarryTokens.peachGlow.backdropTop);
+      expect(peachNight.showStars, isFalse);
     });
   });
 }

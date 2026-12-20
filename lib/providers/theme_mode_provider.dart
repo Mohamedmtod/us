@@ -2,17 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// App-level appearance presets (3 Dark / 3 Light, ADR-ENV-26).
+/// App-level appearance presets (6 Night / 5 Daylight, ADR-ENV-26 & ADR-ENV-27).
 ///
 /// [diagnosticsCode] is strictly `<= 10` characters to satisfy the
 /// `app_error_logs.theme` database constraint.
 enum AppThemePreset {
   dark('dark', isLight: false, diagnosticsCode: 'dark'),
   modernTwilight('modern_twilight', isLight: false, diagnosticsCode: 'twilight'),
+  royalNavy('royal_navy', isLight: false, diagnosticsCode: 'royal'),
+  oceanNight('ocean_night', isLight: false, diagnosticsCode: 'ocean'),
   velvetRose('velvet_rose', isLight: false, diagnosticsCode: 'rose'),
+  mochaNight('mocha_night', isLight: false, diagnosticsCode: 'mocha'),
+  azureBreeze('azure_breeze', isLight: true, diagnosticsCode: 'azure'),
   light('light', isLight: true, diagnosticsCode: 'light'),
   warmIvory('warm_ivory', isLight: true, diagnosticsCode: 'ivory'),
-  sageMorning('sage_morning', isLight: true, diagnosticsCode: 'sage');
+  sageMorning('sage_morning', isLight: true, diagnosticsCode: 'sage'),
+  peachGlow('peach_glow', isLight: true, diagnosticsCode: 'peach');
 
   const AppThemePreset(
     this.id, {

@@ -119,14 +119,24 @@ class SettingsScreen extends ConsumerWidget {
         return l10n.appearanceDark;
       case AppThemePreset.modernTwilight:
         return l10n.appearanceModernTwilight;
+      case AppThemePreset.royalNavy:
+        return l10n.appearanceRoyalNavy;
+      case AppThemePreset.oceanNight:
+        return l10n.appearanceOceanNight;
       case AppThemePreset.velvetRose:
         return l10n.appearanceVelvetRose;
+      case AppThemePreset.mochaNight:
+        return l10n.appearanceMochaNight;
+      case AppThemePreset.azureBreeze:
+        return l10n.appearanceAzureBreeze;
       case AppThemePreset.light:
         return l10n.appearanceLight;
       case AppThemePreset.warmIvory:
         return l10n.appearanceWarmIvory;
       case AppThemePreset.sageMorning:
         return l10n.appearanceSageMorning;
+      case AppThemePreset.peachGlow:
+        return l10n.appearancePeachGlow;
     }
   }
 
@@ -136,14 +146,24 @@ class SettingsScreen extends ConsumerWidget {
         return l10n.appearanceDarkSubtitle;
       case AppThemePreset.modernTwilight:
         return l10n.appearanceModernTwilightSubtitle;
+      case AppThemePreset.royalNavy:
+        return l10n.appearanceRoyalNavySubtitle;
+      case AppThemePreset.oceanNight:
+        return l10n.appearanceOceanNightSubtitle;
       case AppThemePreset.velvetRose:
         return l10n.appearanceVelvetRoseSubtitle;
+      case AppThemePreset.mochaNight:
+        return l10n.appearanceMochaNightSubtitle;
+      case AppThemePreset.azureBreeze:
+        return l10n.appearanceAzureBreezeSubtitle;
       case AppThemePreset.light:
         return l10n.appearanceLightSubtitle;
       case AppThemePreset.warmIvory:
         return l10n.appearanceWarmIvorySubtitle;
       case AppThemePreset.sageMorning:
         return l10n.appearanceSageMorningSubtitle;
+      case AppThemePreset.peachGlow:
+        return l10n.appearancePeachGlowSubtitle;
     }
   }
 
@@ -163,80 +183,152 @@ class SettingsScreen extends ConsumerWidget {
             MediaQuery.textScalerOf(ctx).scale(1) > 1.3 ||
                 MediaQuery.sizeOf(ctx).width < 340;
         final presets = AppThemePreset.values;
+        final darkPresets = presets.where((p) => !p.isLight).toList();
+        final lightPresets = presets.where((p) => p.isLight).toList();
+        final maxHeight = MediaQuery.sizeOf(ctx).height * 0.82;
+
         return SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.s16,
-              AppSpacing.s8,
-              AppSpacing.s16,
-              AppSpacing.s24,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  l10n.settingsAppearance,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                ),
-                const SizedBox(height: AppSpacing.s8),
-                Text(
-                  isGirl
-                      ? l10n.settingsAppearanceSubtitle_girl
-                      : l10n.settingsAppearanceSubtitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
-                        color: tokens.textSecondary,
-                      ),
-                ),
-                const SizedBox(height: AppSpacing.s16),
-                if (useSingleColumn)
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      for (final preset in presets) ...[
-                        _buildThemeSwatchCard(
-                          ctx,
-                          ref,
-                          l10n,
-                          tokens,
-                          preset: preset,
-                          currentPreset: currentPreset,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: maxHeight),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.s16,
+                AppSpacing.s8,
+                AppSpacing.s16,
+                AppSpacing.s24,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    l10n.settingsAppearance,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
                         ),
-                        if (preset != presets.last)
-                          const SizedBox(height: AppSpacing.s12),
-                      ],
-                    ],
-                  )
-                else
-                  GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: presets.length,
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: AppSpacing.s12,
-                      mainAxisSpacing: AppSpacing.s12,
-                      mainAxisExtent: 136,
-                    ),
-                    itemBuilder: (ctx, index) => _buildThemeSwatchCard(
-                      ctx,
-                      ref,
-                      l10n,
-                      tokens,
-                      preset: presets[index],
-                      currentPreset: currentPreset,
-                    ),
                   ),
-              ],
+                  const SizedBox(height: AppSpacing.s8),
+                  Text(
+                    isGirl
+                        ? l10n.settingsAppearanceSubtitle_girl
+                        : l10n.settingsAppearanceSubtitle,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
+                          color: tokens.textSecondary,
+                        ),
+                  ),
+                  const SizedBox(height: AppSpacing.s16),
+                  _buildThemeSectionHeader(
+                    ctx,
+                    icon: AppIcons.moonFill,
+                    label: l10n.appearanceSectionDark,
+                    tokens: tokens,
+                  ),
+                  const SizedBox(height: AppSpacing.s12),
+                  _buildThemePresetList(
+                    ctx,
+                    ref,
+                    l10n,
+                    tokens,
+                    presets: darkPresets,
+                    currentPreset: currentPreset,
+                    useSingleColumn: useSingleColumn,
+                  ),
+                  const SizedBox(height: AppSpacing.s24),
+                  _buildThemeSectionHeader(
+                    ctx,
+                    icon: AppIcons.sunFill,
+                    label: l10n.appearanceSectionLight,
+                    tokens: tokens,
+                  ),
+                  const SizedBox(height: AppSpacing.s12),
+                  _buildThemePresetList(
+                    ctx,
+                    ref,
+                    l10n,
+                    tokens,
+                    presets: lightPresets,
+                    currentPreset: currentPreset,
+                    useSingleColumn: useSingleColumn,
+                  ),
+                ],
+              ),
             ),
           ),
         );
       },
+    );
+  }
+
+  Widget _buildThemeSectionHeader(
+    BuildContext ctx, {
+    required IconData icon,
+    required String label,
+    required StarryTokens tokens,
+  }) {
+    return Row(
+      children: [
+        Icon(icon, size: 18, color: tokens.accentOnSurface),
+        const SizedBox(width: AppSpacing.s8),
+        Expanded(
+          child: Text(
+            label,
+            style: Theme.of(ctx).textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: tokens.textPrimary,
+                ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildThemePresetList(
+    BuildContext ctx,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    StarryTokens tokens, {
+    required List<AppThemePreset> presets,
+    required AppThemePreset currentPreset,
+    required bool useSingleColumn,
+  }) {
+    if (useSingleColumn) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final preset in presets) ...[
+            _buildThemeSwatchCard(
+              ctx,
+              ref,
+              l10n,
+              tokens,
+              preset: preset,
+              currentPreset: currentPreset,
+            ),
+            if (preset != presets.last) const SizedBox(height: AppSpacing.s12),
+          ],
+        ],
+      );
+    }
+    return GridView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: presets.length,
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        crossAxisSpacing: AppSpacing.s12,
+        mainAxisSpacing: AppSpacing.s12,
+        mainAxisExtent: 136,
+      ),
+      itemBuilder: (ctx, index) => _buildThemeSwatchCard(
+        ctx,
+        ref,
+        l10n,
+        tokens,
+        preset: presets[index],
+        currentPreset: currentPreset,
+      ),
     );
   }
 

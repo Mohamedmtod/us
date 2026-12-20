@@ -89,14 +89,24 @@ class AppTheme {
         return StarryTokens.dark;
       case AppThemePreset.modernTwilight:
         return StarryTokens.modernTwilight;
+      case AppThemePreset.royalNavy:
+        return StarryTokens.royalNavy;
+      case AppThemePreset.oceanNight:
+        return StarryTokens.oceanNight;
       case AppThemePreset.velvetRose:
         return StarryTokens.velvetRose;
+      case AppThemePreset.mochaNight:
+        return StarryTokens.mochaNight;
+      case AppThemePreset.azureBreeze:
+        return StarryTokens.azureBreeze;
       case AppThemePreset.light:
         return StarryTokens.light;
       case AppThemePreset.warmIvory:
         return StarryTokens.warmIvory;
       case AppThemePreset.sageMorning:
         return StarryTokens.sageMorning;
+      case AppThemePreset.peachGlow:
+        return StarryTokens.peachGlow;
     }
   }
 
@@ -107,15 +117,178 @@ class AppTheme {
         return dark(fontFamily: fontFamily);
       case AppThemePreset.modernTwilight:
         return modernTwilight(fontFamily: fontFamily);
+      case AppThemePreset.royalNavy:
+        return royalNavy(fontFamily: fontFamily);
+      case AppThemePreset.oceanNight:
+        return oceanNight(fontFamily: fontFamily);
       case AppThemePreset.velvetRose:
         return velvetRose(fontFamily: fontFamily);
+      case AppThemePreset.mochaNight:
+        return mochaNight(fontFamily: fontFamily);
+      case AppThemePreset.azureBreeze:
+        return azureBreeze(fontFamily: fontFamily);
       case AppThemePreset.light:
         return light(fontFamily: fontFamily);
       case AppThemePreset.warmIvory:
         return warmIvory(fontFamily: fontFamily);
       case AppThemePreset.sageMorning:
         return sageMorning(fontFamily: fontFamily);
+      case AppThemePreset.peachGlow:
+        return peachGlow(fontFamily: fontFamily);
     }
+  }
+
+  static ThemeData royalNavy({String? fontFamily}) {
+    final tokens = StarryTokens.royalNavy;
+    final scheme = ColorScheme.dark(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: tokens.available,
+      onSecondary: AppColors.royalNavyTop,
+      tertiary: AppColors.royalAccentText,
+      surface: AppColors.royalGlassSurface,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      onError: tokens.errorSurface,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.royalNavyTop,
+      appBarForeground: tokens.textPrimary,
+      inputFill: AppColors.royalNavyTop.withValues(alpha: 0.62),
+      outlinedForeground: tokens.textPrimary,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.dark),
+    );
+  }
+
+  static ThemeData oceanNight({String? fontFamily}) {
+    final tokens = StarryTokens.oceanNight;
+    final scheme = ColorScheme.dark(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: tokens.available,
+      onSecondary: AppColors.oceanTop,
+      tertiary: AppColors.oceanAccentText,
+      surface: AppColors.oceanGlassSurface,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      onError: tokens.errorSurface,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.oceanTop,
+      appBarForeground: tokens.textPrimary,
+      inputFill: AppColors.oceanTop.withValues(alpha: 0.62),
+      outlinedForeground: tokens.textPrimary,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.dark),
+    );
+  }
+
+  static ThemeData mochaNight({String? fontFamily}) {
+    final tokens = StarryTokens.mochaNight;
+    final scheme = ColorScheme.dark(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: tokens.available,
+      onSecondary: AppColors.mochaTop,
+      tertiary: AppColors.mochaAccentText,
+      surface: AppColors.mochaGlassSurface,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      onError: tokens.errorSurface,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.mochaTop,
+      appBarForeground: tokens.textPrimary,
+      inputFill: AppColors.mochaTop.withValues(alpha: 0.62),
+      outlinedForeground: tokens.textPrimary,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.dark),
+    );
+  }
+
+  static ThemeData azureBreeze({String? fontFamily}) {
+    final tokens = StarryTokens.azureBreeze;
+    final scheme = ColorScheme.light(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: AppColors.calmTeal,
+      onSecondary: AppColors.azureCard,
+      tertiary: AppColors.azureAccentText,
+      surface: AppColors.azureCard,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.azureTop,
+      appBarForeground: tokens.accentOnSurface,
+      inputFill: tokens.glassSurfaceStrong,
+      outlinedForeground: tokens.accentOnSurface,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.light),
+    );
+  }
+
+  static ThemeData peachGlow({String? fontFamily}) {
+    final tokens = StarryTokens.peachGlow;
+    final scheme = ColorScheme.light(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: AppColors.calmTeal,
+      onSecondary: AppColors.peachCard,
+      tertiary: AppColors.peachAccentText,
+      surface: AppColors.peachCard,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.peachTop,
+      appBarForeground: tokens.accentOnSurface,
+      inputFill: tokens.glassSurfaceStrong,
+      outlinedForeground: tokens.accentOnSurface,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.light),
+    );
   }
 
   static ThemeData velvetRose({String? fontFamily}) {

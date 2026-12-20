@@ -78,4 +78,64 @@ class AppColors {
   static const Color sageAvailable = Color(0xFF1F6E8C); // Δh >= 25° from sage
   static const Color sageCanCall = Color(0xFF136F78); // Δh >= 25° from sage
   static const Color sageDnd = Color(0xFFB33245);
+
+  // Royal Navy preset (deep midnight navy + champagne gold, ADR-ENV-27)
+  static const Color royalNavyTop = Color(0xFF07142E);
+  static const Color royalNavyBottom = Color(0xFF0F254E);
+  static const Color royalGlassSurface = Color(0xFF142D5C);
+  static const Color royalGlassStrong = Color(0xFF183569);
+  static const Color royalSheetSurface = Color(0xFF0D2044);
+  static const Color royalAccent = Color(0xFFE8C47C);
+  static const Color royalAccentText = Color(0xFFF5DFA8);
+  static const Color royalText = Color(0xFFF5F7FF);
+  static const Color royalMutedText = Color(0xFFD0D9F2);
+  static const Color royalDnd = Color(0xFFF28B9F); // Δh ~52° from gold accent
+
+  // Ocean Night preset (sapphire navy + soft sky-blue glow, ADR-ENV-27)
+  static const Color oceanTop = Color(0xFF071B36);
+  static const Color oceanBottom = Color(0xFF0C2E56);
+  static const Color oceanGlassSurface = Color(0xFF113763);
+  static const Color oceanGlassStrong = Color(0xFF154173);
+  static const Color oceanSheetSurface = Color(0xFF0B2547);
+  static const Color oceanAccent = Color(0xFF7CC6FE);
+  static const Color oceanAccentText = Color(0xFFB3E0FF);
+  static const Color oceanText = Color(0xFFF0F8FF);
+  static const Color oceanMutedText = Color(0xFFC8E0F4);
+  static const Color oceanDnd = Color(0xFFF28B9F); // Δh ~142° from sky accent
+
+  // Midnight Mocha preset (roasted espresso + honey caramel, ADR-ENV-27)
+  static const Color mochaTop = Color(0xFF1B1310);
+  static const Color mochaBottom = Color(0xFF2C1E18);
+  static const Color mochaGlassSurface = Color(0xFF36251E);
+  static const Color mochaGlassStrong = Color(0xFF402C24);
+  static const Color mochaSheetSurface = Color(0xFF241914);
+  static const Color mochaAccent = Color(0xFFE6B07B);
+  static const Color mochaAccentText = Color(0xFFF7D6B2);
+  static const Color mochaText = Color(0xFFFFF7F0);
+  static const Color mochaMutedText = Color(0xFFE5D2C5);
+  static const Color mochaDnd = Color(0xFFF27D94); // Δh ~42° from caramel accent
+  static const Color mochaErrorBg = Color(0xFF521A24);
+  static const Color mochaErrorText = Color(0xFFFFD8DE);
+
+  // Azure Breeze preset (airy sky daylight + classic navy ink, ADR-ENV-27)
+  static const Color azureTop = Color(0xFFEAF3FC);
+  static const Color azureBottom = Color(0xFFD9E8F8);
+  static const Color azureCard = Color(0xFFFAFCFF);
+  static const Color azureBorder = Color(0xFFC2D7F0);
+  static const Color azureAccent = Color(0xFF133C7A);
+  static const Color azureAccentText = Color(0xFF103368);
+  static const Color azureText = Color(0xFF0E1F3D);
+  static const Color azureMutedText = Color(0xFF3A4F73);
+  static const Color azureDnd = Color(0xFFB33245); // Δh ~135° from navy accent
+
+  // Peach Glow preset (sunlit peach + warm terracotta, ADR-ENV-27)
+  static const Color peachTop = Color(0xFFFDF1EA);
+  static const Color peachBottom = Color(0xFFF7DFD2);
+  static const Color peachCard = Color(0xFFFFFBF8);
+  static const Color peachBorder = Color(0xFFEBCBC0);
+  static const Color peachAccent = Color(0xFF9E3B2C);
+  static const Color peachAccentText = Color(0xFF873023);
+  static const Color peachText = Color(0xFF291714);
+  static const Color peachMutedText = Color(0xFF634843);
+  static const Color peachDnd = Color(0xFFB01E5B); // Δh ~33° from terracotta
 }

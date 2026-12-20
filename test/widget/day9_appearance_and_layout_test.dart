@@ -122,15 +122,18 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Appearance'), findsOneWidget);
-    expect(find.text('Dark'), findsOneWidget);
+    expect(find.text('Starry Us'), findsOneWidget);
     await tester.tap(find.text('Appearance'));
     await tester.pumpAndSettle();
-    expect(find.text('Light'), findsOneWidget);
-    expect(find.text('Modern Twilight'), findsOneWidget);
-    await tester.tap(find.text('Light'));
+    expect(find.text('Twilight Glow'), findsOneWidget);
+    expect(find.text('Royal Navy'), findsOneWidget);
+    await tester.ensureVisible(find.text('Lavender Cloud'));
+    await tester.pumpAndSettle();
+    expect(find.text('Lavender Cloud'), findsOneWidget);
+    await tester.tap(find.text('Lavender Cloud'));
     await tester.pumpAndSettle();
     expect(container.read(themePresetProvider), AppThemePreset.light);
-    expect(find.text('Light'), findsOneWidget);
+    expect(find.text('Lavender Cloud'), findsOneWidget);
     await tester.runAsync(() async {
       expect(await ThemePresetNotifier.load(), AppThemePreset.light);
     });

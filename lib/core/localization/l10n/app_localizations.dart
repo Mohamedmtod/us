@@ -1076,23 +1076,47 @@ abstract class AppLocalizations {
   /// **'Choose how our space looks'**
   String get settingsAppearanceSubtitle;
 
+  /// No description provided for @appearanceSectionDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Night Themes'**
+  String get appearanceSectionDark;
+
+  /// No description provided for @appearanceSectionLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Daylight Themes'**
+  String get appearanceSectionLight;
+
   /// No description provided for @appearanceDark.
   ///
   /// In en, this message translates to:
-  /// **'Dark'**
+  /// **'Starry Us'**
   String get appearanceDark;
 
   /// No description provided for @appearanceLight.
   ///
   /// In en, this message translates to:
-  /// **'Light'**
+  /// **'Lavender Cloud'**
   String get appearanceLight;
 
   /// No description provided for @appearanceModernTwilight.
   ///
   /// In en, this message translates to:
-  /// **'Modern Twilight'**
+  /// **'Twilight Glow'**
   String get appearanceModernTwilight;
+
+  /// No description provided for @appearanceRoyalNavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Royal Navy'**
+  String get appearanceRoyalNavy;
+
+  /// No description provided for @appearanceOceanNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Ocean Night'**
+  String get appearanceOceanNight;
 
   /// No description provided for @appearanceVelvetRose.
   ///
@@ -1100,22 +1124,40 @@ abstract class AppLocalizations {
   /// **'Velvet Rose'**
   String get appearanceVelvetRose;
 
+  /// No description provided for @appearanceMochaNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight Mocha'**
+  String get appearanceMochaNight;
+
+  /// No description provided for @appearanceAzureBreeze.
+  ///
+  /// In en, this message translates to:
+  /// **'Azure Breeze'**
+  String get appearanceAzureBreeze;
+
   /// No description provided for @appearanceWarmIvory.
   ///
   /// In en, this message translates to:
-  /// **'Warm Ivory'**
+  /// **'Warm Silk'**
   String get appearanceWarmIvory;
 
   /// No description provided for @appearanceSageMorning.
   ///
   /// In en, this message translates to:
-  /// **'Sage Morning'**
+  /// **'Morning Mint'**
   String get appearanceSageMorning;
+
+  /// No description provided for @appearancePeachGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Peach Glow'**
+  String get appearancePeachGlow;
 
   /// No description provided for @appearanceDarkSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Warm starry night'**
+  /// **'Cozy starry night'**
   String get appearanceDarkSubtitle;
 
   /// No description provided for @appearanceLightSubtitle.
@@ -1127,26 +1169,56 @@ abstract class AppLocalizations {
   /// No description provided for @appearanceModernTwilightSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Sleek obsidian-indigo glass'**
+  /// **'Deep indigo with soft violet glass'**
   String get appearanceModernTwilightSubtitle;
+
+  /// No description provided for @appearanceRoyalNavySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep midnight navy with champagne gold'**
+  String get appearanceRoyalNavySubtitle;
+
+  /// No description provided for @appearanceOceanNightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sapphire navy with soft sky-blue glow'**
+  String get appearanceOceanNightSubtitle;
 
   /// No description provided for @appearanceVelvetRoseSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Warm candlelit plum with soft rose accents'**
+  /// **'Warm candlelit plum with silk rose'**
   String get appearanceVelvetRoseSubtitle;
+
+  /// No description provided for @appearanceMochaNightSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Roasted espresso with warm honey caramel'**
+  String get appearanceMochaNightSubtitle;
+
+  /// No description provided for @appearanceAzureBreezeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Airy sky blue with classic navy ink'**
+  String get appearanceAzureBreezeSubtitle;
 
   /// No description provided for @appearanceWarmIvorySubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Editorial cream linen with deep rose accents'**
+  /// **'Editorial cream linen with deep rose'**
   String get appearanceWarmIvorySubtitle;
 
   /// No description provided for @appearanceSageMorningSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Calm botanical sage with fresh daylight tones'**
+  /// **'Calm botanical daylight'**
   String get appearanceSageMorningSubtitle;
+
+  /// No description provided for @appearancePeachGlowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunlit peach with warm terracotta'**
+  String get appearancePeachGlowSubtitle;
 
   /// No description provided for @settingsAccountSection.
   ///

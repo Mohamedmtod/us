@@ -193,11 +193,11 @@ void main() {
     });
   });
 
-  group('theme preset diagnostics & hue separation (ADR-ENV-26)', () {
-    test('all 6 presets have unique diagnosticsCode <= 10 chars', () {
+  group('theme preset diagnostics & hue separation (ADR-ENV-26 & ADR-ENV-27)', () {
+    test('all 11 presets have unique diagnosticsCode <= 10 chars', () {
       final codes = AppThemePreset.values.map((p) => p.diagnosticsCode).toList();
-      expect(codes.length, 6);
-      expect(codes.toSet().length, 6);
+      expect(codes.length, 11);
+      expect(codes.toSet().length, 11);
       for (final code in codes) {
         expect(code.length, lessThanOrEqualTo(10), reason: 'code=$code');
       }
@@ -216,17 +216,16 @@ void main() {
     });
   });
 
-  for (final mode in [
-    (name: 'dark', brightness: Brightness.dark, tokens: StarryTokens.dark, theme: AppTheme.dark()),
-    (name: 'modernTwilight', brightness: Brightness.dark, tokens: StarryTokens.modernTwilight, theme: AppTheme.modernTwilight()),
-    (name: 'velvetRose', brightness: Brightness.dark, tokens: StarryTokens.velvetRose, theme: AppTheme.velvetRose()),
-    (name: 'light', brightness: Brightness.light, tokens: StarryTokens.light, theme: AppTheme.light()),
-    (name: 'warmIvory', brightness: Brightness.light, tokens: StarryTokens.warmIvory, theme: AppTheme.warmIvory()),
-    (name: 'sageMorning', brightness: Brightness.light, tokens: StarryTokens.sageMorning, theme: AppTheme.sageMorning()),
-  ]) {
-    final brightness = mode.brightness;
-    final tokens = mode.tokens;
-    final theme = mode.theme;
+  for (final preset in AppThemePreset.values) {
+    final brightness = preset.isLight ? Brightness.light : Brightness.dark;
+    final tokens = AppTheme.tokensForPreset(preset);
+    final theme = AppTheme.forPreset(preset);
+    final mode = (
+      name: preset.name,
+      brightness: brightness,
+      tokens: tokens,
+      theme: theme,
+    );
 
     group('measured contrast (${mode.name})', () {
       final backdrops = _backdrops(brightness, tokens: tokens);

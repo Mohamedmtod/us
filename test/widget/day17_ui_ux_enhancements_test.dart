@@ -92,16 +92,16 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
-    // Tap Appearance -> opens sheet with Dark / Light / Modern Twilight
+    // Tap Appearance -> opens grouped sheet with Night & Daylight presets
     await tester.tap(find.text('المظهر'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('توايلايت مودرن'), findsOneWidget);
-    await tester.tap(find.text('توايلايت مودرن'));
+    expect(find.text('سحر الشفق'), findsOneWidget);
+    await tester.tap(find.text('سحر الشفق'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
     expect(container.read(themePresetProvider), AppThemePreset.modernTwilight);
-    expect(find.text('توايلايت مودرن'), findsOneWidget);
+    expect(find.text('سحر الشفق'), findsOneWidget);
 
     // Tap Language -> opens sheet with العربية / English
     await tester.tap(find.text('اللغة'));
@@ -577,15 +577,39 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text(locale.languageCode == 'ar' ? 'مخملي وردي' : 'Velvet Rose'),
+        find.text(locale.languageCode == 'ar' ? 'كحلي ملكي' : 'Royal Navy'),
         findsOneWidget,
       );
       expect(
-        find.text(locale.languageCode == 'ar' ? 'حرير دافي' : 'Warm Ivory'),
+        find.text(locale.languageCode == 'ar' ? 'بحر الليل' : 'Ocean Night'),
         findsOneWidget,
       );
       expect(
-        find.text(locale.languageCode == 'ar' ? 'أخضر صباحي' : 'Sage Morning'),
+        find.text(locale.languageCode == 'ar' ? 'ورد المخمل' : 'Velvet Rose'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'قهوة بالليل' : 'Midnight Mocha'),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(
+        find.text(locale.languageCode == 'ar' ? 'دفا الغروب' : 'Peach Glow'),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'نسيم السما' : 'Azure Breeze'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'حرير وكريم' : 'Warm Silk'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'نعناع الصبح' : 'Morning Mint'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'دفا الغروب' : 'Peach Glow'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);

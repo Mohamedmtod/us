@@ -533,43 +533,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAppearanceSubtitle => 'Choose how our space looks';
 
   @override
-  String get appearanceDark => 'Dark';
+  String get appearanceSectionDark => 'Night Themes';
 
   @override
-  String get appearanceLight => 'Light';
+  String get appearanceSectionLight => 'Daylight Themes';
 
   @override
-  String get appearanceModernTwilight => 'Modern Twilight';
+  String get appearanceDark => 'Starry Us';
+
+  @override
+  String get appearanceLight => 'Lavender Cloud';
+
+  @override
+  String get appearanceModernTwilight => 'Twilight Glow';
+
+  @override
+  String get appearanceRoyalNavy => 'Royal Navy';
+
+  @override
+  String get appearanceOceanNight => 'Ocean Night';
 
   @override
   String get appearanceVelvetRose => 'Velvet Rose';
 
   @override
-  String get appearanceWarmIvory => 'Warm Ivory';
+  String get appearanceMochaNight => 'Midnight Mocha';
 
   @override
-  String get appearanceSageMorning => 'Sage Morning';
+  String get appearanceAzureBreeze => 'Azure Breeze';
 
   @override
-  String get appearanceDarkSubtitle => 'Warm starry night';
+  String get appearanceWarmIvory => 'Warm Silk';
+
+  @override
+  String get appearanceSageMorning => 'Morning Mint';
+
+  @override
+  String get appearancePeachGlow => 'Peach Glow';
+
+  @override
+  String get appearanceDarkSubtitle => 'Cozy starry night';
 
   @override
   String get appearanceLightSubtitle => 'Soft lavender daylight';
 
   @override
-  String get appearanceModernTwilightSubtitle => 'Sleek obsidian-indigo glass';
+  String get appearanceModernTwilightSubtitle =>
+      'Deep indigo with soft violet glass';
+
+  @override
+  String get appearanceRoyalNavySubtitle =>
+      'Deep midnight navy with champagne gold';
+
+  @override
+  String get appearanceOceanNightSubtitle =>
+      'Sapphire navy with soft sky-blue glow';
 
   @override
   String get appearanceVelvetRoseSubtitle =>
-      'Warm candlelit plum with soft rose accents';
+      'Warm candlelit plum with silk rose';
+
+  @override
+  String get appearanceMochaNightSubtitle =>
+      'Roasted espresso with warm honey caramel';
+
+  @override
+  String get appearanceAzureBreezeSubtitle =>
+      'Airy sky blue with classic navy ink';
 
   @override
   String get appearanceWarmIvorySubtitle =>
-      'Editorial cream linen with deep rose accents';
+      'Editorial cream linen with deep rose';
 
   @override
-  String get appearanceSageMorningSubtitle =>
-      'Calm botanical sage with fresh daylight tones';
+  String get appearanceSageMorningSubtitle => 'Calm botanical daylight';
+
+  @override
+  String get appearancePeachGlowSubtitle => 'Sunlit peach with warm terracotta';
 
   @override
   String get settingsAccountSection => 'Account';

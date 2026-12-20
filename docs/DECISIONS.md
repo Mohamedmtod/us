@@ -301,9 +301,31 @@ The app needed a modern, unified icon language and 3 additional chic themes bala
 - **6 Curated Themes (3 Dark / 3 Light):** Added `velvet_rose` (`مخملي وردي`, dark plum + silk rose), `warm_ivory` (`حرير دافي`, editorial cream linen + deep rose-burgundy), and `sage_morning` (`أخضر صباحي`, calm botanical sage daylight) alongside `dark`, `modern_twilight`, and `light`. All light themes disable night stars (`showStars = false`).
 - **Single-Source Theme State:** `AppThemePreset` carries `isLight` and short `diagnosticsCode` (`dark`, `twilight`, `rose`, `light`, `ivory`, `sage`, all `<= 8` chars). `themePresetProvider` is the sole persisted source of truth (one-time migration from legacy `between_us_theme_mode`). `AppTheme.forPreset` maps presets cleanly to `ThemeData`.
 - **Token-Driven Ambience:** `DayNightAmbience.resolve` accepts optional `StarryTokens? tokens`; `StarryBackdrop` and `StarrySkyOverlay` read `context.starry` directly and suppress starfields in light themes.
-- **Hue Separation & Contrast:** `doNotDisturb` uses `#E8595E` (Velvet Rose) and `#C93B2B` (Warm Ivory) so status dots stay `>= 25°` hue-separated from rose/burgundy accents; `controlBorder` meets WCAG `>= 3:1` across all 6 presets × 4 ambience phases.
+- **Hue Separation & Contrast:** `doNotDisturb` uses `#FF7A59` (Velvet Rose) and `#C93B2B` (Warm Ivory) so status dots stay `>= 25°` hue-separated from rose/burgundy accents; `controlBorder` meets WCAG `>= 3:1` across all 6 presets × 4 ambience phases.
 - **Modern Icon System (`AppIcons`):** Replaced stock Material `Icons.*` across `lib/` with `phosphoricons_flutter: ^1.1.1` (Dart 3 native, zero Duotone, Regular + Fill `IconData` only) centralized in `lib/core/theme/app_icons.dart` with explicit per-icon `matchTextDirection` control (`true` only on directional glyphs: back, chevron, send, skipNext, signOut). Replaced raw `✨` emoji on `sweetJarDrawButton` with `AppIcons.sparklesFill`.
 - **Scope Boundary:** Native Android/iOS home-screen widgets remain on Starry Twilight canvas in this pass.
+
+---
+
+## ADR-ENV-27: Eleven Poetic Themes (6 Night / 5 Daylight), Navy/Blue Family & Grouped Appearance Picker
+**Date:** 2026-12-20 · **Status:** Approved by Owner · **Extends:** ADR-ENV-26
+
+**Why:**
+The owner requested warmer, more poetic Arabic/English display names for all existing themes (replacing literal labels like `أخضر صباحي` / `داكن` / `فاتح`), plus **5 new themes** — specifically **3 centered on navy and blue tones** across night and daylight, and **2 complementary warm tones**.
+
+**What:**
+- **Poetic Renames (persisted `id` values unchanged):**
+  - `dark` → **ليل بينّا** / *Starry Us*
+  - `modern_twilight` → **سحر الشفق** / *Twilight Glow*
+  - `velvet_rose` → **ورد المخمل** / *Velvet Rose*
+  - `light` → **غيمة لافندر** / *Lavender Cloud*
+  - `warm_ivory` → **حرير وكريم** / *Warm Silk*
+  - `sage_morning` → **نعناع الصبح** / *Morning Mint*
+- **5 New Themes (total 11: 6 Night / 5 Daylight, all light themes starless):**
+  - **Night (Navy/Blue + Warm):** `royal_navy` (**كحلي ملكي** / *Royal Navy*, wire code `royal`), `ocean_night` (**بحر الليل** / *Ocean Night*, wire code `ocean`), `mocha_night` (**قهوة بالليل** / *Midnight Mocha*, wire code `mocha`).
+  - **Daylight (Navy/Blue + Warm):** `azure_breeze` (**نسيم السما** / *Azure Breeze*, wire code `azure`), `peach_glow` (**دفا الغروب** / *Peach Glow*, wire code `peach`).
+- **Grouped Appearance Picker:** `SettingsScreen._showThemeSheet` splits presets into two sections — **ثيمات ليلية** (`AppIcons.moonFill`, 2×3 grid) and **ثيمات نهارية** (`AppIcons.sunFill`, 2-column grid) — capped at 82% viewport height with scrolling and automatic single-column fallback at `textScale > 1.3 || width < 340`.
+- **Diagnostics Wire Code Safety:** All 11 `diagnosticsCode` values stay strictly `<= 10` characters (`dark`, `twilight`, `royal`, `ocean`, `rose`, `mocha`, `azure`, `light`, `ivory`, `sage`, `peach`).
 
 ---
 
