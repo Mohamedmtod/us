@@ -329,6 +329,25 @@ The owner requested warmer, more poetic Arabic/English display names for all exi
 
 ---
 
+## ADR-ENV-28: Theme-Aware Interactive Android Widget V2, Single-Source Dart Palette, 4-Frame Hug/Kiss Animation & `/widget_settings`
+**Date:** 2026-12-20 · **Status:** Approved by Owner · **Extends:** ADR-ENV-20, ADR-ENV-23, ADR-ENV-26, ADR-ENV-27
+
+**Why:**
+The home-screen widget is the core emotional touchpoint of Between Us, yet previously remained frozen on the legacy dark Starry Twilight palette with hardcoded Kotlin/XML colors, drifted status dot colors, out-of-sync `drawable-nodpi` character PNGs (white mattress seam under Mohamed), stars colliding with partner names, no widget customization screen, and only a 2-frame animation loop.
+
+**What:**
+- **Supersedes Scope Boundary:** Native Android widgets now follow all 11 curated themes instead of staying frozen on Starry Twilight. iOS remains honestly deferred/unverified until macOS/iPhone & WidgetKit target wiring exist.
+- **Single-Source Palette (`WidgetThemePalette`):** Dart derives 24 `wt_*` hex/flag keys directly from `StarryTokens` so Kotlin never duplicates theme colors or drifts (`wt_star = ''` and `wt_is_light = '1'` for all 5 Daylight themes).
+- **Widget Settings (`WidgetSettings` + `/widget_settings`):** Persisted in `SharedPreferences` (`between_us_widget_settings`) and watched live by `widgetPayloadProvider`:
+  - `widget_theme_mode` (`auto` | `custom`), `widget_theme_override`, `widget_theme_id`
+  - 5 toggles: `widget_show_note`, `widget_show_availability`, `widget_show_labels`, `widget_show_sync`, `widget_anim_enabled`
+  - Live Flutter design preview card (Small/Medium) + one-tap `requestPinAppWidget` MethodChannel (`API >= 26`).
+- **4-Frame In-Widget Hug/Kiss Animation:** `widget_anim_flipper` upgrades from 2 to 4 smooth frames (`420ms` interval, `<= 240KB`/frame IPC budget) with heartbeat pulse, rising hearts, twinkling sparkles, themed aura glow, and full outfit recoloring; respects `widget_anim_enabled`.
+- **Priority Hierarchy:** `1) Active Moment (4-frame animated or static)` → `2) Pending Request (accept / decline buttons)` → `3) Fresh Note Bubble` → `4) Rich Normal / Together Display`.
+- **Visual Fixes:** Synced all 32 feathered PNGs to `drawable-nodpi/`; moved stars strictly to upper sky (`y <= 0.44f`) and hid them on Daylight themes; added `micro-header`, compact themed availability pills, remaining activity countdown, and dynamic light/dark button tinting.
+
+---
+
 ## Open Questions (Needs User Input)
 
 ### Character Art Details

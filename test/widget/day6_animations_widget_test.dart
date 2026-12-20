@@ -408,6 +408,8 @@ void main() {
     final toggle = find.widgetWithText(SwitchListTile, 'Reduce Motion');
     expect(toggle, findsOneWidget);
 
+    await tester.ensureVisible(toggle);
+    await tester.pumpAndSettle();
     await tester.tap(toggle);
     await tester.pumpAndSettle();
 

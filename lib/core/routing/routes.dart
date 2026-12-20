@@ -14,6 +14,7 @@ import '../../features/profile/presentation/display_name_screen.dart';
 import '../../features/profile/presentation/profile_screen.dart';
 import '../../features/profile/presentation/settings_screen.dart';
 import '../../features/sweet_jar/presentation/sweet_jar_screen.dart';
+import '../../features/widget_sync/presentation/widget_settings_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
@@ -64,6 +65,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/settings',
         builder: (_, _) => const SettingsScreen(),
+      ),
+      GoRoute(
+        path: '/widget_settings',
+        builder: (_, _) => const WidgetSettingsScreen(),
       ),
       GoRoute(
         path: '/profile',

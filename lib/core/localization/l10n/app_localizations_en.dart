@@ -612,6 +612,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearancePeachGlowSubtitle => 'Sunlit peach with warm terracotta';
 
   @override
+  String get settingsWidget => 'Widget Appearance';
+
+  @override
+  String get settingsWidgetSubtitle =>
+      'Customize your home-screen widget look & details';
+
+  @override
+  String get widgetSettingsTitle => 'Widget Appearance';
+
+  @override
+  String get widgetPreviewDisclaimer =>
+      'Design preview — final native widget renders on your home screen';
+
+  @override
+  String get widgetSizeMedium => 'Medium';
+
+  @override
+  String get widgetSizeSmall => 'Small';
+
+  @override
+  String get widgetFollowAppTheme => 'Follow App Theme';
+
+  @override
+  String get widgetFollowAppThemeSubtitle =>
+      'Updates automatically whenever the app theme changes';
+
+  @override
+  String get widgetCustomThemeLabel => 'Custom Widget Theme';
+
+  @override
+  String get widgetContentSection => 'Display Details';
+
+  @override
+  String get widgetShowNote => 'Show latest note bubble';
+
+  @override
+  String get widgetShowAvailability => 'Show availability badge';
+
+  @override
+  String get widgetShowLabels => 'Show activity & mood';
+
+  @override
+  String get widgetShowSync => 'Show sync time & countdown';
+
+  @override
+  String get widgetAnimEnabled => 'Hug & kiss animation';
+
+  @override
+  String get widgetAnimEnabledSubtitle =>
+      'Smooth 4-frame motion inside the widget when accepted';
+
+  @override
+  String get widgetPinButton => 'Pin Widget to Home Screen';
+
+  @override
+  String get widgetPinRequested => 'Widget pin prompt sent';
+
+  @override
+  String get widgetPinUnsupported =>
+      'Direct pinning is unsupported — add the widget from your launcher';
+
+  @override
   String get settingsAccountSection => 'Account';
 
   @override

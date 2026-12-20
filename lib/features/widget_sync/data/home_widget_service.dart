@@ -9,8 +9,11 @@ import '../../../data/models/message_model.dart';
 import '../../../data/models/status_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/character_scene_provider.dart';
+import '../../../providers/theme_mode_provider.dart';
+import 'widget_settings.dart';
+import 'widget_theme_palette.dart';
 
-/// Pure builder producing the exact 25 keys from `docs/CONTRACTS.md` §6 (ADR-ENV-16 + ADR-ENV-19).
+/// Pure builder producing all 64 keys from `docs/CONTRACTS.md` §6 (ADR-ENV-16/19/20/23/28).
 class WidgetPayloadBuilder {
   WidgetPayloadBuilder._();
 
@@ -47,6 +50,38 @@ class WidgetPayloadBuilder {
     'active_moment_status',
     'active_moment_expires_at',
     'active_moment_requester',
+    'widget_theme_id',
+    'widget_theme_mode',
+    'widget_theme_override',
+    'widget_show_note',
+    'widget_show_availability',
+    'widget_show_labels',
+    'widget_show_sync',
+    'widget_anim_enabled',
+    'wt_bg_top',
+    'wt_bg_mid',
+    'wt_bg_bottom',
+    'wt_glass',
+    'wt_border',
+    'wt_text_primary',
+    'wt_text_secondary',
+    'wt_accent',
+    'wt_on_accent',
+    'wt_accent_on_surface',
+    'wt_heart',
+    'wt_halo_boy',
+    'wt_halo_girl',
+    'wt_bubble_bg',
+    'wt_bubble_me',
+    'wt_bubble_partner',
+    'wt_pill_bg',
+    'wt_avail_available',
+    'wt_avail_can_call',
+    'wt_avail_reply_later',
+    'wt_avail_do_not_disturb',
+    'wt_star',
+    'wt_glow',
+    'wt_is_light',
   ];
 
   static const Duration defaultMomentTtl = Duration(minutes: 3);
@@ -62,6 +97,8 @@ class WidgetPayloadBuilder {
     LittleNote? latestNote,
     DateTime? now,
     Duration momentTtl = defaultMomentTtl,
+    AppThemePreset themePreset = AppThemePreset.dark,
+    WidgetSettings settings = const WidgetSettings(),
   }) {
     final current = (now ?? DateTime.now()).toUtc();
 
@@ -178,6 +215,8 @@ class WidgetPayloadBuilder {
       'active_moment_status': activeMomentStatus,
       'active_moment_expires_at': activeMomentExpiresAt,
       'active_moment_requester': activeMomentRequester,
+      ...settings.toPayloadKeys(themePreset),
+      ...WidgetThemePalette.forPreset(settings.resolveTheme(themePreset)),
     };
   }
 

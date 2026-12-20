@@ -20,8 +20,8 @@ void main() {
       avatarType: AvatarType.girl,
     );
 
-    test('contractKeys has 32 keys including pending request & active moment', () {
-      expect(WidgetPayloadBuilder.contractKeys.length, 32);
+    test('contractKeys has 64 keys including pending request, moment, settings & palette', () {
+      expect(WidgetPayloadBuilder.contractKeys.length, 64);
       expect(
         WidgetPayloadBuilder.contractKeys,
         containsAll(<String>[
@@ -60,7 +60,7 @@ void main() {
         now: now,
       );
 
-      expect(payload.length, 32);
+      expect(payload.length, 64);
       expect(payload['pending_request'], 'kiss');
       expect(payload['pending_request_id'], 'req-kiss-1');
       expect(payload['pending_request_variant'], 'cheek');

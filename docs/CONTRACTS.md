@@ -234,6 +234,40 @@ active_moment_variant    -- ADR-ENV-20 ('cheek' | 'head' | '')
 active_moment_status     -- ADR-ENV-20 ('accepted' | 'rejected' | 'sent' | '')
 active_moment_expires_at -- ADR-ENV-20 (ISO-8601 UTC or '', 3-minute TTL)
 active_moment_requester  -- ADR-ENV-23 ('boy' | 'girl' | '')
+
+widget_theme_id          -- ADR-ENV-28 (effective preset id from the 11 themes)
+widget_theme_mode        -- ADR-ENV-28 ('auto' | 'custom')
+widget_theme_override    -- ADR-ENV-28 (custom preset id or '')
+widget_show_note         -- ADR-ENV-28 ('1' | '0')
+widget_show_availability -- ADR-ENV-28 ('1' | '0')
+widget_show_labels       -- ADR-ENV-28 ('1' | '0')
+widget_show_sync         -- ADR-ENV-28 ('1' | '0')
+widget_anim_enabled      -- ADR-ENV-28 ('1' | '0')
+
+wt_bg_top                -- ADR-ENV-28 ('#RRGGBB')
+wt_bg_mid                -- ADR-ENV-28 ('#RRGGBB')
+wt_bg_bottom             -- ADR-ENV-28 ('#RRGGBB')
+wt_glass                 -- ADR-ENV-28 ('#RRGGBB')
+wt_border                -- ADR-ENV-28 ('#RRGGBB')
+wt_text_primary          -- ADR-ENV-28 ('#RRGGBB')
+wt_text_secondary        -- ADR-ENV-28 ('#RRGGBB')
+wt_accent                -- ADR-ENV-28 ('#RRGGBB')
+wt_on_accent             -- ADR-ENV-28 ('#RRGGBB')
+wt_accent_on_surface     -- ADR-ENV-28 ('#RRGGBB')
+wt_heart                 -- ADR-ENV-28 ('#RRGGBB')
+wt_halo_boy              -- ADR-ENV-28 ('#RRGGBB')
+wt_halo_girl             -- ADR-ENV-28 ('#RRGGBB')
+wt_bubble_bg             -- ADR-ENV-28 ('#RRGGBB')
+wt_bubble_me             -- ADR-ENV-28 ('#RRGGBB')
+wt_bubble_partner        -- ADR-ENV-28 ('#RRGGBB')
+wt_pill_bg               -- ADR-ENV-28 ('#RRGGBB')
+wt_avail_available       -- ADR-ENV-28 ('#RRGGBB')
+wt_avail_can_call        -- ADR-ENV-28 ('#RRGGBB')
+wt_avail_reply_later     -- ADR-ENV-28 ('#RRGGBB')
+wt_avail_do_not_disturb  -- ADR-ENV-28 ('#RRGGBB')
+wt_star                  -- ADR-ENV-28 ('#RRGGBB' for Night, '' for Daylight)
+wt_glow                  -- ADR-ENV-28 ('#RRGGBB')
+wt_is_light              -- ADR-ENV-28 ('1' | '0')
 ```
 
 ---
@@ -415,6 +449,7 @@ time_stale_indicator (Updated a while ago)
   - **Morning Mint / نعناع الصبح** (`sage_morning`, wire code `sage`): Gradient `#DEE9D8` → `#CFDDC6`, cards `#F7FBF3`, border `#BDD0B4`, sage accent `#3F6B4A`, `doNotDisturb` `#B33245`, text `#152419` / `#3F5445`
   - **Peach Glow / دفا الغروب** (`peach_glow`, wire code `peach`): Gradient `#FDF1EA` → `#F7DFD2`, cards `#FFFBF8`, border `#EBCBC0`, terracotta accent `#9E3B2C`, `doNotDisturb` `#B01E5B`, text `#291714` / `#634843`
 - **Diagnostics Wire Code Limit:** `app_error_logs.theme` enforces `char_length(theme) <= 10`; always send `AppThemePreset.diagnosticsCode` (`dark`, `twilight`, `royal`, `ocean`, `rose`, `mocha`, `azure`, `light`, `ivory`, `sage`, `peach`).
+- **Widgets (ADR-ENV-28):** Android widgets consume the effective preset's `wt_*` hex palette derived from `StarryTokens` in Dart (`WidgetThemePalette`).
 - **Availability Status Colors (Default Dark / Light):** `available` (`#2C7B91` / `#76AABF`), `can_call` (`#4DD0A1` dark / `#147A58` light), `reply_later` (`#FFD54F` / `#9A5B00`), `do_not_disturb` (`#F08FA1` / `#A83250`)
 
 ### Character Halos

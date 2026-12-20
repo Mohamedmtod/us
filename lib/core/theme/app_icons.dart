@@ -368,4 +368,16 @@ abstract final class AppIcons {
     fontPackage: _pkg,
     matchTextDirection: false,
   );
+  static const IconData widget = IconData(
+    0xe464, // squaresFour
+    fontFamily: _regular,
+    fontPackage: _pkg,
+    matchTextDirection: false,
+  );
+  static const IconData pin = IconData(
+    0xe3e2, // pushPin
+    fontFamily: _regular,
+    fontPackage: _pkg,
+    matchTextDirection: false,
+  );
 }

@@ -626,6 +626,66 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearancePeachGlowSubtitle => 'خوخي ناعم بلمسة غروب دافية';
 
   @override
+  String get settingsWidget => 'مظهر الودجت';
+
+  @override
+  String get settingsWidgetSubtitle => 'شكل وتفاصيل الودجت على الشاشة الرئيسية';
+
+  @override
+  String get widgetSettingsTitle => 'مظهر الودجت';
+
+  @override
+  String get widgetPreviewDisclaimer =>
+      'معاينة تصميم — الشكل الحقيقي بيظهر على شاشتك الرئيسية';
+
+  @override
+  String get widgetSizeMedium => 'متوسط';
+
+  @override
+  String get widgetSizeSmall => 'صغير';
+
+  @override
+  String get widgetFollowAppTheme => 'يتبع ثيم التطبيق';
+
+  @override
+  String get widgetFollowAppThemeSubtitle => 'يتغيّر تلقائيًا مع مظهر التطبيق';
+
+  @override
+  String get widgetCustomThemeLabel => 'ثيم الودجت المخصص';
+
+  @override
+  String get widgetContentSection => 'تفاصيل العرض';
+
+  @override
+  String get widgetShowNote => 'إظهار فقاعة آخر رسالة';
+
+  @override
+  String get widgetShowAvailability => 'إظهار شارة التوفر';
+
+  @override
+  String get widgetShowLabels => 'إظهار النشاط والمزاج';
+
+  @override
+  String get widgetShowSync => 'إظهار وقت التحديث والعدّاد';
+
+  @override
+  String get widgetAnimEnabled => 'أنيميشن الحضن والبوسة';
+
+  @override
+  String get widgetAnimEnabledSubtitle =>
+      'حركة ناعمة جوه الودجت عند قبول التفاعل';
+
+  @override
+  String get widgetPinButton => 'تثبيت الودجت على الشاشة الرئيسية';
+
+  @override
+  String get widgetPinRequested => 'تم إرسال طلب تثبيت الودجت';
+
+  @override
+  String get widgetPinUnsupported =>
+      'التثبيت المباشر غير مدعوم — يمكن إضافة الودجت من قائمة الودجت في الشاشة الرئيسية';
+
+  @override
   String get settingsAccountSection => 'الحساب';
 
   @override

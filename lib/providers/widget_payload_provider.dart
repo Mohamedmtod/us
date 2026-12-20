@@ -10,7 +10,9 @@ import 'diagnostics_provider.dart';
 import 'interactions_provider.dart';
 import 'messages_provider.dart';
 import 'partner_status_provider.dart';
+import 'theme_mode_provider.dart';
 import 'user_status_provider.dart';
+import 'widget_settings_provider.dart';
 
 final homeWidgetServiceProvider = Provider<HomeWidgetService>(
   (ref) => HomeWidgetService(),
@@ -29,6 +31,8 @@ final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
   final activeMoment = ref.watch(activeWidgetMomentProvider);
   final notes = ref.watch(messagesProvider).valueOrNull;
   final latestNote = (notes != null && notes.isNotEmpty) ? notes.first : null;
+  final themePreset = ref.watch(themePresetProvider);
+  final widgetSettings = ref.watch(widgetSettingsProvider);
 
   final payload = WidgetPayloadBuilder.build(
     myProfile: myProfile,
@@ -39,6 +43,8 @@ final widgetPayloadProvider = Provider<Map<String, String>>((ref) {
     pendingIncomingRequest: pendingRequest,
     activeMoment: activeMoment,
     latestNote: latestNote,
+    themePreset: themePreset,
+    settings: widgetSettings,
   );
 
   if (myProfile != null) {

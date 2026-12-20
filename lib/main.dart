@@ -14,6 +14,7 @@ import 'env_config.dart';
 import 'features/widget_sync/data/widget_background_handler.dart';
 import 'providers/diagnostics_provider.dart';
 import 'providers/theme_mode_provider.dart';
+import 'providers/widget_settings_provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -57,6 +58,7 @@ Future<void> main() async {
 
   final initialThemeMode = await ThemeModeNotifier.load();
   final initialThemePreset = await ThemePresetNotifier.load();
+  final initialWidgetSettings = await WidgetSettingsNotifier.load();
 
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
     try {
@@ -84,6 +86,9 @@ Future<void> main() async {
         ),
         themePresetProvider.overrideWith(
           (ref) => ThemePresetNotifier(initialThemePreset),
+        ),
+        widgetSettingsProvider.overrideWith(
+          (ref) => WidgetSettingsNotifier(initialWidgetSettings),
         ),
       ],
       child: const BetweenUsApp(),

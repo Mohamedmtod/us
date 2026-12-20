@@ -133,6 +133,7 @@ void main() {
         '/home',
         '/welcome_envelope',
         '/settings',
+        '/widget_settings',
         '/profile',
         '/notifications',
         '/sweet_jar',

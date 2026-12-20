@@ -25,7 +25,6 @@ import android.os.Bundle
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
-import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import com.betweenus.between_us.MainActivity
@@ -46,7 +45,8 @@ object BetweenUsWidgetHelper {
     private const val DISMISS_REQUEST_CODE = 5113
     private const val NOTE_BUBBLE_TTL_MS = 6 * 3600_000L
     private const val MAX_BINDER_BITMAP_BYTES = 860_000
-    private const val MAX_ANIM_FRAME_BYTES = 420_000
+    // 4 frames * 240 KB = 960 KB max uncompressed IPC payload (safe under binder limit).
+    private const val MAX_ANIM_FRAME_BYTES = 240_000
 
     @Volatile
     private var cachedCuteTypeface: Typeface? = null
@@ -55,6 +55,37 @@ object BetweenUsWidgetHelper {
         val primary: String = "",
         val secondary: String = "",
         val tertiary: String = ""
+    )
+
+    /**
+     * Theme palette read directly from Dart-computed `wt_*` keys (ADR-ENV-28).
+     * Falls back safely to Starry Twilight dark defaults if prefs predate V2.
+     */
+    data class WidgetPalette(
+        val bgTop: Int = Color.parseColor("#082674"),
+        val bgMid: Int = Color.parseColor("#0C3565"),
+        val bgBottom: Int = Color.parseColor("#0F4456"),
+        val glass: Int = Color.parseColor("#0F4456"),
+        val border: Int = Color.parseColor("#9681D9"),
+        val textPrimary: Int = Color.parseColor("#F5F3FF"),
+        val textSecondary: Int = Color.parseColor("#D5D1EC"),
+        val accent: Int = Color.parseColor("#9681D9"),
+        val onAccent: Int = Color.parseColor("#1B1438"),
+        val accentOnSurface: Int = Color.parseColor("#D7CBFB"),
+        val heart: Int = Color.parseColor("#D7CBFB"),
+        val haloBoy: Int = Color.parseColor("#3365CA"),
+        val haloGirl: Int = Color.parseColor("#9681D9"),
+        val bubbleBg: Int = Color.parseColor("#102854"),
+        val bubbleMe: Int = Color.parseColor("#6EB0C2"),
+        val bubblePartner: Int = Color.parseColor("#9681D9"),
+        val pillBg: Int = Color.parseColor("#082674"),
+        val availAvailable: Int = Color.parseColor("#73A8BA"),
+        val availCanCall: Int = Color.parseColor("#4DD0A1"),
+        val availReplyLater: Int = Color.parseColor("#FFD54F"),
+        val availDnd: Int = Color.parseColor("#F08FA1"),
+        val star: Int = Color.parseColor("#F5F3FF"),
+        val glow: Int = Color.parseColor("#9681D9"),
+        val isLight: Boolean = false
     )
 
     data class WidgetSnapshot(
@@ -83,8 +114,56 @@ object BetweenUsWidgetHelper {
         val latestNoteSender: String = "",
         val latestNoteAtMillis: Long? = null,
         val myOutfit: OutfitHex = OutfitHex(),
-        val partnerOutfit: OutfitHex = OutfitHex()
+        val partnerOutfit: OutfitHex = OutfitHex(),
+        val showNote: Boolean = true,
+        val showAvailability: Boolean = true,
+        val showLabels: Boolean = true,
+        val showSync: Boolean = true,
+        val animEnabled: Boolean = true,
+        val palette: WidgetPalette = WidgetPalette()
     )
+
+    fun readPalette(prefs: SharedPreferences): WidgetPalette {
+        val d = WidgetPalette()
+        fun col(key: String, fallback: Int): Int {
+            val raw = prefs.getString(key, null) ?: return fallback
+            return parseHexColor(raw) ?: fallback
+        }
+        val isLight = prefs.getString("wt_is_light", "0") == "1"
+        val rawStar = prefs.getString("wt_star", null)
+        val starColor = when {
+            isLight -> 0
+            rawStar == null -> d.star
+            rawStar.isBlank() -> 0
+            else -> parseHexColor(rawStar) ?: d.star
+        }
+        return WidgetPalette(
+            bgTop = col("wt_bg_top", d.bgTop),
+            bgMid = col("wt_bg_mid", d.bgMid),
+            bgBottom = col("wt_bg_bottom", d.bgBottom),
+            glass = col("wt_glass", d.glass),
+            border = col("wt_border", d.border),
+            textPrimary = col("wt_text_primary", d.textPrimary),
+            textSecondary = col("wt_text_secondary", d.textSecondary),
+            accent = col("wt_accent", d.accent),
+            onAccent = col("wt_on_accent", d.onAccent),
+            accentOnSurface = col("wt_accent_on_surface", d.accentOnSurface),
+            heart = col("wt_heart", d.heart),
+            haloBoy = col("wt_halo_boy", d.haloBoy),
+            haloGirl = col("wt_halo_girl", d.haloGirl),
+            bubbleBg = col("wt_bubble_bg", d.bubbleBg),
+            bubbleMe = col("wt_bubble_me", d.bubbleMe),
+            bubblePartner = col("wt_bubble_partner", d.bubblePartner),
+            pillBg = col("wt_pill_bg", d.pillBg),
+            availAvailable = col("wt_avail_available", d.availAvailable),
+            availCanCall = col("wt_avail_can_call", d.availCanCall),
+            availReplyLater = col("wt_avail_reply_later", d.availReplyLater),
+            availDnd = col("wt_avail_do_not_disturb", d.availDnd),
+            star = starColor,
+            glow = col("wt_glow", d.glow),
+            isLight = isLight
+        )
+    }
 
     fun readSnapshot(context: Context): WidgetSnapshot {
         val prefs: SharedPreferences = HomeWidgetPlugin.getData(context)
@@ -132,7 +211,13 @@ object BetweenUsWidgetHelper {
                 primary = prefs.getString("partner_outfit_primary", "")?.trim() ?: "",
                 secondary = prefs.getString("partner_outfit_secondary", "")?.trim() ?: "",
                 tertiary = prefs.getString("partner_outfit_tertiary", "")?.trim() ?: ""
-            )
+            ),
+            showNote = prefs.getString("widget_show_note", "1") != "0",
+            showAvailability = prefs.getString("widget_show_availability", "1") != "0",
+            showLabels = prefs.getString("widget_show_labels", "1") != "0",
+            showSync = prefs.getString("widget_show_sync", "1") != "0",
+            animEnabled = prefs.getString("widget_anim_enabled", "1") != "0",
+            palette = readPalette(prefs)
         )
     }
 
@@ -210,11 +295,21 @@ object BetweenUsWidgetHelper {
         mood: String
     ): Int = resolveScenePair(avatar, activity, mood).second
 
-    fun availabilityColor(availability: String): Int = when (availability) {
-        "do_not_disturb" -> Color.parseColor("#E07A8D")
-        "reply_later" -> Color.parseColor("#F5C84B")
-        "can_call" -> Color.parseColor("#4DD0A1")
-        else -> Color.parseColor("#2C7B91")
+    fun availabilityColor(availability: String, palette: WidgetPalette = WidgetPalette()): Int = when (availability) {
+        "do_not_disturb" -> palette.availDnd
+        "reply_later" -> palette.availReplyLater
+        "can_call" -> palette.availCanCall
+        else -> palette.availAvailable
+    }
+
+    fun availabilityShortLabel(availability: String, avatar: String = "boy"): String {
+        val isGirl = avatar == "girl"
+        return when (availability) {
+            "do_not_disturb" -> "مشغول"
+            "reply_later" -> "هرد بعدين"
+            "can_call" -> if (isGirl) "تقدري ترني" else "تقدر ترن"
+            else -> if (isGirl) "فاضية" else "فاضي"
+        }
     }
 
     fun activityLabel(activity: String, avatar: String = "boy"): String {
@@ -267,6 +362,17 @@ object BetweenUsWidgetHelper {
             mins < 60 -> Pair("من $mins د", false)
             hours <= 6 -> Pair("من $hours س", false)
             else -> Pair("متحدّث من شوية", true)
+        }
+    }
+
+    private fun formatRemaining(expiresAtMillis: Long?, now: Long): String {
+        if (expiresAtMillis == null || expiresAtMillis <= now) return ""
+        val mins = max(1L, (expiresAtMillis - now + 59_999L) / 60_000L)
+        return if (mins >= 60L) {
+            val hrs = mins / 60L
+            "باقي $hrs س"
+        } else {
+            "باقي $mins د"
         }
     }
 
@@ -373,6 +479,20 @@ object BetweenUsWidgetHelper {
         )
     }
 
+    private fun applyButtonTheme(views: RemoteViews, palette: WidgetPalette) {
+        if (palette.isLight) {
+            views.setInt(R.id.widget_btn_decline, "setBackgroundResource", R.drawable.widget_btn_decline_light_bg)
+            views.setTextColor(R.id.widget_btn_decline, palette.textPrimary)
+            views.setInt(R.id.widget_btn_dismiss_moment, "setBackgroundResource", R.drawable.widget_btn_dismiss_light_bg)
+            views.setTextColor(R.id.widget_btn_dismiss_moment, palette.textPrimary)
+        } else {
+            views.setInt(R.id.widget_btn_decline, "setBackgroundResource", R.drawable.widget_btn_decline_bg)
+            views.setTextColor(R.id.widget_btn_decline, palette.textSecondary)
+            views.setInt(R.id.widget_btn_dismiss_moment, "setBackgroundResource", R.drawable.widget_btn_dismiss_bg)
+            views.setTextColor(R.id.widget_btn_dismiss_moment, palette.textPrimary)
+        }
+    }
+
     fun bindCommonViews(
         context: Context,
         views: RemoteViews,
@@ -380,32 +500,53 @@ object BetweenUsWidgetHelper {
         isMedium: Boolean,
         options: Bundle? = null
     ) {
+        val palette = snapshot.palette
         views.setOnClickPendingIntent(R.id.widget_root, launchPendingIntent(context))
+        applyButtonTheme(views, palette)
+
         val hasPendingRequest = snapshot.pendingRequest == "hug" || snapshot.pendingRequest == "kiss"
         val canActOnPending = hasPendingRequest && snapshot.pendingRequestId.isNotBlank()
-        val showAnimatedMoment = !hasPendingRequest && hasActiveMoment(snapshot)
+        val showMoment = !hasPendingRequest && hasActiveMoment(snapshot)
 
-        if (showAnimatedMoment) {
-            views.setViewVisibility(R.id.widget_canvas_img, View.GONE)
+        if (showMoment) {
             views.setViewVisibility(R.id.widget_request_actions, View.GONE)
-            views.setViewVisibility(R.id.widget_anim_flipper, View.VISIBLE)
             views.setViewVisibility(R.id.widget_moment_badge, View.VISIBLE)
             views.setInt(R.id.widget_moment_badge, "setBackgroundResource", momentBadgeBgRes(snapshot))
+            views.setTextColor(R.id.widget_moment_badge, Color.WHITE)
             views.setTextViewText(R.id.widget_moment_badge, momentBadgeText(snapshot))
             views.setViewVisibility(R.id.widget_btn_dismiss_moment, View.VISIBLE)
-
-            views.setImageViewBitmap(
-                R.id.widget_anim_frame_0,
-                renderMomentFrameBitmap(context, snapshot, isMedium, options, 0)
-            )
-            views.setImageViewBitmap(
-                R.id.widget_anim_frame_1,
-                renderMomentFrameBitmap(context, snapshot, isMedium, options, 1)
-            )
             views.setOnClickPendingIntent(
                 R.id.widget_btn_dismiss_moment,
                 actionDismissPendingIntent(context)
             )
+
+            if (snapshot.animEnabled) {
+                views.setViewVisibility(R.id.widget_canvas_img, View.GONE)
+                views.setViewVisibility(R.id.widget_anim_flipper, View.VISIBLE)
+                views.setImageViewBitmap(
+                    R.id.widget_anim_frame_0,
+                    renderMomentFrameBitmap(context, snapshot, isMedium, options, 0)
+                )
+                views.setImageViewBitmap(
+                    R.id.widget_anim_frame_1,
+                    renderMomentFrameBitmap(context, snapshot, isMedium, options, 1)
+                )
+                views.setImageViewBitmap(
+                    R.id.widget_anim_frame_2,
+                    renderMomentFrameBitmap(context, snapshot, isMedium, options, 2)
+                )
+                views.setImageViewBitmap(
+                    R.id.widget_anim_frame_3,
+                    renderMomentFrameBitmap(context, snapshot, isMedium, options, 3)
+                )
+            } else {
+                views.setViewVisibility(R.id.widget_anim_flipper, View.GONE)
+                views.setViewVisibility(R.id.widget_canvas_img, View.VISIBLE)
+                views.setImageViewBitmap(
+                    R.id.widget_canvas_img,
+                    renderMomentFrameBitmap(context, snapshot, isMedium, options, 1)
+                )
+            }
             return
         }
 
@@ -415,6 +556,7 @@ object BetweenUsWidgetHelper {
         if (hasPendingRequest) {
             views.setViewVisibility(R.id.widget_moment_badge, View.VISIBLE)
             views.setInt(R.id.widget_moment_badge, "setBackgroundResource", R.drawable.widget_btn_accept_bg)
+            views.setTextColor(R.id.widget_moment_badge, Color.WHITE)
             views.setTextViewText(
                 R.id.widget_moment_badge,
                 pendingRequestLabel(
@@ -483,9 +625,9 @@ object BetweenUsWidgetHelper {
         val isLandscape =
             context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         val wDp = (if (isLandscape) (if (maxW > 40) maxW else minW) else minW)
-            .let { if (it > 40) it else if (isMedium) 260 else 140 }.toFloat()
+            .let { if (it > 40) it else if (isMedium) 310 else 150 }.toFloat()
         val hDp = (if (isLandscape) minH else (if (maxH > 40) maxH else minH))
-            .let { if (it > 40) it else 145 }.toFloat()
+            .let { if (it > 40) it else 158 }.toFloat()
 
         val density = context.resources.displayMetrics.density.coerceIn(1.5f, 2.5f)
         val rawWpx = wDp * density
@@ -502,6 +644,80 @@ object BetweenUsWidgetHelper {
         return Triple(width, height, scale)
     }
 
+    private fun withAlpha(color: Int, alpha: Int): Int =
+        Color.argb(alpha.coerceIn(0, 255), Color.red(color), Color.green(color), Color.blue(color))
+
+    private fun drawThemedCardAndSky(
+        canvas: Canvas,
+        width: Int,
+        height: Int,
+        palette: WidgetPalette,
+        dp: (Float) -> Float,
+        starPhase: Int = 0
+    ) {
+        val radius = dp(22f)
+        val inset = dp(0.75f)
+        val cardRect = RectF(inset, inset, width - inset, height - inset)
+
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = LinearGradient(
+                0f, 0f, width * 0.25f, height.toFloat(),
+                intArrayOf(palette.bgTop, palette.bgMid, palette.bgBottom),
+                floatArrayOf(0f, 0.52f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.drawRoundRect(cardRect, radius, radius, bgPaint)
+
+        // Soft ambient upper-center glow matching theme accent
+        val glowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            shader = RadialGradient(
+                width * 0.5f,
+                height * 0.22f,
+                max(20f, width * 0.55f),
+                intArrayOf(
+                    withAlpha(palette.glow, if (palette.isLight) 24 else 42),
+                    Color.TRANSPARENT
+                ),
+                floatArrayOf(0f, 1f),
+                Shader.TileMode.CLAMP
+            )
+        }
+        canvas.save()
+        val clipPath = Path().apply { addRoundRect(cardRect, radius, radius, Path.Direction.CW) }
+        canvas.clipPath(clipPath)
+        canvas.drawRect(cardRect, glowPaint)
+
+        // Stars strictly in upper sky (y <= 0.42f) on Night themes only — never near names!
+        if (!palette.isLight && palette.star != 0) {
+            val starPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
+            val stars = arrayOf(
+                floatArrayOf(0.08f, 0.14f, 1.3f, 155f),
+                floatArrayOf(0.22f, 0.09f, 1.0f, 120f),
+                floatArrayOf(0.39f, 0.18f, 0.9f, 100f),
+                floatArrayOf(0.56f, 0.10f, 1.4f, 175f),
+                floatArrayOf(0.75f, 0.11f, 1.1f, 140f),
+                floatArrayOf(0.91f, 0.16f, 1.3f, 160f),
+                floatArrayOf(0.15f, 0.34f, 0.85f, 90f),
+                floatArrayOf(0.86f, 0.36f, 0.9f, 95f)
+            )
+            stars.forEachIndexed { idx, s ->
+                val twinkle = if ((idx + starPhase) % 2 == 0) 1.0f else 0.65f
+                starPaint.color = withAlpha(palette.star, (s[3] * twinkle).roundToInt())
+                canvas.drawCircle(width * s[0], height * s[1], dp(s[2]), starPaint)
+            }
+        }
+        canvas.restore()
+
+        // Crisp subtle border around card
+        val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            style = Paint.Style.STROKE
+            strokeWidth = dp(1.2f)
+            color = withAlpha(palette.border, if (palette.isLight) 165 else 95)
+        }
+        canvas.drawRoundRect(cardRect, radius, radius, strokePaint)
+    }
+
     private fun renderWidgetBitmap(
         context: Context,
         snapshot: WidgetSnapshot,
@@ -516,77 +732,95 @@ object BetweenUsWidgetHelper {
             MAX_BINDER_BITMAP_BYTES
         )
         fun dp(v: Float): Float = v * scale
+        val palette = snapshot.palette
 
         val out = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
         val tf = cuteTypeface(context)
 
-        // 1. Transparent canvas over @drawable/between_us_widget_bg + starry sky dots
-        val starPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-        val stars = arrayOf(
-            floatArrayOf(0.08f, 0.14f, 1.5f, 170f),
-            floatArrayOf(0.24f, 0.09f, 1.1f, 130f),
-            floatArrayOf(0.49f, 0.11f, 1.6f, 190f),
-            floatArrayOf(0.76f, 0.08f, 1.2f, 150f),
-            floatArrayOf(0.92f, 0.17f, 1.5f, 175f),
-            floatArrayOf(0.14f, 0.78f, 1.0f, 110f),
-            floatArrayOf(0.87f, 0.74f, 1.1f, 125f)
-        )
-        for (s in stars) {
-            starPaint.color = Color.argb(s[3].toInt(), 245, 243, 255)
-            canvas.drawCircle(width * s[0], height * s[1], dp(s[2]), starPaint)
-        }
+        drawThemedCardAndSky(canvas, width, height, palette, ::dp)
 
-        // 2. Reserve top space for native vector-sharp pending badge (@id/widget_moment_badge)
+        val now = System.currentTimeMillis()
         val pendingLabel = pendingRequestLabel(
             snapshot.pendingRequest,
             snapshot.pendingRequestVariant,
             snapshot.myAvatar == "girl"
         )
-        val topOffset = if (pendingLabel.isNotEmpty()) {
-            dp(if (isMedium) 36f else 28f)
-        } else {
-            dp(8f)
+
+        // Micro-header on Medium when no urgent pending badge occupies top center
+        val showMicroHeader = isMedium && pendingLabel.isEmpty()
+        if (showMicroHeader) {
+            val brandPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = palette.accentOnSurface
+                textSize = dp(9.5f)
+                typeface = tf
+                textAlign = Paint.Align.RIGHT
+            }
+            canvas.drawText("بينّا 🤍", width - dp(12f), dp(16f), brandPaint)
+
+            if (snapshot.showSync) {
+                val (syncText, stale) = formatSyncLabel(snapshot.lastSyncAtMillis)
+                val syncPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = if (stale) palette.availReplyLater else withAlpha(palette.textSecondary, 210)
+                    textSize = dp(8.5f)
+                    typeface = tf
+                    textAlign = Paint.Align.LEFT
+                }
+                val prefixX = if (stale) dp(20f) else dp(12f)
+                if (stale) {
+                    val dotP = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = palette.availReplyLater }
+                    canvas.drawCircle(dp(14f), dp(13f), dp(2.6f), dotP)
+                }
+                canvas.drawText(syncText, prefixX, dp(16f), syncPaint)
+            }
         }
 
-        val now = System.currentTimeMillis()
-        val hasFreshNote = snapshot.latestNoteText.isNotBlank() &&
+        val topOffset = when {
+            pendingLabel.isNotEmpty() -> dp(if (isMedium) 36f else 28f)
+            showMicroHeader -> dp(21f)
+            else -> dp(7f)
+        }
+
+        val hasFreshNote = snapshot.showNote &&
+            snapshot.latestNoteText.isNotBlank() &&
             snapshot.latestNoteAtMillis != null &&
             (now - snapshot.latestNoteAtMillis) in 0L..NOTE_BUBBLE_TTL_MS
 
-        // Pre-reserve top clearance on Small widget so top-centered bubble never covers heads.
         var smallBubbleResv = 0f
         if (hasFreshNote && !isMedium) {
             val (smallLayout, _) = measureSpeechBubble(
                 text = snapshot.latestNoteText,
                 typeface = tf,
                 maxBubbleW = width - dp(12f),
-                textSizeSp = 8.8f,
+                textSizeSp = 8.4f,
                 padX = dp(7f),
+                textColor = palette.textPrimary,
                 dp = ::dp
             )
-            smallBubbleResv = smallLayout.height + dp(10f) + dp(5f) + dp(3f)
+            smallBubbleResv = smallLayout.height + dp(9f) + dp(5f) + dp(2f)
         }
 
-        // Footer height for names + status + optional sync timestamp + optional interactive buttons
-        val actionsReserved = if (reserveActionsSpace) dp(if (isMedium) 44f else 36f) else 0f
-        val bottomReserved = dp(if (isMedium) 42f else 22f)
-        val contentTop = topOffset + smallBubbleResv
-        val availStageH = max(dp(44f), (height - actionsReserved - bottomReserved - dp(6f)) - contentTop)
-        val widthCapFactor = if (!isMedium) 0.42f else if (hasFreshNote) 0.34f else 0.40f
-        val avatarSize = min(
-            availStageH * (if (isMedium) 0.90f else 0.94f),
-            width * widthCapFactor
-        ).coerceIn(dp(44f), dp(126f))
+        val actionsReserved = if (reserveActionsSpace) dp(if (isMedium) 43f else 35f) else 0f
+        val bottomReserved = when {
+            isMedium && snapshot.showAvailability && snapshot.showLabels -> dp(48f)
+            isMedium && (snapshot.showAvailability || snapshot.showLabels) -> dp(33f)
+            isMedium -> dp(19f)
+            else -> dp(21f)
+        }
 
-        // Vertically center the [avatars + footer] block cleanly above optional bottom buttons.
+        val contentTop = topOffset + smallBubbleResv
+        val availStageH = max(dp(42f), (height - actionsReserved - bottomReserved - dp(6f)) - contentTop)
+        val widthCapFactor = if (!isMedium) 0.42f else if (hasFreshNote) 0.34f else 0.39f
+        val avatarSize = min(
+            availStageH * (if (isMedium) 0.94f else 0.96f),
+            width * widthCapFactor
+        ).coerceIn(dp(44f), dp(122f))
+
         val usedH = avatarSize + bottomReserved
-        val freeY = max(0f, (height - actionsReserved - contentTop - dp(6f)) - usedH)
+        val freeY = max(0f, (height - actionsReserved - contentTop - dp(4f)) - usedH)
         val stageTop = contentTop + freeY / 2f
         val stageBottom = stageTop + avatarSize
 
-        // RTL visual parity with HomeScreen: Partner on Left, Me on Right.
-        // Give Medium widget slightly wider center sky gap when an active note bubble is visible.
         val partnerCx = width * (if (hasFreshNote && isMedium) 0.22f else 0.26f)
         val myCx = width * (if (hasFreshNote && isMedium) 0.78f else 0.74f)
         val avatarCy = stageBottom - avatarSize / 2f
@@ -600,24 +834,49 @@ object BetweenUsWidgetHelper {
         val boyOutfit = if (snapshot.myAvatar == "boy") snapshot.myOutfit else snapshot.partnerOutfit
         val girlOutfit = if (snapshot.myAvatar == "girl") snapshot.myOutfit else snapshot.partnerOutfit
         val heartCy = if (hasFreshNote && isMedium) {
-            stageBottom - avatarSize * (if (pendingLabel.isNotEmpty()) 0.20f else 0.22f)
+            stageBottom - avatarSize * 0.21f
         } else {
             avatarCy
         }
 
         if (togetherKey != null && togetherRes != null && !hasFreshNote) {
-            val togetherScale = if (pendingLabel.isNotEmpty()) 0.86f else 0.94f
-            val togetherBox = min(availStageH * togetherScale, width * 0.64f).coerceIn(dp(64f), dp(144f))
-            val togetherCy = avatarCy - dp(4f)
-            drawHalo(canvas, width * 0.5f, togetherCy, togetherBox * 0.58f, "girl")
+            val togetherBox = min(availStageH * 0.86f, width * 0.58f).coerceIn(dp(58f), dp(132f))
+            val togetherCy = avatarCy + dp(4f)
+            drawHalo(canvas, width * 0.5f, togetherCy, togetherBox * 0.58f, "girl", palette)
             val togetherBmp = loadAndRecolorTogether(context, togetherKey, togetherRes, boyOutfit, girlOutfit)
             drawBitmapInBox(canvas, togetherBmp, width * 0.5f, togetherCy, togetherBox)
-        } else {
-            // 3. Soft radial halos behind characters
-            drawHalo(canvas, partnerCx, avatarCy, avatarSize * 0.62f, snapshot.partnerAvatar)
-            drawHalo(canvas, myCx, avatarCy, avatarSize * 0.62f, snapshot.myAvatar)
 
-            // 4. Recolored character bitmaps
+            if (isMedium && pendingLabel.isEmpty()) {
+                val pillText = "مع بعض دلوقتي 🤍"
+                val pillPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = palette.accentOnSurface
+                    textSize = dp(8.2f)
+                    typeface = tf
+                    textAlign = Paint.Align.CENTER
+                }
+                val pw = pillPaint.measureText(pillText) + dp(14f)
+                val ph = dp(15f)
+                val py = dp(6f)
+                val pRect = RectF(width * 0.5f - pw / 2f, py, width * 0.5f + pw / 2f, py + ph)
+                canvas.drawRoundRect(
+                    pRect, ph / 2f, ph / 2f,
+                    Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(palette.pillBg, 220) }
+                )
+                canvas.drawRoundRect(
+                    pRect, ph / 2f, ph / 2f,
+                    Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                        style = Paint.Style.STROKE
+                        strokeWidth = dp(0.9f)
+                        color = withAlpha(palette.accent, 155)
+                    }
+                )
+                val fm = pillPaint.fontMetrics
+                canvas.drawText(pillText, width * 0.5f, pRect.centerY() - (fm.ascent + fm.descent) / 2f, pillPaint)
+            }
+        } else {
+            drawHalo(canvas, partnerCx, avatarCy, avatarSize * 0.60f, snapshot.partnerAvatar, palette)
+            drawHalo(canvas, myCx, avatarCy, avatarSize * 0.60f, snapshot.myAvatar, palette)
+
             val partnerPair = resolveScenePair(snapshot.partnerAvatar, snapshot.partnerActivity, snapshot.partnerMood)
             val myPair = resolveScenePair(snapshot.myAvatar, snapshot.myActivity, snapshot.myMood)
 
@@ -627,24 +886,25 @@ object BetweenUsWidgetHelper {
             drawBitmapInBox(canvas, partnerBmp, partnerCx, avatarCy, avatarSize)
             drawBitmapInBox(canvas, myBmp, myCx, avatarCy, avatarSize)
 
-            // 5. Glowing center heart (lowered cleanly below speech bubble when active)
             val heartCx = width * 0.50f
             val heartGlow = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 shader = RadialGradient(
                     heartCx, heartCy, dp(18f),
-                    intArrayOf(Color.argb(120, 150, 129, 217), Color.TRANSPARENT),
+                    intArrayOf(
+                        withAlpha(palette.glow, if (palette.isLight) 65 else 125),
+                        Color.TRANSPARENT
+                    ),
                     null,
                     Shader.TileMode.CLAMP
                 )
             }
             canvas.drawCircle(heartCx, heartCy, dp(18f), heartGlow)
-            drawHeart(canvas, heartCx, heartCy, dp(if (isMedium) 8f else 6.5f), Color.parseColor("#C7B8F5"))
+            drawHeart(canvas, heartCx, heartCy, dp(if (isMedium) 7.5f else 6.2f), palette.heart)
         }
 
-        // 6. Speech bubble tucked into the clear upper-center sky zone beside the sender's head
         if (hasFreshNote) {
             val fromMe = snapshot.latestNoteSender != "partner"
-            val bubbleBorder = Color.parseColor(if (fromMe) "#4DA6C0" else "#A996EA")
+            val bubbleBorder = if (fromMe) palette.bubbleMe else palette.bubblePartner
             if (isMedium) {
                 val partnerHeadEdge = partnerCx + avatarSize * 0.24f
                 val myHeadEdge = myCx - avatarSize * 0.24f
@@ -660,7 +920,9 @@ object BetweenUsWidgetHelper {
                     anchorHeadX = if (fromMe) myCx else partnerCx,
                     widgetW = width.toFloat(),
                     pointsRight = fromMe,
+                    bgColor = withAlpha(palette.bubbleBg, if (palette.isLight) 244 else 232),
                     borderColor = bubbleBorder,
+                    textColor = palette.textPrimary,
                     dp = ::dp
                 )
             } else {
@@ -672,46 +934,108 @@ object BetweenUsWidgetHelper {
                     anchorX = targetHeadX,
                     widgetW = width.toFloat(),
                     topY = topOffset + dp(1f),
+                    bgColor = withAlpha(palette.bubbleBg, if (palette.isLight) 244 else 232),
                     borderColor = bubbleBorder,
+                    textColor = palette.textPrimary,
                     dp = ::dp
                 )
             }
         }
 
-        // 7. Names, availability dots, activity·mood labels, sync time
+        // Names + ringed availability dot (Small) or name + availability pill (Medium)
         val namePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#F5F3FF")
-            textSize = dp(if (isMedium) 11.5f else 10f)
+            color = palette.textPrimary
+            textSize = dp(if (isMedium) 11f else 9.8f)
             typeface = tf
         }
-        drawNameWithDot(canvas, partnerCx, stageBottom + dp(14f), snapshot.partnerName, snapshot.partnerAvailability, namePaint, ::dp)
-        drawNameWithDot(canvas, myCx, stageBottom + dp(14f), snapshot.myName, snapshot.myAvailability, namePaint, ::dp)
-
+        val nameBaseline = stageBottom + dp(12f)
         if (isMedium) {
-            val statusPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = Color.parseColor("#D5D1EC")
-                textSize = dp(9.5f)
-                typeface = tf
-                textAlign = Paint.Align.CENTER
-            }
-            val pStatus = "${activityLabel(snapshot.partnerActivity, snapshot.partnerAvatar)} · ${moodLabel(snapshot.partnerMood, snapshot.partnerAvatar)}"
-            val mStatus = "${activityLabel(snapshot.myActivity, snapshot.myAvatar)} · ${moodLabel(snapshot.myMood, snapshot.myAvatar)}"
-            val statusMaxW = min(width * 0.42f, (min(partnerCx, width - myCx) - dp(6f)) * 2f)
-            canvas.drawText(ellipsize(pStatus, statusPaint, statusMaxW), partnerCx, stageBottom + dp(24f), statusPaint)
-            canvas.drawText(ellipsize(mStatus, statusPaint, statusMaxW), myCx, stageBottom + dp(24f), statusPaint)
+            drawNameWithDot(canvas, partnerCx, nameBaseline, snapshot.partnerName, snapshot.partnerAvailability, palette, namePaint, showDot = !snapshot.showAvailability, dp = ::dp)
+            drawNameWithDot(canvas, myCx, nameBaseline, snapshot.myName, snapshot.myAvailability, palette, namePaint, showDot = !snapshot.showAvailability, dp = ::dp)
 
-            val (syncText, stale) = formatSyncLabel(snapshot.lastSyncAtMillis)
-            val syncPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-                color = if (stale) Color.parseColor("#F5C84B") else Color.argb(190, 213, 209, 236)
-                textSize = dp(8.5f)
-                typeface = tf
-                textAlign = Paint.Align.CENTER
+            var nextY = nameBaseline + dp(4f)
+            if (snapshot.showAvailability) {
+                val pillH = dp(14.5f)
+                drawAvailabilityPill(canvas, partnerCx, nextY, pillH, snapshot.partnerAvailability, snapshot.partnerAvatar, palette, tf, ::dp)
+                drawAvailabilityPill(canvas, myCx, nextY, pillH, snapshot.myAvailability, snapshot.myAvatar, palette, tf, ::dp)
+                nextY += pillH + dp(2f)
             }
-            val syncY = min(height - actionsReserved - dp(5f), stageBottom + dp(37f))
-            canvas.drawText(if (stale) "• $syncText" else syncText, width * 0.5f, syncY, syncPaint)
+            if (snapshot.showLabels) {
+                val statusPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+                    color = palette.textSecondary
+                    textSize = dp(8.8f)
+                    typeface = tf
+                    textAlign = Paint.Align.CENTER
+                }
+                val pBase = "${activityLabel(snapshot.partnerActivity, snapshot.partnerAvatar)} · ${moodLabel(snapshot.partnerMood, snapshot.partnerAvatar)}"
+                val mBase = "${activityLabel(snapshot.myActivity, snapshot.myAvatar)} · ${moodLabel(snapshot.myMood, snapshot.myAvatar)}"
+                val pRem = if (snapshot.showSync) formatRemaining(snapshot.partnerExpiresAtMillis, now) else ""
+                val mRem = if (snapshot.showSync) formatRemaining(snapshot.myExpiresAtMillis, now) else ""
+                val pText = if (pRem.isNotEmpty()) "$pBase · $pRem" else pBase
+                val mText = if (mRem.isNotEmpty()) "$mBase · $mRem" else mBase
+                val statusMaxW = min(width * 0.44f, (min(partnerCx, width - myCx) - dp(4f)) * 2f)
+                val labelBaseline = min(height - actionsReserved - dp(6f), nextY + dp(9.5f))
+                canvas.drawText(ellipsize(pText, statusPaint, statusMaxW), partnerCx, labelBaseline, statusPaint)
+                canvas.drawText(ellipsize(mText, statusPaint, statusMaxW), myCx, labelBaseline, statusPaint)
+            }
+        } else {
+            drawNameWithDot(canvas, partnerCx, nameBaseline, snapshot.partnerName, snapshot.partnerAvailability, palette, namePaint, showDot = snapshot.showAvailability, dp = ::dp)
+            drawNameWithDot(canvas, myCx, nameBaseline, snapshot.myName, snapshot.myAvailability, palette, namePaint, showDot = snapshot.showAvailability, dp = ::dp)
         }
 
         return out
+    }
+
+    private fun drawAvailabilityPill(
+        canvas: Canvas,
+        cx: Float,
+        topY: Float,
+        pillH: Float,
+        availability: String,
+        avatar: String,
+        palette: WidgetPalette,
+        tf: Typeface,
+        dp: (Float) -> Float
+    ) {
+        val label = availabilityShortLabel(availability, avatar)
+        val dotColor = availabilityColor(availability, palette)
+        val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = palette.textPrimary
+            textSize = dp(7.8f)
+            typeface = tf
+            textAlign = Paint.Align.LEFT
+        }
+        val textW = textPaint.measureText(label)
+        val dotR = dp(2.7f)
+        val gap = dp(3.5f)
+        val padH = dp(6.5f)
+        val pillW = padH * 2f + dotR * 2f + gap + textW
+        val rect = RectF(cx - pillW / 2f, topY, cx + pillW / 2f, topY + pillH)
+        val r = pillH / 2f
+
+        canvas.drawRoundRect(
+            rect, r, r,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = withAlpha(palette.pillBg, if (palette.isLight) 235 else 198)
+            }
+        )
+        canvas.drawRoundRect(
+            rect, r, r,
+            Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = dp(0.9f)
+                color = withAlpha(dotColor, 150)
+            }
+        )
+
+        val dotCx = rect.left + padH + dotR
+        val dotCy = rect.centerY()
+        canvas.drawCircle(dotCx, dotCy, dotR + dp(1.4f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(dotColor, 65) })
+        canvas.drawCircle(dotCx, dotCy, dotR, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = dotColor })
+
+        val fm = textPaint.fontMetrics
+        val textBaseline = rect.centerY() - (fm.ascent + fm.descent) / 2f
+        canvas.drawText(label, dotCx + dotR + gap, textBaseline, textPaint)
     }
 
     private fun momentBadgeBgRes(snapshot: WidgetSnapshot): Int = when {
@@ -755,30 +1079,20 @@ object BetweenUsWidgetHelper {
             MAX_ANIM_FRAME_BYTES
         )
         fun dp(v: Float): Float = v * scale
+        val palette = snapshot.palette
         val out = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
 
-        val idx = frameIndex.coerceIn(0, 1)
-        val pulse = floatArrayOf(0.96f, 1.03f)[idx]
-        val glowAlpha = intArrayOf(105, 178)[idx]
-        val bobY = floatArrayOf(dp(3.0f), -dp(3.5f))[idx]
+        val idx = frameIndex.coerceIn(0, 3)
+        // Smooth 4-frame heartbeat pulse & vertical float
+        val pulse = floatArrayOf(0.95f, 1.01f, 1.05f, 0.99f)[idx]
+        val glowAlpha = intArrayOf(80, 128, 175, 118)[idx]
+        val bobY = floatArrayOf(dp(2.5f), -dp(1.2f), -dp(3.5f), dp(0.6f))[idx]
+        val heartLift = floatArrayOf(0f, -dp(5f), -dp(10f), -dp(4f))[idx]
 
-        // Subtle starry sky dots for visual continuity with normal widget
-        val starPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
-        val stars = arrayOf(
-            floatArrayOf(0.09f, 0.15f, 1.4f, 160f),
-            floatArrayOf(0.27f, 0.09f, 1.1f, 125f),
-            floatArrayOf(0.73f, 0.10f, 1.2f, 140f),
-            floatArrayOf(0.14f, 0.79f, 1.0f, 110f),
-            floatArrayOf(0.86f, 0.76f, 1.1f, 120f)
-        )
-        for (s in stars) {
-            starPaint.color = Color.argb(s[3].toInt(), 245, 243, 255)
-            canvas.drawCircle(width * s[0], height * s[1], dp(s[2]), starPaint)
-        }
+        drawThemedCardAndSky(canvas, width, height, palette, ::dp, starPhase = idx)
 
-        // Native TextView (@id/widget_moment_badge) renders vector-sharp Arabic badge above stageTop
-        val stageTop = dp(if (isMedium) 38f else 30f)
+        val stageTop = dp(if (isMedium) 36f else 28f)
         val stageBottom = height - dp(8f)
         val stageCy = (stageTop + stageBottom) / 2f
         val availH = max(dp(48f), stageBottom - stageTop)
@@ -802,21 +1116,17 @@ object BetweenUsWidgetHelper {
         }
 
         val auraRadius = min(availH * 0.62f, width * 0.42f) * pulse
+        val auraBase = if (snapshot.activeMomentStatus == "rejected") palette.textSecondary else palette.glow
         val auraPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            val auraRgb = if (snapshot.activeMomentStatus == "rejected") {
-                Color.rgb(122, 134, 188)
-            } else {
-                Color.rgb(150, 129, 217)
-            }
             shader = RadialGradient(
                 width * 0.5f,
                 stageCy,
                 max(10f, auraRadius),
                 intArrayOf(
-                    Color.argb(glowAlpha, Color.red(auraRgb), Color.green(auraRgb), Color.blue(auraRgb)),
+                    withAlpha(auraBase, if (palette.isLight) glowAlpha / 2 else glowAlpha),
                     Color.TRANSPARENT
                 ),
-                floatArrayOf(0.25f, 1.0f),
+                floatArrayOf(0.22f, 1.0f),
                 Shader.TileMode.CLAMP
             )
         }
@@ -830,20 +1140,20 @@ object BetweenUsWidgetHelper {
                 null
             }
             val boxSize = min(availH * 0.96f, width * 0.72f).coerceIn(dp(58f), dp(148f)) * pulse
-            drawBitmapInBox(canvas, gestureBmp, width * 0.5f, stageCy + bobY * 0.4f, boxSize)
+            drawBitmapInBox(canvas, gestureBmp, width * 0.5f, stageCy + bobY * 0.35f, boxSize)
 
-            // Animated rising hearts / sparkles around gesture scene
             if (snapshot.activeMomentStatus == "accepted") {
-                val heartColor = if (frameIndex == 1) Color.parseColor("#F5C84B") else Color.parseColor("#E89AB8")
-                drawHeart(canvas, width * 0.22f, stageCy - dp(18f) + bobY, dp(6.5f) * pulse, heartColor)
-                drawHeart(canvas, width * 0.78f, stageCy - dp(14f) - bobY, dp(6f) * pulse, Color.parseColor("#C7B8F5"))
-                drawSparkle(canvas, width * 0.17f, stageCy + dp(12f) - bobY, dp(4.5f), Color.parseColor("#F5C84B"))
-                drawSparkle(canvas, width * 0.83f, stageCy + dp(10f) + bobY, dp(4.5f), Color.parseColor("#F5C84B"))
+                val h1Color = if (idx % 2 == 0) palette.availDnd else palette.heart
+                val h2Color = if (idx % 2 == 1) palette.availReplyLater else palette.accent
+                drawHeart(canvas, width * 0.20f, stageCy - dp(12f) + heartLift, dp(6.2f) * pulse, h1Color)
+                drawHeart(canvas, width * 0.80f, stageCy - dp(8f) - heartLift * 0.8f, dp(5.8f) * pulse, h2Color)
+                drawHeart(canvas, width * 0.26f, stageTop + dp(14f) + heartLift * 0.6f, dp(5.0f) * pulse, h1Color)
+                drawSparkle(canvas, width * 0.14f, stageCy + dp(14f) - bobY, dp(4.5f), palette.availReplyLater)
+                drawSparkle(canvas, width * 0.86f, stageCy + dp(12f) + bobY, dp(4.5f), palette.availReplyLater)
             } else {
-                drawHeart(canvas, width * 0.5f, stageTop + dp(10f) + bobY, dp(5.5f), Color.parseColor("#A996EA"))
+                drawHeart(canvas, width * 0.5f, stageTop + dp(10f) + bobY, dp(5.2f), palette.accent)
             }
         } else {
-            // Warm interactions (cheer_up, im_here, thinking_of_you, good_night): animate both characters
             val partnerPair = resolveScenePair(snapshot.partnerAvatar, snapshot.partnerActivity, snapshot.partnerMood)
             val myPair = resolveScenePair(snapshot.myAvatar, snapshot.myActivity, snapshot.myMood)
             val partnerBmp = loadAndRecolorCharacter(context, partnerPair.first, partnerPair.second, snapshot.partnerAvatar, snapshot.partnerOutfit)
@@ -852,19 +1162,18 @@ object BetweenUsWidgetHelper {
             val avatarSize = min(availH * 0.92f, width * 0.38f).coerceIn(dp(44f), dp(116f))
             val partnerCx = width * 0.30f
             val myCx = width * 0.70f
-            drawHalo(canvas, partnerCx, stageCy, avatarSize * 0.60f * pulse, snapshot.partnerAvatar)
-            drawHalo(canvas, myCx, stageCy, avatarSize * 0.60f * pulse, snapshot.myAvatar)
+            drawHalo(canvas, partnerCx, stageCy, avatarSize * 0.60f * pulse, snapshot.partnerAvatar, palette)
+            drawHalo(canvas, myCx, stageCy, avatarSize * 0.60f * pulse, snapshot.myAvatar, palette)
             drawBitmapInBox(canvas, partnerBmp, partnerCx, stageCy + bobY * 0.35f, avatarSize)
             drawBitmapInBox(canvas, myBmp, myCx, stageCy - bobY * 0.35f, avatarSize)
 
             val accent = when (snapshot.activeMomentType) {
-                "cheer_up", "good_night" -> Color.parseColor("#F5C84B")
-                else -> Color.parseColor("#C7B8F5")
+                "cheer_up", "good_night" -> palette.availReplyLater
+                else -> palette.heart
             }
-            drawHeart(canvas, width * 0.5f, stageCy, dp(8.5f) * pulse, accent)
-            drawSparkle(canvas, width * 0.14f, stageCy - dp(16f) + bobY, dp(5f) * pulse, Color.parseColor("#F5C84B"))
-            drawSparkle(canvas, width * 0.86f, stageCy - dp(16f) - bobY, dp(5f) * pulse, Color.parseColor("#F5C84B"))
-            drawSparkle(canvas, width * 0.50f, stageTop + dp(10f) - bobY, dp(4.5f), accent)
+            drawHeart(canvas, width * 0.5f, stageCy + heartLift * 0.35f, dp(8.5f) * pulse, accent)
+            drawSparkle(canvas, width * 0.14f, stageCy - dp(16f) + bobY, dp(5f) * pulse, palette.availReplyLater)
+            drawSparkle(canvas, width * 0.86f, stageCy - dp(16f) - bobY, dp(5f) * pulse, palette.availReplyLater)
         }
 
         return out
@@ -889,15 +1198,13 @@ object BetweenUsWidgetHelper {
         canvas.drawPath(path, paint)
     }
 
-    private fun drawHalo(canvas: Canvas, cx: Float, cy: Float, radius: Float, avatar: String) {
-        val color = if (avatar == "girl") Color.parseColor("#9681D9") else Color.parseColor("#3365CA")
+    private fun drawHalo(canvas: Canvas, cx: Float, cy: Float, radius: Float, avatar: String, palette: WidgetPalette) {
+        val color = if (avatar == "girl") palette.haloGirl else palette.haloBoy
+        val centerAlpha = if (palette.isLight) 42 else 82
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             shader = RadialGradient(
                 cx, cy, radius,
-                intArrayOf(
-                    Color.argb(82, Color.red(color), Color.green(color), Color.blue(color)),
-                    Color.TRANSPARENT
-                ),
+                intArrayOf(withAlpha(color, centerAlpha), Color.TRANSPARENT),
                 floatArrayOf(0.25f, 1.0f),
                 Shader.TileMode.CLAMP
             )
@@ -933,22 +1240,28 @@ object BetweenUsWidgetHelper {
         baselineY: Float,
         name: String,
         availability: String,
+        palette: WidgetPalette,
         paint: TextPaint,
+        showDot: Boolean,
         dp: (Float) -> Float
     ) {
-        val label = ellipsize(name, paint, dp(88f))
+        val label = ellipsize(name, paint, dp(96f))
+        if (!showDot) {
+            paint.textAlign = Paint.Align.CENTER
+            canvas.drawText(label, cx, baselineY, paint)
+            return
+        }
         val textW = paint.measureText(label)
-        val dotR = dp(3.2f)
+        val dotR = dp(3.0f)
         val gap = dp(4f)
         val totalW = textW + gap + dotR * 2f
         val startX = cx - totalW / 2f
 
-        val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = availabilityColor(availability)
-        }
+        val dotColor = availabilityColor(availability, palette)
         val fm = paint.fontMetrics
         val midY = baselineY + (fm.ascent + fm.descent) / 2f
-        canvas.drawCircle(startX + dotR, midY, dotR, dotPaint)
+        canvas.drawCircle(startX + dotR, midY, dotR + dp(1.4f), Paint(Paint.ANTI_ALIAS_FLAG).apply { color = withAlpha(dotColor, 65) })
+        canvas.drawCircle(startX + dotR, midY, dotR, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = dotColor })
         paint.textAlign = Paint.Align.LEFT
         canvas.drawText(label, startX + dotR * 2f + gap, baselineY, paint)
     }
@@ -959,10 +1272,11 @@ object BetweenUsWidgetHelper {
         maxBubbleW: Float,
         textSizeSp: Float,
         padX: Float,
+        textColor: Int,
         dp: (Float) -> Float
     ): Pair<StaticLayout, Float> {
         val textPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#F5F3FF")
+            color = textColor
             textSize = dp(textSizeSp)
             this.typeface = typeface
         }
@@ -991,7 +1305,9 @@ object BetweenUsWidgetHelper {
         anchorHeadX: Float,
         widgetW: Float,
         pointsRight: Boolean,
+        bgColor: Int,
         borderColor: Int,
+        textColor: Int,
         dp: (Float) -> Float
     ) {
         val tailW = dp(5.5f)
@@ -1004,7 +1320,9 @@ object BetweenUsWidgetHelper {
                 anchorX = anchorHeadX,
                 widgetW = widgetW,
                 topY = topLimit,
+                bgColor = bgColor,
                 borderColor = borderColor,
+                textColor = textColor,
                 dp = dp
             )
             return
@@ -1012,8 +1330,8 @@ object BetweenUsWidgetHelper {
 
         val padX = dp(7f)
         val padY = dp(4f)
-        val maxBubbleW = min(availW, dp(136f))
-        val (layout, lineMaxW) = measureSpeechBubble(text, typeface, maxBubbleW, 8.8f, padX, dp)
+        val maxBubbleW = min(availW, dp(140f))
+        val (layout, lineMaxW) = measureSpeechBubble(text, typeface, maxBubbleW, 8.6f, padX, textColor, dp)
         val bubbleW = min(availW, max(dp(38f), lineMaxW + padX * 2f))
         val bubbleH = layout.height + padY * 2f
 
@@ -1029,11 +1347,9 @@ object BetweenUsWidgetHelper {
         val clampedBottomTop = max(topLimit, maxBubbleBottom - bubbleH)
         val top = min(max(topLimit, anchorY - bubbleH / 2f), clampedBottomTop)
         val rect = RectF(left, top, right, top + bubbleH)
-        val r = dp(9f)
+        val r = dp(10f)
 
-        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#E6102B54")
-        }
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = bgColor }
         val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = borderColor
             style = Paint.Style.STROKE
@@ -1088,24 +1404,24 @@ object BetweenUsWidgetHelper {
         anchorX: Float,
         widgetW: Float,
         topY: Float,
+        bgColor: Int,
         borderColor: Int,
+        textColor: Int,
         dp: (Float) -> Float
     ) {
         val padX = dp(7f)
         val padY = dp(4f)
         val maxBubbleW = widgetW - dp(12f)
-        val (layout, lineMaxW) = measureSpeechBubble(text, typeface, maxBubbleW, 8.8f, padX, dp)
+        val (layout, lineMaxW) = measureSpeechBubble(text, typeface, maxBubbleW, 8.4f, padX, textColor, dp)
         val bubbleW = min(maxBubbleW, max(dp(36f), lineMaxW + padX * 2f))
         val bubbleH = layout.height + padY * 2f
         val tailH = dp(5f)
 
         val left = (anchorX - bubbleW / 2f).coerceIn(dp(6f), widgetW - bubbleW - dp(6f))
         val rect = RectF(left, topY, left + bubbleW, topY + bubbleH)
-        val r = dp(9f)
+        val r = dp(10f)
 
-        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.parseColor("#E6102B54")
-        }
+        val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = bgColor }
         val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = borderColor
             style = Paint.Style.STROKE

@@ -1220,6 +1220,120 @@ abstract class AppLocalizations {
   /// **'Sunlit peach with warm terracotta'**
   String get appearancePeachGlowSubtitle;
 
+  /// No description provided for @settingsWidget.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget Appearance'**
+  String get settingsWidget;
+
+  /// No description provided for @settingsWidgetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize your home-screen widget look & details'**
+  String get settingsWidgetSubtitle;
+
+  /// No description provided for @widgetSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget Appearance'**
+  String get widgetSettingsTitle;
+
+  /// No description provided for @widgetPreviewDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Design preview — final native widget renders on your home screen'**
+  String get widgetPreviewDisclaimer;
+
+  /// No description provided for @widgetSizeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get widgetSizeMedium;
+
+  /// No description provided for @widgetSizeSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get widgetSizeSmall;
+
+  /// No description provided for @widgetFollowAppTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow App Theme'**
+  String get widgetFollowAppTheme;
+
+  /// No description provided for @widgetFollowAppThemeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Updates automatically whenever the app theme changes'**
+  String get widgetFollowAppThemeSubtitle;
+
+  /// No description provided for @widgetCustomThemeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Widget Theme'**
+  String get widgetCustomThemeLabel;
+
+  /// No description provided for @widgetContentSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Display Details'**
+  String get widgetContentSection;
+
+  /// No description provided for @widgetShowNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Show latest note bubble'**
+  String get widgetShowNote;
+
+  /// No description provided for @widgetShowAvailability.
+  ///
+  /// In en, this message translates to:
+  /// **'Show availability badge'**
+  String get widgetShowAvailability;
+
+  /// No description provided for @widgetShowLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Show activity & mood'**
+  String get widgetShowLabels;
+
+  /// No description provided for @widgetShowSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Show sync time & countdown'**
+  String get widgetShowSync;
+
+  /// No description provided for @widgetAnimEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Hug & kiss animation'**
+  String get widgetAnimEnabled;
+
+  /// No description provided for @widgetAnimEnabledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smooth 4-frame motion inside the widget when accepted'**
+  String get widgetAnimEnabledSubtitle;
+
+  /// No description provided for @widgetPinButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Pin Widget to Home Screen'**
+  String get widgetPinButton;
+
+  /// No description provided for @widgetPinRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Widget pin prompt sent'**
+  String get widgetPinRequested;
+
+  /// No description provided for @widgetPinUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Direct pinning is unsupported — add the widget from your launcher'**
+  String get widgetPinUnsupported;
+
   /// No description provided for @settingsAccountSection.
   ///
   /// In en, this message translates to:

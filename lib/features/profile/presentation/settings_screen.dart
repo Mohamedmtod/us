@@ -518,6 +518,18 @@ class SettingsScreen extends ConsumerWidget {
                     const Divider(height: 1),
                     ListTile(
                       leading: const ExcludeSemantics(
+                        child: Icon(AppIcons.widget),
+                      ),
+                      title: Text(l10n.settingsWidget),
+                      subtitle: Text(l10n.settingsWidgetSubtitle),
+                      trailing: const ExcludeSemantics(
+                        child: Icon(AppIcons.chevron),
+                      ),
+                      onTap: () => context.push('/widget_settings'),
+                    ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const ExcludeSemantics(
                         child: Icon(AppIcons.notifications),
                       ),
                       title: Text(l10n.settingsNotificationsTitle),
