@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -205,7 +206,7 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                                           children: [
                                             ExcludeSemantics(
                                               child: Icon(
-                                                Icons.mark_email_unread_rounded,
+                                                AppIcons.markEmailUnread,
                                                 size: 64,
                                                 color: context.starry.accent,
                                               ),
@@ -235,7 +236,7 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                                             children: [
                                               ExcludeSemantics(
                                                 child: Icon(
-                                                  Icons.drafts_rounded,
+                                                  AppIcons.drafts,
                                                   size: 48,
                                                   color: context.starry.accent,
                                                 ),

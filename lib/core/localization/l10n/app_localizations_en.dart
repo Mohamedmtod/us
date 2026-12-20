@@ -416,7 +416,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sweetJarTitle => 'Sweet Jar';
 
   @override
-  String get sweetJarDrawButton => 'Draw a Note ✨';
+  String get sweetJarDrawButton => 'Draw a Note';
 
   @override
   String get sweetJarDrawAgainButton => 'Draw Another';

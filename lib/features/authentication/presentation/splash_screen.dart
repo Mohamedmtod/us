@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -86,7 +87,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             children: [
               ExcludeSemantics(
                 child: Icon(
-                  Icons.favorite_rounded,
+                  AppIcons.heartFill,
                   size: 56,
                   color: context.starry.accent,
                 ),

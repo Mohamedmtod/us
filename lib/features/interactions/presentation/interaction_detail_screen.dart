@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -212,7 +213,7 @@ class _InteractionDetailScreenState
                         else
                           ExcludeSemantics(
                             child: Icon(
-                              Icons.favorite_rounded,
+                              AppIcons.heartFill,
                               size: 56,
                               color: tokens.accent,
                             ),
@@ -263,7 +264,7 @@ class _InteractionDetailScreenState
                             icon: ExcludeSemantics(
                               child: Icon(
                                 _sentBack
-                                    ? Icons.check_rounded
+                                    ? AppIcons.check
                                     : interactionIcon(item.interactionType),
                               ),
                             ),

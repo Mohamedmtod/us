@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
@@ -105,7 +106,7 @@ class StarryHomeBrandTitle extends StatelessWidget {
             ),
           ),
           child: Icon(
-            Icons.favorite_rounded,
+            AppIcons.heartFill,
             size: 16,
             color: tokens.accentOnSurface,
           ),

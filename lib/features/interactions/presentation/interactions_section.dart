@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -87,17 +88,17 @@ String localizedInteractionActionCta(
 IconData interactionIcon(InteractionType type) {
   switch (type) {
     case InteractionType.hug:
-      return Icons.volunteer_activism_outlined;
+      return AppIcons.careHeart;
     case InteractionType.kiss:
-      return Icons.favorite_rounded;
+      return AppIcons.heartFill;
     case InteractionType.cheerUp:
-      return Icons.auto_awesome_outlined;
+      return AppIcons.sparkles;
     case InteractionType.imHere:
-      return Icons.handshake_outlined;
+      return AppIcons.handshake;
     case InteractionType.thinkingOfYou:
-      return Icons.cloud_outlined;
+      return AppIcons.cloud;
     case InteractionType.goodNight:
-      return Icons.nights_stay_outlined;
+      return AppIcons.moon;
   }
 }
 
@@ -168,13 +169,13 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
                     minTileHeight: 48,
                     leading: ExcludeSemantics(
                       child: Icon(
-                        Icons.favorite_rounded,
+                        AppIcons.heartFill,
                         color: context.starry.accentOnSurface,
                       ),
                     ),
                     title: Text(l10n.kissVariantCheek),
                     trailing: const ExcludeSemantics(
-                      child: Icon(Icons.chevron_right_rounded),
+                      child: Icon(AppIcons.chevron),
                     ),
                     onTap: () {
                       AppHaptics.tap();
@@ -188,13 +189,13 @@ class _InteractionsSectionState extends ConsumerState<InteractionsSection> {
                     minTileHeight: 48,
                     leading: ExcludeSemantics(
                       child: Icon(
-                        Icons.volunteer_activism_rounded,
+                        AppIcons.careHeartFill,
                         color: context.starry.accentOnSurface,
                       ),
                     ),
                     title: Text(l10n.kissVariantHead),
                     trailing: const ExcludeSemantics(
-                      child: Icon(Icons.chevron_right_rounded),
+                      child: Icon(AppIcons.chevron),
                     ),
                     onTap: () {
                       AppHaptics.tap();
@@ -412,7 +413,7 @@ class _IncomingInteractionBanner extends StatelessWidget {
             children: [
               ExcludeSemantics(
                 child: Icon(
-                  Icons.favorite_rounded,
+                  AppIcons.heartFill,
                   color: context.starry.accentOnSurface,
                 ),
               ),

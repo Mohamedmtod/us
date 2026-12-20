@@ -440,7 +440,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sweetJarTitle => 'برطمان الكلام الحلو';
 
   @override
-  String get sweetJarDrawButton => 'سحب رسالة ✨';
+  String get sweetJarDrawButton => 'سحب رسالة';
 
   @override
   String get sweetJarDrawAgainButton => 'سحب رسالة تانية';

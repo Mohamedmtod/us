@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lottie/lottie.dart';
@@ -50,7 +51,7 @@ class LottieFx extends StatelessWidget {
     required this.animate,
     this.size = 44,
     this.repeat = true,
-    this.fallbackIcon = Icons.auto_awesome_rounded,
+    this.fallbackIcon = AppIcons.sparklesFill,
     this.fallbackColor,
   });
 

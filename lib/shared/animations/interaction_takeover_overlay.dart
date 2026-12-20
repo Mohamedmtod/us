@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -76,7 +77,7 @@ class _InteractionTakeoverOverlayState
             animate: widget.animate,
             size: 108,
             repeat: true,
-            fallbackIcon: Icons.favorite_rounded,
+            fallbackIcon: AppIcons.heartFill,
           ),
           const SizedBox(height: 12),
           Text(

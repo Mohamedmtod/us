@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -24,15 +25,15 @@ import '../../../shared/widgets/starry_backdrop.dart';
 IconData _sweetJarCategoryIcon(SweetJarCategory category) {
   switch (category) {
     case SweetJarCategory.general:
-      return Icons.auto_awesome_outlined;
+      return AppIcons.sparkles;
     case SweetJarCategory.missMe:
-      return Icons.favorite_outline_rounded;
+      return AppIcons.heart;
     case SweetJarCategory.sad:
-      return Icons.volunteer_activism_outlined;
+      return AppIcons.careHeart;
     case SweetJarCategory.studying:
-      return Icons.menu_book_rounded;
+      return AppIcons.book;
     case SweetJarCategory.morning:
-      return Icons.wb_sunny_outlined;
+      return AppIcons.sun;
   }
 }
 
@@ -436,11 +437,12 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                             ),
                             const SizedBox(height: 12),
                           ],
-                          FilledButton(
+                          FilledButton.icon(
                             onPressed: filteredNotes.isEmpty
                                 ? null
                                 : () => _drawRandom(allNotes),
-                            child: Text(
+                            icon: const Icon(AppIcons.sparklesFill, size: 18),
+                            label: Text(
                               _drawnNote == null
                                   ? l10n.sweetJarDrawButton
                                   : l10n.sweetJarDrawAgainButton,
@@ -539,7 +541,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                                     tooltip: l10n.sweetJarEditTitle,
                                     color: context.starry.textSecondary
                                         .withValues(alpha: 0.78),
-                                    icon: const Icon(Icons.edit_outlined),
+                                    icon: const Icon(AppIcons.edit),
                                     onPressed: () =>
                                         _openEditor(existing: note),
                                   ),
@@ -547,7 +549,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                                     tooltip: l10n.sweetJarDeleteConfirm,
                                     color: context.starry.textSecondary
                                         .withValues(alpha: 0.78),
-                                    icon: const Icon(Icons.delete_outline),
+                                    icon: const Icon(AppIcons.delete),
                                     onPressed: () => _confirmDelete(note),
                                   ),
                                 ],
@@ -587,7 +589,7 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
       floatingActionButton: (couple != null && couple.isPaired)
           ? FloatingActionButton.extended(
               onPressed: () => _openEditor(),
-              icon: const Icon(Icons.edit_note_rounded),
+              icon: const Icon(AppIcons.editNote),
               label: Text(l10n.sweetJarAddButton),
             )
           : null,

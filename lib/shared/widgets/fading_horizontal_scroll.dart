@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../animations/day_night_ambience.dart';
@@ -39,12 +40,12 @@ class FadingHorizontalScroll extends StatelessWidget {
 IconData ambienceGreetingIcon(DateTime localNow) {
   switch (DayNightAmbience.phaseForHour(localNow.hour)) {
     case DayPhase.morning:
-      return Icons.wb_sunny_outlined;
+      return AppIcons.sun;
     case DayPhase.afternoon:
-      return Icons.wb_sunny_rounded;
+      return AppIcons.sunFill;
     case DayPhase.sunset:
-      return Icons.wb_twilight_rounded;
+      return AppIcons.twilight;
     case DayPhase.night:
-      return Icons.nights_stay_outlined;
+      return AppIcons.moon;
   }
 }

@@ -869,7 +869,7 @@ abstract class AppLocalizations {
   /// No description provided for @sweetJarDrawButton.
   ///
   /// In en, this message translates to:
-  /// **'Draw a Note ✨'**
+  /// **'Draw a Note'**
   String get sweetJarDrawButton;
 
   /// No description provided for @sweetJarDrawAgainButton.

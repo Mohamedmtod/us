@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:between_us/core/constants/activity_ids.dart';
 import 'package:between_us/core/constants/availability_ids.dart';
 import 'package:between_us/core/constants/mood_ids.dart';
@@ -362,10 +363,10 @@ void main() {
     expect(find.text('My own sweet note'), findsOneWidget);
     expect(find.text('Partner sweet note'), findsOneWidget);
     // Only 1 Edit button and 1 Delete button (for u1's own note, NOT u2's)
-    expect(find.byIcon(Icons.edit_outlined), findsOneWidget);
-    expect(find.byIcon(Icons.delete_outline), findsOneWidget);
+    expect(find.byIcon(AppIcons.edit), findsOneWidget);
+    expect(find.byIcon(AppIcons.delete), findsOneWidget);
 
-    await tester.tap(find.text('Draw a Note ✨'));
+    await tester.tap(find.text('Draw a Note'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Draw Another'), findsOneWidget);
@@ -463,7 +464,7 @@ void main() {
     expect(find.byType(TogetherCharacterRenderer), findsOneWidget);
     expect(find.byType(SyncMagicConnector), findsOneWidget);
     expect(find.text('نفس الإحساس دلوقتي 🤍'), findsOneWidget);
-    expect(find.byIcon(Icons.auto_awesome_outlined), findsOneWidget);
+    expect(find.byIcon(AppIcons.sparkles), findsOneWidget);
 
     await tester.pumpWidget(buildHome(false));
     await tester.pump();

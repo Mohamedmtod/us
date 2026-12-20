@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:between_us/core/constants/interaction_types.dart';
 import 'package:between_us/core/constants/sweet_jar_categories.dart';
 import 'package:between_us/data/models/interaction_model.dart';
@@ -32,8 +33,8 @@ void main() {
           expect(find.byType(StarryHomeBrandTitle), findsOneWidget);
           expect(find.byType(StarryGlassActionCluster), findsOneWidget);
           expect(find.text('بينّا'), findsOneWidget);
-          expect(find.byIcon(Icons.auto_awesome_outlined), findsOneWidget);
-          expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+          expect(find.byIcon(AppIcons.sparkles), findsOneWidget);
+          expect(find.byIcon(AppIcons.settings), findsOneWidget);
           expect(tester.takeException(), isNull);
         }
       },
@@ -119,7 +120,7 @@ void main() {
         );
 
         expect(find.text('English'), findsOneWidget);
-        expect(find.byIcon(Icons.language), findsOneWidget);
+        expect(find.byIcon(AppIcons.language), findsOneWidget);
       },
     );
 
@@ -177,7 +178,7 @@ void main() {
         );
 
         expect(find.byType(FloatingActionButton), findsOneWidget);
-        await tester.tap(find.byIcon(Icons.delete_outline).first);
+        await tester.tap(find.byIcon(AppIcons.delete).first);
         await tester.pumpAndSettle();
 
         expect(find.text('إلغاء'), findsOneWidget);

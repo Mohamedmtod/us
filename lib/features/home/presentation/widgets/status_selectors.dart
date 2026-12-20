@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/constants/activity_ids.dart';
@@ -89,15 +90,15 @@ String localizedPreset(
 IconData _presetIcon(QuickPresetId preset, AvatarType avatarType) {
   switch (preset) {
     case QuickPresetId.sleeping:
-      return Icons.bedtime_outlined;
+      return AppIcons.bedtime;
     case QuickPresetId.studying:
-      return Icons.menu_book_rounded;
+      return AppIcons.book;
     case QuickPresetId.atWork:
       return avatarType == AvatarType.girl
-          ? Icons.school_outlined
-          : Icons.storefront_outlined;
+          ? AppIcons.school
+          : AppIcons.storefront;
     case QuickPresetId.freeForYou:
-      return Icons.favorite_outline_rounded;
+      return AppIcons.heart;
   }
 }
 
@@ -260,7 +261,7 @@ class AvailabilityGridSelector extends StatelessWidget {
         labelPadding: EdgeInsets.zero,
         showCheckmark: false,
         avatar: item == AvailabilityId.canCall
-            ? Icon(Icons.call_outlined, size: 16, color: dotColor)
+            ? Icon(AppIcons.call, size: 16, color: dotColor)
             : Container(
                 width: 10,
                 height: 10,

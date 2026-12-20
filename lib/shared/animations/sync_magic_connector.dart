@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/activity_ids.dart';
@@ -108,7 +109,7 @@ class _SyncMagicConnectorState extends State<SyncMagicConnector>
           },
           child: ExcludeSemantics(
             child: Icon(
-              Icons.favorite_rounded,
+              AppIcons.heartFill,
               color: tokens.accentOnSurface,
               size: 24,
             ),
@@ -165,7 +166,7 @@ class _SyncMagicConnectorState extends State<SyncMagicConnector>
                       ),
                       child: ExcludeSemantics(
                         child: Icon(
-                          Icons.favorite_rounded,
+                          AppIcons.heartFill,
                           color: endColor,
                           size: 14,
                         ),

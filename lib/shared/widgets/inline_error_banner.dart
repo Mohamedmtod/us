@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/starry_tokens.dart';
@@ -24,7 +25,7 @@ class InlineErrorBanner extends StatelessWidget {
           children: [
             ExcludeSemantics(
               child: Icon(
-                Icons.info_outline_rounded,
+                AppIcons.info,
                 size: 20,
                 color: tokens.errorText,
               ),

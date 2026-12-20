@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -236,7 +237,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                             children: [
                               IconButton(
                                 tooltip: l10n.button_edit,
-                                icon: const Icon(Icons.edit_outlined, size: 20),
+                                icon: const Icon(AppIcons.edit, size: 20),
                                 onPressed: () {
                                   AppHaptics.tap();
                                   _openEditDialog(
@@ -250,7 +251,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                               IconButton(
                                 tooltip: l10n.button_delete,
                                 icon: const Icon(
-                                  Icons.delete_outline_rounded,
+                                  AppIcons.delete,
                                   size: 20,
                                 ),
                                 onPressed: () {
@@ -356,7 +357,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                   child: ActionChip(
                     key: const ValueKey('quick_notes_add_chip'),
                     materialTapTargetSize: MaterialTapTargetSize.padded,
-                    label: const Icon(Icons.add_rounded, size: 18),
+                    label: const Icon(AppIcons.add, size: 18),
                     onPressed: () {
                       AppHaptics.tap();
                       _openManageSheet(context, defaultQuickPicks);
@@ -384,7 +385,7 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
                           height: 18,
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
-                      : const Icon(Icons.send_rounded),
+                      : const Icon(AppIcons.send),
                 ),
               ),
             ),

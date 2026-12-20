@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -282,7 +283,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             );
             _showInAppBanner(
               '$name · ${(isPartnerGirl ? l10n.interactionsIncomingTitle_girl : l10n.interactionsIncomingTitle)(gestureLabel)}',
-              Icons.favorite_rounded,
+              AppIcons.heartFill,
             );
           }
         }
@@ -307,7 +308,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             isPartnerGirl
                 ? l10n.bannerNewNote_girl(name)
                 : l10n.bannerNewNote(name),
-            Icons.edit_note_rounded,
+            AppIcons.editNote,
           );
         }
       },
@@ -329,7 +330,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             isPartnerGirl
                 ? l10n.bannerStatusUpdated_girl(name)
                 : l10n.bannerStatusUpdated(name),
-            Icons.auto_awesome_outlined,
+            AppIcons.sparkles,
           );
         }
       },
@@ -412,7 +413,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   if (myProfile != null)
                     IconButton(
                       tooltip: l10n.outfitColorsTitle,
-                      icon: const Icon(Icons.checkroom_rounded),
+                      icon: const Icon(AppIcons.wardrobe),
                       onPressed: () {
                         AppHaptics.softImpact();
                         showOutfitColorSheet(context, profile: myProfile);
@@ -420,7 +421,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   IconButton(
                     tooltip: l10n.sweetJarTitle,
-                    icon: const Icon(Icons.auto_awesome_outlined),
+                    icon: const Icon(AppIcons.sparkles),
                     onPressed: () {
                       AppHaptics.softImpact();
                       context.push('/sweet_jar');
@@ -428,7 +429,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   ),
                   IconButton(
                     tooltip: l10n.settingsTitle,
-                    icon: const Icon(Icons.settings_outlined),
+                    icon: const Icon(AppIcons.settings),
                     onPressed: () {
                       AppHaptics.softImpact();
                       context.push('/settings');
@@ -492,7 +493,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           minVerticalPadding: AppSpacing.s8,
                           leading: ExcludeSemantics(
                             child: Icon(
-                              Icons.cloud_off_rounded,
+                              AppIcons.cloudOff,
                               color: context.starry.accentOnSurface,
                             ),
                           ),

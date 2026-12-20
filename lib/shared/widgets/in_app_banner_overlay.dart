@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -107,7 +108,7 @@ class _InAppBannerOverlayState extends State<InAppBannerOverlay> {
                       ),
                     ),
                     IconButton(
-                      icon: const Icon(Icons.close_rounded, size: 18),
+                      icon: const Icon(AppIcons.close, size: 18),
                       onPressed: widget.onDismiss,
                     ),
                   ],

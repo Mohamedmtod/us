@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:between_us/core/constants/activity_ids.dart';
 import 'package:between_us/core/constants/availability_ids.dart';
 import 'package:between_us/core/constants/mood_ids.dart';
@@ -465,7 +466,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
 
-    await tester.tap(find.byIcon(Icons.edit_note_rounded));
+    await tester.tap(find.byIcon(AppIcons.editNote));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 150));
 

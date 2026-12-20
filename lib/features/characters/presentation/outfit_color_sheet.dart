@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -316,7 +317,7 @@ class _OutfitColorSheetState extends ConsumerState<OutfitColorSheet> {
                       ),
                       child: isSelected
                           ? Icon(
-                              Icons.check_rounded,
+                              AppIcons.check,
                               color:
                                   OutfitPalette.checkmarkColorFor(preset.color),
                               size: 20,

@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -571,7 +572,7 @@ class _InteractionMomentStageState extends State<InteractionMomentStage>
               ),
             ),
             icon: const ExcludeSemantics(
-              child: Icon(Icons.skip_next_rounded, size: 18),
+              child: Icon(AppIcons.skipNext, size: 18),
             ),
             label: Text(widget.skipLabel),
           ),

@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:between_us/core/constants/interaction_types.dart';
 import 'package:between_us/core/localization/l10n/app_localizations.dart';
 import 'package:between_us/core/theme/theme.dart';
@@ -242,8 +243,8 @@ void main() {
     await tester.ensureVisible(find.text('وحشتيني 🤍'));
     await tester.tap(find.text('وحشتيني 🤍'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byIcon(Icons.send_rounded));
-    await tester.tap(find.byIcon(Icons.send_rounded));
+    await tester.ensureVisible(find.byIcon(AppIcons.send));
+    await tester.tap(find.byIcon(AppIcons.send));
     await tester.pumpAndSettle();
     expect(fakeMsgRepo.sentNotes, ['وحشتيني 🤍']);
   });

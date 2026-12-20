@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -55,7 +56,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 decoration: InputDecoration(
                   labelText: l10n.authEmailLabel,
                   prefixIcon: const ExcludeSemantics(
-                    child: Icon(Icons.email_outlined),
+                    child: Icon(AppIcons.email),
                   ),
                 ),
               ),
@@ -183,7 +184,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   : const Locale('ar');
                         },
                         icon: const ExcludeSemantics(
-                          child: Icon(Icons.language, size: 20),
+                          child: Icon(AppIcons.language, size: 20),
                         ),
                         label: Text(
                           locale.languageCode == 'ar' ? 'English' : 'العربية',
@@ -193,7 +194,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     const SizedBox(height: 8),
                     ExcludeSemantics(
                       child: Icon(
-                        Icons.nights_stay_rounded,
+                        AppIcons.moonFill,
                         size: 48,
                         color: context.starry.accent,
                       ),
@@ -229,7 +230,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               decoration: InputDecoration(
                                 labelText: l10n.authEmailLabel,
                                 prefixIcon: const ExcludeSemantics(
-                                  child: Icon(Icons.email_outlined),
+                                  child: Icon(AppIcons.email),
                                 ),
                               ),
                               validator: (v) =>
@@ -248,7 +249,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               decoration: InputDecoration(
                                 labelText: l10n.authPasswordLabel,
                                 prefixIcon: const ExcludeSemantics(
-                                  child: Icon(Icons.lock_outline),
+                                  child: Icon(AppIcons.lock),
                                 ),
                                 suffixIcon: IconButton(
                                   tooltip: _obscurePassword
@@ -259,8 +260,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   ),
                                   icon: Icon(
                                     _obscurePassword
-                                        ? Icons.visibility_outlined
-                                        : Icons.visibility_off_outlined,
+                                        ? AppIcons.visibility
+                                        : AppIcons.visibilityOff,
                                   ),
                                 ),
                               ),

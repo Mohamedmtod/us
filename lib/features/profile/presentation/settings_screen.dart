@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -93,7 +94,7 @@ class SettingsScreen extends ConsumerWidget {
                       title: Text(option.label),
                       trailing: currentLocale.languageCode == option.code
                           ? Icon(
-                              Icons.check_circle_rounded,
+                              AppIcons.checkCircle,
                               color: tokens.accentOnSurface,
                             )
                           : null,
@@ -304,7 +305,7 @@ class SettingsScreen extends ConsumerWidget {
                   if (isSelected) ...[
                     const SizedBox(width: AppSpacing.s8),
                     Icon(
-                      Icons.check_circle_rounded,
+                      AppIcons.checkCircle,
                       size: 20,
                       color: tokens.accentOnSurface,
                     ),
@@ -360,18 +361,18 @@ class SettingsScreen extends ConsumerWidget {
                   children: [
                     ListTile(
                       leading: const ExcludeSemantics(
-                        child: Icon(Icons.person_outline),
+                        child: Icon(AppIcons.person),
                       ),
                       title: Text(l10n.settingsProfile),
                       trailing: const ExcludeSemantics(
-                        child: Icon(Icons.chevron_right),
+                        child: Icon(AppIcons.chevron),
                       ),
                       onTap: () => context.push('/profile'),
                     ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const ExcludeSemantics(
-                        child: Icon(Icons.checkroom_rounded),
+                        child: Icon(AppIcons.wardrobe),
                       ),
                       title: Text(l10n.outfitColorsTitle),
                       subtitle: Text(
@@ -380,7 +381,7 @@ class SettingsScreen extends ConsumerWidget {
                             : l10n.outfitColorsSubtitle,
                       ),
                       trailing: const ExcludeSemantics(
-                        child: Icon(Icons.chevron_right),
+                        child: Icon(AppIcons.chevron),
                       ),
                       onTap: profile == null
                           ? null
@@ -392,28 +393,28 @@ class SettingsScreen extends ConsumerWidget {
                     const Divider(height: 1),
                     ListTile(
                       leading: const ExcludeSemantics(
-                        child: Icon(Icons.language),
+                        child: Icon(AppIcons.language),
                       ),
                       title: Text(l10n.settingsLanguage),
                       subtitle: Text(
                         locale.languageCode == 'ar' ? 'العربية' : 'English',
                       ),
                       trailing: const ExcludeSemantics(
-                        child: Icon(Icons.chevron_right),
+                        child: Icon(AppIcons.chevron),
                       ),
                       onTap: () => _showLanguageSheet(context, ref, locale),
                     ),
                     const Divider(height: 1),
                     ListTile(
                       leading: const ExcludeSemantics(
-                        child: Icon(Icons.brightness_6_outlined),
+                        child: Icon(AppIcons.brightness),
                       ),
                       title: Text(l10n.settingsAppearance),
                       subtitle: Text(
                         _presetTitle(l10n, effectivePreset),
                       ),
                       trailing: const ExcludeSemantics(
-                        child: Icon(Icons.chevron_right),
+                        child: Icon(AppIcons.chevron),
                       ),
                       onTap: () => _showThemeSheet(
                         context,
@@ -425,7 +426,7 @@ class SettingsScreen extends ConsumerWidget {
                     const Divider(height: 1),
                     ListTile(
                       leading: const ExcludeSemantics(
-                        child: Icon(Icons.notifications_outlined),
+                        child: Icon(AppIcons.notifications),
                       ),
                       title: Text(l10n.settingsNotificationsTitle),
                       subtitle: Text(
@@ -434,14 +435,14 @@ class SettingsScreen extends ConsumerWidget {
                             : l10n.settingsNotificationsSubtitle,
                       ),
                       trailing: const ExcludeSemantics(
-                        child: Icon(Icons.chevron_right),
+                        child: Icon(AppIcons.chevron),
                       ),
                       onTap: () => context.push('/notifications'),
                     ),
                     const Divider(height: 1),
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
-                        child: Icon(Icons.visibility_off_outlined),
+                        child: Icon(AppIcons.visibilityOff),
                       ),
                       title: Text(l10n.settingsHideActivity),
                       subtitle: Text(
@@ -464,7 +465,7 @@ class SettingsScreen extends ConsumerWidget {
                     const Divider(height: 1),
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
-                        child: Icon(Icons.motion_photos_pause_outlined),
+                        child: Icon(AppIcons.motionPause),
                       ),
                       title: Text(l10n.settingsReduceMotion),
                       subtitle: Text(l10n.settingsReduceMotionSubtitle),
@@ -483,7 +484,7 @@ class SettingsScreen extends ConsumerWidget {
                     const Divider(height: 1),
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
-                        child: Icon(Icons.people_outline_rounded),
+                        child: Icon(AppIcons.people),
                       ),
                       title: Text(l10n.settingsTogetherMode),
                       subtitle: Text(l10n.settingsTogetherModeSubtitle),
@@ -496,11 +497,11 @@ class SettingsScreen extends ConsumerWidget {
                       const Divider(height: 1),
                       ListTile(
                         leading: const ExcludeSemantics(
-                          child: Icon(Icons.mark_email_read_outlined),
+                          child: Icon(AppIcons.markEmailRead),
                         ),
                         title: Text(l10n.settingsReplayWelcome),
                         trailing: const ExcludeSemantics(
-                          child: Icon(Icons.chevron_right),
+                          child: Icon(AppIcons.chevron),
                         ),
                         onTap: () => context.push('/welcome_envelope?replay=1'),
                       ),
@@ -530,7 +531,7 @@ class SettingsScreen extends ConsumerWidget {
                   child: ListTile(
                     leading: ExcludeSemantics(
                       child: Icon(
-                        Icons.link_off,
+                        AppIcons.linkOff,
                         color: context.starry.errorText,
                       ),
                     ),
@@ -553,7 +554,7 @@ class SettingsScreen extends ConsumerWidget {
                   ref.invalidate(currentCoupleProvider);
                   if (context.mounted) context.go('/auth/login');
                 },
-                icon: const ExcludeSemantics(child: Icon(Icons.logout)),
+                icon: const ExcludeSemantics(child: Icon(AppIcons.signOut)),
                 label: Text(l10n.settingsSignOut),
               ),
             ],

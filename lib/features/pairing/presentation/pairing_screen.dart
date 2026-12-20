@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -147,7 +148,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
         actions: [
           IconButton(
             tooltip: l10n.settingsSignOut,
-            icon: const Icon(Icons.logout),
+            icon: const Icon(AppIcons.signOut),
             onPressed: () async {
               await ref.read(authProvider.notifier).signOut();
               if (context.mounted) context.go('/auth/login');
@@ -274,7 +275,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                                       );
                                     },
                               icon: const ExcludeSemantics(
-                                child: Icon(Icons.copy, size: 18),
+                                child: Icon(AppIcons.copy, size: 18),
                               ),
                               label: Text(l10n.pairingCopyCode),
                             ),
@@ -285,7 +286,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                               onPressed:
                                   _isBusy ? null : () => _regenerateCode(couple),
                               icon: const ExcludeSemantics(
-                                child: Icon(Icons.refresh, size: 18),
+                                child: Icon(AppIcons.refresh, size: 18),
                               ),
                               label: Text(l10n.pairingRegenerateCode),
                             ),
@@ -327,7 +328,7 @@ class _PairingScreenState extends ConsumerState<PairingScreen>
                 hintText: l10n.pairingEnterCodeHint,
                 hintMaxLines: 2,
                 prefixIcon: const ExcludeSemantics(
-                  child: Icon(Icons.key_outlined),
+                  child: Icon(AppIcons.key),
                 ),
               ),
             ),

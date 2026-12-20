@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -101,7 +102,7 @@ class _SquishBounceWrapperState extends State<SquishBounceWrapper>
                     child: Transform.translate(
                       offset: Offset(0, _heartRise.value),
                       child: Icon(
-                        Icons.favorite_rounded,
+                        AppIcons.heartFill,
                         color: context.starry.accent,
                         size: 20,
                       ),

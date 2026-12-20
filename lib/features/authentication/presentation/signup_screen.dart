@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -93,7 +94,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                   : const Locale('ar');
                         },
                         icon: const ExcludeSemantics(
-                          child: Icon(Icons.language, size: 20),
+                          child: Icon(AppIcons.language, size: 20),
                         ),
                         label: Text(
                           locale.languageCode == 'ar' ? 'English' : 'العربية',
@@ -103,7 +104,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     const SizedBox(height: 8),
                     ExcludeSemantics(
                       child: Icon(
-                        Icons.favorite_border_rounded,
+                        AppIcons.heart,
                         size: 48,
                         color: context.starry.accent,
                       ),
@@ -131,7 +132,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               decoration: InputDecoration(
                                 labelText: l10n.authEmailLabel,
                                 prefixIcon: const ExcludeSemantics(
-                                  child: Icon(Icons.email_outlined),
+                                  child: Icon(AppIcons.email),
                                 ),
                               ),
                               validator: (v) =>
@@ -150,7 +151,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               decoration: InputDecoration(
                                 labelText: l10n.authPasswordLabel,
                                 prefixIcon: const ExcludeSemantics(
-                                  child: Icon(Icons.lock_outline),
+                                  child: Icon(AppIcons.lock),
                                 ),
                                 suffixIcon: IconButton(
                                   tooltip: _obscurePassword
@@ -161,8 +162,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                   ),
                                   icon: Icon(
                                     _obscurePassword
-                                        ? Icons.visibility_outlined
-                                        : Icons.visibility_off_outlined,
+                                        ? AppIcons.visibility
+                                        : AppIcons.visibilityOff,
                                   ),
                                 ),
                               ),

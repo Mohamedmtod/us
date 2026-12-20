@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -88,7 +89,7 @@ class _DisplayNameScreenState extends ConsumerState<DisplayNameScreen> {
                         decoration: InputDecoration(
                           labelText: l10n.onboardingNameHint,
                           prefixIcon: const ExcludeSemantics(
-                            child: Icon(Icons.person_outline),
+                            child: Icon(AppIcons.person),
                           ),
                         ),
                         validator: (v) => (v == null || v.trim().isEmpty)

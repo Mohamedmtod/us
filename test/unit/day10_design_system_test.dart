@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:between_us/core/theme/starry_tokens.dart';
 import 'package:between_us/core/theme/theme.dart';
 import 'package:between_us/providers/theme_mode_provider.dart';
@@ -141,6 +142,38 @@ void main() {
         }
       }
       expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('no raw Icons.* outside core/theme (ADR-ENV-26)', () {
+      final offenders = <String>[];
+      final pattern = RegExp(r'\bIcons\.');
+      for (final file in _sources()) {
+        final lines = file.readAsLinesSync();
+        for (var i = 0; i < lines.length; i++) {
+          final line = lines[i].trimLeft();
+          if (pattern.hasMatch(line) && !line.startsWith('//')) {
+            offenders.add('${file.path}:${i + 1}: $line');
+          }
+        }
+      }
+      expect(offenders, isEmpty, reason: offenders.join('\n'));
+    });
+
+    test('AppIcons sets matchTextDirection explicitly for RTL safety', () {
+      // Only directional icons should mirror in RTL.
+      expect(AppIcons.arrowBack.matchTextDirection, isTrue);
+      expect(AppIcons.chevron.matchTextDirection, isTrue);
+      expect(AppIcons.send.matchTextDirection, isTrue);
+      expect(AppIcons.skipNext.matchTextDirection, isTrue);
+      expect(AppIcons.signOut.matchTextDirection, isTrue);
+
+      // Non-directional icons must stay unmirrored under Arabic RTL.
+      expect(AppIcons.person.matchTextDirection, isFalse);
+      expect(AppIcons.settings.matchTextDirection, isFalse);
+      expect(AppIcons.sparkles.matchTextDirection, isFalse);
+      expect(AppIcons.heart.matchTextDirection, isFalse);
+      expect(AppIcons.delete.matchTextDirection, isFalse);
+      expect(AppIcons.edit.matchTextDirection, isFalse);
     });
 
     test('themes expose tokens and 48dp / 16px controls', () {

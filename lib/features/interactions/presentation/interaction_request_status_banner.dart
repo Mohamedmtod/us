@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/interaction_types.dart';
@@ -60,7 +61,7 @@ class InteractionRequestStatusBanner extends StatelessWidget {
               IconButton(
                 onPressed: onDismiss,
                 icon: Icon(
-                  Icons.close_rounded,
+                  AppIcons.close,
                   color: tokens.textSecondary,
                   size: 18,
                 ),

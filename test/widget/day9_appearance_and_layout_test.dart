@@ -129,10 +129,10 @@ void main() {
     expect(find.text('Modern Twilight'), findsOneWidget);
     await tester.tap(find.text('Light'));
     await tester.pumpAndSettle();
-    expect(container.read(themeModeProvider), ThemeMode.light);
+    expect(container.read(themePresetProvider), AppThemePreset.light);
     expect(find.text('Light'), findsOneWidget);
     await tester.runAsync(() async {
-      expect(await ThemeModeNotifier.load(), ThemeMode.light);
+      expect(await ThemePresetNotifier.load(), AppThemePreset.light);
     });
   });
 }

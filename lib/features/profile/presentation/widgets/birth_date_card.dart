@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/material.dart';
 
 import '../../../../core/localization/l10n/app_localizations.dart';
@@ -56,7 +57,7 @@ class BirthDateCard extends StatelessWidget {
           IconButton(
             tooltip: l10n.onboardingBirthDateClear,
             onPressed: onClear,
-            icon: const Icon(Icons.close, size: 18),
+            icon: const Icon(AppIcons.close, size: 18),
           ),
         TextButton(
           onPressed: onPick,
@@ -79,7 +80,7 @@ class BirthDateCard extends StatelessWidget {
                     children: [
                       ExcludeSemantics(
                         child: Icon(
-                          Icons.cake_outlined,
+                          AppIcons.cake,
                           color: tokens.accentOnSurface,
                         ),
                       ),
@@ -95,7 +96,7 @@ class BirthDateCard extends StatelessWidget {
                 children: [
                   ExcludeSemantics(
                     child: Icon(
-                      Icons.cake_outlined,
+                      AppIcons.cake,
                       color: tokens.accentOnSurface,
                     ),
                   ),

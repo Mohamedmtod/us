@@ -1,3 +1,4 @@
+import 'package:between_us/core/theme/app_icons.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,7 +72,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     children: [
                       ExcludeSemantics(
                         child: Icon(
-                          Icons.info_outline_rounded,
+                          AppIcons.info,
                           color: context.starry.accentOnSurface,
                         ),
                       ),
@@ -94,7 +95,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                   children: [
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
-                        child: Icon(Icons.edit_note_rounded),
+                        child: Icon(AppIcons.editNote),
                       ),
                       title: Text(l10n.notificationsNotesTitle),
                       subtitle: Text(
@@ -108,7 +109,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     const Divider(height: 1),
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
-                        child: Icon(Icons.favorite_border_rounded),
+                        child: Icon(AppIcons.heart),
                       ),
                       title: Text(l10n.notificationsInteractionsTitle),
                       subtitle: Text(
@@ -123,7 +124,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     const Divider(height: 1),
                     SwitchListTile(
                       secondary: const ExcludeSemantics(
-                        child: Icon(Icons.auto_awesome_outlined),
+                        child: Icon(AppIcons.sparkles),
                       ),
                       title: Text(l10n.notificationsStatusTitle),
                       subtitle: Text(
@@ -150,8 +151,8 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                     ExcludeSemantics(
                       child: Icon(
                         isAndroid
-                            ? Icons.notifications_active_outlined
-                            : Icons.notifications_none_rounded,
+                            ? AppIcons.notificationsActive
+                            : AppIcons.notificationsOff,
                         size: 16,
                         color: context.starry.accentOnSurface,
                       ),
