@@ -400,11 +400,15 @@ time_stale_indicator (Updated a while ago)
 - **Calm Teal:** `#2C7B91` (Available status + UI balance)
 - **Deep Pine Teal:** `#0F4456` (Dark mode surfaces + widget night)
 
-### Modes
-- **Dark (Default):** Gradient `#082674` → `#0F4456`, semi-transparent surfaces, unified sheet `#102854`, text `#F5F3FF`, buttons `#9681D9`
-- **Light:** Pastel background `#F6F4FC`, white cards `#FFFFFF`, text `#1B1438` / `#463181`, buttons `#9681D9` + `#2C7B91`
-- **Modern Twilight (Optional, ADR-ENV-22):** Obsidian-indigo gradient `#061338` → `#0D1B44`, glass `#13214E`, sheet `#152456`, accent `#A794F0`, text `#F5F3FF`
-- **Availability Status Colors:** `available` (`#2C7B91` / `#76AABF`), `can_call` (`#4DD0A1` dark / `#147A58` light), `reply_later` (`#FFD54F` / `#9A5B00`), `do_not_disturb` (`#F08FA1` / `#A83250`)
+### Modes (6 Curated Presets — 3 Dark / 3 Light, ADR-ENV-26)
+- **Dark (Default, wire code `dark`):** Gradient `#082674` → `#0F4456`, semi-transparent surfaces, unified sheet `#102854`, text `#F5F3FF`, buttons `#9681D9`
+- **Modern Twilight (Optional, ADR-ENV-22, wire code `twilight`):** Obsidian-indigo gradient `#061338` → `#0D1B44`, glass `#13214E`, sheet `#152456`, accent `#A794F0`, text `#F5F3FF`
+- **Velvet Rose (Optional, ADR-ENV-26, wire code `rose`):** Candlelit plum gradient `#1D0E1B` → `#32152A`, glass `#3A1B32`, sheet `#271223`, silk-rose accent `#E8A0B8`, `doNotDisturb` `#E8595E`, text `#FFF5F8` / `#E5C7D3`
+- **Light (wire code `light`, no stars):** Pastel background `#F6F4FC`, white cards `#FFFFFF`, text `#1B1438` / `#463181`, buttons `#463181`
+- **Warm Ivory (Optional, ADR-ENV-26, wire code `ivory`, no stars):** Editorial cream linen gradient `#FAF4EE` → `#F1E3D8`, cards `#FFFDFB`, border `#E2CFC4`, rose-burgundy accent `#8C3B55`, `doNotDisturb` `#C93B2B`, text `#24161A` / `#5F4A50`
+- **Sage Morning (Optional, ADR-ENV-26, wire code `sage`, no stars):** Botanical sage daylight gradient `#DEE9D8` → `#CFDDC6`, cards `#F7FBF3`, border `#BDD0B4`, sage accent `#3F6B4A`, `doNotDisturb` `#B33245`, text `#152419` / `#3F5445`
+- **Diagnostics Wire Code Limit:** `app_error_logs.theme` enforces `char_length(theme) <= 10`; always send `AppThemePreset.diagnosticsCode` (`dark`, `twilight`, `rose`, `light`, `ivory`, `sage`).
+- **Availability Status Colors (Default Dark / Light):** `available` (`#2C7B91` / `#76AABF`), `can_call` (`#4DD0A1` dark / `#147A58` light), `reply_later` (`#FFD54F` / `#9A5B00`), `do_not_disturb` (`#F08FA1` / `#A83250`)
 
 ### Character Halos
 - **Tasbeeh:** Gradients `#9681D9` / `#463181`

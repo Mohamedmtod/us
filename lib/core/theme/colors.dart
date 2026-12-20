@@ -40,4 +40,42 @@ class AppColors {
   static const Color lightText = Color(0xFF1B1438);
   static const Color lightMutedText = Color(0xFF4A4268);
   static const Color lightBorder = Color(0xFFD6CFF2);
+
+  // Velvet Rose preset (dark candlelit plum + silk rose, ADR-ENV-26)
+  static const Color velvetPlumTop = Color(0xFF1D0E1B);
+  static const Color velvetWineBottom = Color(0xFF32152A);
+  static const Color velvetGlassSurface = Color(0xFF3A1B32);
+  static const Color velvetGlassStrong = Color(0xFF44203B);
+  static const Color velvetSheetSurface = Color(0xFF271223);
+  static const Color velvetAccent = Color(0xFFE8A0B8);
+  static const Color velvetAccentText = Color(0xFFF5C6D6);
+  static const Color velvetText = Color(0xFFFFF5F8);
+  static const Color velvetMutedText = Color(0xFFE5C7D3);
+  static const Color velvetDnd = Color(0xFFFF7A59); // Δh ~32° from rose accent
+  static const Color velvetErrorBg = Color(0xFF521622);
+  static const Color velvetErrorText = Color(0xFFFFD8DE);
+
+  // Warm Ivory preset (editorial cream linen + deep rose-burgundy, ADR-ENV-26)
+  static const Color ivoryTop = Color(0xFFFAF4EE);
+  static const Color ivoryBottom = Color(0xFFF1E3D8);
+  static const Color ivoryCard = Color(0xFFFFFDFB);
+  static const Color ivoryBorder = Color(0xFFE2CFC4);
+  static const Color ivoryAccent = Color(0xFF8C3B55);
+  static const Color ivoryAccentText = Color(0xFF7A2F48);
+  static const Color ivoryText = Color(0xFF24161A);
+  static const Color ivoryMutedText = Color(0xFF5F4A50);
+  static const Color ivoryDnd = Color(0xFFC93B2B); // Δh >= 25° from burgundy accent
+
+  // Sage Morning preset (botanical sage daylight, ADR-ENV-26)
+  static const Color sageTop = Color(0xFFDEE9D8);
+  static const Color sageBottom = Color(0xFFCFDDC6);
+  static const Color sageCard = Color(0xFFF7FBF3);
+  static const Color sageBorder = Color(0xFFBDD0B4);
+  static const Color sageAccent = Color(0xFF3F6B4A);
+  static const Color sageAccentText = Color(0xFF2E5438);
+  static const Color sageText = Color(0xFF152419);
+  static const Color sageMutedText = Color(0xFF3F5445);
+  static const Color sageAvailable = Color(0xFF1F6E8C); // Δh >= 25° from sage
+  static const Color sageCanCall = Color(0xFF136F78); // Δh >= 25° from sage
+  static const Color sageDnd = Color(0xFFB33245);
 }

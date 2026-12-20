@@ -1094,6 +1094,24 @@ abstract class AppLocalizations {
   /// **'Modern Twilight'**
   String get appearanceModernTwilight;
 
+  /// No description provided for @appearanceVelvetRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Velvet Rose'**
+  String get appearanceVelvetRose;
+
+  /// No description provided for @appearanceWarmIvory.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Ivory'**
+  String get appearanceWarmIvory;
+
+  /// No description provided for @appearanceSageMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Sage Morning'**
+  String get appearanceSageMorning;
+
   /// No description provided for @appearanceDarkSubtitle.
   ///
   /// In en, this message translates to:
@@ -1111,6 +1129,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sleek obsidian-indigo glass'**
   String get appearanceModernTwilightSubtitle;
+
+  /// No description provided for @appearanceVelvetRoseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm candlelit plum with soft rose accents'**
+  String get appearanceVelvetRoseSubtitle;
+
+  /// No description provided for @appearanceWarmIvorySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Editorial cream linen with deep rose accents'**
+  String get appearanceWarmIvorySubtitle;
+
+  /// No description provided for @appearanceSageMorningSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm botanical sage with fresh daylight tones'**
+  String get appearanceSageMorningSubtitle;
 
   /// No description provided for @settingsAccountSection.
   ///

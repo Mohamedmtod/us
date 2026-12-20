@@ -137,6 +137,30 @@ void main() {
       );
       expect(night.phase, DayPhase.night);
       expect(night.showStars, isTrue);
+
+      final twilightNight = DayNightAmbience.resolve(
+        DateTime(2026, 12, 1, 22, 45),
+        brightness: Brightness.dark,
+        tokens: StarryTokens.modernTwilight,
+      );
+      expect(twilightNight.colors.first, StarryTokens.modernTwilight.backdropTop);
+      expect(twilightNight.showStars, isTrue);
+
+      final ivoryNight = DayNightAmbience.resolve(
+        DateTime(2026, 12, 1, 22, 45),
+        brightness: Brightness.light,
+        tokens: StarryTokens.warmIvory,
+      );
+      expect(ivoryNight.colors.first, StarryTokens.warmIvory.backdropTop);
+      expect(ivoryNight.showStars, isFalse);
+
+      final sageNight = DayNightAmbience.resolve(
+        DateTime(2026, 12, 1, 22, 45),
+        brightness: Brightness.light,
+        tokens: StarryTokens.sageMorning,
+      );
+      expect(sageNight.colors.first, StarryTokens.sageMorning.backdropTop);
+      expect(sageNight.showStars, isFalse);
     });
   });
 }

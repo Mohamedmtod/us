@@ -2,33 +2,43 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// App-level appearance presets (Dark default, Light, or Modern Twilight).
+/// App-level appearance presets (3 Dark / 3 Light, ADR-ENV-26).
+///
+/// [diagnosticsCode] is strictly `<= 10` characters to satisfy the
+/// `app_error_logs.theme` database constraint.
 enum AppThemePreset {
-  dark('dark'),
-  light('light'),
-  modernTwilight('modern_twilight');
+  dark('dark', isLight: false, diagnosticsCode: 'dark'),
+  modernTwilight('modern_twilight', isLight: false, diagnosticsCode: 'twilight'),
+  velvetRose('velvet_rose', isLight: false, diagnosticsCode: 'rose'),
+  light('light', isLight: true, diagnosticsCode: 'light'),
+  warmIvory('warm_ivory', isLight: true, diagnosticsCode: 'ivory'),
+  sageMorning('sage_morning', isLight: true, diagnosticsCode: 'sage');
 
-  const AppThemePreset(this.id);
+  const AppThemePreset(
+    this.id, {
+    required this.isLight,
+    required this.diagnosticsCode,
+  });
+
   final String id;
+  final bool isLight;
+  final String diagnosticsCode;
 
   static AppThemePreset fromId(String? value) {
-    switch (value) {
-      case 'light':
-        return AppThemePreset.light;
-      case 'modern_twilight':
-        return AppThemePreset.modernTwilight;
-      default:
-        return AppThemePreset.dark;
+    for (final preset in AppThemePreset.values) {
+      if (preset.id == value) return preset;
     }
+    return AppThemePreset.dark;
   }
 }
 
-/// Persisted theme preset notifier (supports Dark, Light, and Modern Twilight).
+/// Persisted theme preset notifier — single source of truth for appearance.
 class ThemePresetNotifier extends StateNotifier<AppThemePreset> {
   ThemePresetNotifier([super.initial = AppThemePreset.dark]);
 
   static const prefsKey = 'between_us_theme_preset';
 
+  /// Loads the saved preset, migrating once from the legacy `theme_mode` key.
   static Future<AppThemePreset> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -37,6 +47,7 @@ class ThemePresetNotifier extends StateNotifier<AppThemePreset> {
         return AppThemePreset.fromId(saved);
       }
       if (prefs.getString(ThemeModeNotifier.prefsKey) == 'light') {
+        await prefs.setString(prefsKey, AppThemePreset.light.id);
         return AppThemePreset.light;
       }
       return AppThemePreset.dark;
@@ -50,10 +61,6 @@ class ThemePresetNotifier extends StateNotifier<AppThemePreset> {
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(prefsKey, preset.id);
-      await prefs.setString(
-        ThemeModeNotifier.prefsKey,
-        preset == AppThemePreset.light ? 'light' : 'dark',
-      );
     } catch (_) {
       // Persistence is best-effort; the in-memory choice still applies.
     }

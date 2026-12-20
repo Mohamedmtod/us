@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:between_us/core/theme/starry_tokens.dart';
 import 'package:between_us/core/theme/theme.dart';
+import 'package:between_us/providers/theme_mode_provider.dart';
 import 'package:between_us/shared/animations/day_night_ambience.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -30,18 +31,27 @@ List<File> _sources() {
       .toList();
 }
 
-/// Every ambience backdrop color for a brightness (all phases, both stops).
-List<Color> _backdrops(Brightness brightness) {
+/// Every ambience backdrop color for a brightness/tokens (all phases, both stops).
+List<Color> _backdrops(Brightness brightness, {StarryTokens? tokens}) {
   final set = <Color>{};
   for (final hour in [6, 13, 18, 22]) {
     set.addAll(
       DayNightAmbience.resolve(
         DateTime(2026, 12, 1, hour),
         brightness: brightness,
+        tokens: tokens,
       ).colors,
     );
   }
   return set.toList();
+}
+
+/// Shortest angular hue separation in degrees [0, 180].
+double hueDelta(Color a, Color b) {
+  final ha = HSLColor.fromColor(a).hue;
+  final hb = HSLColor.fromColor(b).hue;
+  final diff = (ha - hb).abs();
+  return diff > 180 ? 360 - diff : diff;
 }
 
 void main() {
@@ -150,17 +160,43 @@ void main() {
     });
   });
 
+  group('theme preset diagnostics & hue separation (ADR-ENV-26)', () {
+    test('all 6 presets have unique diagnosticsCode <= 10 chars', () {
+      final codes = AppThemePreset.values.map((p) => p.diagnosticsCode).toList();
+      expect(codes.length, 6);
+      expect(codes.toSet().length, 6);
+      for (final code in codes) {
+        expect(code.length, lessThanOrEqualTo(10), reason: 'code=$code');
+      }
+    });
+
+    test('accent and doNotDisturb dots are hue-separated by >= 25 degrees', () {
+      for (final preset in AppThemePreset.values) {
+        final tokens = AppTheme.tokensForPreset(preset);
+        final delta = hueDelta(tokens.accent, tokens.doNotDisturb);
+        expect(
+          delta,
+          greaterThanOrEqualTo(25.0),
+          reason: '${preset.id}: accent vs doNotDisturb Δh=$delta°',
+        );
+      }
+    });
+  });
+
   for (final mode in [
     (name: 'dark', brightness: Brightness.dark, tokens: StarryTokens.dark, theme: AppTheme.dark()),
-    (name: 'light', brightness: Brightness.light, tokens: StarryTokens.light, theme: AppTheme.light()),
     (name: 'modernTwilight', brightness: Brightness.dark, tokens: StarryTokens.modernTwilight, theme: AppTheme.modernTwilight()),
+    (name: 'velvetRose', brightness: Brightness.dark, tokens: StarryTokens.velvetRose, theme: AppTheme.velvetRose()),
+    (name: 'light', brightness: Brightness.light, tokens: StarryTokens.light, theme: AppTheme.light()),
+    (name: 'warmIvory', brightness: Brightness.light, tokens: StarryTokens.warmIvory, theme: AppTheme.warmIvory()),
+    (name: 'sageMorning', brightness: Brightness.light, tokens: StarryTokens.sageMorning, theme: AppTheme.sageMorning()),
   ]) {
     final brightness = mode.brightness;
     final tokens = mode.tokens;
     final theme = mode.theme;
 
     group('measured contrast (${mode.name})', () {
-      final backdrops = _backdrops(brightness);
+      final backdrops = _backdrops(brightness, tokens: tokens);
 
       test('text on glass surfaces over every ambience backdrop >= 4.5:1', () {
         for (final bg in backdrops) {

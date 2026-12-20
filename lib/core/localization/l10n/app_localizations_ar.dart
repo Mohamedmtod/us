@@ -563,6 +563,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appearanceModernTwilight => 'توايلايت مودرن';
 
   @override
+  String get appearanceVelvetRose => 'مخملي وردي';
+
+  @override
+  String get appearanceWarmIvory => 'حرير دافي';
+
+  @override
+  String get appearanceSageMorning => 'أخضر صباحي';
+
+  @override
   String get appearanceDarkSubtitle => 'ليلي دافي بألوان بينّا';
 
   @override
@@ -570,6 +579,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get appearanceModernTwilightSubtitle => 'نيلي زجاجي عصري وهادي';
+
+  @override
+  String get appearanceVelvetRoseSubtitle => 'دافي ورومانسي بلمسة وردي ناعمة';
+
+  @override
+  String get appearanceWarmIvorySubtitle => 'فاتح كريمي راقي ومريح للعين';
+
+  @override
+  String get appearanceSageMorningSubtitle => 'صباحي هادي بلمسة طبيعية مريحة';
 
   @override
   String get settingsAccountSection => 'الحساب';

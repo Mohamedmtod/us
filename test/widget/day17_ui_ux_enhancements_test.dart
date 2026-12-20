@@ -35,6 +35,7 @@ Widget _wrapTestApp(
   List<Override> overrides = const [],
 }) {
   return ProviderScope(
+    key: ValueKey('scope_${locale.languageCode}'),
     overrides: [
       localeProvider.overrideWith((ref) => locale),
       ...overrides,
@@ -42,13 +43,8 @@ Widget _wrapTestApp(
     child: Consumer(
       builder: (context, ref, _) {
         final preset = ref.watch(themePresetProvider);
-        final mode = ref.watch(themeModeProvider);
         final activeLocale = ref.watch(localeProvider);
-        final effectiveMode = mode == ThemeMode.light
-            ? ThemeMode.light
-            : (preset == AppThemePreset.light
-                ? ThemeMode.light
-                : ThemeMode.dark);
+        final activeTheme = AppTheme.forPreset(preset);
         return MaterialApp(
           locale: activeLocale,
           supportedLocales: const [Locale('ar'), Locale('en')],
@@ -58,11 +54,9 @@ Widget _wrapTestApp(
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          theme: AppTheme.light(),
-          darkTheme: preset == AppThemePreset.modernTwilight
-              ? AppTheme.modernTwilight()
-              : AppTheme.dark(),
-          themeMode: effectiveMode,
+          theme: activeTheme,
+          darkTheme: activeTheme,
+          themeMode: preset.isLight ? ThemeMode.light : ThemeMode.dark,
           home: child,
         );
       },
@@ -501,5 +495,100 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('خلي بالك من نفسك'), findsWidgets);
+  });
+
+  testWidgets('Theme preset switches from Light to Velvet Rose immediately without restart',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      ThemeModeNotifier.prefsKey: 'light',
+    });
+    final migrated = await ThemePresetNotifier.load();
+    expect(migrated, AppThemePreset.light);
+
+    late ProviderContainer container;
+    await tester.pumpWidget(
+      _wrapTestApp(
+        Consumer(
+          builder: (context, ref, _) {
+            container = ProviderScope.containerOf(context);
+            return Text(
+              ref.watch(themePresetProvider).id,
+              style: TextStyle(color: context.starry.textPrimary),
+            );
+          },
+        ),
+        overrides: [
+          themePresetProvider.overrideWith(
+            (ref) => ThemePresetNotifier(migrated),
+          ),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('light'), findsOneWidget);
+
+    await container
+        .read(themePresetProvider.notifier)
+        .setPreset(AppThemePreset.velvetRose);
+    await tester.pumpAndSettle();
+
+    expect(find.text('velvet_rose'), findsOneWidget);
+    final ctx = tester.element(find.text('velvet_rose'));
+    expect(Theme.of(ctx).brightness, Brightness.dark);
+    expect(ctx.starry.backdropTop, StarryTokens.velvetRose.backdropTop);
+  });
+
+  testWidgets('Settings 6-preset theme picker fits 375px at 1.6x text scale in AR and EN',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    for (final locale in [const Locale('ar'), const Locale('en')]) {
+      tester.view.physicalSize = const Size(375, 812);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(
+            size: Size(375, 812),
+            textScaler: TextScaler.linear(1.6),
+          ),
+          child: _wrapTestApp(
+            const SettingsScreen(),
+            locale: locale,
+            overrides: [
+              currentProfileProvider.overrideWith(
+                (ref) async => const UserProfile(
+                  id: 'u1',
+                  displayName: 'Mohamed',
+                  avatarType: AvatarType.boy,
+                ),
+              ),
+              currentCoupleProvider.overrideWith((ref) async => null),
+            ],
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(
+        find.text(locale.languageCode == 'ar' ? 'المظهر' : 'Appearance'),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'مخملي وردي' : 'Velvet Rose'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'حرير دافي' : 'Warm Ivory'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(locale.languageCode == 'ar' ? 'أخضر صباحي' : 'Sage Morning'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    }
   });
 }

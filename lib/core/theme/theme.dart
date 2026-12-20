@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../providers/theme_mode_provider.dart';
 import 'colors.dart';
 import 'starry_tokens.dart';
 
@@ -78,6 +79,133 @@ class AppTheme {
       textButtonForeground: tokens.accentOnSurface,
       elevation: 0,
       overlayStyle: overlayStyleFor(Brightness.dark),
+    );
+  }
+
+  /// Resolves the [StarryTokens] palette for any [AppThemePreset].
+  static StarryTokens tokensForPreset(AppThemePreset preset) {
+    switch (preset) {
+      case AppThemePreset.dark:
+        return StarryTokens.dark;
+      case AppThemePreset.modernTwilight:
+        return StarryTokens.modernTwilight;
+      case AppThemePreset.velvetRose:
+        return StarryTokens.velvetRose;
+      case AppThemePreset.light:
+        return StarryTokens.light;
+      case AppThemePreset.warmIvory:
+        return StarryTokens.warmIvory;
+      case AppThemePreset.sageMorning:
+        return StarryTokens.sageMorning;
+    }
+  }
+
+  /// Builds the exact Material 3 [ThemeData] for any [AppThemePreset].
+  static ThemeData forPreset(AppThemePreset preset, {String? fontFamily}) {
+    switch (preset) {
+      case AppThemePreset.dark:
+        return dark(fontFamily: fontFamily);
+      case AppThemePreset.modernTwilight:
+        return modernTwilight(fontFamily: fontFamily);
+      case AppThemePreset.velvetRose:
+        return velvetRose(fontFamily: fontFamily);
+      case AppThemePreset.light:
+        return light(fontFamily: fontFamily);
+      case AppThemePreset.warmIvory:
+        return warmIvory(fontFamily: fontFamily);
+      case AppThemePreset.sageMorning:
+        return sageMorning(fontFamily: fontFamily);
+    }
+  }
+
+  static ThemeData velvetRose({String? fontFamily}) {
+    final tokens = StarryTokens.velvetRose;
+    final scheme = ColorScheme.dark(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: tokens.available,
+      onSecondary: AppColors.velvetPlumTop,
+      tertiary: AppColors.velvetAccentText,
+      surface: AppColors.velvetGlassSurface,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      onError: tokens.errorSurface,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.velvetPlumTop,
+      appBarForeground: tokens.textPrimary,
+      inputFill: AppColors.velvetPlumTop.withValues(alpha: 0.62),
+      outlinedForeground: tokens.textPrimary,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.dark),
+    );
+  }
+
+  static ThemeData warmIvory({String? fontFamily}) {
+    final tokens = StarryTokens.warmIvory;
+    final scheme = ColorScheme.light(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: AppColors.calmTeal,
+      onSecondary: AppColors.ivoryCard,
+      tertiary: AppColors.ivoryAccentText,
+      surface: AppColors.ivoryCard,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.ivoryTop,
+      appBarForeground: tokens.accentOnSurface,
+      inputFill: tokens.glassSurfaceStrong,
+      outlinedForeground: tokens.accentOnSurface,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.light),
+    );
+  }
+
+  static ThemeData sageMorning({String? fontFamily}) {
+    final tokens = StarryTokens.sageMorning;
+    final scheme = ColorScheme.light(
+      primary: tokens.accent,
+      onPrimary: tokens.onAccent,
+      secondary: AppColors.sageAvailable,
+      onSecondary: AppColors.sageCard,
+      tertiary: AppColors.sageAccentText,
+      surface: AppColors.sageCard,
+      onSurface: tokens.textPrimary,
+      onSurfaceVariant: tokens.textSecondary,
+      error: tokens.errorText,
+      errorContainer: tokens.errorSurface,
+      onErrorContainer: tokens.errorText,
+      outline: tokens.controlBorder,
+    );
+    return _build(
+      scheme: scheme,
+      tokens: tokens,
+      fontFamily: fontFamily,
+      scaffold: AppColors.sageTop,
+      appBarForeground: tokens.accentOnSurface,
+      inputFill: tokens.glassSurfaceStrong,
+      outlinedForeground: tokens.accentOnSurface,
+      textButtonForeground: tokens.accentOnSurface,
+      elevation: 0,
+      overlayStyle: overlayStyleFor(Brightness.light),
     );
   }
 

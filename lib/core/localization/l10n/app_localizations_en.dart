@@ -542,6 +542,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appearanceModernTwilight => 'Modern Twilight';
 
   @override
+  String get appearanceVelvetRose => 'Velvet Rose';
+
+  @override
+  String get appearanceWarmIvory => 'Warm Ivory';
+
+  @override
+  String get appearanceSageMorning => 'Sage Morning';
+
+  @override
   String get appearanceDarkSubtitle => 'Warm starry night';
 
   @override
@@ -549,6 +558,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get appearanceModernTwilightSubtitle => 'Sleek obsidian-indigo glass';
+
+  @override
+  String get appearanceVelvetRoseSubtitle =>
+      'Warm candlelit plum with soft rose accents';
+
+  @override
+  String get appearanceWarmIvorySubtitle =>
+      'Editorial cream linen with deep rose accents';
+
+  @override
+  String get appearanceSageMorningSubtitle =>
+      'Calm botanical sage with fresh daylight tones';
 
   @override
   String get settingsAccountSection => 'Account';

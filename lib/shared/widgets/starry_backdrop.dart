@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 
+import '../../core/theme/starry_tokens.dart';
 import '../animations/day_night_ambience.dart';
 
-/// Shared Starry Twilight / Day-Night ambience gradient supporting both Dark
-/// (default) and Light modes with optional night starfield.
+/// Shared Starry Twilight / Day-Night ambience gradient supporting all 6
+/// curated themes (3 Dark with night starfield / 3 Light editorial & clean).
 class StarryBackdrop extends StatelessWidget {
   const StarryBackdrop({
     super.key,
@@ -23,6 +24,7 @@ class StarryBackdrop extends StatelessWidget {
     final config = DayNightAmbience.resolve(
       localNow ?? DateTime.now(),
       brightness: brightness,
+      tokens: context.starry,
     );
 
     return Stack(
@@ -40,7 +42,7 @@ class StarryBackdrop extends StatelessWidget {
           ),
           child: child,
         ),
-        if (config.showStars || animate)
+        if (isDark && (config.showStars || animate))
           Positioned.fill(
             child: StarrySkyOverlay(
               animate: animate,

@@ -90,25 +90,19 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
   Widget build(BuildContext context) {
     final router = ref.watch(routerProvider);
     final locale = ref.watch(localeProvider);
-    final themeMode = ref.watch(themeModeProvider);
     final themePreset = ref.watch(themePresetProvider);
     ref.watch(deviceTokenProvider);
 
-    final effectiveThemeMode = themeMode == ThemeMode.light
-        ? ThemeMode.light
-        : (themePreset == AppThemePreset.light
-            ? ThemeMode.light
-            : ThemeMode.dark);
+    final effectiveThemeMode =
+        themePreset.isLight ? ThemeMode.light : ThemeMode.dark;
+    final fontFamily = AppTheme.fontFamilyFor(locale);
+    final activeTheme = AppTheme.forPreset(themePreset, fontFamily: fontFamily);
 
     // Diagnostics context (never user content) + flush after sign-in.
     try {
       final diagnostics = ref.read(appDiagnosticsProvider);
       diagnostics.localeCode = locale.languageCode;
-      diagnostics.themeName = effectiveThemeMode == ThemeMode.light
-          ? 'light'
-          : (themePreset == AppThemePreset.modernTwilight
-              ? 'modern_twilight'
-              : 'dark');
+      diagnostics.themeName = themePreset.diagnosticsCode;
       diagnostics.routeGetter =
           () => router.routerDelegate.currentConfiguration.uri.path;
     } catch (_) {}
@@ -124,10 +118,8 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
       debugShowCheckedModeBanner: false,
       onGenerateTitle: (context) =>
           AppLocalizations.of(context)?.appTitle ?? 'Between Us',
-      theme: AppTheme.light(fontFamily: AppTheme.fontFamilyFor(locale)),
-      darkTheme: themePreset == AppThemePreset.modernTwilight
-          ? AppTheme.modernTwilight(fontFamily: AppTheme.fontFamilyFor(locale))
-          : AppTheme.dark(fontFamily: AppTheme.fontFamilyFor(locale)),
+      theme: activeTheme,
+      darkTheme: activeTheme,
       themeMode: effectiveThemeMode,
       locale: locale,
       supportedLocales: const [

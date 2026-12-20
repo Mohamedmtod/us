@@ -288,6 +288,25 @@ A full 32-scene pixel audit of `assets/characters/masks/` and `OutfitColorSheet`
 
 ---
 
+## ADR-ENV-26: Six Curated Themes (3 Dark / 3 Light), Single-Source Theme State, Token-Driven Ambience & `phosphoricons_flutter` `AppIcons` Registry
+**Date:** 2026-12-20 · **Status:** Approved by Owner · **Extends:** ADR-ENV-22
+
+**Why:**
+The app needed a modern, unified icon language and 3 additional chic themes balanced evenly across dark and light modes. During design review (Claude + Codex), three live architectural bugs surfaced:
+1. `app_error_logs.theme` enforces `char_length(theme) <= 10`, so sending `'modern_twilight'` (15 chars) jammed the client error queue.
+2. `themeModeProvider` and `themePresetProvider` were two sources of truth where `ThemeMode.light` took precedence in memory, preventing switching from Light to a Dark preset until restart.
+3. `DayNightAmbience.resolve` and `StarrySkyOverlay` hardcoded `StarryTokens.dark/light` instead of reading `context.starry`, so `Modern Twilight` never displayed its own sky backdrop.
+
+**What:**
+- **6 Curated Themes (3 Dark / 3 Light):** Added `velvet_rose` (`مخملي وردي`, dark plum + silk rose), `warm_ivory` (`حرير دافي`, editorial cream linen + deep rose-burgundy), and `sage_morning` (`أخضر صباحي`, calm botanical sage daylight) alongside `dark`, `modern_twilight`, and `light`. All light themes disable night stars (`showStars = false`).
+- **Single-Source Theme State:** `AppThemePreset` carries `isLight` and short `diagnosticsCode` (`dark`, `twilight`, `rose`, `light`, `ivory`, `sage`, all `<= 8` chars). `themePresetProvider` is the sole persisted source of truth (one-time migration from legacy `between_us_theme_mode`). `AppTheme.forPreset` maps presets cleanly to `ThemeData`.
+- **Token-Driven Ambience:** `DayNightAmbience.resolve` accepts optional `StarryTokens? tokens`; `StarryBackdrop` and `StarrySkyOverlay` read `context.starry` directly and suppress starfields in light themes.
+- **Hue Separation & Contrast:** `doNotDisturb` uses `#E8595E` (Velvet Rose) and `#C93B2B` (Warm Ivory) so status dots stay `>= 25°` hue-separated from rose/burgundy accents; `controlBorder` meets WCAG `>= 3:1` across all 6 presets × 4 ambience phases.
+- **Modern Icon System (`AppIcons`):** Replaced stock Material `Icons.*` across `lib/` with `phosphoricons_flutter: ^1.1.1` (Dart 3 native, zero Duotone, Regular + Fill `IconData` only) centralized in `lib/core/theme/app_icons.dart` with explicit per-icon `matchTextDirection` control (`true` only on directional glyphs: back, chevron, send, skipNext, signOut). Replaced raw `✨` emoji on `sweetJarDrawButton` with `AppIcons.sparklesFill`.
+- **Scope Boundary:** Native Android/iOS home-screen widgets remain on Starry Twilight canvas in this pass.
+
+---
+
 ## Open Questions (Needs User Input)
 
 ### Character Art Details

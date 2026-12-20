@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
+import '../../../core/theme/theme.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/character_scene_provider.dart';
@@ -111,6 +112,40 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
+  String _presetTitle(AppLocalizations l10n, AppThemePreset preset) {
+    switch (preset) {
+      case AppThemePreset.dark:
+        return l10n.appearanceDark;
+      case AppThemePreset.modernTwilight:
+        return l10n.appearanceModernTwilight;
+      case AppThemePreset.velvetRose:
+        return l10n.appearanceVelvetRose;
+      case AppThemePreset.light:
+        return l10n.appearanceLight;
+      case AppThemePreset.warmIvory:
+        return l10n.appearanceWarmIvory;
+      case AppThemePreset.sageMorning:
+        return l10n.appearanceSageMorning;
+    }
+  }
+
+  String _presetSubtitle(AppLocalizations l10n, AppThemePreset preset) {
+    switch (preset) {
+      case AppThemePreset.dark:
+        return l10n.appearanceDarkSubtitle;
+      case AppThemePreset.modernTwilight:
+        return l10n.appearanceModernTwilightSubtitle;
+      case AppThemePreset.velvetRose:
+        return l10n.appearanceVelvetRoseSubtitle;
+      case AppThemePreset.light:
+        return l10n.appearanceLightSubtitle;
+      case AppThemePreset.warmIvory:
+        return l10n.appearanceWarmIvorySubtitle;
+      case AppThemePreset.sageMorning:
+        return l10n.appearanceSageMorningSubtitle;
+    }
+  }
+
   Future<void> _showThemeSheet(
     BuildContext context,
     WidgetRef ref,
@@ -122,91 +157,179 @@ class SettingsScreen extends ConsumerWidget {
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.s16,
-            AppSpacing.s8,
-            AppSpacing.s16,
-            AppSpacing.s24,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                l10n.settingsAppearance,
-                textAlign: TextAlign.center,
-                style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
+      builder: (ctx) {
+        final useSingleColumn =
+            MediaQuery.textScalerOf(ctx).scale(1) > 1.3 ||
+                MediaQuery.sizeOf(ctx).width < 340;
+        final presets = AppThemePreset.values;
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.s16,
+              AppSpacing.s8,
+              AppSpacing.s16,
+              AppSpacing.s24,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l10n.settingsAppearance,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                ),
+                const SizedBox(height: AppSpacing.s8),
+                Text(
+                  isGirl
+                      ? l10n.settingsAppearanceSubtitle_girl
+                      : l10n.settingsAppearanceSubtitle,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
+                        color: tokens.textSecondary,
+                      ),
+                ),
+                const SizedBox(height: AppSpacing.s16),
+                if (useSingleColumn)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      for (final preset in presets) ...[
+                        _buildThemeSwatchCard(
+                          ctx,
+                          ref,
+                          l10n,
+                          tokens,
+                          preset: preset,
+                          currentPreset: currentPreset,
+                        ),
+                        if (preset != presets.last)
+                          const SizedBox(height: AppSpacing.s12),
+                      ],
+                    ],
+                  )
+                else
+                  GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: presets.length,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: AppSpacing.s12,
+                      mainAxisSpacing: AppSpacing.s12,
+                      mainAxisExtent: 136,
                     ),
+                    itemBuilder: (ctx, index) => _buildThemeSwatchCard(
+                      ctx,
+                      ref,
+                      l10n,
+                      tokens,
+                      preset: presets[index],
+                      currentPreset: currentPreset,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildThemeSwatchCard(
+    BuildContext ctx,
+    WidgetRef ref,
+    AppLocalizations l10n,
+    StarryTokens tokens, {
+    required AppThemePreset preset,
+    required AppThemePreset currentPreset,
+  }) {
+    final swatchTokens = AppTheme.tokensForPreset(preset);
+    final isSelected = currentPreset == preset;
+    return Material(
+      color: tokens.glassSurface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.control),
+        side: BorderSide(
+          color: isSelected ? tokens.accent : tokens.controlBorder,
+          width: isSelected ? 2 : 1,
+        ),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () {
+          ref.read(themePresetProvider.notifier).setPreset(preset);
+          Navigator.of(ctx).pop();
+        },
+        child: Padding(
+          padding: const EdgeInsets.all(AppSpacing.s12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      height: 28,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            swatchTokens.backdropTop,
+                            swatchTokens.backdropBottom,
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(AppRadius.control),
+                        border: Border.all(
+                          color: swatchTokens.controlBorder,
+                        ),
+                      ),
+                      alignment: AlignmentDirectional.centerEnd,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.s8,
+                      ),
+                      child: Container(
+                        width: 14,
+                        height: 14,
+                        decoration: BoxDecoration(
+                          color: swatchTokens.accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (isSelected) ...[
+                    const SizedBox(width: AppSpacing.s8),
+                    Icon(
+                      Icons.check_circle_rounded,
+                      size: 20,
+                      color: tokens.accentOnSurface,
+                    ),
+                  ],
+                ],
               ),
               const SizedBox(height: AppSpacing.s8),
               Text(
-                isGirl
-                    ? l10n.settingsAppearanceSubtitle_girl
-                    : l10n.settingsAppearanceSubtitle,
-                textAlign: TextAlign.center,
-                style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
-                      color: tokens.textSecondary,
-                    ),
+                _presetTitle(l10n, preset),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(ctx)
+                    .textTheme
+                    .titleSmall
+                    ?.copyWith(fontWeight: FontWeight.w700),
               ),
-              const SizedBox(height: AppSpacing.s16),
-              for (final option in [
-                (
-                  preset: AppThemePreset.dark,
-                  title: l10n.appearanceDark,
-                  subtitle: l10n.appearanceDarkSubtitle,
-                  dot: StarryTokens.dark.backdropBottom,
-                ),
-                (
-                  preset: AppThemePreset.light,
-                  title: l10n.appearanceLight,
-                  subtitle: l10n.appearanceLightSubtitle,
-                  dot: StarryTokens.light.backdropBottom,
-                ),
-                (
-                  preset: AppThemePreset.modernTwilight,
-                  title: l10n.appearanceModernTwilight,
-                  subtitle: l10n.appearanceModernTwilightSubtitle,
-                  dot: StarryTokens.modernTwilight.backdropBottom,
-                ),
-              ])
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.s8),
-                  child: Card(
-                    child: ListTile(
-                      leading: Container(
-                        width: 24,
-                        height: 24,
-                        decoration: BoxDecoration(
-                          color: option.dot,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: tokens.controlBorder),
-                        ),
-                      ),
-                      title: Text(option.title),
-                      subtitle: Text(option.subtitle),
-                      trailing: currentPreset == option.preset
-                          ? Icon(
-                              Icons.check_circle_rounded,
-                              color: tokens.accentOnSurface,
-                            )
-                          : null,
-                      onTap: () {
-                        ref
-                            .read(themePresetProvider.notifier)
-                            .setPreset(option.preset);
-                        ref.read(themeModeProvider.notifier).setMode(
-                              option.preset == AppThemePreset.light
-                                  ? ThemeMode.light
-                                  : ThemeMode.dark,
-                            );
-                        Navigator.of(ctx).pop();
-                      },
-                    ),
-                  ),
-                ),
+              Text(
+                _presetSubtitle(l10n, preset),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(ctx)
+                    .textTheme
+                    .labelSmall
+                    ?.copyWith(color: tokens.textSecondary),
+              ),
             ],
           ),
         ),
@@ -218,11 +341,7 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context)!;
     final locale = ref.watch(localeProvider);
-    final themeMode = ref.watch(themeModeProvider);
-    final themePreset = ref.watch(themePresetProvider);
-    final effectivePreset = themeMode == ThemeMode.light
-        ? AppThemePreset.light
-        : themePreset;
+    final effectivePreset = ref.watch(themePresetProvider);
     final couple = ref.watch(currentCoupleProvider).valueOrNull;
     final profile = ref.watch(currentProfileProvider).valueOrNull;
     final isGirl = profile?.avatarType == AvatarType.girl;
@@ -291,11 +410,7 @@ class SettingsScreen extends ConsumerWidget {
                       ),
                       title: Text(l10n.settingsAppearance),
                       subtitle: Text(
-                        effectivePreset == AppThemePreset.light
-                            ? l10n.appearanceLight
-                            : (effectivePreset == AppThemePreset.modernTwilight
-                                ? l10n.appearanceModernTwilight
-                                : l10n.appearanceDark),
+                        _presetTitle(l10n, effectivePreset),
                       ),
                       trailing: const ExcludeSemantics(
                         child: Icon(Icons.chevron_right),

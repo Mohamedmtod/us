@@ -30,39 +30,43 @@ class DayNightAmbience {
     return DayPhase.night;
   }
 
-  /// Gradient colors are palette-derived tints from [StarryTokens].
+  /// Gradient colors are palette-derived tints from [tokens] (or default
+  /// dark/light [StarryTokens] when omitted).
+  /// Light themes intentionally suppress night stars (ADR-ENV-26).
   static AmbienceConfig resolve(
     DateTime localNow, {
     required Brightness brightness,
+    StarryTokens? tokens,
   }) {
     final phase = phaseForHour(localNow.hour);
     final isDark = brightness == Brightness.dark;
-    final tokens = isDark ? StarryTokens.dark : StarryTokens.light;
+    final resolvedTokens =
+        tokens ?? (isDark ? StarryTokens.dark : StarryTokens.light);
 
     switch (phase) {
       case DayPhase.morning:
         return AmbienceConfig(
           phase: phase,
-          colors: [tokens.morningTint, tokens.backdropBottom],
+          colors: [resolvedTokens.morningTint, resolvedTokens.backdropBottom],
           showStars: false,
         );
       case DayPhase.afternoon:
         return AmbienceConfig(
           phase: phase,
-          colors: [tokens.afternoonTint, tokens.backdropBottom],
+          colors: [resolvedTokens.afternoonTint, resolvedTokens.backdropBottom],
           showStars: false,
         );
       case DayPhase.sunset:
         return AmbienceConfig(
           phase: phase,
-          colors: [tokens.sunsetTop, tokens.sunsetBottom],
+          colors: [resolvedTokens.sunsetTop, resolvedTokens.sunsetBottom],
           showStars: isDark,
         );
       case DayPhase.night:
         return AmbienceConfig(
           phase: phase,
-          colors: [tokens.backdropTop, tokens.backdropBottom],
-          showStars: true,
+          colors: [resolvedTokens.backdropTop, resolvedTokens.backdropBottom],
+          showStars: isDark,
         );
     }
   }
@@ -131,7 +135,7 @@ class _StarrySkyOverlayState extends State<StarrySkyOverlay>
 
   @override
   Widget build(BuildContext context) {
-    final tokens = widget.isDark ? StarryTokens.dark : StarryTokens.light;
+    final tokens = context.starry;
     return RepaintBoundary(
       child: IgnorePointer(
         child: AnimatedBuilder(
