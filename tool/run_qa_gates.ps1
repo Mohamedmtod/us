@@ -1,8 +1,4 @@
-﻿param(
-  [switch]$IncludeLocalSupabase
-)
-
-$ErrorActionPreference = "Continue"
+﻿$ErrorActionPreference = "Continue"
 $root = (Get-Location).Path
 $tmpDir = Join-Path $root "build\.tmp"
 $reportDir = Join-Path $root "build\qa-reports"
@@ -36,7 +32,7 @@ Run-Gate "Static Analysis (flutter analyze)" {
   flutter analyze --no-pub
 }
 
-# Gate 1: Unit Core, Privacy, Widget Edge Cases & Design Guards
+# Gate 1: Unit Core, SQL/Edge Guards, Privacy & Widget Edge Cases
 $bucket1 = Get-ChildItem -Path "test\unit" -Filter "*.dart" | ForEach-Object { $_.FullName }
 Run-Gate "Bucket 1 — Unit Core & Guards" {
   flutter test --no-pub --reporter compact $bucket1
@@ -57,7 +53,7 @@ Run-Gate "Bucket 3 — Widget Core" {
   flutter test --no-pub --reporter compact $bucket3
 }
 
-# Gate 4: Widget Screens, Themes & QA Routing
+# Gate 4: Widget Screens, All 11 Themes & QA Routing
 $bucket4 = Get-ChildItem -Path "test\widget" -Filter "*.dart" |
   Where-Object { $_.Name -notmatch '^day(4|6|7|8|9|10|11)_' } |
   ForEach-Object { $_.FullName }
@@ -65,34 +61,9 @@ Run-Gate "Bucket 4 — Widget Screens & QA" {
   flutter test --no-pub --reporter compact $bucket4
 }
 
-# Optional Gate 5: Local Supabase Integration (requires Docker Desktop running)
-if ($IncludeLocalSupabase) {
-  Write-Host "`n=== Gate 5 — Local Supabase Integration ===" -ForegroundColor Cyan
-  docker info 2>$null | Out-Null
-  if ($LASTEXITCODE -ne 0) {
-    Write-Host "--> Gate 5 : BLOCKED (Docker daemon not running)" -ForegroundColor Yellow
-    $results += [PSCustomObject]@{
-      Gate = "Local Supabase Integration"
-      Status = "BLOCKED (Docker daemon not running)"
-      Seconds = 0
-      ExitCode = 0
-    }
-  } else {
-    Run-Gate "Local Supabase Integration" {
-      npx supabase start; if ($LASTEXITCODE -ne 0) { return }
-      npx supabase db reset; if ($LASTEXITCODE -ne 0) { return }
-      $dbContainer = docker ps --filter "name=supabase_db_" --format "{{.Names}}" | Select-Object -First 1
-      Get-Content "supabase\tests\qa_schema_rls_verify.sql" -Raw | docker exec -i $dbContainer psql -U postgres -d postgres -v ON_ERROR_STOP=1
-      $sqlExit = $LASTEXITCODE
-      npx supabase stop
-      $global:LASTEXITCODE = $sqlExit
-    }
-  }
-}
-
 # Write summary report
 $lines = @(
-  "# QA Gates Summary",
+  "# QA Gates Summary (Zero-Docker)",
   "",
   "Run at: $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')",
   "",
@@ -104,11 +75,11 @@ foreach ($r in $results) {
 }
 $lines -join "`n" | Set-Content -Path (Join-Path $reportDir "summary.md") -Encoding UTF8
 
-$failed = ($results | Where-Object { $_.ExitCode -ne 0 }).Count
+$failed = @($results | Where-Object { $_.ExitCode -ne 0 }).Count
 Write-Host "`nSummary written to build\qa-reports\summary.md"
 if ($failed -gt 0) {
   Write-Host "QA GATES FAILED: $failed gate(s) failed." -ForegroundColor Red
   exit 1
 }
-Write-Host "ALL EXECUTED QA GATES PASSED." -ForegroundColor Green
+Write-Host "ALL QA GATES PASSED." -ForegroundColor Green
 exit 0

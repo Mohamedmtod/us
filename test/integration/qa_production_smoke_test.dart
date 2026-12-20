@@ -35,9 +35,9 @@ void main() {
         final email = 'qa.smoke.$label.$tag@example.com';
         final res = await c.auth.signUp(email: email, password: password);
         final uid = res.user!.id;
-        cleanup.register('delete_my_account($label)', () async {
+        cleanup.register('delete_user_account($label)', () async {
           try {
-            await c.rpc('delete_my_account');
+            await c.rpc('delete_user_account', params: {'user_id': uid});
           } finally {
             await c.auth.signOut();
             await c.dispose();
@@ -72,7 +72,7 @@ void main() {
             .single();
         final code = coupleRow['invite_code'] as String;
 
-        await b.rpc('join_couple_by_code', params: {'code': code});
+        await b.rpc('redeem_invite_code', params: {'code': code});
 
         // Intruder must not see the couple row under RLS.
         final intruderView = await intruder

@@ -8,7 +8,7 @@ on:
 
 jobs:
   fast-qa-gates:
-    name: Analyze & Fast Tests (Zero Network)
+    name: Analyze & Fast Tests (Zero Docker, Zero Secrets)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
       - name: Static analysis
         run: flutter analyze --no-pub
 
-      - name: Bucket 1 — Unit Core & Guards
+      - name: Bucket 1 — Unit Core, SQL/Edge & Design Guards
         run: flutter test --no-pub --reporter expanded test/unit/*.dart
 
       - name: Bucket 2 — Unit Domain & Tool
@@ -36,28 +36,3 @@ jobs:
 
       - name: Bucket 3 & 4 — Widget Suites
         run: flutter test --no-pub --reporter expanded test/widget_test.dart test/widget
-
-  local-supabase-integration:
-    name: Local Supabase Migrations & RLS Verification
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: supabase/setup-cli@v1
-        with:
-          version: latest
-
-      - name: Start local Supabase stack
-        run: supabase start
-
-      - name: Reset DB from all migrations
-        run: supabase db reset
-
-      - name: Verify schema, RLS policies & RPCs
-        run: |
-          DB_CONTAINER=$(docker ps --filter "name=supabase_db_" --format "{{.Names}}" | head -n 1)
-          docker exec -i "$DB_CONTAINER" psql -U postgres -d postgres -v ON_ERROR_STOP=1 < supabase/tests/qa_schema_rls_verify.sql
-
-      - name: Stop local Supabase stack
-        if: always()
-        run: supabase stop

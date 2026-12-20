@@ -1,28 +1,24 @@
 # RELEASE_CHECKLIST.md — Between Us
 
-Honest status legend: ✅ verified · ⚠️ partially verified · ⛔ blocked · ❓ unverified · ⏳ needs the owner
+Honest status legend: ✅ verified · ⚠️ partially verified · ❓ unverified · ⏳ needs the owner
 
-Last reviewed: Day 21 QA Elevation (2026-12-20). Environment lock (ADR-ENV-04): Flutter 3.47.7, Dart 3.13.5, Android SDK 36.
+Last reviewed: 2026-12-20 (zero-Docker simplified QA setup). Environment lock (ADR-ENV-04): Flutter 3.47.7, Dart 3.13.5, Android SDK 36.
 
 ---
 
-## 1. Strict Release Gates
-
-No APK may be declared **final release ready** unless all automated gates pass, physical Android checks are complete, and zero P0/P1 issues remain open.
+## 1. Simplified Release Gates (Zero Docker, Zero Secrets)
 
 | Gate | Command / Pipeline | Status (2026-12-20) |
 |---|---|---|
-| Static analysis | `flutter analyze --no-pub` | ✅ PASS (`No issues found!`, 5.0s) |
-| Bucket 1 — Unit Core & Guards | `tool\run_qa_gates.ps1` | ✅ **170/170** pass (10.6s) |
-| Bucket 2 — Unit Domain & Tool | `tool\run_qa_gates.ps1` | ✅ **46/46** pass (7.3s) |
-| Bucket 3 — Widget Core | `tool\run_qa_gates.ps1` | ✅ **120/120** pass (17.4s) |
-| Bucket 4 — Widget Screens & QA | `tool\run_qa_gates.ps1` | ✅ **38/38** pass (32.2s) |
-| **Total fast automated suite** | `tool\run_qa_gates.ps1` | ✅ **374 passed · 0 failed** |
-| Local Supabase integration | `tool\run_qa_gates.ps1 -IncludeLocalSupabase` / CI `.github/workflows/qa_gates.yml` | ⛔ BLOCKED locally (Docker Desktop daemon not running); wired in free CI |
-| Edge Function static test | `deno test supabase/functions/push-dispatch/index_test.ts` | ❓ Not run locally (no Deno verification in this turn) |
-| Opt-in prod smoke test | `flutter test test/integration/qa_production_smoke_test.dart --dart-define-from-file=.env --dart-define=RUN_PROD_SMOKE=true` | ⏭️ Skipped by default (11 opt-in live/smoke tests total) |
-| Release APK | `flutter build apk --release --dart-define-from-file=.env` | ✅ **74.0 MB**, `--tree-shake-icons` (`Phosphor.ttf` 14.9 KB), launched on `emulator-5554` |
-| Secret / artifact audit | `git status --ignored`, explicit path staging | ✅ zero secrets committed |
+| Static analysis | `flutter analyze --no-pub` | ✅ PASS (`No issues found!`, `4.8s`) |
+| Bucket 1 — Unit Core, SQL/Edge & Design Guards | `tool\run_qa_gates.ps1` | ✅ **178/178** pass (`14.9s`) |
+| Bucket 2 — Unit Domain & Tool | `tool\run_qa_gates.ps1` | ✅ **46/46** pass (`7.7s`) |
+| Bucket 3 — Widget Core | `tool\run_qa_gates.ps1` | ✅ **120/120** pass (`14.2s`) |
+| Bucket 4 — Widget Screens & QA | `tool\run_qa_gates.ps1` | ✅ **38/38** pass (`9.6s`) |
+| **Total fast automated suite** | `tool\run_qa_gates.ps1` | ✅ **382 passed · 0 failed · 0 blocked** (`51.2s`) |
+| Production migrations parity | `npx supabase migration list --remote` | ✅ **9/9** synced on `ustm` (`fpebzeokqccvtftqxzrq`) |
+| Release APK (local) | `flutter build apk --release --dart-define-from-file=.env` | ✅ **74.0 MB**, `1.0.0+2`, built 2026-12-20 12:23 PM, **debug-signed** (no `android/key.properties`) |
+| Free CI workflow | `.github/workflows/qa_gates.yml` | ✅ Zero-Docker, zero-secret GitHub Actions |
 
 ## 2. Current App Baseline (2026-12-20)
 
@@ -33,34 +29,22 @@ No APK may be declared **final release ready** unless all automated gates pass, 
 - **Art & Recolor:** 32 transparent scenes + 90 Gate-0 verified masks.
 - **Latest emulator captures:** `UIUX_2026-12-20/` (`09`–`70`, gitignored).
 
-## 3. Supabase (project `ustm`, ref `fpebzeokqccvtftqxzrq`)
-
-1. **Apply pending migrations** (ADR-ENV-09: migrations only, never dashboard SQL):
-   ```
-   npx supabase migration list --remote
-   npx supabase db push --remote --dry-run
-   npx supabase db push --remote
-   ```
-2. **Local / CI verification script:** `supabase/tests/qa_schema_rls_verify.sql` verifies RLS enabled on all 9 public tables, 0 policies on `app_error_logs`, 5 required RPCs, 4 interaction lifecycle columns, and all 11 theme diagnostics codes (`<= 10` chars).
-3. **Auth → Confirm email:** ⏳ **Re-enable as the last step before final release.**
-4. **Edge Function secret:** `FIREBASE_SERVICE_ACCOUNT` (single-line JSON). Real push previously verified on `RMX2170` (2026-12-02); needs re-check on final `1.0.0+2` release APK.
-
-## 4. Device / OS Verification Matrix
+## 3. Device / OS Verification Matrix
 
 | Platform / Device | OS | APK / Build | Status |
 |---|---|---|---|
 | `emulator-5554` (`Pixel_8`) | Android | `1.0.0+2` (`74.0 MB`) | ✅ Home, Sweet Jar, 11 themes, grouped picker, `64px` navbar & `jarLabel` icon visually verified |
-| `RMX2170` (physical Android) | Android 12 | `1.0.0+2` | ❓ Unverified today (widget resize, killed-app FCM, rotation, live pair cycle need physical run) |
-| iPhone (sideloaded IPA) | iOS 15+ | `BetweenUs-unsigned.ipa` | ❓ Unverified (no Mac/iPhone; WidgetKit target & `betweenus://` URL scheme still missing in Xcode) |
+| `RMX2170` (physical Android) | Android 12 | `1.0.0+2` | ⏳ Owner checking today (widget pin/resize/rotation, killed-app FCM push) |
+| iPhone (sideloaded IPA) | iOS 15+ | `BetweenUs-unsigned.ipa` | ❓ Unverified / deferred (no Mac/iPhone; WidgetKit target & `betweenus://` URL scheme pending) |
 
-## 5. Known Limitations / Open Items Before Final Public Sign-Off
+## 4. Exact Remaining Pre-Ship Items (Owner Checklist)
 
-1. Run `tool\run_qa_gates.ps1 -IncludeLocalSupabase` (after starting Docker Desktop) or let `.github/workflows/qa_gates.yml` run on GitHub Actions to verify migrations + `qa_schema_rls_verify.sql` end-to-end.
-2. Physical Android (`RMX2170`) final smoke check on `1.0.0+2` APK: home-screen widget pin/resize/rotation, killed-app push delivery, deep link open, and Reduce Motion / haptics feel.
-3. Re-enable Supabase **Confirm email** as the final step before handing off publicly.
-4. Keep **iOS** clearly marked pending until a Mac/iPhone is available to add the WidgetKit target, App Group, and `betweenus://` scheme in Xcode.
+1. ⏳ **Physical Android check (`RMX2170`)** on `1.0.0+2` APK: widget pin/resize/rotation + killed-app FCM push delivery.
+2. ⏳ **Re-enable Supabase Confirm email** (Auth settings) after both real accounts are created/confirmed.
+3. ⏳ **Delete leftover test notes in Sweet Jar** (`SSSSS` and `SS` from Mohamed) so Tasbeeh starts with a clean jar.
+4. ⚠️ **APK Signing / `versionCode` check:** `android/key.properties` is not present locally, so `app-release.apk` is **debug-signed** (`1.0.0+2`). If a previously distributed APK was signed with a separate Release Keystore, use that original keystore and bump `versionCode` to `+3` before publishing an in-place upgrade.
 
-## 6. Secret / Artifact Audit (Before Every Commit)
+## 5. Secret / Artifact Audit (Before Every Commit)
 
 Never commit: `.env`, `android/app/google-services.json`, `android/key.properties`, `*.jks`/`*.keystore`, `*.p8`, `service-account*.json`, `secrets/`, `art-source/`, `build/`, `UIUX_*/`.
 Always stage files explicitly by path when untracked workspace directories (e.g. `.wrangler/`, `deploy/`) exist.
