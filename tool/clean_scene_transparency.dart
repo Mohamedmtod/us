@@ -230,14 +230,14 @@ int _softenRectangularEdges(img.Image image) {
       if (origA == 0) continue;
 
       var factor = 1.0;
-      if (x < 18 && y > 210) {
-        factor *= smoothstep(x / 18.0);
+      if (x < 64 && y > 195) {
+        factor *= smoothstep(x / 64.0);
       }
-      if (x > 493 && y > 210) {
-        factor *= smoothstep((w - 1 - x) / 18.0);
+      if (x > 446 && y > 195) {
+        factor *= smoothstep((w - 1 - x) / 65.0);
       }
-      if (y > 495) {
-        factor *= smoothstep((h - 1 - y) / 16.0);
+      if (y > 452) {
+        factor *= smoothstep((h - 1 - y) / 59.0);
       }
 
       if (factor < 0.999) {

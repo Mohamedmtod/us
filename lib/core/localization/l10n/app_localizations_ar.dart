@@ -186,6 +186,23 @@ class AppLocalizationsAr extends AppLocalizations {
       'رسالة التأكيد وصلت على الإيميل — بعد تأكيد الحساب الدخول شغال على طول 🤍';
 
   @override
+  String get authForgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get authResetPasswordTitle => 'استعادة كلمة المرور';
+
+  @override
+  String get authResetPasswordHint =>
+      'البريد الإلكتروني المسجّل — هيتبعت عليه رابط لتغيير كلمة المرور 🤍';
+
+  @override
+  String get authResetPasswordSend => 'إرسال الرابط';
+
+  @override
+  String get authResetPasswordSent =>
+      'بعتنا رابط تغيير كلمة المرور على الإيميل 🤍';
+
+  @override
   String get onboardingNameTitle => 'نكتب الاسم إيه هنا؟';
 
   @override

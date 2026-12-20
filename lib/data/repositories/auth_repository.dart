@@ -43,6 +43,14 @@ class AuthRepository {
     await _client.auth.signOut();
   }
 
+  Future<void> resetPasswordForEmail(String email) async {
+    try {
+      await _client.auth.resetPasswordForEmail(email.trim());
+    } on AuthException catch (e) {
+      throw AuthFailureException(e.message);
+    }
+  }
+
   Future<void> deleteAccount() async {
     final user = _client.auth.currentUser;
     if (user == null) {

@@ -168,6 +168,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Confirmation link sent by email — confirm to sign in.';
 
   @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authResetPasswordTitle => 'Reset Password';
+
+  @override
+  String get authResetPasswordHint =>
+      'Enter your email and we\'ll send a reset link 🤍';
+
+  @override
+  String get authResetPasswordSend => 'Send Reset Link';
+
+  @override
+  String get authResetPasswordSent =>
+      'Password reset link sent to your email 🤍';
+
+  @override
   String get onboardingNameTitle => 'What name should we show here?';
 
   @override

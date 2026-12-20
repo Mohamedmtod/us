@@ -24,6 +24,102 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _isLoading = false;
   bool _obscurePassword = true;
+
+  Future<void> _openResetPasswordDialog() async {
+    final l10n = AppLocalizations.of(context)!;
+    final resetController =
+        TextEditingController(text: _emailController.text.trim());
+    var sending = false;
+    String? dialogError;
+
+    final sent = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          title: Text(l10n.authResetPasswordTitle),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                l10n.authResetPasswordHint,
+                style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(
+                      color: ctx.starry.textSecondary,
+                    ),
+              ),
+              const SizedBox(height: AppSpacing.s12),
+              TextField(
+                controller: resetController,
+                keyboardType: TextInputType.emailAddress,
+                autofocus: true,
+                decoration: InputDecoration(
+                  labelText: l10n.authEmailLabel,
+                  prefixIcon: const ExcludeSemantics(
+                    child: Icon(Icons.email_outlined),
+                  ),
+                ),
+              ),
+              if (dialogError != null) ...[
+                const SizedBox(height: AppSpacing.s12),
+                InlineErrorBanner(message: dialogError!),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: sending ? null : () => Navigator.of(ctx).pop(false),
+              child: Text(l10n.cancel),
+            ),
+            FilledButton(
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(0, kMinTouchTarget),
+              ),
+              onPressed: sending
+                  ? null
+                  : () async {
+                      final email = resetController.text.trim();
+                      if (email.isEmpty || !email.contains('@')) {
+                        setDialogState(
+                          () => dialogError = l10n.errorInvalidEmail,
+                        );
+                        return;
+                      }
+                      setDialogState(() {
+                        sending = true;
+                        dialogError = null;
+                      });
+                      try {
+                        await ref
+                            .read(authProvider.notifier)
+                            .resetPasswordForEmail(email);
+                        if (ctx.mounted) Navigator.of(ctx).pop(true);
+                      } catch (e, st) {
+                        ref.reportError('auth.reset_password', e, stack: st);
+                        setDialogState(() {
+                          sending = false;
+                          dialogError = localizedErrorMessage(l10n, e);
+                        });
+                      }
+                    },
+              child: sending
+                  ? const SizedBox(
+                      height: 18,
+                      width: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : Text(l10n.authResetPasswordSend),
+            ),
+          ],
+        ),
+      ),
+    );
+    resetController.dispose();
+    if (sent == true && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.authResetPasswordSent)),
+      );
+    }
+  }
   String? _errorMessage;
 
   @override
@@ -174,6 +270,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                           ],
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton(
+                        onPressed: _isLoading ? null : _openResetPasswordDialog,
+                        child: Text(l10n.authForgotPassword),
                       ),
                     ),
                     if (_errorMessage != null) ...[

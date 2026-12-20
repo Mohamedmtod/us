@@ -7,6 +7,7 @@ import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
 import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
+import '../../../providers/locale_provider.dart';
 import '../../../shared/widgets/inline_error_banner.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 
@@ -69,6 +70,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final locale = ref.watch(localeProvider);
 
     return Scaffold(
       body: StarryBackdrop(
@@ -81,6 +83,24 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: TextButton.icon(
+                        onPressed: () {
+                          ref.read(localeProvider.notifier).state =
+                              locale.languageCode == 'ar'
+                                  ? const Locale('en')
+                                  : const Locale('ar');
+                        },
+                        icon: const ExcludeSemantics(
+                          child: Icon(Icons.language, size: 20),
+                        ),
+                        label: Text(
+                          locale.languageCode == 'ar' ? 'English' : 'العربية',
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
                     ExcludeSemantics(
                       child: Icon(
                         Icons.favorite_border_rounded,

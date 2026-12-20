@@ -73,6 +73,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             child: Text(l10n.cancel),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, kMinTouchTarget),
+              backgroundColor: ctx.starry.errorSurface,
+              foregroundColor: ctx.starry.errorText,
+            ),
             onPressed: () => Navigator.of(ctx).pop(true),
             child: Text(l10n.button_delete),
           ),

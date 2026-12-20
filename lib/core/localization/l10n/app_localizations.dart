@@ -404,6 +404,36 @@ abstract class AppLocalizations {
   /// **'Confirmation link sent by email — confirm to sign in.'**
   String get authEmailConfirmNotice;
 
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authResetPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Password'**
+  String get authResetPasswordTitle;
+
+  /// No description provided for @authResetPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we\'ll send a reset link 🤍'**
+  String get authResetPasswordHint;
+
+  /// No description provided for @authResetPasswordSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Reset Link'**
+  String get authResetPasswordSend;
+
+  /// No description provided for @authResetPasswordSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset link sent to your email 🤍'**
+  String get authResetPasswordSent;
+
   /// No description provided for @onboardingNameTitle.
   ///
   /// In en, this message translates to:

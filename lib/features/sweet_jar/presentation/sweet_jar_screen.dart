@@ -254,8 +254,13 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
             child: Text(l10n.cancel),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, kMinTouchTarget),
+              backgroundColor: ctx.starry.errorSurface,
+              foregroundColor: ctx.starry.errorText,
+            ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Icon(Icons.delete_outline),
+            child: Text(l10n.button_delete),
           ),
         ],
       ),
@@ -573,6 +578,8 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
                     ),
                   );
                 }),
+              const SizedBox(height: 48),
+              const SizedBox(height: 48),
             ],
           ),
         ),

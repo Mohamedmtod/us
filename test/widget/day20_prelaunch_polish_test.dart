@@ -1,6 +1,10 @@
 import 'package:between_us/core/constants/interaction_types.dart';
+import 'package:between_us/core/constants/sweet_jar_categories.dart';
 import 'package:between_us/data/models/interaction_model.dart';
+import 'package:between_us/data/models/sweet_jar_note_model.dart';
 import 'package:between_us/data/models/user_model.dart';
+import 'package:between_us/features/authentication/presentation/login_screen.dart';
+import 'package:between_us/features/authentication/presentation/signup_screen.dart';
 import 'package:between_us/features/home/presentation/home_screen.dart';
 import 'package:between_us/features/interactions/presentation/interaction_detail_screen.dart';
 import 'package:between_us/features/sweet_jar/presentation/sweet_jar_screen.dart';
@@ -100,6 +104,89 @@ void main() {
         );
 
         expect(find.text('تصبح على خير'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'SignupScreen includes language toggle matching LoginScreen',
+      (tester) async {
+        await pumpScreen(
+          tester,
+          const SignupScreen(),
+          locale: const Locale('ar'),
+          brightness: Brightness.dark,
+          data: HarnessData(signedIn: false),
+        );
+
+        expect(find.text('English'), findsOneWidget);
+        expect(find.byIcon(Icons.language), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'LoginScreen shows forgot password link and opens reset dialog',
+      (tester) async {
+        await pumpScreen(
+          tester,
+          const LoginScreen(),
+          locale: const Locale('ar'),
+          brightness: Brightness.dark,
+          data: HarnessData(signedIn: false),
+        );
+
+        final forgot = find.text('نسيت كلمة المرور؟');
+        expect(forgot, findsOneWidget);
+        await tester.tap(forgot);
+        await tester.pumpAndSettle();
+
+        expect(find.text('استعادة كلمة المرور'), findsOneWidget);
+        expect(find.text('إرسال الرابط'), findsOneWidget);
+        expect(find.text('إلغاء'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'SweetJarScreen delete dialog uses compact side-by-side actions with explicit text',
+      (tester) async {
+        final now = DateTime.now().toUtc();
+        final data = HarnessData(
+          me: const UserProfile(
+            id: 'u1',
+            displayName: 'Mohamed',
+            avatarType: AvatarType.boy,
+          ),
+          jarNotes: [
+            SweetJarNote(
+              id: 'n1',
+              coupleId: 'c1',
+              authorId: 'u1',
+              category: SweetJarCategory.general,
+              content: 'كلمة حلوة',
+              createdAt: now,
+              updatedAt: now,
+            ),
+          ],
+        );
+
+        await pumpScreen(
+          tester,
+          const SweetJarScreen(),
+          locale: const Locale('ar'),
+          brightness: Brightness.dark,
+          data: data,
+        );
+
+        expect(find.byType(FloatingActionButton), findsOneWidget);
+        await tester.tap(find.byIcon(Icons.delete_outline).first);
+        await tester.pumpAndSettle();
+
+        expect(find.text('إلغاء'), findsOneWidget);
+        expect(find.text('حذف'), findsOneWidget);
+        final deleteBtn = tester.widget<FilledButton>(
+          find.widgetWithText(FilledButton, 'حذف'),
+        );
+        final minSize = deleteBtn.style?.minimumSize?.resolve({});
+        expect(minSize?.width, isNot(double.infinity));
       },
     );
   });

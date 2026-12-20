@@ -112,6 +112,9 @@ class _LittleNotesSectionState extends ConsumerState<LittleNotesSection> {
             child: Text(l10n.cancel),
           ),
           FilledButton(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size(0, kMinTouchTarget),
+            ),
             onPressed: () =>
                 Navigator.of(dialogContext).pop(editController.text.trim()),
             child: Text(l10n.quickNotesSaveButton),

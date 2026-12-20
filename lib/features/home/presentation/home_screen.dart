@@ -272,11 +272,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               latestIncoming != null &&
               ref.read(notificationPrefsProvider).interactionsEnabled &&
               !TakeoverTracker.isTakeoverType(latestIncoming.interactionType)) {
-            final name =
-                ref.read(partnerProfileProvider).valueOrNull?.displayName ??
-                    '...';
+            final partner = ref.read(partnerProfileProvider).valueOrNull;
+            final name = partner?.displayName ?? '...';
+            final isPartnerGirl = partner?.avatarType == AvatarType.girl;
+            final gestureLabel = localizedInteraction(
+              l10n,
+              latestIncoming.interactionType,
+              isGirl: isPartnerGirl,
+            );
             _showInAppBanner(
-              '$name · ${l10n.interactionsIncomingTitle(localizedInteraction(l10n, latestIncoming.interactionType))}',
+              '$name · ${(isPartnerGirl ? l10n.interactionsIncomingTitle_girl : l10n.interactionsIncomingTitle)(gestureLabel)}',
               Icons.favorite_rounded,
             );
           }
