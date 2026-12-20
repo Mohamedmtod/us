@@ -127,6 +127,7 @@ void main() {
         '/intro',
         '/auth/login',
         '/auth/signup',
+        '/auth/reset_password',
         '/onboarding/display_name',
         '/onboarding/character_select',
         '/pairing/create',

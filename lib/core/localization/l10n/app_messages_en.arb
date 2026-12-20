@@ -77,8 +77,8 @@
   "onboardingBirthDateClear": "Skip",
   "onboardingContinue": "Continue",
   "onboardingCharacterTitle": "Who is signing in?",
-  "characterBoyLabel": "Mohamed (Boy)",
-  "characterGirlLabel": "Tasbeeh (Girl)",
+  "characterBoyLabel": "Mohamed",
+  "characterGirlLabel": "Tasbeeh",
   "pairingTitle": "Link Our Accounts 🤍",
   "pairingCreateTab": "Create Our Space",
   "pairingJoinTab": "Join With Code",
@@ -455,5 +455,10 @@
   "giftIntroSkip": "Skip",
   "welcomeEnvelopeSignature": "— Between Us 🤍",
   "welcomeEnvelopeSignature_girl": "— From me to you 🤍",
-  "settingsReplayIntro": "Replay Gift Intro"
+  "settingsReplayIntro": "Replay Gift Intro",
+  "authNewPasswordTitle": "New Password",
+  "authNewPasswordHint": "New password (at least 6 characters)",
+  "authNewPasswordConfirmHint": "Confirm new password",
+  "authNewPasswordMismatch": "Passwords do not match",
+  "authNewPasswordSaved": "Password updated successfully 🤍"
 }

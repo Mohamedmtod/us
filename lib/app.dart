@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/localization/l10n/app_localizations.dart';
 import 'core/routing/routes.dart';
@@ -26,6 +27,7 @@ class BetweenUsApp extends ConsumerStatefulWidget {
 class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
   StreamSubscription<Uri?>? _widgetClickSub;
   StreamSubscription<String>? _tokenRefreshSub;
+  StreamSubscription<AuthState>? _authEventSub;
 
   @override
   void initState() {
@@ -33,7 +35,20 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initWidgetDeepLinks();
       _initPushTokenRefresh();
+      _initPasswordRecoveryListener();
     });
+  }
+
+  void _initPasswordRecoveryListener() {
+    try {
+      _authEventSub =
+          ref.read(authRepositoryProvider).onAuthStateChange.listen((authState) {
+        if (!mounted) return;
+        if (authState.event == AuthChangeEvent.passwordRecovery) {
+          ref.read(routerProvider).go('/auth/reset_password');
+        }
+      });
+    } catch (_) {}
   }
 
   void _initPushTokenRefresh() {
@@ -83,6 +98,7 @@ class _BetweenUsAppState extends ConsumerState<BetweenUsApp> {
   void dispose() {
     _widgetClickSub?.cancel();
     _tokenRefreshSub?.cancel();
+    _authEventSub?.cancel();
     super.dispose();
   }
 

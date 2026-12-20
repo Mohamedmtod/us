@@ -111,135 +111,41 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
   Future<void> _openEditor({SweetJarNote? existing}) async {
     final couple = ref.read(currentCoupleProvider).valueOrNull;
     if (couple == null || !couple.isPaired) return;
-    final l10n = AppLocalizations.of(context)!;
-    final controller = TextEditingController(text: existing?.content ?? '');
-    var category =
+    final initialCategory =
         existing?.category ?? _selectedFilter ?? SweetJarCategory.general;
-    var submitting = false;
-    String? dialogError;
-
     final isGirl =
         ref.read(currentProfileProvider).valueOrNull?.avatarType ==
             AvatarType.girl;
+
     await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setModalState) => Padding(
-          padding: EdgeInsets.only(
-            left: 16,
-            right: 16,
-            top: 16,
-            bottom: MediaQuery.viewInsetsOf(ctx).bottom + 24,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(
-                existing == null ? l10n.sweetJarAddButton : l10n.sweetJarEditTitle,
-                style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: SweetJarCategory.values.map((cat) {
-                  final isSelected = category == cat;
-                  return ChoiceChip(
-                    materialTapTargetSize: MaterialTapTargetSize.padded,
-                    showCheckmark: false,
-                    selectedColor:
-                        context.starry.accent.withValues(alpha: 0.24),
-                    side: BorderSide(
-                      color: isSelected
-                          ? context.starry.accent
-                          : context.starry.controlBorder,
-                      width: isSelected ? 1.5 : 1,
-                    ),
-                    avatar: Icon(
-                      _sweetJarCategoryIcon(cat),
-                      size: 18,
-                      color: isSelected
-                          ? context.starry.accentOnSurface
-                          : context.starry.textSecondary,
-                    ),
-                    label: Text(
-                      localizedSweetJarCategory(l10n, cat, isGirl: isGirl),
-                    ),
-                    selected: isSelected,
-                    onSelected: (_) {
-                      AppHaptics.tap();
-                      setModalState(() => category = cat);
-                    },
-                  );
-                }).toList(),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: controller,
-                maxLength: SweetJarNote.maxChars,
-                maxLines: 3,
-                minLines: 2,
-                decoration: InputDecoration(
-                  hintText:
-                      isGirl ? l10n.sweetJarInputHint_girl : l10n.sweetJarInputHint,
-                ),
-              ),
-              if (dialogError != null) ...[
-                const SizedBox(height: 8),
-                InlineErrorBanner(message: dialogError!),
-              ],
-              const SizedBox(height: 12),
-              FilledButton(
-                onPressed: submitting
-                    ? null
-                    : () async {
-                        final text = controller.text.trim();
-                        if (text.isEmpty || text.length > SweetJarNote.maxChars) {
-                          return;
-                        }
-                        setModalState(() {
-                          submitting = true;
-                          dialogError = null;
-                        });
-                        try {
-                          final repo = ref.read(sweetJarRepositoryProvider);
-                          if (existing == null) {
-                            await repo.createNote(
-                              coupleId: couple.id,
-                              category: category,
-                              content: text,
-                            );
-                          } else {
-                            await repo.updateNote(
-                              noteId: existing.id,
-                              category: category,
-                              content: text,
-                            );
-                          }
-                          ref.invalidate(sweetJarProvider);
-                          _cancelHaptic?.call();
-                          _cancelHaptic = AppHaptics.confirm();
-                          if (ctx.mounted) Navigator.of(ctx).pop();
-                        } catch (e, st) {
-                          ref.reportError('jar.save', e, stack: st);
-                          setModalState(() {
-                            submitting = false;
-                            dialogError = localizedErrorMessage(l10n, e);
-                          });
-                        }
-                      },
-                child: Text(l10n.save),
-              ),
-            ],
-          ),
-        ),
+      builder: (ctx) => _SweetJarEditorSheet(
+        existing: existing,
+        initialCategory: initialCategory,
+        isGirl: isGirl,
+        onSave: (category, text) async {
+          final repo = ref.read(sweetJarRepositoryProvider);
+          if (existing == null) {
+            await repo.createNote(
+              coupleId: couple.id,
+              category: category,
+              content: text,
+            );
+          } else {
+            await repo.updateNote(
+              noteId: existing.id,
+              category: category,
+              content: text,
+            );
+          }
+          ref.invalidate(sweetJarProvider);
+          _cancelHaptic?.call();
+          _cancelHaptic = AppHaptics.confirm();
+        },
+        onError: (e, st) => ref.reportError('jar.save', e, stack: st),
       ),
     );
-    controller.dispose();
   }
 
   Future<void> _confirmDelete(SweetJarNote note) async {
@@ -593,6 +499,145 @@ class _SweetJarScreenState extends ConsumerState<SweetJarScreen> {
               label: Text(l10n.sweetJarAddButton),
             )
           : null,
+    );
+  }
+}
+
+class _SweetJarEditorSheet extends StatefulWidget {
+  const _SweetJarEditorSheet({
+    required this.existing,
+    required this.initialCategory,
+    required this.isGirl,
+    required this.onSave,
+    required this.onError,
+  });
+
+  final SweetJarNote? existing;
+  final SweetJarCategory initialCategory;
+  final bool isGirl;
+  final Future<void> Function(SweetJarCategory category, String text) onSave;
+  final void Function(Object error, StackTrace stack) onError;
+
+  @override
+  State<_SweetJarEditorSheet> createState() => _SweetJarEditorSheetState();
+}
+
+class _SweetJarEditorSheetState extends State<_SweetJarEditorSheet> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.existing?.content ?? '',
+  );
+  late SweetJarCategory _category = widget.initialCategory;
+  bool _submitting = false;
+  String? _dialogError;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final text = _controller.text.trim();
+    if (text.isEmpty || text.length > SweetJarNote.maxChars) {
+      return;
+    }
+    setState(() {
+      _submitting = true;
+      _dialogError = null;
+    });
+    try {
+      await widget.onSave(_category, text);
+      if (mounted) Navigator.of(context).pop();
+    } catch (e, st) {
+      widget.onError(e, st);
+      if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
+        setState(() {
+          _submitting = false;
+          _dialogError = localizedErrorMessage(l10n, e);
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final tokens = context.starry;
+    return Padding(
+      padding: EdgeInsets.only(
+        left: 16,
+        right: 16,
+        top: 16,
+        bottom: MediaQuery.viewInsetsOf(context).bottom + 24,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(
+            widget.existing == null
+                ? l10n.sweetJarAddButton
+                : l10n.sweetJarEditTitle,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: SweetJarCategory.values.map((cat) {
+              final isSelected = _category == cat;
+              return ChoiceChip(
+                materialTapTargetSize: MaterialTapTargetSize.padded,
+                showCheckmark: false,
+                selectedColor: tokens.accent.withValues(alpha: 0.24),
+                side: BorderSide(
+                  color: isSelected ? tokens.accent : tokens.controlBorder,
+                  width: isSelected ? 1.5 : 1,
+                ),
+                avatar: Icon(
+                  _sweetJarCategoryIcon(cat),
+                  size: 18,
+                  color: isSelected
+                      ? tokens.accentOnSurface
+                      : tokens.textSecondary,
+                ),
+                label: Text(
+                  localizedSweetJarCategory(l10n, cat, isGirl: widget.isGirl),
+                ),
+                selected: isSelected,
+                onSelected: (_) {
+                  AppHaptics.tap();
+                  setState(() => _category = cat);
+                },
+              );
+            }).toList(),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _controller,
+            maxLength: SweetJarNote.maxChars,
+            maxLines: 3,
+            minLines: 2,
+            decoration: InputDecoration(
+              hintText: widget.isGirl
+                  ? l10n.sweetJarInputHint_girl
+                  : l10n.sweetJarInputHint,
+            ),
+          ),
+          if (_dialogError != null) ...[
+            const SizedBox(height: 8),
+            InlineErrorBanner(message: _dialogError!),
+          ],
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: _submitting ? null : _submit,
+            child: Text(l10n.save),
+          ),
+        ],
+      ),
     );
   }
 }

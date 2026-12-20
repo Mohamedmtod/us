@@ -122,7 +122,7 @@ void main() {
     final repo = await _pumpAndContinue(
       tester,
       locale: const Locale('ar'),
-      tapLabel: 'تسبيح (بنت)',
+      tapLabel: 'تسبيح',
     );
     expect(repo.saved?.avatarType, AvatarType.girl);
     expect(repo.saved?.displayName, 'Tasbeeh D9');
@@ -134,7 +134,7 @@ void main() {
     final repo = await _pumpAndContinue(
       tester,
       locale: const Locale('en'),
-      tapLabel: 'Tasbeeh (Girl)',
+      tapLabel: 'Tasbeeh',
     );
     expect(repo.saved?.avatarType, AvatarType.girl);
   });
@@ -143,7 +143,7 @@ void main() {
     final repo = await _pumpAndContinue(
       tester,
       locale: const Locale('en'),
-      tapLabel: 'Mohamed (Boy)',
+      tapLabel: 'Mohamed',
     );
     expect(repo.saved?.avatarType, AvatarType.boy);
   });
@@ -166,10 +166,10 @@ void main() {
     await _pumpAndContinue(
       tester,
       locale: const Locale('ar'),
-      tapLabel: 'تسبيح (بنت)',
+      tapLabel: 'تسبيح',
     );
     for (final text in tester.widgetList<Text>(find.byType(Text))) {
-      if (text.data == 'تسبيح (بنت)' || text.data == 'محمد (شاب)') {
+      if (text.data == 'تسبيح' || text.data == 'محمد') {
         expect(text.overflow, isNot(TextOverflow.ellipsis));
         expect(text.maxLines, 2);
       }

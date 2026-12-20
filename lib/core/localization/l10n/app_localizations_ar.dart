@@ -224,10 +224,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingCharacterTitle => 'مين فينا دلوقتي؟';
 
   @override
-  String get characterBoyLabel => 'محمد (شاب)';
+  String get characterBoyLabel => 'محمد';
 
   @override
-  String get characterGirlLabel => 'تسبيح (بنت)';
+  String get characterGirlLabel => 'تسبيح';
 
   @override
   String get pairingTitle => 'نربط حساباتنا 🤍';
@@ -722,7 +722,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get outfitPieceGirlTop => 'البلوفر';
 
   @override
-  String get outfitPieceGirlSkirt => 'التنورة';
+  String get outfitPieceGirlSkirt => 'الجيبة';
 
   @override
   String get errorInvalidCredentials => 'الإيميل أو كلمة المرور مش مظبوطين';
@@ -883,7 +883,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get outfitColorsSubtitle_girl =>
-      'غيّري ألوان الطرحة والبلوفر والتنورة في أي وقت';
+      'غيّري ألوان الطرحة والبلوفر والجيبة في أي وقت';
 
   @override
   String bannerNewNote_girl(String name) {
@@ -1105,4 +1105,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsReplayIntro => 'إعادة عرض مقدمة الهدية';
+
+  @override
+  String get authNewPasswordTitle => 'كلمة مرور جديدة';
+
+  @override
+  String get authNewPasswordHint => 'كلمة المرور الجديدة (6 أحرف على الأقل)';
+
+  @override
+  String get authNewPasswordConfirmHint => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get authNewPasswordMismatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get authNewPasswordSaved => 'تم تحديث كلمة المرور بنجاح 🤍';
 }

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/authentication/presentation/login_screen.dart';
+import '../../features/authentication/presentation/reset_password_screen.dart';
 import '../../features/authentication/presentation/signup_screen.dart';
 import '../../features/authentication/presentation/splash_screen.dart';
 import '../../features/home/presentation/home_screen.dart';
@@ -42,6 +43,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/auth/signup',
         builder: (_, _) => const SignupScreen(),
+      ),
+      GoRoute(
+        path: '/auth/reset_password',
+        builder: (_, _) => const ResetPasswordScreen(),
       ),
       GoRoute(
         path: '/onboarding/display_name',

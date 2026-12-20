@@ -71,10 +71,10 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Mohamed (Boy)'), findsOneWidget);
-    expect(find.text('Tasbeeh (Girl)'), findsOneWidget);
+    expect(find.text('Mohamed'), findsOneWidget);
+    expect(find.text('Tasbeeh'), findsOneWidget);
 
-    await tester.tap(find.text('Tasbeeh (Girl)'));
+    await tester.tap(find.text('Tasbeeh'));
     await tester.pumpAndSettle();
 
     final girlRadio = tester.widget<Radio<AvatarType>>(

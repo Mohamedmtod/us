@@ -63,8 +63,8 @@
   "onboardingBirthDateClear": "تخطي",
   "onboardingContinue": "متابعة",
   "onboardingCharacterTitle": "مين فينا دلوقتي؟",
-  "characterBoyLabel": "محمد (شاب)",
-  "characterGirlLabel": "تسبيح (بنت)",
+  "characterBoyLabel": "محمد",
+  "characterGirlLabel": "تسبيح",
   "pairingTitle": "نربط حساباتنا 🤍",
   "pairingCreateTab": "إنشاء مساحتنا",
   "pairingJoinTab": "انضمام بالكود",
@@ -217,7 +217,7 @@
   "outfitPieceBoyPants": "البنطلون",
   "outfitPieceGirlHijab": "الطرحة",
   "outfitPieceGirlTop": "البلوفر",
-  "outfitPieceGirlSkirt": "التنورة",
+  "outfitPieceGirlSkirt": "الجيبة",
   "errorInvalidCredentials": "الإيميل أو كلمة المرور مش مظبوطين",
   "errorEmailTaken": "الإيميل ده عليه حساب بالفعل — تسجيل الدخول من هنا",
   "errorWeakPassword": "كلمة المرور ضعيفة شوية، محتاجة تكون أطول",
@@ -289,7 +289,7 @@
   "homeWaitingPartnerCard_girl": "مستنياه ينضم لينا هنا 🤍",
   "welcomeEnvelopeTitle_girl": "رسالة مني ليكي 🤍",
   "welcomeEnvelopeTapToOpen_girl": "اضغطي لفتح الظرف",
-  "outfitColorsSubtitle_girl": "غيّري ألوان الطرحة والبلوفر والتنورة في أي وقت",
+  "outfitColorsSubtitle_girl": "غيّري ألوان الطرحة والبلوفر والجيبة في أي وقت",
   "bannerNewNote_girl": "{name} سابتلك كلمة حلوة 💌",
   "@bannerNewNote_girl": {
     "placeholders": {
@@ -408,5 +408,10 @@
   "giftIntroSkip": "تخطي",
   "welcomeEnvelopeSignature": "— بينّا 🤍",
   "welcomeEnvelopeSignature_girl": "— منّي ليكي 🤍",
-  "settingsReplayIntro": "إعادة عرض مقدمة الهدية"
+  "settingsReplayIntro": "إعادة عرض مقدمة الهدية",
+  "authNewPasswordTitle": "كلمة مرور جديدة",
+  "authNewPasswordHint": "كلمة المرور الجديدة (6 أحرف على الأقل)",
+  "authNewPasswordConfirmHint": "تأكيد كلمة المرور الجديدة",
+  "authNewPasswordMismatch": "كلمتا المرور غير متطابقتين",
+  "authNewPasswordSaved": "تم تحديث كلمة المرور بنجاح 🤍"
 }

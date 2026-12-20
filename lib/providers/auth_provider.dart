@@ -54,6 +54,10 @@ class AuthNotifier extends StateNotifier<User?> {
     await _repo.resetPasswordForEmail(email);
   }
 
+  Future<void> updatePassword(String newPassword) async {
+    await _repo.updatePassword(newPassword);
+  }
+
   Future<void> deleteAccount() async {
     await _repo.deleteAccount();
     state = null;

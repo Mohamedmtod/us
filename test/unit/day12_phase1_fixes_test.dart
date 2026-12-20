@@ -456,6 +456,11 @@ void main() {
         'giftIntroPage3Cta',
         'giftIntroSkip',
         'settingsReplayIntro',
+        'authNewPasswordTitle',
+        'authNewPasswordHint',
+        'authNewPasswordConfirmHint',
+        'authNewPasswordMismatch',
+        'authNewPasswordSaved',
       };
 
       final baseKeys = arKeys.where((k) => !k.endsWith('_girl')).toSet();

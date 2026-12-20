@@ -479,13 +479,13 @@ abstract class AppLocalizations {
   /// No description provided for @characterBoyLabel.
   ///
   /// In en, this message translates to:
-  /// **'Mohamed (Boy)'**
+  /// **'Mohamed'**
   String get characterBoyLabel;
 
   /// No description provided for @characterGirlLabel.
   ///
   /// In en, this message translates to:
-  /// **'Tasbeeh (Girl)'**
+  /// **'Tasbeeh'**
   String get characterGirlLabel;
 
   /// No description provided for @pairingTitle.
@@ -2113,6 +2113,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Replay Gift Intro'**
   String get settingsReplayIntro;
+
+  /// No description provided for @authNewPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get authNewPasswordTitle;
+
+  /// No description provided for @authNewPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New password (at least 6 characters)'**
+  String get authNewPasswordHint;
+
+  /// No description provided for @authNewPasswordConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get authNewPasswordConfirmHint;
+
+  /// No description provided for @authNewPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get authNewPasswordMismatch;
+
+  /// No description provided for @authNewPasswordSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Password updated successfully 🤍'**
+  String get authNewPasswordSaved;
 }
 
 class _AppLocalizationsDelegate

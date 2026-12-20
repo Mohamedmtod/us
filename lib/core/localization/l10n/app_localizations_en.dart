@@ -206,10 +206,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingCharacterTitle => 'Who is signing in?';
 
   @override
-  String get characterBoyLabel => 'Mohamed (Boy)';
+  String get characterBoyLabel => 'Mohamed';
 
   @override
-  String get characterGirlLabel => 'Tasbeeh (Girl)';
+  String get characterGirlLabel => 'Tasbeeh';
 
   @override
   String get pairingTitle => 'Link Our Accounts 🤍';
@@ -1100,4 +1100,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsReplayIntro => 'Replay Gift Intro';
+
+  @override
+  String get authNewPasswordTitle => 'New Password';
+
+  @override
+  String get authNewPasswordHint => 'New password (at least 6 characters)';
+
+  @override
+  String get authNewPasswordConfirmHint => 'Confirm new password';
+
+  @override
+  String get authNewPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get authNewPasswordSaved => 'Password updated successfully 🤍';
 }

@@ -58,6 +58,16 @@ class AuthRepository {
     }
   }
 
+  Future<void> updatePassword(String newPassword) async {
+    try {
+      await _client.auth.updateUser(
+        UserAttributes(password: newPassword),
+      );
+    } on AuthException catch (e) {
+      throw AuthFailureException(e.message);
+    }
+  }
+
   Future<void> deleteAccount() async {
     final user = _client.auth.currentUser;
     if (user == null) {
@@ -68,7 +78,11 @@ class AuthRepository {
         'delete_user_account',
         params: {'user_id': user.id},
       );
-      await _client.auth.signOut();
+      try {
+        await _client.auth.signOut(scope: SignOutScope.local);
+      } catch (_) {
+        // User row is already deleted server-side; ignore sign-out errors.
+      }
     } on PostgrestException catch (e) {
       throw AuthFailureException(e.message);
     }

@@ -122,13 +122,19 @@ class _WaxSealEnvelopePainter extends CustomPainter {
     // 5. Animated triangular top flap hinged at the top edge.
     final tipY = bodyRect.top +
         bodyHeight * (0.56 - (0.84 * openProgress));
+    final tipDir = 1.0 - (2.0 * openProgress);
     final flapPath = Path()
       ..moveTo(bodyRect.left + 2, bodyRect.top + 10)
       ..quadraticBezierTo(bodyRect.left + 6, bodyRect.top, bodyRect.left + 16, bodyRect.top)
       ..lineTo(bodyRect.right - 16, bodyRect.top)
       ..quadraticBezierTo(bodyRect.right - 6, bodyRect.top, bodyRect.right - 2, bodyRect.top + 10)
-      ..lineTo(bodyRect.center.dx + 10, tipY - 6)
-      ..quadraticBezierTo(bodyRect.center.dx, tipY + 4, bodyRect.center.dx - 10, tipY - 6)
+      ..lineTo(bodyRect.center.dx + 10, tipY - (6.0 * tipDir))
+      ..quadraticBezierTo(
+        bodyRect.center.dx,
+        tipY + (4.0 * tipDir),
+        bodyRect.center.dx - 10,
+        tipY - (6.0 * tipDir),
+      )
       ..close();
 
     final flapFillColor = Color.lerp(
