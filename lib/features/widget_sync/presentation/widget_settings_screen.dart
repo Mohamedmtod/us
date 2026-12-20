@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/activity_ids.dart';
+import '../../../core/constants/availability_ids.dart';
 import '../../../core/constants/mood_ids.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/app_icons.dart';
@@ -16,6 +17,7 @@ import '../../../providers/widget_settings_provider.dart';
 import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
 import '../../characters/presentation/character_renderer.dart';
+import '../../home/presentation/widgets/status_selectors.dart';
 import '../data/widget_pin_service.dart';
 import '../data/widget_settings.dart';
 
@@ -591,48 +593,67 @@ class _WidgetLivePreviewCard extends StatelessWidget {
                       ),
                 ),
               ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                Expanded(
-                  child: _PreviewAvatar(
-                    avatarType: partnerAvatar,
-                    name: partnerName,
-                    tokens: tokens,
-                    size: isMedium ? 64 : 52,
-                    showAvailability: settings.showAvailability,
-                    showLabels: settings.showLabels && isMedium,
-                    dotColor: tokens.canCall,
-                    availText: 'تقدر ترن',
-                    statusText: 'بذاكر · عادي',
-                    activity: ActivityId.studying,
-                    mood: MoodId.normal,
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Expanded(
+                    child: Directionality(
+                      textDirection: Directionality.of(context),
+                      child: _PreviewAvatar(
+                        avatarType: partnerAvatar,
+                        name: partnerName,
+                        tokens: tokens,
+                        size: isMedium ? 64 : 52,
+                        showAvailability: settings.showAvailability,
+                        showLabels: settings.showLabels && isMedium,
+                        dotColor: tokens.canCall,
+                        availText: localizedAvailability(
+                          l10n,
+                          AvailabilityId.canCall,
+                          avatarType: partnerAvatar,
+                        ),
+                        statusText:
+                            '${localizedActivity(l10n, ActivityId.studying, avatarType: partnerAvatar)} · ${localizedMood(l10n, MoodId.normal, avatarType: partnerAvatar)}',
+                        activity: ActivityId.studying,
+                        mood: MoodId.normal,
+                      ),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
-                  child: Icon(
-                    AppIcons.heartFill,
-                    size: isMedium ? 18 : 14,
-                    color: isLight ? tokens.accent : tokens.accentOnSurface,
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s8),
+                    child: Icon(
+                      AppIcons.heartFill,
+                      size: isMedium ? 18 : 14,
+                      color: isLight ? tokens.accent : tokens.accentOnSurface,
+                    ),
                   ),
-                ),
-                Expanded(
-                  child: _PreviewAvatar(
-                    avatarType: myAvatar,
-                    name: myName,
-                    tokens: tokens,
-                    size: isMedium ? 64 : 52,
-                    showAvailability: settings.showAvailability,
-                    showLabels: settings.showLabels && isMedium,
-                    dotColor: tokens.available,
-                    availText: 'فاضي',
-                    statusText: 'ببرمج · مبسوط',
-                    activity: ActivityId.coding,
-                    mood: MoodId.happy,
+                  Expanded(
+                    child: Directionality(
+                      textDirection: Directionality.of(context),
+                      child: _PreviewAvatar(
+                        avatarType: myAvatar,
+                        name: myName,
+                        tokens: tokens,
+                        size: isMedium ? 64 : 52,
+                        showAvailability: settings.showAvailability,
+                        showLabels: settings.showLabels && isMedium,
+                        dotColor: tokens.available,
+                        availText: localizedAvailability(
+                          l10n,
+                          AvailabilityId.available,
+                          avatarType: myAvatar,
+                        ),
+                        statusText:
+                            '${localizedActivity(l10n, ActivityId.coding, avatarType: myAvatar)} · ${localizedMood(l10n, MoodId.happy, avatarType: myAvatar)}',
+                        activity: ActivityId.coding,
+                        mood: MoodId.happy,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ],
         ),

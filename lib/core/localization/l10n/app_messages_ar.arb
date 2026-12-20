@@ -392,5 +392,21 @@
   "quickNotesEditTitle": "تعديل الرسالة السريعة",
   "quickNotesSaveButton": "حفظ",
   "quickNotesResetButton": "استعادة الافتراضي",
-  "quickNotesManageTooltip": "إضافة أو تعديل الرسايل السريعة"
+  "quickNotesManageTooltip": "إضافة أو تعديل الرسايل السريعة",
+  "giftIntroFromTo": "من محمد لـ تسبيح 🤍",
+  "giftIntroPage1Title": "عملتلك مكان صغير لينا إحنا وبس",
+  "giftIntroPage1Body": "مكان هادي مفيش فيه غيرنا.. عشان حتى لو مشغولين أو بعيد عن بعض، نفضل حاسين ببعض طول اليوم.",
+  "giftIntroPage1Cta": "كمّلي 🤍",
+  "giftIntroPage2Title": "حاجات صغيرة.. بس تفرق",
+  "giftIntroPage2Line1": "تشوفي أنا بعمل إيه ومودي إيه من غير ما تسألي",
+  "giftIntroPage2Line2": "حضن أو بوسة أو كلمة حلوة توصلك على طول على شاشتك",
+  "giftIntroPage2Line3": "برطمان كلام حلو.. تفتحي منه وقت ما تحتاجي تبتسمي",
+  "giftIntroPage2Cta": "وفيه كمان..",
+  "giftIntroPage3Title": "هديتك جاهزة يا تسبيح",
+  "giftIntroPage3Body": "ده مكانّا الخاص.. افتحيه وندخل فيه سوا 🤍",
+  "giftIntroPage3Cta": "افتحي هديتك 🤍",
+  "giftIntroSkip": "تخطي",
+  "welcomeEnvelopeSignature": "— بينّا 🤍",
+  "welcomeEnvelopeSignature_girl": "— منّي ليكي 🤍",
+  "settingsReplayIntro": "إعادة عرض مقدمة الهدية"
 }

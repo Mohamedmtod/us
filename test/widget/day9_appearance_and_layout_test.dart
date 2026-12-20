@@ -121,11 +121,12 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 400));
 
+    expect(await ThemePresetNotifier.load(), AppThemePreset.modernTwilight);
     expect(find.text('Appearance'), findsOneWidget);
-    expect(find.text('Starry Us'), findsOneWidget);
+    expect(find.text('Twilight Glow'), findsOneWidget);
     await tester.tap(find.text('Appearance'));
     await tester.pumpAndSettle();
-    expect(find.text('Twilight Glow'), findsOneWidget);
+    expect(find.text('Starry Us'), findsOneWidget);
     expect(find.text('Royal Navy'), findsOneWidget);
     await tester.ensureVisible(find.text('Lavender Cloud'));
     await tester.pumpAndSettle();

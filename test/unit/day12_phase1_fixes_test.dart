@@ -442,6 +442,20 @@ void main() {
         'time_stale_indicator',
         'welcomeEnvelopeDefaultMessage',
         'welcomeEnvelopeEnterSpace',
+        'giftIntroFromTo',
+        'giftIntroPage1Title',
+        'giftIntroPage1Body',
+        'giftIntroPage1Cta',
+        'giftIntroPage2Title',
+        'giftIntroPage2Line1',
+        'giftIntroPage2Line2',
+        'giftIntroPage2Line3',
+        'giftIntroPage2Cta',
+        'giftIntroPage3Title',
+        'giftIntroPage3Body',
+        'giftIntroPage3Cta',
+        'giftIntroSkip',
+        'settingsReplayIntro',
       };
 
       final baseKeys = arKeys.where((k) => !k.endsWith('_girl')).toSet();
@@ -471,7 +485,7 @@ void main() {
       );
 
       // Invariant C: All 63 `_girl` keys are actually wired in non-generated `lib/` Dart code.
-      expect(girlKeys.length, 63);
+      expect(girlKeys.length, 64);
       final normalizedL10nDir = '${Platform.pathSeparator}core${Platform.pathSeparator}localization${Platform.pathSeparator}l10n${Platform.pathSeparator}';
       final appDartContents = Directory('lib')
           .listSync(recursive: true)

@@ -1053,4 +1053,56 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get quickNotesManageTooltip => 'إضافة أو تعديل الرسايل السريعة';
+
+  @override
+  String get giftIntroFromTo => 'من محمد لـ تسبيح 🤍';
+
+  @override
+  String get giftIntroPage1Title => 'عملتلك مكان صغير لينا إحنا وبس';
+
+  @override
+  String get giftIntroPage1Body =>
+      'مكان هادي مفيش فيه غيرنا.. عشان حتى لو مشغولين أو بعيد عن بعض، نفضل حاسين ببعض طول اليوم.';
+
+  @override
+  String get giftIntroPage1Cta => 'كمّلي 🤍';
+
+  @override
+  String get giftIntroPage2Title => 'حاجات صغيرة.. بس تفرق';
+
+  @override
+  String get giftIntroPage2Line1 =>
+      'تشوفي أنا بعمل إيه ومودي إيه من غير ما تسألي';
+
+  @override
+  String get giftIntroPage2Line2 =>
+      'حضن أو بوسة أو كلمة حلوة توصلك على طول على شاشتك';
+
+  @override
+  String get giftIntroPage2Line3 =>
+      'برطمان كلام حلو.. تفتحي منه وقت ما تحتاجي تبتسمي';
+
+  @override
+  String get giftIntroPage2Cta => 'وفيه كمان..';
+
+  @override
+  String get giftIntroPage3Title => 'هديتك جاهزة يا تسبيح';
+
+  @override
+  String get giftIntroPage3Body => 'ده مكانّا الخاص.. افتحيه وندخل فيه سوا 🤍';
+
+  @override
+  String get giftIntroPage3Cta => 'افتحي هديتك 🤍';
+
+  @override
+  String get giftIntroSkip => 'تخطي';
+
+  @override
+  String get welcomeEnvelopeSignature => '— بينّا 🤍';
+
+  @override
+  String get welcomeEnvelopeSignature_girl => '— منّي ليكي 🤍';
+
+  @override
+  String get settingsReplayIntro => 'إعادة عرض مقدمة الهدية';
 }

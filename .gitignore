@@ -48,6 +48,9 @@ secrets/
 credentials.json
 google-services.json
 
+# Cloudflare / Wrangler
+.wrangler/
+
 # Art & Design
 art-source/
 design_archive/source/

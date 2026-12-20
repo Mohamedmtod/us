@@ -1047,4 +1047,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quickNotesManageTooltip => 'Add or edit quick notes';
+
+  @override
+  String get giftIntroFromTo => 'From Mohamed to Tasbeeh 🤍';
+
+  @override
+  String get giftIntroPage1Title => 'I made a little place just for us';
+
+  @override
+  String get giftIntroPage1Body =>
+      'A quiet space with nobody else.. so even when we\'re busy or apart, we still feel close all day.';
+
+  @override
+  String get giftIntroPage1Cta => 'Continue 🤍';
+
+  @override
+  String get giftIntroPage2Title => 'Little things.. that mean a lot';
+
+  @override
+  String get giftIntroPage2Line1 =>
+      'See what I\'m doing and how I feel without even asking';
+
+  @override
+  String get giftIntroPage2Line2 =>
+      'A hug, a kiss, or a sweet note right on your home screen';
+
+  @override
+  String get giftIntroPage2Line3 =>
+      'A jar of sweet notes.. open one whenever you need a smile';
+
+  @override
+  String get giftIntroPage2Cta => 'And one more thing..';
+
+  @override
+  String get giftIntroPage3Title => 'Your gift is ready, Tasbeeh';
+
+  @override
+  String get giftIntroPage3Body =>
+      'This is our private space.. open it and let\'s step in together 🤍';
+
+  @override
+  String get giftIntroPage3Cta => 'Open your gift 🤍';
+
+  @override
+  String get giftIntroSkip => 'Skip';
+
+  @override
+  String get welcomeEnvelopeSignature => '— Between Us 🤍';
+
+  @override
+  String get welcomeEnvelopeSignature_girl => '— From me to you 🤍';
+
+  @override
+  String get settingsReplayIntro => 'Replay Gift Intro';
 }

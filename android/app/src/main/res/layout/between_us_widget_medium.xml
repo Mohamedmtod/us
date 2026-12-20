@@ -49,23 +49,17 @@
             android:scaleType="fitXY" />
     </ViewFlipper>
 
-    <TextView
+    <ImageView
         android:id="@+id/widget_moment_badge"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="26dp"
         android:layout_gravity="top|center_horizontal"
         android:layout_marginStart="44dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="44dp"
-        android:background="@drawable/widget_btn_accept_bg"
-        android:ellipsize="end"
-        android:gravity="center"
-        android:maxLines="1"
-        android:paddingHorizontal="12dp"
-        android:paddingVertical="4dp"
-        android:textColor="#F5F3FF"
-        android:textSize="11.5sp"
-        android:textStyle="bold"
+        android:adjustViewBounds="true"
+        android:contentDescription="بينّا"
+        android:scaleType="fitCenter"
         android:visibility="gone" />
 
     <LinearLayout
@@ -81,51 +75,80 @@
         android:orientation="horizontal"
         android:visibility="gone">
 
-        <TextView
+        <FrameLayout
             android:id="@+id/widget_btn_accept"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="34dp"
             android:layout_marginEnd="6dp"
-            android:layout_weight="1.15"
-            android:background="@drawable/widget_btn_accept_bg"
-            android:gravity="center"
-            android:minHeight="34dp"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="5dp"
-            android:text="قبول 🤍"
-            android:textColor="#FFFFFF"
-            android:textSize="11.5sp"
-            android:textStyle="bold" />
+            android:layout_weight="1.15">
 
-        <TextView
+            <ImageView
+                android:id="@+id/widget_btn_accept_bg_img"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="fitXY" />
+
+            <TextView
+                android:id="@+id/widget_btn_accept_label"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="قبول ♥"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <FrameLayout
             android:id="@+id/widget_btn_decline"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="34dp"
             android:layout_marginStart="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/widget_btn_decline_bg"
-            android:gravity="center"
-            android:minHeight="34dp"
-            android:paddingHorizontal="8dp"
-            android:paddingVertical="5dp"
-            android:text="مش دلوقتي"
-            android:textColor="#D5D1EC"
-            android:textSize="11.5sp"
-            android:textStyle="bold" />
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/widget_btn_decline_bg_img"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="fitXY" />
+
+            <TextView
+                android:id="@+id/widget_btn_decline_label"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:paddingHorizontal="8dp"
+                android:text="مش دلوقتي"
+                android:textSize="11.5sp"
+                android:textStyle="bold" />
+        </FrameLayout>
     </LinearLayout>
 
-    <TextView
+    <FrameLayout
         android:id="@+id/widget_btn_dismiss_moment"
         android:layout_width="34dp"
         android:layout_height="34dp"
         android:layout_gravity="top|end"
         android:layout_margin="7dp"
-        android:background="@drawable/widget_btn_dismiss_bg"
         android:contentDescription="إغلاق"
-        android:gravity="center"
-        android:text="✕"
-        android:textColor="#F5F3FF"
-        android:textSize="13sp"
-        android:textStyle="bold"
-        android:visibility="gone" />
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_btn_dismiss_bg_img"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitXY" />
+
+        <TextView
+            android:id="@+id/widget_btn_dismiss_label"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="✕"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+    </FrameLayout>
 </FrameLayout>

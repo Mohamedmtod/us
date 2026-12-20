@@ -165,10 +165,12 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
 
     await tester.tap(find.text('اضغط لفتح الظرف'));
-    await tester.pumpAndSettle();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 900));
 
     expect(
       find.text('عملتلك المكان ده عشان نفضل قريبين حتى لو مشغولين 🤍'),

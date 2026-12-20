@@ -2017,6 +2017,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add or edit quick notes'**
   String get quickNotesManageTooltip;
+
+  /// No description provided for @giftIntroFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'From Mohamed to Tasbeeh 🤍'**
+  String get giftIntroFromTo;
+
+  /// No description provided for @giftIntroPage1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'I made a little place just for us'**
+  String get giftIntroPage1Title;
+
+  /// No description provided for @giftIntroPage1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'A quiet space with nobody else.. so even when we\'re busy or apart, we still feel close all day.'**
+  String get giftIntroPage1Body;
+
+  /// No description provided for @giftIntroPage1Cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue 🤍'**
+  String get giftIntroPage1Cta;
+
+  /// No description provided for @giftIntroPage2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Little things.. that mean a lot'**
+  String get giftIntroPage2Title;
+
+  /// No description provided for @giftIntroPage2Line1.
+  ///
+  /// In en, this message translates to:
+  /// **'See what I\'m doing and how I feel without even asking'**
+  String get giftIntroPage2Line1;
+
+  /// No description provided for @giftIntroPage2Line2.
+  ///
+  /// In en, this message translates to:
+  /// **'A hug, a kiss, or a sweet note right on your home screen'**
+  String get giftIntroPage2Line2;
+
+  /// No description provided for @giftIntroPage2Line3.
+  ///
+  /// In en, this message translates to:
+  /// **'A jar of sweet notes.. open one whenever you need a smile'**
+  String get giftIntroPage2Line3;
+
+  /// No description provided for @giftIntroPage2Cta.
+  ///
+  /// In en, this message translates to:
+  /// **'And one more thing..'**
+  String get giftIntroPage2Cta;
+
+  /// No description provided for @giftIntroPage3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your gift is ready, Tasbeeh'**
+  String get giftIntroPage3Title;
+
+  /// No description provided for @giftIntroPage3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'This is our private space.. open it and let\'s step in together 🤍'**
+  String get giftIntroPage3Body;
+
+  /// No description provided for @giftIntroPage3Cta.
+  ///
+  /// In en, this message translates to:
+  /// **'Open your gift 🤍'**
+  String get giftIntroPage3Cta;
+
+  /// No description provided for @giftIntroSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get giftIntroSkip;
+
+  /// No description provided for @welcomeEnvelopeSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'— Between Us 🤍'**
+  String get welcomeEnvelopeSignature;
+
+  /// No description provided for @welcomeEnvelopeSignature_girl.
+  ///
+  /// In en, this message translates to:
+  /// **'— From me to you 🤍'**
+  String get welcomeEnvelopeSignature_girl;
+
+  /// No description provided for @settingsReplayIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay Gift Intro'**
+  String get settingsReplayIntro;
 }
 
 class _AppLocalizationsDelegate

@@ -59,32 +59,32 @@ object BetweenUsWidgetHelper {
 
     /**
      * Theme palette read directly from Dart-computed `wt_*` keys (ADR-ENV-28).
-     * Falls back safely to Starry Twilight dark defaults if prefs predate V2.
+     * Falls back safely to Modern Twilight (سحر الشفق) defaults if prefs predate V2.
      */
     data class WidgetPalette(
-        val bgTop: Int = Color.parseColor("#082674"),
-        val bgMid: Int = Color.parseColor("#0C3565"),
-        val bgBottom: Int = Color.parseColor("#0F4456"),
-        val glass: Int = Color.parseColor("#0F4456"),
+        val bgTop: Int = Color.parseColor("#061338"),
+        val bgMid: Int = Color.parseColor("#0A173E"),
+        val bgBottom: Int = Color.parseColor("#0D1B44"),
+        val glass: Int = Color.parseColor("#13214E"),
         val border: Int = Color.parseColor("#9681D9"),
         val textPrimary: Int = Color.parseColor("#F5F3FF"),
         val textSecondary: Int = Color.parseColor("#D5D1EC"),
-        val accent: Int = Color.parseColor("#9681D9"),
+        val accent: Int = Color.parseColor("#A794F0"),
         val onAccent: Int = Color.parseColor("#1B1438"),
-        val accentOnSurface: Int = Color.parseColor("#D7CBFB"),
-        val heart: Int = Color.parseColor("#D7CBFB"),
+        val accentOnSurface: Int = Color.parseColor("#E2D9FF"),
+        val heart: Int = Color.parseColor("#E2D9FF"),
         val haloBoy: Int = Color.parseColor("#3365CA"),
         val haloGirl: Int = Color.parseColor("#9681D9"),
-        val bubbleBg: Int = Color.parseColor("#102854"),
-        val bubbleMe: Int = Color.parseColor("#6EB0C2"),
-        val bubblePartner: Int = Color.parseColor("#9681D9"),
-        val pillBg: Int = Color.parseColor("#082674"),
+        val bubbleBg: Int = Color.parseColor("#152456"),
+        val bubbleMe: Int = Color.parseColor("#73A8BA"),
+        val bubblePartner: Int = Color.parseColor("#A794F0"),
+        val pillBg: Int = Color.parseColor("#061338"),
         val availAvailable: Int = Color.parseColor("#73A8BA"),
         val availCanCall: Int = Color.parseColor("#4DD0A1"),
         val availReplyLater: Int = Color.parseColor("#FFD54F"),
         val availDnd: Int = Color.parseColor("#F08FA1"),
         val star: Int = Color.parseColor("#F5F3FF"),
-        val glow: Int = Color.parseColor("#9681D9"),
+        val glow: Int = Color.parseColor("#A794F0"),
         val isLight: Boolean = false
     )
 
@@ -305,9 +305,9 @@ object BetweenUsWidgetHelper {
     fun availabilityShortLabel(availability: String, avatar: String = "boy"): String {
         val isGirl = avatar == "girl"
         return when (availability) {
-            "do_not_disturb" -> "مشغول"
+            "do_not_disturb" -> if (isGirl) "مشغولة" else "مشغول"
             "reply_later" -> "هرد بعدين"
-            "can_call" -> if (isGirl) "تقدري ترني" else "تقدر ترن"
+            "can_call" -> if (isGirl) "تقدر ترن" else "تقدري ترني"
             else -> if (isGirl) "فاضية" else "فاضي"
         }
     }
@@ -348,7 +348,7 @@ object BetweenUsWidgetHelper {
             "head" -> "• بوسة (على الرأس) 💋"
             else -> if (isGirl) "• بوسة مستنياكي 💋" else "• بوسة مستنياك 💋"
         }
-        "hug" -> "• طلب حضن 🫂🤍"
+        "hug" -> "• طلب حضن 🫂♥"
         else -> ""
     }
 
@@ -479,18 +479,101 @@ object BetweenUsWidgetHelper {
         )
     }
 
-    private fun applyButtonTheme(views: RemoteViews, palette: WidgetPalette) {
-        if (palette.isLight) {
-            views.setInt(R.id.widget_btn_decline, "setBackgroundResource", R.drawable.widget_btn_decline_light_bg)
-            views.setTextColor(R.id.widget_btn_decline, palette.textPrimary)
-            views.setInt(R.id.widget_btn_dismiss_moment, "setBackgroundResource", R.drawable.widget_btn_dismiss_light_bg)
-            views.setTextColor(R.id.widget_btn_dismiss_moment, palette.textPrimary)
-        } else {
-            views.setInt(R.id.widget_btn_decline, "setBackgroundResource", R.drawable.widget_btn_decline_bg)
-            views.setTextColor(R.id.widget_btn_decline, palette.textSecondary)
-            views.setInt(R.id.widget_btn_dismiss_moment, "setBackgroundResource", R.drawable.widget_btn_dismiss_bg)
-            views.setTextColor(R.id.widget_btn_dismiss_moment, palette.textPrimary)
+    private fun renderPillBgBitmap(
+        wPx: Int,
+        hPx: Int,
+        fillColor: Int,
+        strokeColor: Int = 0,
+        strokePx: Float = 0f
+    ): Bitmap {
+        val bmp = Bitmap.createBitmap(max(1, wPx), max(1, hPx), Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val inset = if (strokeColor != 0 && strokePx > 0f) strokePx / 2f else 0f
+        val rect = RectF(inset, inset, wPx - inset, hPx - inset)
+        val r = rect.height() / 2f
+        canvas.drawRoundRect(rect, r, r, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = fillColor })
+        if (strokeColor != 0 && strokePx > 0f) {
+            canvas.drawRoundRect(
+                rect,
+                r,
+                r,
+                Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                    style = Paint.Style.STROKE
+                    strokeWidth = strokePx
+                    color = strokeColor
+                }
+            )
         }
+        return bmp
+    }
+
+    private fun renderBadgeBitmap(
+        context: Context,
+        text: String,
+        fillColor: Int,
+        strokeColor: Int,
+        textColor: Int,
+        isMedium: Boolean
+    ): Bitmap {
+        val d = context.resources.displayMetrics.density.coerceAtLeast(1.5f)
+        val hPx = ((if (isMedium) 26f else 20f) * d).roundToInt().coerceAtLeast(24)
+        val padH = (if (isMedium) 14f else 9f) * d
+        val strokePx = if (strokeColor != 0) max(1.5f, 1.0f * d) else 0f
+        val tp = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = textColor
+            textSize = (if (isMedium) 11.5f else 9.5f) * d
+            typeface = cuteTypeface(context)
+            textAlign = Paint.Align.CENTER
+        }
+        val textW = tp.measureText(text)
+        val wPx = (textW + padH * 2f + strokePx * 2f).roundToInt().coerceAtLeast(hPx * 2)
+        val bmp = renderPillBgBitmap(wPx, hPx, fillColor, strokeColor, strokePx)
+        val canvas = Canvas(bmp)
+        val fm = tp.fontMetrics
+        val baseline = hPx / 2f - (fm.ascent + fm.descent) / 2f
+        canvas.drawText(text, wPx / 2f, baseline, tp)
+        return bmp
+    }
+
+    private fun applyButtonTheme(
+        context: Context,
+        views: RemoteViews,
+        palette: WidgetPalette,
+        isMedium: Boolean
+    ) {
+        val d = context.resources.displayMetrics.density.coerceAtLeast(1.5f)
+        val btnH = ((if (isMedium) 34f else 30f) * d).roundToInt()
+        val btnW = ((if (isMedium) 156f else 92f) * d).roundToInt()
+        val strokePx = max(1.5f, 1.1f * d)
+
+        val acceptBmp = renderPillBgBitmap(
+            wPx = btnW,
+            hPx = btnH,
+            fillColor = palette.accent
+        )
+        views.setImageViewBitmap(R.id.widget_btn_accept_bg_img, acceptBmp)
+        views.setTextColor(R.id.widget_btn_accept_label, palette.onAccent)
+
+        val declineBmp = renderPillBgBitmap(
+            wPx = btnW,
+            hPx = btnH,
+            fillColor = withAlpha(palette.glass, if (palette.isLight) 242 else 224),
+            strokeColor = withAlpha(palette.border, if (palette.isLight) 210 else 145),
+            strokePx = strokePx
+        )
+        views.setImageViewBitmap(R.id.widget_btn_decline_bg_img, declineBmp)
+        views.setTextColor(R.id.widget_btn_decline_label, palette.textPrimary)
+
+        val dismissSize = ((if (isMedium) 34f else 28f) * d).roundToInt()
+        val dismissBmp = renderPillBgBitmap(
+            wPx = dismissSize,
+            hPx = dismissSize,
+            fillColor = withAlpha(palette.glass, if (palette.isLight) 244 else 220),
+            strokeColor = withAlpha(palette.border, if (palette.isLight) 215 else 155),
+            strokePx = strokePx
+        )
+        views.setImageViewBitmap(R.id.widget_btn_dismiss_bg_img, dismissBmp)
+        views.setTextColor(R.id.widget_btn_dismiss_label, palette.textPrimary)
     }
 
     fun bindCommonViews(
@@ -502,7 +585,7 @@ object BetweenUsWidgetHelper {
     ) {
         val palette = snapshot.palette
         views.setOnClickPendingIntent(R.id.widget_root, launchPendingIntent(context))
-        applyButtonTheme(views, palette)
+        applyButtonTheme(context, views, palette, isMedium)
 
         val hasPendingRequest = snapshot.pendingRequest == "hug" || snapshot.pendingRequest == "kiss"
         val canActOnPending = hasPendingRequest && snapshot.pendingRequestId.isNotBlank()
@@ -511,9 +594,30 @@ object BetweenUsWidgetHelper {
         if (showMoment) {
             views.setViewVisibility(R.id.widget_request_actions, View.GONE)
             views.setViewVisibility(R.id.widget_moment_badge, View.VISIBLE)
-            views.setInt(R.id.widget_moment_badge, "setBackgroundResource", momentBadgeBgRes(snapshot))
-            views.setTextColor(R.id.widget_moment_badge, Color.WHITE)
-            views.setTextViewText(R.id.widget_moment_badge, momentBadgeText(snapshot))
+            val (badgeFill, badgeStroke, badgeTextColor) = when {
+                snapshot.activeMomentStatus == "rejected" -> Triple(
+                    withAlpha(palette.glass, if (palette.isLight) 244 else 228),
+                    withAlpha(palette.border, 190),
+                    palette.textPrimary
+                )
+                snapshot.activeMomentType == "cheer_up" -> Triple(
+                    palette.availAvailable,
+                    0,
+                    if (palette.isLight) Color.WHITE else Color.parseColor("#0B1B24")
+                )
+                else -> Triple(palette.accent, 0, palette.onAccent)
+            }
+            views.setImageViewBitmap(
+                R.id.widget_moment_badge,
+                renderBadgeBitmap(
+                    context = context,
+                    text = momentBadgeText(snapshot),
+                    fillColor = badgeFill,
+                    strokeColor = badgeStroke,
+                    textColor = badgeTextColor,
+                    isMedium = isMedium
+                )
+            )
             views.setViewVisibility(R.id.widget_btn_dismiss_moment, View.VISIBLE)
             views.setOnClickPendingIntent(
                 R.id.widget_btn_dismiss_moment,
@@ -555,14 +659,19 @@ object BetweenUsWidgetHelper {
         views.setViewVisibility(R.id.widget_canvas_img, View.VISIBLE)
         if (hasPendingRequest) {
             views.setViewVisibility(R.id.widget_moment_badge, View.VISIBLE)
-            views.setInt(R.id.widget_moment_badge, "setBackgroundResource", R.drawable.widget_btn_accept_bg)
-            views.setTextColor(R.id.widget_moment_badge, Color.WHITE)
-            views.setTextViewText(
+            views.setImageViewBitmap(
                 R.id.widget_moment_badge,
-                pendingRequestLabel(
-                    snapshot.pendingRequest,
-                    snapshot.pendingRequestVariant,
-                    snapshot.myAvatar == "girl"
+                renderBadgeBitmap(
+                    context = context,
+                    text = pendingRequestLabel(
+                        snapshot.pendingRequest,
+                        snapshot.pendingRequestVariant,
+                        snapshot.myAvatar == "girl"
+                    ),
+                    fillColor = palette.accent,
+                    strokeColor = 0,
+                    textColor = palette.onAccent,
+                    isMedium = isMedium
                 )
             )
         } else {
@@ -756,7 +865,18 @@ object BetweenUsWidgetHelper {
                 typeface = tf
                 textAlign = Paint.Align.RIGHT
             }
-            canvas.drawText("بينّا 🤍", width - dp(12f), dp(16f), brandPaint)
+            val brandText = "بينّا"
+            val brandRightX = width - dp(12f)
+            val brandBaseline = dp(16f)
+            canvas.drawText(brandText, brandRightX, brandBaseline, brandPaint)
+            val brandW = brandPaint.measureText(brandText)
+            drawHeart(
+                canvas,
+                brandRightX - brandW - dp(6.5f),
+                brandBaseline - dp(3.4f),
+                dp(3.7f),
+                palette.heart
+            )
 
             if (snapshot.showSync) {
                 val (syncText, stale) = formatSyncLabel(snapshot.lastSyncAtMillis)
@@ -1038,25 +1158,19 @@ object BetweenUsWidgetHelper {
         canvas.drawText(label, dotCx + dotR + gap, textBaseline, textPaint)
     }
 
-    private fun momentBadgeBgRes(snapshot: WidgetSnapshot): Int = when {
-        snapshot.activeMomentStatus == "rejected" -> R.drawable.widget_badge_slate_bg
-        snapshot.activeMomentType == "cheer_up" -> R.drawable.widget_badge_teal_bg
-        else -> R.drawable.widget_btn_accept_bg
-    }
-
     private fun momentBadgeText(snapshot: WidgetSnapshot): String {
         val isGirl = snapshot.myAvatar == "girl"
         return when {
             snapshot.activeMomentType == "hug" && snapshot.activeMomentStatus == "accepted" ->
-                "حضن دافي بينّا 🫂🤍"
+                "حضن دافي بينّا 🫂♥"
             snapshot.activeMomentType == "kiss" && snapshot.activeMomentStatus == "accepted" ->
-                if (snapshot.activeMomentVariant == "head") "بوسة على الراس 💋🤍" else "بوسة على الخد 💋🤍"
+                if (snapshot.activeMomentVariant == "head") "بوسة على الراس 💋♥" else "بوسة على الخد 💋♥"
             snapshot.activeMomentStatus == "rejected" ->
-                "مش دلوقتي، بس لسه بينّا 🤍"
+                "مش دلوقتي، بس لسه بينّا ♥"
             snapshot.activeMomentType == "cheer_up" ->
                 if (isGirl) "فرفشي ✨ أنا جنبك" else "فرفش ✨ أنا جنبك"
             snapshot.activeMomentType == "im_here" ->
-                "أنا هنا جنبك 🤍"
+                "أنا هنا جنبك ♥"
             snapshot.activeMomentType == "thinking_of_you" ->
                 if (isGirl) "بفكر فيكي دلوقتي 💭🤍" else "بفكر فيك دلوقتي 💭🤍"
             snapshot.activeMomentType == "good_night" ->

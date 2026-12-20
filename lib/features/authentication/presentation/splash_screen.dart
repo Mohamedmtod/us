@@ -9,6 +9,7 @@ import '../../../providers/diagnostics_provider.dart';
 import '../../../providers/auth_provider.dart';
 import '../../../providers/couple_provider.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
+import '../../intro/presentation/gift_intro_screen.dart';
 import '../../pairing/presentation/welcome_envelope_screen.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
@@ -31,7 +32,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     final user = ref.read(authProvider);
     if (!mounted) return;
     if (user == null) {
-      context.go('/auth/login');
+      final seenIntro = await GiftIntroPrefs.hasSeen();
+      if (!mounted) return;
+      context.go(seenIntro ? '/auth/login' : '/intro');
       return;
     }
 

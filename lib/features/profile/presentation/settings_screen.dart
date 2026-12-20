@@ -19,40 +19,6 @@ import '../../characters/presentation/outfit_color_sheet.dart';
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
-  Future<void> _unpair(
-    BuildContext context,
-    WidgetRef ref,
-    String coupleId,
-  ) async {
-    final l10n = AppLocalizations.of(context)!;
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(l10n.settingsUnpair),
-        content: Text(l10n.settingsUnpairConfirm),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(ctx).pop(false),
-            child: Text(l10n.cancel),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(
-              minimumSize: const Size(0, kMinTouchTarget),
-              backgroundColor: ctx.starry.errorSurface,
-              foregroundColor: ctx.starry.errorText,
-            ),
-            onPressed: () => Navigator.of(ctx).pop(true),
-            child: Text(l10n.settingsUnpair),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true) return;
-    await ref.read(coupleRepositoryProvider).unpairCouple(coupleId);
-    ref.invalidate(currentCoupleProvider);
-    if (context.mounted) context.go('/pairing/create');
-  }
-
   Future<void> _showLanguageSheet(
     BuildContext context,
     WidgetRef ref,
@@ -597,6 +563,17 @@ class SettingsScreen extends ConsumerWidget {
                           .read(togetherModeEnabledProvider.notifier)
                           .setEnabled(value),
                     ),
+                    const Divider(height: 1),
+                    ListTile(
+                      leading: const ExcludeSemantics(
+                        child: Icon(AppIcons.sparkles),
+                      ),
+                      title: Text(l10n.settingsReplayIntro),
+                      trailing: const ExcludeSemantics(
+                        child: Icon(AppIcons.chevron),
+                      ),
+                      onTap: () => context.push('/intro?replay=1'),
+                    ),
                     if (couple != null && couple.isPaired) ...[
                       const Divider(height: 1),
                       ListTile(
@@ -625,32 +602,6 @@ class SettingsScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              if (couple != null) ...[
-                Card(
-                  color: context.starry.errorSurface,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(AppRadius.control),
-                    side: BorderSide(color: context.starry.errorBorder),
-                  ),
-                  child: ListTile(
-                    leading: ExcludeSemantics(
-                      child: Icon(
-                        AppIcons.linkOff,
-                        color: context.starry.errorText,
-                      ),
-                    ),
-                    title: Text(
-                      l10n.settingsUnpair,
-                      style: TextStyle(
-                        color: context.starry.errorText,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    onTap: () => _unpair(context, ref, couple.id),
-                  ),
-                ),
-                const SizedBox(height: 16),
-              ],
               OutlinedButton.icon(
                 onPressed: () async {
                   await ref.read(authProvider.notifier).signOut();

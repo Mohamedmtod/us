@@ -33,13 +33,13 @@ enum AppThemePreset {
     for (final preset in AppThemePreset.values) {
       if (preset.id == value) return preset;
     }
-    return AppThemePreset.dark;
+    return AppThemePreset.modernTwilight;
   }
 }
 
 /// Persisted theme preset notifier — single source of truth for appearance.
 class ThemePresetNotifier extends StateNotifier<AppThemePreset> {
-  ThemePresetNotifier([super.initial = AppThemePreset.dark]);
+  ThemePresetNotifier([super.initial = AppThemePreset.modernTwilight]);
 
   static const prefsKey = 'between_us_theme_preset';
 
@@ -55,9 +55,9 @@ class ThemePresetNotifier extends StateNotifier<AppThemePreset> {
         await prefs.setString(prefsKey, AppThemePreset.light.id);
         return AppThemePreset.light;
       }
-      return AppThemePreset.dark;
+      return AppThemePreset.modernTwilight;
     } catch (_) {
-      return AppThemePreset.dark;
+      return AppThemePreset.modernTwilight;
     }
   }
 

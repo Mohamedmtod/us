@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 import '../../../core/constants/activity_ids.dart';
 import '../../../core/localization/l10n/app_localizations.dart';
 import '../../../core/theme/starry_tokens.dart';
+import '../../../core/theme/theme.dart';
 import '../../../data/models/couple_model.dart';
 import '../../../data/models/user_model.dart';
 import '../../../providers/auth_provider.dart';
@@ -16,6 +17,7 @@ import '../../../shared/animations/motion_policy.dart';
 import '../../../shared/utils/app_haptics.dart';
 import '../../../shared/widgets/starry_app_bar.dart';
 import '../../../shared/widgets/starry_backdrop.dart';
+import '../../../shared/widgets/wax_seal_envelope.dart';
 import '../../characters/presentation/character_renderer.dart';
 
 /// Pure logic helper deciding if First-Open Surprise should trigger automatically.
@@ -54,8 +56,9 @@ class WelcomeEnvelopeScreen extends ConsumerStatefulWidget {
 }
 
 class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _controller;
+  late final AnimationController _pulseController;
   bool _opened = false;
   bool _marking = false;
   VoidCallback? _cancelHaptic;
@@ -65,7 +68,11 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
     super.initState();
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 600),
+      duration: const Duration(milliseconds: 750),
+    );
+    _pulseController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2400),
     );
   }
 
@@ -73,7 +80,19 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
   void dispose() {
     _cancelHaptic?.call();
     _controller.dispose();
+    _pulseController.dispose();
     super.dispose();
+  }
+
+  void _syncPulse(bool shouldAnimate) {
+    if (!_opened && shouldAnimate) {
+      if (!_pulseController.isAnimating) {
+        _pulseController.repeat(reverse: true);
+      }
+    } else if (_pulseController.isAnimating) {
+      _pulseController.stop();
+      _pulseController.value = 0.0;
+    }
   }
 
   Future<void> _openEnvelope(Couple? couple) async {
@@ -131,12 +150,17 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
           ref.watch(currentProfileProvider).valueOrNull?.reduceMotion ?? false,
       appResumed: ref.watch(appLifecycleResumedProvider),
     );
+    _syncPulse(shouldAnimate);
+    final tokens = context.starry;
     final titleText =
         isGirl ? l10n.welcomeEnvelopeTitle_girl : l10n.welcomeEnvelopeTitle;
     final messageText = resolveWelcomeEnvelopeText(
       couple?.welcomeMessage,
       l10n.welcomeEnvelopeDefaultMessage,
     );
+    final signatureText = isGirl
+        ? l10n.welcomeEnvelopeSignature_girl
+        : l10n.welcomeEnvelopeSignature;
 
     return Scaffold(
       extendBodyBehindAppBar: true,
@@ -178,72 +202,110 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                     ),
                     const SizedBox(height: 16),
                     AnimatedBuilder(
-                      animation: _controller,
-                      builder: (context, child) {
-                        final scale = 0.96 + (_controller.value * 0.04);
-                        return Transform.scale(scale: scale, child: child);
-                      },
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          if (_opened && shouldAnimate)
-                            CelebrationBurst(
-                              animate: shouldAnimate,
-                              playOnceId: 'welcome_envelope_${couple?.id ?? "local"}',
-                              size: 220,
-                            ),
-                          Card(
-                            child: InkWell(
-                              onTap: _opened ? null : () => _openEnvelope(couple),
-                              borderRadius: BorderRadius.circular(16),
-                              child: Padding(
-                                padding: const EdgeInsets.all(24),
-                                child: AnimatedSwitcher(
-                                  duration: const Duration(milliseconds: 350),
-                                  child: !_opened
-                                      ? Column(
-                                          key: const ValueKey('sealed'),
-                                          children: [
-                                            ExcludeSemantics(
-                                              child: Icon(
-                                                AppIcons.markEmailUnread,
-                                                size: 64,
-                                                color: context.starry.accent,
+                      animation: Listenable.merge([_controller, _pulseController]),
+                      builder: (context, _) {
+                        final openCurve = Curves.easeOutCubic.transform(_controller.value);
+                        final pulse = shouldAnimate ? _pulseController.value : 0.0;
+                        return Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            if (_opened && shouldAnimate)
+                              CelebrationBurst(
+                                animate: shouldAnimate,
+                                playOnceId:
+                                    'welcome_envelope_${couple?.id ?? "local"}',
+                                size: 220,
+                              ),
+                            if (!_opened)
+                              InkWell(
+                                onTap: () => _openEnvelope(couple),
+                                borderRadius: BorderRadius.circular(AppRadius.control),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(AppSpacing.s16),
+                                  child: Column(
+                                    key: const ValueKey('sealed'),
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      WaxSealEnvelope(
+                                        tokens: tokens,
+                                        openProgress: openCurve,
+                                        pulseValue: pulse,
+                                        width: 224,
+                                        height: 148,
+                                      ),
+                                      const SizedBox(height: AppSpacing.s16),
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: AppSpacing.s16,
+                                          vertical: AppSpacing.s8,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: tokens.glassSurface,
+                                          borderRadius: BorderRadius.circular(
+                                            AppRadius.pill,
+                                          ),
+                                          border: Border.all(
+                                            color: tokens.glassBorder,
+                                          ),
+                                        ),
+                                        child: Text(
+                                          isGirl
+                                              ? l10n.welcomeEnvelopeTapToOpen_girl
+                                              : l10n.welcomeEnvelopeTapToOpen,
+                                          textAlign: TextAlign.center,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .titleSmall
+                                              ?.copyWith(
+                                                color: scheme.onSurfaceVariant,
+                                                fontWeight: FontWeight.w600,
                                               ),
-                                            ),
-                                            const SizedBox(height: 16),
-                                            Text(
-                                              isGirl
-                                                  ? l10n.welcomeEnvelopeTapToOpen_girl
-                                                  : l10n.welcomeEnvelopeTapToOpen,
-                                              textAlign: TextAlign.center,
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .titleMedium
-                                                  ?.copyWith(
-                                                    color:
-                                                        scheme.onSurfaceVariant,
-                                                  ),
-                                            ),
-                                          ],
-                                        )
-                                      : ConstrainedBox(
-                                          key: const ValueKey('opened'),
-                                          constraints: const BoxConstraints(
-                                            minWidth: 280,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            else
+                              Column(
+                                key: const ValueKey('opened'),
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  WaxSealEnvelope(
+                                    tokens: tokens,
+                                    openProgress: openCurve,
+                                    pulseValue: 0.0,
+                                    width: 148,
+                                    height: 96,
+                                  ),
+                                  const SizedBox(height: AppSpacing.s12),
+                                  Transform.translate(
+                                    offset: Offset(0, (1.0 - openCurve) * 20.0),
+                                    child: Opacity(
+                                      opacity: openCurve.clamp(0.0, 1.0),
+                                      child: Card(
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(
+                                            AppSpacing.s24,
                                           ),
                                           child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.stretch,
                                             children: [
-                                              ExcludeSemantics(
+                                              Center(
                                                 child: Icon(
-                                                  AppIcons.drafts,
-                                                  size: 48,
-                                                  color: context.starry.accent,
+                                                  AppIcons.heartFill,
+                                                  size: 28,
+                                                  color: tokens.accentOnSurface,
                                                 ),
                                               ),
-                                              const SizedBox(height: 12),
-                                              const Divider(),
-                                              const SizedBox(height: 12),
+                                              const SizedBox(
+                                                height: AppSpacing.s12,
+                                              ),
+                                              const Divider(height: 1),
+                                              const SizedBox(
+                                                height: AppSpacing.s16,
+                                              ),
                                               Text(
                                                 messageText,
                                                 textAlign: TextAlign.center,
@@ -251,20 +313,42 @@ class _WelcomeEnvelopeScreenState extends ConsumerState<WelcomeEnvelopeScreen>
                                                     .textTheme
                                                     .titleLarge
                                                     ?.copyWith(
-                                                      height: 1.5,
+                                                      fontFamily: AppTheme
+                                                          .cuteArabicFontFamily,
+                                                      height: 1.65,
                                                       fontWeight:
                                                           FontWeight.w600,
+                                                    ),
+                                              ),
+                                              const SizedBox(
+                                                height: AppSpacing.s16,
+                                              ),
+                                              Text(
+                                                signatureText,
+                                                textAlign: TextAlign.end,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .titleSmall
+                                                    ?.copyWith(
+                                                      fontFamily: AppTheme
+                                                          .cuteArabicFontFamily,
+                                                      color: tokens
+                                                          .accentOnSurface,
+                                                      fontWeight:
+                                                          FontWeight.w700,
                                                     ),
                                               ),
                                             ],
                                           ),
                                         ),
-                                ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        );
+                      },
                     ),
                     const SizedBox(height: 24),
                     if (_opened)

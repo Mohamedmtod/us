@@ -35,6 +35,7 @@
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="betweenus" android:host="home"/>
+                <data android:scheme="betweenus" android:host="login-callback"/>
             </intent-filter>
         </activity>
 

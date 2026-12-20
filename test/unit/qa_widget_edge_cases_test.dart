@@ -104,6 +104,13 @@ void main() {
       expect(kt, contains('widget_btn_dismiss_moment'));
       expect(kt, contains('pendingRequest'));
       expect(kt, contains('together_'));
+      // F-1: Arabic gender agreement matches localizedAvailability.
+      expect(kt, contains('if (isGirl) "تقدر ترن" else "تقدري ترني"'));
+      expect(kt, contains('if (isGirl) "مشغولة" else "مشغول"'));
+      // V-1: Accept button & moment badge follow active theme palette.
+      expect(kt.contains('R.drawable.widget_btn_accept_bg'), isFalse);
+      expect(kt, contains('palette.accent'));
+      expect(kt, contains('palette.onAccent'));
     });
   });
 }

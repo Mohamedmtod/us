@@ -92,16 +92,20 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
 
+    // Default theme is سحر الشفق (modernTwilight)
+    expect(container.read(themePresetProvider), AppThemePreset.modernTwilight);
+    expect(find.text('سحر الشفق'), findsOneWidget);
+
     // Tap Appearance -> opens grouped sheet with Night & Daylight presets
     await tester.tap(find.text('المظهر'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.text('سحر الشفق'), findsOneWidget);
-    await tester.tap(find.text('سحر الشفق'));
+    expect(find.text('كحلي ملكي'), findsOneWidget);
+    await tester.tap(find.text('كحلي ملكي'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 300));
-    expect(container.read(themePresetProvider), AppThemePreset.modernTwilight);
-    expect(find.text('سحر الشفق'), findsOneWidget);
+    expect(container.read(themePresetProvider), AppThemePreset.royalNavy);
+    expect(find.text('كحلي ملكي'), findsOneWidget);
 
     // Tap Language -> opens sheet with العربية / English
     await tester.tap(find.text('اللغة'));

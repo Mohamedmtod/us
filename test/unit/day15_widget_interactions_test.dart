@@ -365,8 +365,8 @@ void main() {
         'widget_btn_dismiss_moment',
         'MAX_ANIM_FRAME_BYTES',
         'فرفشي ✨ أنا جنبك',
-        'widget_badge_teal_bg',
-        'widget_badge_slate_bg',
+        'renderBadgeBitmap',
+        'palette.availAvailable',
         'together_\${snapshot.myActivity}',
       ]) {
         expect(helper, contains(token));

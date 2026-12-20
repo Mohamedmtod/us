@@ -1,9 +1,12 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../core/errors/exceptions.dart';
 
 class AuthRepository {
   AuthRepository(this._client);
+
+  static const String _mobileRedirectUrl = 'betweenus://login-callback';
 
   final SupabaseClient _client;
 
@@ -19,6 +22,7 @@ class AuthRepository {
       return await _client.auth.signUp(
         email: email.trim(),
         password: password,
+        emailRedirectTo: kIsWeb ? null : _mobileRedirectUrl,
       );
     } on AuthException catch (e) {
       throw AuthFailureException(e.message);
@@ -45,7 +49,10 @@ class AuthRepository {
 
   Future<void> resetPasswordForEmail(String email) async {
     try {
-      await _client.auth.resetPasswordForEmail(email.trim());
+      await _client.auth.resetPasswordForEmail(
+        email.trim(),
+        redirectTo: kIsWeb ? null : _mobileRedirectUrl,
+      );
     } on AuthException catch (e) {
       throw AuthFailureException(e.message);
     }

@@ -124,6 +124,7 @@ void main() {
       containsAll({
         '/',
         '/splash',
+        '/intro',
         '/auth/login',
         '/auth/signup',
         '/onboarding/display_name',

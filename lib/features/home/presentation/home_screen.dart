@@ -1073,8 +1073,6 @@ class _PartnerCompactSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
-    final stale = TimestampFormatter.isStale(updatedAt, now: now);
     final relativeTime = updatedAt == null
         ? null
         : TimestampFormatter.formatRelative(
@@ -1114,8 +1112,7 @@ class _PartnerCompactSummary extends StatelessWidget {
             relativeTime,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: scheme.onSurfaceVariant
-                      .withValues(alpha: stale ? 0.78 : 0.95),
+                  color: context.starry.textSecondary,
                 ),
           ),
         ],
