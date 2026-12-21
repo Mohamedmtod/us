@@ -1,0 +1,7 @@
+name = "between-us-mt"
+compatibility_date = "2026-12-20"
+pages_build_output_dir = "./public"
+
+[[r2_buckets]]
+binding = "APK_BUCKET"
+bucket_name = "between-us-releases"

@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="twilight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#061338" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Between Us (بيننا). Private Android download portal." />
+  <title>Between Us · بيننا</title>
+  <link rel="icon" type="image/png" href="/assets/app-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root,
+    [data-theme="twilight"] {
+      --bg-top: #061338;
+      --bg-mid: #082674;
+      --bg-bottom: #241345;
+      --glass: rgba(16, 30, 72, 0.72);
+      --glass-strong: rgba(20, 44, 96, 0.86);
+      --glass-soft: rgba(8, 20, 58, 0.56);
+      --glass-border: rgba(215, 203, 251, 0.18);
+      --control-border: rgba(215, 203, 251, 0.30);
+      --text-primary: #F5F3FF;
+      --text-secondary: #D5D1EC;
+      --accent: #A794F0;
+      --accent-soft: rgba(167, 148, 240, 0.22);
+      --rose: #E8A0B8;
+      --rose-soft: rgba(232, 160, 184, 0.20);
+      --halo-a: rgba(167, 148, 240, 0.36);
+      --halo-b: rgba(232, 160, 184, 0.28);
+      --cta-grad: linear-gradient(135deg, #E2D9FF 0%, #A794F0 48%, #E8A0B8 100%);
+      --cta-text: #0D0921;
+      --cta-shadow: rgba(167, 148, 240, 0.38);
+      --title-grad: linear-gradient(135deg, #FFFFFF 0%, #D7CBFB 55%, #F5C6D6 100%);
+      --mint: #4DD0A1;
+      --mint-bg: rgba(77, 208, 161, 0.14);
+      --mint-border: rgba(77, 208, 161, 0.32);
+      --amber: #FFD584;
+      --amber-bg: rgba(255, 213, 132, 0.12);
+      --amber-border: rgba(255, 213, 132, 0.34);
+      --err-bg: rgba(74, 29, 44, 0.78);
+      --err-border: rgba(255, 160, 178, 0.45);
+      --err-text: #FFD6DD;
+      --shadow-card: 0 24px 60px rgba(3, 8, 28, 0.55);
+    }
+
+    [data-theme="velvet"] {
+      --bg-top: #1D0E1B;
+      --bg-mid: #32152A;
+      --bg-bottom: #180B19;
+      --glass: rgba(54, 23, 46, 0.74);
+      --glass-strong: rgba(68, 32, 59, 0.88);
+      --glass-soft: rgba(33, 14, 29, 0.60);
+      --glass-border: rgba(245, 198, 214, 0.20);
+      --control-border: rgba(245, 198, 214, 0.32);
+      --text-primary: #FFF5F8;
+      --text-secondary: #E5C7D3;
+      --accent: #E8A0B8;
+      --accent-soft: rgba(232, 160, 184, 0.22);
+      --rose: #F5C6D6;
+      --rose-soft: rgba(245, 198, 214, 0.18);
+      --halo-a: rgba(232, 160, 184, 0.36);
+      --halo-b: rgba(167, 148, 240, 0.22);
+      --cta-grad: linear-gradient(135deg, #FFE4ED 0%, #E8A0B8 52%, #C97A9A 100%);
+      --cta-text: #220B17;
+      --cta-shadow: rgba(232, 160, 184, 0.36);
+      --title-grad: linear-gradient(135deg, #FFFFFF 0%, #F5C6D6 58%, #E2D9FF 100%);
+      --err-bg: rgba(82, 22, 34, 0.84);
+      --err-border: rgba(255, 174, 188, 0.50);
+      --err-text: #FFD8DE;
+      --shadow-card: 0 24px 60px rgba(14, 4, 12, 0.62);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text-primary);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding: 18px 16px 48px;
+      transition: background 0.4s ease, color 0.3s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Ambient Sky Canvas, Dual Aurora & Floating SVG Hearts */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    #skyCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .aurora {
+      position: absolute;
+      inset: -22%;
+      pointer-events: none;
+    }
+
+    .aurora-a {
+      background:
+        radial-gradient(ellipse 46% 38% at 16% 14%, var(--halo-a), transparent 70%),
+        radial-gradient(ellipse 34% 28% at 68% 22%, var(--rose-soft), transparent 72%);
+      animation: driftA 18s ease-in-out infinite alternate;
+      opacity: 0.72;
+    }
+
+    .aurora-b {
+      background:
+        radial-gradient(ellipse 44% 36% at 84% 78%, var(--halo-b), transparent 70%),
+        radial-gradient(ellipse 32% 26% at 28% 82%, var(--accent-soft), transparent 72%);
+      animation: driftB 22s ease-in-out infinite alternate;
+      opacity: 0.65;
+    }
+
+    .floating-hearts span {
+      position: absolute;
+      bottom: -32px;
+      color: var(--rose);
+      opacity: 0;
+      display: inline-flex;
+      animation: floatUp 13s ease-in-out infinite;
+      user-select: none;
+      filter: drop-shadow(0 0 8px var(--halo-b));
+    }
+
+    .floating-hearts span svg {
+      width: 100%;
+      height: 100%;
+      fill: currentColor;
+    }
+
+    .floating-hearts span:nth-child(1) { left: 8%; width: 15px; height: 15px; animation-delay: 0s; animation-duration: 14s; }
+    .floating-hearts span:nth-child(2) { left: 22%; width: 11px; height: 11px; animation-delay: 3.2s; animation-duration: 11.5s; }
+    .floating-hearts span:nth-child(3) { left: 41%; width: 13px; height: 13px; animation-delay: 7.4s; animation-duration: 15s; }
+    .floating-hearts span:nth-child(4) { left: 61%; width: 12px; height: 12px; animation-delay: 5.1s; animation-duration: 12.8s; }
+    .floating-hearts span:nth-child(5) { left: 78%; width: 16px; height: 16px; animation-delay: 1.8s; animation-duration: 13.5s; }
+    .floating-hearts span:nth-child(6) { left: 90%; width: 11px; height: 11px; animation-delay: 8.9s; animation-duration: 14.5s; }
+
+    @keyframes driftA {
+      from { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+      to { transform: translate3d(2%, 1.8%, 0) scale(1.07); }
+    }
+
+    @keyframes driftB {
+      from { transform: translate3d(2%, 1.5%, 0) scale(1.04); }
+      to { transform: translate3d(-2%, -1.5%, 0) scale(0.98); }
+    }
+
+    @keyframes floatUp {
+      0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+      15% { opacity: 0.36; }
+      45% { transform: translate3d(12px, -48vh, 0) scale(1.02); opacity: 0.28; }
+      75% { transform: translate3d(-10px, -82vh, 0) scale(1.1); opacity: 0.16; }
+      100% { transform: translate3d(4px, -110vh, 0) scale(1.18); opacity: 0; }
+    }
+
+    @keyframes haloBreathe {
+      0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 18px 46px var(--halo-a), inset 0 0 28px rgba(255, 255, 255, 0.08);
+      }
+      50% {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 54px var(--halo-b), 0 0 26px var(--halo-a), inset 0 0 32px rgba(255, 255, 255, 0.13);
+      }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-a, .aurora-b, .floating-hearts span, .cta-shimmer::after, .art-arch, .wax-seal, .envelope-stage, .envelope-shadow {
+        animation: none !important;
+      }
+      .intro-stagger {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 12px 5px 6px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    html[dir="rtl"] .brand-chip {
+      padding: 5px 6px 5px 12px;
+    }
+
+    .brand-chip img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--glass-border);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--control-border);
+      background: var(--glass);
+      color: var(--text-primary);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .pill-btn.icon-only {
+      width: 36px;
+      padding: 0;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent);
+      background: var(--glass-strong);
+    }
+
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Card */
+    .card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 26px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 26px;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.22), transparent 36%, rgba(232, 160, 184, 0.18) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .view {
+      animation: fadeSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Boutique Two-Stage Envelope Intro */
+    .intro-card {
+      padding: 36px 24px 30px;
+    }
+
+    .intro-stage-panel {
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .intro-stage-panel.leaving {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+    }
+
+    .intro-stagger {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: introReveal 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .intro-stagger.d1 { animation-delay: 0.08s; }
+    .intro-stagger.d2 { animation-delay: 0.22s; }
+    .intro-stagger.d3 { animation-delay: 0.38s; }
+    .intro-stagger.d4 { animation-delay: 0.54s; }
+    .intro-stagger.d5 { animation-delay: 0.70s; }
+
+    @keyframes introReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes envelopeFloat {
+      0%, 100% {
+        transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translate3d(0, 0px, 0);
+      }
+      50% {
+        transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translate3d(0, -8px, 0);
+      }
+    }
+
+    @keyframes shadowBreath {
+      0%, 100% {
+        transform: translateX(-50%) scaleX(1);
+        opacity: 0.56;
+      }
+      50% {
+        transform: translateX(-50%) scaleX(0.86);
+        opacity: 0.34;
+      }
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) translateZ(14px) scale(1);
+        box-shadow:
+          0 8px 22px rgba(10, 6, 28, 0.45),
+          0 0 18px var(--halo-b),
+          0 0 0 0 rgba(232, 160, 184, 0.34),
+          inset 0 2px 4px rgba(255, 255, 255, 0.65),
+          inset 0 -3px 6px rgba(112, 34, 72, 0.38);
+      }
+      50% {
+        transform: translate(-50%, -50%) translateZ(14px) scale(1.045);
+        box-shadow:
+          0 10px 26px rgba(10, 6, 28, 0.48),
+          0 0 24px var(--halo-b),
+          0 0 0 9px rgba(232, 160, 184, 0),
+          inset 0 2px 5px rgba(255, 255, 255, 0.72),
+          inset 0 -3px 6px rgba(112, 34, 72, 0.38);
+      }
+    }
+
+    .envelope-wrap {
+      perspective: 950px;
+      perspective-origin: 50% 58%;
+      margin: 8px auto 24px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      padding-top: 90px;
+      padding-bottom: 14px;
+    }
+
+    .envelope-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 196px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(4, 8, 26, 0.72) 0%, rgba(4, 8, 26, 0.25) 52%, transparent 78%);
+      transform: translateX(-50%);
+      animation: shadowBreath 5.2s ease-in-out infinite;
+      pointer-events: none;
+      filter: blur(4px);
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 238px;
+      height: 156px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: envelopeFloat 5.2s ease-in-out infinite;
+      border: none;
+      background: transparent;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      will-change: transform;
+    }
+
+    .envelope-stage:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 10px;
+      border-radius: 18px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.14), transparent 55%),
+        linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(20, 32, 74, 0.84) 62%, rgba(48, 24, 62, 0.88));
+      border: 1px solid rgba(245, 198, 214, 0.36);
+      box-shadow:
+        0 20px 46px rgba(4, 9, 30, 0.56),
+        0 0 38px var(--halo-a),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        inset 0 -10px 24px rgba(10, 12, 34, 0.38);
+      transform: translateZ(-6px);
+      z-index: 1;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 12px;
+      bottom: 18px;
+      border-radius: 12px;
+      background: linear-gradient(170deg, #FFFDFB 0%, #FBF2F7 55%, #EFE6FB 100%);
+      border: 1px solid rgba(232, 160, 184, 0.35);
+      box-shadow: 0 6px 20px rgba(8, 12, 36, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 12px;
+      z-index: 2;
+      transform: translate3d(0, 0, 2px) scale(0.985);
+      transition:
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.5s ease;
+      will-change: transform;
+    }
+
+    .envelope-letter-line {
+      width: 68%;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, rgba(167, 148, 240, 0.32), rgba(232, 160, 184, 0.56));
+    }
+
+    .envelope-letter-line.short {
+      width: 44%;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      overflow: hidden;
+      transform: translateZ(10px);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .envelope-front::before,
+    .envelope-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+
+    .envelope-front::before {
+      background: linear-gradient(142deg, #4B4080 0%, #312B68 62%, #241F52 100%);
+      clip-path: polygon(0 0, 50% 56%, 0 100%);
+    }
+
+    .envelope-front::after {
+      background: linear-gradient(218deg, #62427A 0%, #3E2A64 62%, #291D4C 100%);
+      clip-path: polygon(100% 0, 100% 100%, 50% 56%);
+    }
+
+    .envelope-bottom {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(0deg, #53366E 0%, #3D2B66 56%, #4B3572 100%);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.18);
+      transform: translateZ(11px);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .envelope-flap-shadow {
+      position: absolute;
+      top: 2px;
+      left: 0;
+      right: 0;
+      height: 58%;
+      background: linear-gradient(180deg, rgba(6, 10, 28, 0.42), rgba(6, 10, 28, 0.12));
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transform: translateZ(11.5px);
+      filter: blur(4px);
+      opacity: 0.72;
+      z-index: 4;
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* True two-sided 3D SVG satin flap (no backdrop-filter inside preserve-3d) */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 238px;
+      height: 92px;
+      transform-origin: 50% 0%;
+      transform-style: preserve-3d;
+      transform: translateZ(12px) rotateX(0deg);
+      transition: transform 0.62s cubic-bezier(0.37, 0, 0.2, 1);
+      z-index: 5;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .flap-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flap-face svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* rotateY(180deg) flips the normal for backface-visibility WITHOUT flipping Y upside-down! */
+    .flap-inner {
+      transform: rotateY(180deg);
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) translateZ(14px);
+      background: radial-gradient(circle at 32% 28%, #FFE8F0 0%, #EDB0C6 34%, #C97A9E 72%, #8F5696 100%);
+      border: 2px solid rgba(255, 240, 246, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #361028;
+      z-index: 6;
+      animation: sealPulse 2.8s ease-in-out infinite;
+      transition: opacity 0.24s ease-out, transform 0.24s ease-out;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      pointer-events: none;
+    }
+
+    /* Step 1: pause float in place with zero jump */
+    .envelope-stage.active-open {
+      animation-play-state: paused;
+    }
+
+    /* Step 2: wax seal lifts and dissolves smoothly */
+    .envelope-stage.unsealing .wax-seal {
+      animation: none;
+      opacity: 0;
+      transform: translate(-50%, -66%) translateZ(14px) scale(0.72);
+    }
+
+    /* Step 3: two-sided SVG flap rotates smoothly past 90deg revealing pearl lining */
+    .envelope-stage.opening .envelope-flap {
+      transform: translateZ(12px) rotateX(178deg);
+    }
+
+    .envelope-stage.opening .envelope-flap-shadow {
+      opacity: 0;
+      transform: translateZ(11.5px) scaleY(0.15);
+    }
+
+    /* Step 4: after flap finishes opening, tuck cleanly behind letter with zero jump */
+    .envelope-stage.flap-behind .envelope-flap {
+      transition: none;
+      transform: translateZ(-4px) rotateX(178deg);
+      z-index: 1;
+    }
+
+    .envelope-stage.letter-rise .envelope-letter {
+      transform: translate3d(0, -64px, 5px) scale(1.03);
+      box-shadow: 0 18px 34px rgba(8, 12, 36, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .intro-title {
+      font-size: 1.56rem;
+      font-weight: 700;
+      line-height: 1.38;
+      margin-bottom: 10px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[dir="rtl"] .intro-title {
+      font-family: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif;
+      font-size: 1.72rem;
+      line-height: 1.36;
+    }
+
+    .intro-subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      max-width: 340px;
+      margin: 0 auto 24px;
+      line-height: 1.65;
+    }
+
+    .intro-art {
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 14px;
+    }
+
+    .intro-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 10px auto 16px;
+      max-width: 210px;
+      color: var(--rose);
+    }
+
+    .intro-divider::before,
+    .intro-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245, 198, 214, 0.55), transparent);
+    }
+
+    .intro-letter-body {
+      font-size: 0.97rem;
+      color: var(--text-secondary);
+      line-height: 1.85;
+      max-width: 365px;
+      margin: 0 auto 24px;
+    }
+
+    .skip-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      opacity: 0.72;
+      margin-top: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, color 0.2s ease;
+    }
+
+    .skip-btn:hover {
+      opacity: 1;
+      color: var(--text-primary);
+    }
+
+    /* Couple Art Showcase */
+    .art-arch {
+      position: relative;
+      width: 190px;
+      height: 190px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.24) 0%, var(--accent-soft) 52%, transparent 80%);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 18px 46px var(--halo-a), inset 0 0 28px rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+      animation: haloBreathe 5.6s ease-in-out infinite;
+    }
+
+    .art-arch.hero-arch {
+      width: 204px;
+      height: 204px;
+    }
+
+    .art-arch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      transform: translateY(6px);
+      filter: drop-shadow(0 8px 18px rgba(6, 10, 32, 0.35));
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+    }
+
+    .hero-center {
+      text-align: center;
+    }
+
+    .title {
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.22;
+      margin-bottom: 6px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[dir="rtl"] .title {
+      font-family: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif;
+      font-size: 2.15rem;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      max-width: 360px;
+      margin-inline: auto;
+    }
+
+    /* Lock Form */
+    .lock-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: start;
+    }
+
+    .input-group {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      inset-inline-start: 14px;
+      color: var(--text-secondary);
+      opacity: 0.85;
+      pointer-events: none;
+      display: flex;
+    }
+
+    .pw-input {
+      width: 100%;
+      height: 54px;
+      padding-inline-start: 44px;
+      padding-inline-end: 46px;
+      border-radius: 16px;
+      border: 1px solid var(--control-border);
+      background: var(--glass-soft);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pw-input::placeholder {
+      color: var(--text-secondary);
+      opacity: 0.65;
+    }
+
+    .pw-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .eye-btn {
+      position: absolute;
+      inset-inline-end: 6px;
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .eye-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .shake {
+      animation: shake 0.36s ease;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 0.86rem;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
+      text-align: start;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeSlideIn 0.24s ease both;
+    }
+
+    .alert-box.warn {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    .alert-icon {
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+    }
+
+    .alert-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .alert-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+      flex-wrap: wrap;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.3;
+    }
+
+    .alert-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      direction: ltr;
+    }
+
+    .alert-body {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      line-height: 1.45;
+    }
+
+    /* Primary Shimmer CTA */
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 15px 22px;
+      border-radius: 16px;
+      border: none;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--cta-text);
+      background: var(--cta-grad);
+      box-shadow: 0 12px 30px var(--cta-shadow);
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .cta-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.42), transparent);
+      transform: translateX(-140%) skewX(-18deg);
+      animation: shimmer 4.5s ease-in-out infinite;
+    }
+
+    .cta-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+      box-shadow: 0 16px 36px var(--cta-shadow);
+    }
+
+    .cta-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .cta-btn:disabled {
+      opacity: 0.72;
+      cursor: not-allowed;
+    }
+
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2.5px solid rgba(13, 9, 33, 0.25);
+      border-top-color: var(--cta-text);
+      animation: spin 0.75s linear infinite;
+    }
+
+    .cta-sub {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      opacity: 0.88;
+    }
+
+    /* Loading skeleton view */
+    .loading-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 64px 20px;
+      color: var(--text-secondary);
+    }
+
+    .loading-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-soft);
+      border-top-color: var(--rose);
+      animation: spin 0.85s linear infinite;
+    }
+
+    /* Metadata Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .meta-item {
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      opacity: 0.86;
+    }
+
+    .meta-value {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    /* Checksum removed */
+
+    /* Chic App Guide & Features */
+    .guide-card {
+      padding: 24px 20px;
+    }
+
+    .guide-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .guide-title {
+      font-size: 1.22rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      background: var(--title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    html[dir="rtl"] .guide-title {
+      font-family: 'Baloo Bhaijaan 2', 'Tajawal', sans-serif;
+      font-size: 1.38rem;
+    }
+
+    .guide-lead {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .feature-tile {
+      background: var(--glass-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 13px 12px;
+      text-align: start;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .feature-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--control-border);
+    }
+
+    .feature-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .tint-lavender {
+      background: rgba(167, 148, 240, 0.2);
+      color: #E2D9FF;
+    }
+
+    .tint-rose {
+      background: rgba(232, 160, 184, 0.2);
+      color: #F5C6D6;
+    }
+
+    .tint-gold {
+      background: rgba(255, 213, 132, 0.16);
+      color: #FFE4A8;
+    }
+
+    .tint-mint {
+      background: rgba(77, 208, 161, 0.16);
+      color: #B9F6DE;
+    }
+
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .feature-desc {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+      opacity: 0.92;
+    }
+
+    .quickstart-box {
+      background: linear-gradient(155deg, var(--accent-soft), var(--rose-soft));
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 15px 14px;
+      text-align: start;
+    }
+
+    .qs-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 11px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .qs-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .qs-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.83rem;
+      color: var(--text-primary);
+      line-height: 1.55;
+    }
+
+    .qs-badge {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: var(--text-primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 360px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* First-Visit Dimmed Spotlight Coachmark */
+    @keyframes spotlightPulse {
+      0%, 100% {
+        box-shadow:
+          0 0 0 9999px rgba(4, 9, 26, 0.78),
+          0 0 22px var(--halo-b),
+          inset 0 0 16px rgba(245, 198, 214, 0.14);
+      }
+      50% {
+        box-shadow:
+          0 0 0 9999px rgba(4, 9, 26, 0.78),
+          0 0 36px var(--halo-b),
+          inset 0 0 24px rgba(245, 198, 214, 0.24);
+      }
+    }
+
+    .spotlight-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      opacity: 0;
+      transition: opacity 0.32s ease;
+      pointer-events: auto;
+    }
+
+    .spotlight-overlay.visible {
+      opacity: 1;
+    }
+
+    .spotlight-ring {
+      position: fixed;
+      border-radius: 26px;
+      border: 2px solid rgba(245, 198, 214, 0.9);
+      box-shadow:
+        0 0 0 9999px rgba(4, 9, 26, 0.78),
+        0 0 26px var(--halo-b),
+        inset 0 0 18px rgba(245, 198, 214, 0.16);
+      pointer-events: none;
+      animation: spotlightPulse 2.4s ease-in-out infinite;
+    }
+
+    .spotlight-tip {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(calc(100vw - 32px), 420px);
+      background: var(--glass-strong);
+      border: 1px solid rgba(245, 198, 214, 0.44);
+      border-radius: 22px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 22px 54px rgba(3, 7, 24, 0.68), 0 0 32px var(--halo-a);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      z-index: 95;
+      text-align: start;
+    }
+
+    .spotlight-tip-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .spotlight-spark {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(167, 148, 240, 0.28), rgba(232, 160, 184, 0.28));
+      border: 1px solid rgba(245, 198, 214, 0.4);
+      color: #FFE4A8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .spotlight-msg {
+      font-size: 0.96rem;
+      font-weight: 600;
+      line-height: 1.62;
+      color: var(--text-primary);
+    }
+
+    .spotlight-ok-btn {
+      min-height: 44px;
+      padding: 10px 20px;
+      margin-top: 14px;
+      font-size: 0.96rem;
+      border-radius: 14px;
+    }
+
+    .spotlight-arrow {
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 14px;
+      height: 14px;
+      background: var(--glass-strong);
+      border-right: 1px solid rgba(245, 198, 214, 0.44);
+      border-bottom: 1px solid rgba(245, 198, 214, 0.44);
+      transform: translateX(-50%) rotate(45deg);
+      pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .spotlight-ring {
+        animation: none !important;
+      }
+    }
+
+    /* Install Steps */
+    .section-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid var(--control-border);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-body strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 2px;
+    }
+
+    .step-body p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    @media (max-width: 420px) {
+      .meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .meta-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+      }
+      .meta-label {
+        margin-bottom: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="skyCanvas"></canvas>
+    <div class="aurora aurora-a"></div>
+    <div class="aurora aurora-b"></div>
+    <div class="floating-hearts">
+      <span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+      <span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></span>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="topbar">
+      <div class="brand-chip">
+        <img src="/assets/app-icon.png" alt="Between Us" />
+        <span data-i18n="brandShort">بيننا</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="replayIntroBtn" class="pill-btn icon-only hidden" type="button" title="Replay welcome" aria-label="Replay welcome">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/>
+          </svg>
+        </button>
+        <button id="themeToggle" class="pill-btn icon-only" type="button" title="Switch theme" aria-label="Switch theme">
+          <svg id="themeIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </button>
+        <button id="langToggle" class="pill-btn" type="button" aria-label="Switch language">
+          English
+        </button>
+        <button id="logoutBtn" class="pill-btn hidden" type="button" aria-label="Lock portal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span data-i18n="lockBtn">قفل</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Boutique Intro View -->
+    <section id="introView" class="card intro-card view hero-center hidden">
+      <div id="introStage1" class="intro-stage-panel">
+        <div class="badge-pill intro-stagger d1">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/>
+          </svg>
+          <span data-i18n="introPill">رسالة صغيرة ليكي</span>
+        </div>
+
+        <div id="envelopeWrap" class="envelope-wrap intro-stagger d2">
+          <div class="envelope-shadow" aria-hidden="true"></div>
+          <button id="envelopeStage" class="envelope-stage" type="button" aria-label="Open private note">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#E8A0B8" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+              <span class="envelope-letter-line"></span>
+              <span class="envelope-letter-line short"></span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-bottom"></div>
+            <div class="envelope-flap-shadow"></div>
+            <div class="envelope-flap">
+              <div class="flap-face flap-front">
+                <svg viewBox="0 0 238 92" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="flapOuterGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#765694"/>
+                      <stop offset="35%" stop-color="#5E4282"/>
+                      <stop offset="100%" stop-color="#45336F"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 1 12 Q 1 0.5 14 0.5 L 224 0.5 Q 237 0.5 237 12 L 127 84 Q 119 90 111 84 Z" fill="url(#flapOuterGrad)" stroke="rgba(245,198,214,0.45)" stroke-width="1.2"/>
+                </svg>
+              </div>
+              <div class="flap-face flap-inner">
+                <svg viewBox="0 0 238 92" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="flapInnerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#E7D4F5"/>
+                      <stop offset="55%" stop-color="#F5EAF8"/>
+                      <stop offset="100%" stop-color="#FFF9FC"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 1 12 Q 1 0.5 14 0.5 L 224 0.5 Q 237 0.5 237 12 L 127 84 Q 119 90 111 84 Z" fill="url(#flapInnerGrad)" stroke="rgba(232,160,184,0.45)" stroke-width="1"/>
+                </svg>
+              </div>
+            </div>
+            <div id="waxSealEl" class="wax-seal">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+          </button>
+        </div>
+
+        <h1 class="intro-title intro-stagger d3" data-i18n="introTitle">أحلى حاجات في حياتنا… اللي بتفضل بيننا</h1>
+        <p class="intro-subtitle intro-stagger d4" data-i18n="introSubtitle">
+          مكان صغير وهادي، معمول بحب عشانك إنتِ بس
+        </p>
+
+        <div class="intro-stagger d5">
+          <button id="openEnvelopeBtn" class="cta-btn cta-shimmer" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <span data-i18n="openNoteBtn">افتحي الرسالة</span>
+          </button>
+          <button id="skipIntroBtn" class="skip-btn" type="button" data-i18n="skipBtn">تخطي</button>
+        </div>
+      </div>
+
+      <div id="introStage2" class="intro-stage-panel hidden">
+        <div class="art-arch intro-art intro-stagger d1">
+          <img src="/assets/couple-hug.png" alt="Between Us couple hug" />
+        </div>
+
+        <div class="intro-divider intro-stagger d2" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/>
+          </svg>
+        </div>
+
+        <h2 class="intro-title intro-stagger d2" data-i18n="letterTitle">أهلاً بيكي في عالمنا الصغير</h2>
+        <p class="intro-letter-body intro-stagger d3" data-i18n="letterBody">
+          عملتلك مكان صغير لينا إحنا الاتنين بس، عشان نفضل دايماً قريبين بلمسة واحدة في كل تفصيلة من يومنا. اضغطي تحت واكتبي كلمتنا السرية.
+        </p>
+
+        <div class="intro-stagger d4">
+          <button id="enterSpaceBtn" class="cta-btn cta-shimmer" type="button">
+            <span data-i18n="enterSpaceBtn">ادخلي عالمنا</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Initial Loading State -->
+    <section id="loadingView" class="card view">
+      <div class="loading-wrap">
+        <div class="loading-ring" aria-hidden="true"></div>
+        <span data-i18n="checking">جاري التحقق...</span>
+      </div>
+    </section>
+
+    <!-- Lock Screen View -->
+    <section id="lockView" class="card view hero-center hidden">
+      <div class="art-arch">
+        <img src="/assets/couple-lock.png" alt="Between Us couple" />
+      </div>
+
+      <div class="badge-pill">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+        <span data-i18n="lockPill">بوابة خاصة محمية</span>
+      </div>
+
+      <h1 class="title" data-i18n="lockTitle">مساحتنا الخاصة</h1>
+      <p class="subtitle" data-i18n="lockSubtitle">
+        اكتبي كلمتنا السرية عشان تفتحي رابط تحميل تطبيق بيننا.
+      </p>
+
+      <form id="loginForm" class="lock-form" novalidate>
+        <div class="input-group" id="pwGroup">
+          <span class="input-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="7.5" cy="15.5" r="5.5"/>
+              <path d="M21 2l-9.6 9.6"/>
+              <path d="M15.5 7.5l3 3L22 7l-3-3"/>
+            </svg>
+          </span>
+          <input
+            id="passwordInput"
+            class="pw-input"
+            type="password"
+            autocomplete="current-password"
+            placeholder="كلمة المرور"
+            data-i18n-placeholder="pwPlaceholder"
+            required
+          />
+          <button id="togglePwBtn" class="eye-btn" type="button" aria-label="Toggle password visibility">
+            <svg id="eyeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+
+        <div id="lockAlert" class="alert-box hidden" role="alert">
+          <span class="alert-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </span>
+          <div class="alert-content">
+            <div class="alert-head">
+              <span id="alertTitle" class="alert-title"></span>
+              <span id="alertCode" class="alert-code"></span>
+            </div>
+            <p id="alertBody" class="alert-body"></p>
+          </div>
+        </div>
+
+        <button id="unlockBtn" class="cta-btn cta-shimmer" type="submit">
+          <span id="unlockSpinner" class="spinner hidden" aria-hidden="true"></span>
+          <span id="unlockText" data-i18n="unlockBtn">فتح البوابة</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Unlocked Portal View -->
+    <div id="portalView" class="view hidden">
+      <section class="card hero-center">
+        <div class="art-arch hero-arch">
+          <img src="/assets/couple-hug.png" alt="Between Us couple hug" />
+        </div>
+
+        <h1 class="title" data-i18n="portalTitle">بيننا</h1>
+        <p class="subtitle" data-i18n="portalSubtitle">
+          مساحتنا الهادية والخاصة، دايماً بلمسة واحدة وبأحدث نسخة.
+        </p>
+
+        <a id="downloadBtn" class="cta-btn cta-shimmer" href="/api/download" download="between-us.apk">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span data-i18n="downloadBtn">تحميل</span>
+        </a>
+        <p class="cta-sub" data-i18n="downloadSub">
+          تحميل آمن ومحمي، ما تقلقيش، بيحمل دايماً آخر إصدار
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="versionLabel">الإصدار</span>
+            <span id="metaVersion" class="meta-value">...</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="sizeLabel">الحجم</span>
+            <span id="metaSize" class="meta-value">...</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="dateLabel">تاريخ الإصدار</span>
+            <span id="metaDate" class="meta-value">...</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="guideCard" class="card guide-card">
+        <div class="guide-head">
+          <div class="badge-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/>
+            </svg>
+            <span data-i18n="aboutPill">دليل سريع</span>
+          </div>
+          <h2 class="guide-title" data-i18n="aboutTitle">إيه جوه «بيننا»؟</h2>
+          <p class="guide-lead" data-i18n="aboutLead">
+            مساحة هادية لينا إحنا الاتنين بس، تطمني عليّا وأطمن عليكي طول اليوم بلمسة واحدة.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-tile">
+            <div class="feature-icon tint-lavender" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="feat1Title">حالتك ومودك</h3>
+            <p class="feature-desc" data-i18n="feat1Desc">اختاري بتعملي إيه ومودك وهل متاحة للرن أو الرد، وبتتحدث لحظياً عندي.</p>
+          </article>
+
+          <article class="feature-tile">
+            <div class="feature-icon tint-rose" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="feat2Title">حضن ولفتات حلوة</h3>
+            <p class="feature-desc" data-i18n="feat2Desc">ابعتي حضن، بوسة، أنا هنا، أو تصبح على خير بشاشة كاملة وأنيميشن لطيف.</p>
+          </article>
+
+          <article class="feature-tile">
+            <div class="feature-icon tint-gold" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="feat3Title">برطمان الكلام الحلو</h3>
+            <p class="feature-desc" data-i18n="feat3Desc">رسايل حلوة متقسمة لكل لحظة لو وحشتك أو زعلانة أو بتذاكري.</p>
+          </article>
+
+          <article class="feature-tile">
+            <div class="feature-icon tint-mint" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="feat4Title">رسائل سريعة</h3>
+            <p class="feature-desc" data-i18n="feat4Desc">كلمة لطيفة قصيرة توصلني فوراً في إشعار من غير زحمة الشات.</p>
+          </article>
+
+          <article class="feature-tile">
+            <div class="feature-icon tint-lavender" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="feat5Title">ويدجت الشاشة</h3>
+            <p class="feature-desc" data-i18n="feat5Desc">تشوفي أنا بعمل إيه ومودي على شاشة موبايلك من غير ما تفتحي التطبيق.</p>
+          </article>
+
+          <article class="feature-tile">
+            <div class="feature-icon tint-rose" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+                <circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+                <circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+                <circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title" data-i18n="feat6Title">لبسك وثيماتك</h3>
+            <p class="feature-desc" data-i18n="feat6Desc">غيّري ألوان لبس شخصيتك واختاري الثيم والخصوصية والإشعارات براحتك.</p>
+          </article>
+        </div>
+
+        <div class="quickstart-box">
+          <h3 class="qs-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            <span data-i18n="qsTitle">تبدأي إزاي في دقيقة؟</span>
+          </h3>
+          <ol class="qs-list">
+            <li class="qs-item">
+              <span class="qs-badge" data-i18n="qsNum1">١</span>
+              <span data-i18n="qs1">افتحي التطبيق بعد التثبيت، سجّلي حسابك وادخلي كود الربط بتاعنا.</span>
+            </li>
+            <li class="qs-item">
+              <span class="qs-badge" data-i18n="qsNum2">٢</span>
+              <span data-i18n="qs2">ضيفي ويدجت «بيننا» على الشاشة الرئيسية (ضغطة مطولة على الشاشة ثم Widgets).</span>
+            </li>
+            <li class="qs-item">
+              <span class="qs-badge" data-i18n="qsNum3">٣</span>
+              <span data-i18n="qs3">اختاري حالتك ولون لبسك، وجربي تبعتيلي أول حضن أو رسالة.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title" data-i18n="guideTitle">طريقة التثبيت</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <strong data-i18n="step1Title">حمّل ملف التطبيق</strong>
+              <p data-i18n="step1Body">اضغط على زر التحميل أعلاه وانتظر حتى يكتمل تنزيل ملف التطبيق.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <strong data-i18n="step2Title">افتح الملف واسمح بالتثبيت</strong>
+              <p data-i18n="step2Body">افتح الملف بعد التحميل. إذا ظهرت رسالة أمان، افتح الإعدادات وفعّل «السماح من هذا المصدر».</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <strong data-i18n="step3Title">ثبّت أو حدّث التطبيق</strong>
+              <p data-i18n="step3Body">اضغط تثبيت (أو تحديث إذا كان لديك إصدار سابق، وستبقى بياناتك محفوظة).</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <footer class="footer" data-i18n="footer">
+      معمول بحب عشان بيننا · رابط خاص لينا وبس
+    </footer>
+  </main>
+
+  <div id="guideSpotlight" class="spotlight-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="spotlightMsg">
+    <div id="spotlightRing" class="spotlight-ring" aria-hidden="true"></div>
+    <div id="spotlightTip" class="spotlight-tip">
+      <div class="spotlight-tip-head">
+        <span class="spotlight-spark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/>
+          </svg>
+        </span>
+        <p id="spotlightMsg" class="spotlight-msg" data-i18n="spotlightMsg">
+          لو عايزة تفهمي فكرة التطبيق إيه بالظبط، تقدري تفهميها من هنا
+        </p>
+      </div>
+      <button id="spotlightDismissBtn" class="cta-btn spotlight-ok-btn" type="button" data-i18n="spotlightOk">
+        فهمت
+      </button>
+      <span class="spotlight-arrow" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <script>
+    const translations = {
+      ar: {
+        brandShort: "بيننا",
+        lockBtn: "قفل",
+        checking: "جاري التحقق...",
+        introPill: "رسالة صغيرة ليكي",
+        introTitle: "أحلى حاجات في حياتنا… اللي بتفضل بيننا",
+        introSubtitle: "مكان صغير وهادي، معمول بحب عشانك إنتِ بس",
+        openNoteBtn: "افتحي الرسالة",
+        skipBtn: "تخطي",
+        letterTitle: "أهلاً بيكي في عالمنا الصغير",
+        letterBody: "عملتلك مكان صغير لينا إحنا الاتنين بس، عشان نفضل دايماً قريبين بلمسة واحدة في كل تفصيلة من يومنا. اضغطي تحت واكتبي كلمتنا السرية.",
+        enterSpaceBtn: "ادخلي عالمنا",
+        lockPill: "بوابة خاصة محمية",
+        lockTitle: "مساحتنا الخاصة",
+        lockSubtitle: "اكتبي كلمتنا السرية عشان تفتحي رابط تحميل تطبيق بيننا.",
+        pwPlaceholder: "كلمة المرور",
+        unlockBtn: "فتح البوابة",
+        errors: {
+          empty: {
+            code: "E01",
+            title: "كلمة المرور مطلوبة",
+            body: "يرجى كتابة كلمة المرور أولاً للمتابعة."
+          },
+          invalid: {
+            code: "E02",
+            title: "كلمة المرور غير صحيحة",
+            body: "تأكد من كتابة كلمة المرور بشكل صحيح وحاول مرة أخرى."
+          },
+          unavailable: {
+            code: "E03",
+            title: "البوابة غير متاحة مؤقتاً",
+            body: "جاري تجهيز البوابة حالياً، يرجى المحاولة مرة أخرى بعد قليل."
+          },
+          session: {
+            code: "E04",
+            title: "انتهت الجلسة",
+            body: "يرجى إدخال كلمة المرور مجدداً للوصول إلى التحميل."
+          },
+          network: {
+            code: "E05",
+            title: "تعذّر الاتصال",
+            body: "تحقق من اتصالك بالإنترنت ثم حاول مرة أخرى."
+          },
+          release: {
+            code: "E06",
+            title: "تعذّر تحميل بيانات الإصدار",
+            body: "حدث خطأ مؤقت أثناء جلب معلومات النسخة، يرجى إعادة المحاولة."
+          }
+        },
+        portalTitle: "بيننا",
+        portalSubtitle: "مساحتنا الهادية والخاصة، دايماً بلمسة واحدة وبأحدث نسخة.",
+        downloadBtn: "تحميل",
+        downloadSub: "تحميل آمن ومحمي، ما تقلقيش، بيحمل دايماً آخر إصدار",
+        versionLabel: "الإصدار",
+        sizeLabel: "الحجم",
+        dateLabel: "تاريخ الإصدار",
+        guideTitle: "طريقة التثبيت",
+        step1Title: "حمّل ملف التطبيق",
+        step1Body: "اضغط على زر التحميل أعلاه وانتظر حتى يكتمل تنزيل ملف التطبيق.",
+        step2Title: "افتح الملف واسمح بالتثبيت",
+        step2Body: "افتح الملف بعد التحميل. إذا ظهرت رسالة أمان، افتح الإعدادات وفعّل «السماح من هذا المصدر».",
+        step3Title: "ثبّت أو حدّث التطبيق",
+        step3Body: "اضغط تثبيت (أو تحديث إذا كان لديك إصدار سابق، وستبقى بياناتك محفوظة).",
+        aboutPill: "دليل سريع",
+        aboutTitle: "إيه جوه «بيننا»؟",
+        aboutLead: "مساحة هادية لينا إحنا الاتنين بس، تطمني عليّا وأطمن عليكي طول اليوم بلمسة واحدة.",
+        feat1Title: "حالتك ومودك",
+        feat1Desc: "اختاري بتعملي إيه ومودك وهل متاحة للرن أو الرد، وبتتحدث لحظياً عندي.",
+        feat2Title: "حضن ولفتات حلوة",
+        feat2Desc: "ابعتي حضن، بوسة، أنا هنا، أو تصبح على خير بشاشة كاملة وأنيميشن لطيف.",
+        feat3Title: "برطمان الكلام الحلو",
+        feat3Desc: "رسايل حلوة متقسمة لكل لحظة لو وحشتك أو زعلانة أو بتذاكري.",
+        feat4Title: "رسائل سريعة",
+        feat4Desc: "كلمة لطيفة قصيرة توصلني فوراً في إشعار من غير زحمة الشات.",
+        feat5Title: "ويدجت الشاشة",
+        feat5Desc: "تشوفي أنا بعمل إيه ومودي على شاشة موبايلك من غير ما تفتحي التطبيق.",
+        feat6Title: "لبسك وثيماتك",
+        feat6Desc: "غيّري ألوان لبس شخصيتك واختاري الثيم والخصوصية والإشعارات براحتك.",
+        qsTitle: "تبدأي إزاي في دقيقة؟",
+        qsNum1: "١",
+        qsNum2: "٢",
+        qsNum3: "٣",
+        qs1: "افتحي التطبيق بعد التثبيت، سجّلي حسابك وادخلي كود الربط بتاعنا.",
+        qs2: "ضيفي ويدجت «بيننا» على الشاشة الرئيسية (ضغطة مطولة على الشاشة ثم Widgets).",
+        qs3: "اختاري حالتك ولون لبسك، وجربي تبعتيلي أول حضن أو رسالة.",
+        spotlightMsg: "لو عايزة تفهمي فكرة التطبيق إيه بالظبط، تقدري تفهميها من هنا",
+        spotlightOk: "فهمت",
+        footer: "معمول بحب عشان بيننا · رابط خاص لينا وبس",
+        toggleLabel: "English"
+      },
+      en: {
+        brandShort: "Between Us",
+        lockBtn: "Lock",
+        checking: "Checking access...",
+        introPill: "A Private Note For You",
+        introTitle: "The sweetest things in life are the ones kept between us",
+        introSubtitle: "A quiet little space, crafted with love just for you",
+        openNoteBtn: "Open the Note",
+        skipBtn: "Skip",
+        letterTitle: "Welcome to Our Little World",
+        letterBody: "I made a quiet little space just for the two of us, so we stay one tap away through every moment of our day. Tap below and enter our secret password.",
+        enterSpaceBtn: "Enter Our Space",
+        lockPill: "Private Protected Portal",
+        lockTitle: "Our Private Space",
+        lockSubtitle: "Enter the secret password to unlock the Between Us Android download.",
+        pwPlaceholder: "Password",
+        unlockBtn: "Unlock Portal",
+        errors: {
+          empty: {
+            code: "E01",
+            title: "Password Required",
+            body: "Please enter the password to continue."
+          },
+          invalid: {
+            code: "E02",
+            title: "Incorrect Password",
+            body: "Please check your password and try again."
+          },
+          unavailable: {
+            code: "E03",
+            title: "Portal Temporarily Unavailable",
+            body: "Access is being prepared right now. Please try again shortly."
+          },
+          session: {
+            code: "E04",
+            title: "Session Expired",
+            body: "Please sign in again to access the download."
+          },
+          network: {
+            code: "E05",
+            title: "Connection Issue",
+            body: "Please check your internet connection and try again."
+          },
+          release: {
+            code: "E06",
+            title: "Unable to Load Release",
+            body: "A temporary issue prevented loading release details. Please try again."
+          }
+        },
+        portalTitle: "Between Us",
+        portalSubtitle: "Our quiet, private space, always one tap away and always up to date.",
+        downloadBtn: "Download",
+        downloadSub: "Safe and protected download, no worries, always gets the latest version",
+        versionLabel: "Version",
+        sizeLabel: "File Size",
+        dateLabel: "Released",
+        guideTitle: "How to Install",
+        step1Title: "Download the APK",
+        step1Body: "Tap the download button above and wait for the APK file to finish saving.",
+        step2Title: "Open & Allow Source",
+        step2Body: "Tap the downloaded file. If prompted, go to Settings and turn on \"Allow from this source\".",
+        step3Title: "Install or Update",
+        step3Body: "Tap Install (or Update if you already have an older version; your data stays safe).",
+        aboutPill: "Quick Guide",
+        aboutTitle: "Inside Between Us",
+        aboutLead: "A calm space just for the two of us, so we stay close and checked in all day with one tap.",
+        feat1Title: "Live Status",
+        feat1Desc: "Share what you are doing, your mood, and whether you can call, updated live.",
+        feat2Title: "Sweet Gestures",
+        feat2Desc: "Send a hug, kiss, I am here, or good night with a sweet full screen moment.",
+        feat3Title: "Sweet Jar",
+        feat3Desc: "Notes sorted by mood for when you miss me, feel down, or are studying.",
+        feat4Title: "Quick Notes",
+        feat4Desc: "Drop a short sweet note that arrives instantly without chat clutter.",
+        feat5Title: "Home Widget",
+        feat5Desc: "See what I am up to right on your home screen without opening the app.",
+        feat6Title: "Outfits & Themes",
+        feat6Desc: "Customize your character outfit colors, app theme, privacy, and alerts.",
+        qsTitle: "Get started in a minute",
+        qsNum1: "1",
+        qsNum2: "2",
+        qsNum3: "3",
+        qs1: "Open the app after installing, sign in, and enter our pairing code.",
+        qs2: "Add the Between Us home widget (long press your home screen, then Widgets).",
+        qs3: "Pick your status and outfit colors, then send your first hug or note.",
+        spotlightMsg: "Want to understand what the app is all about? You can explore it right here",
+        spotlightOk: "Got it",
+        footer: "Made with love for Between Us · Private permanent link",
+        toggleLabel: "العربية"
+      }
+    };
+
+    const LANG_KEY = "bu_portal_lang";
+    const THEME_KEY = "bu_portal_theme";
+    const INTRO_SEEN_KEY = "bu_intro_seen";
+    const GUIDE_TIP_KEY = "bu_guide_tip_seen";
+
+    let currentLang = localStorage.getItem(LANG_KEY) || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en");
+    let currentTheme = localStorage.getItem(THEME_KEY) || "twilight";
+    let releaseData = null;
+    let activeError = null;
+    let resolvedTargetView = null;
+    let waitingForIntroExit = false;
+    let isOpeningEnvelope = false;
+    let emitSkyBurst = () => {};
+
+    const introView = document.getElementById("introView");
+    const introStage1 = document.getElementById("introStage1");
+    const introStage2 = document.getElementById("introStage2");
+    const envelopeStage = document.getElementById("envelopeStage");
+    const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+    const enterSpaceBtn = document.getElementById("enterSpaceBtn");
+    const skipIntroBtn = document.getElementById("skipIntroBtn");
+    const replayIntroBtn = document.getElementById("replayIntroBtn");
+    const loadingView = document.getElementById("loadingView");
+    const lockView = document.getElementById("lockView");
+    const portalView = document.getElementById("portalView");
+    const guideCard = document.getElementById("guideCard");
+    const guideSpotlight = document.getElementById("guideSpotlight");
+    const spotlightRing = document.getElementById("spotlightRing");
+    const spotlightTip = document.getElementById("spotlightTip");
+    const spotlightDismissBtn = document.getElementById("spotlightDismissBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const lockAlert = document.getElementById("lockAlert");
+    const alertTitle = document.getElementById("alertTitle");
+    const alertCode = document.getElementById("alertCode");
+    const alertBody = document.getElementById("alertBody");
+    const passwordInput = document.getElementById("passwordInput");
+    const pwGroup = document.getElementById("pwGroup");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const unlockSpinner = document.getElementById("unlockSpinner");
+
+    function renderAlert() {
+      if (!activeError) {
+        alertTitle.textContent = "";
+        alertCode.textContent = "";
+        alertBody.textContent = "";
+        lockAlert.classList.add("hidden");
+        lockAlert.classList.remove("warn");
+        return;
+      }
+      const err = translations[currentLang].errors[activeError.key];
+      if (!err) return;
+      alertTitle.textContent = err.title;
+      alertCode.textContent = err.code;
+      alertBody.textContent = err.body;
+      lockAlert.classList.toggle("warn", Boolean(activeError.isWarn));
+      lockAlert.classList.remove("hidden");
+    }
+
+    function applyTheme(theme) {
+      currentTheme = theme === "velvet" ? "velvet" : "twilight";
+      document.documentElement.setAttribute("data-theme", currentTheme);
+      localStorage.setItem(THEME_KEY, currentTheme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", currentTheme === "velvet" ? "#1D0E1B" : "#061338");
+      }
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang === "ar" ? "ar" : "en";
+      localStorage.setItem(LANG_KEY, currentLang);
+      const t = translations[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+      document.getElementById("langToggle").textContent = t.toggleLabel;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (t[key]) el.setAttribute("placeholder", t[key]);
+      });
+
+      if (releaseData) {
+        document.getElementById("metaDate").textContent =
+          currentLang === "ar" ? releaseData.releaseDateAr : releaseData.releaseDateEn;
+      }
+      renderAlert();
+    }
+
+    function showError(key, isWarn = false) {
+      activeError = { key, isWarn };
+      renderAlert();
+    }
+
+    function clearAlert() {
+      activeError = null;
+      renderAlert();
+    }
+
+    function positionSpotlight() {
+      if (!guideCard || !spotlightRing || !spotlightTip) return;
+      const rect = guideCard.getBoundingClientRect();
+      const pad = 6;
+      const ringLeft = Math.max(8, rect.left - pad);
+      const ringWidth = Math.min(window.innerWidth - 16, rect.width + pad * 2);
+      const tipHeight = spotlightTip.offsetHeight || 156;
+      const minRingTop = tipHeight + 32;
+      const ringTop = Math.max(minRingTop, rect.top - pad);
+      const maxHeight = Math.max(220, window.innerHeight - ringTop - 14);
+      const ringHeight = Math.min(rect.height + pad * 2, maxHeight);
+
+      spotlightRing.style.left = `${ringLeft}px`;
+      spotlightRing.style.top = `${ringTop}px`;
+      spotlightRing.style.width = `${ringWidth}px`;
+      spotlightRing.style.height = `${ringHeight}px`;
+
+      const tipTop = Math.max(14, ringTop - tipHeight - 18);
+      spotlightTip.style.top = `${tipTop}px`;
+      spotlightTip.style.bottom = "auto";
+    }
+
+    function dismissGuideSpotlight() {
+      try {
+        localStorage.setItem(GUIDE_TIP_KEY, "1");
+      } catch {}
+      guideSpotlight.classList.remove("visible");
+      window.removeEventListener("scroll", positionSpotlight);
+      window.removeEventListener("resize", positionSpotlight);
+      setTimeout(() => {
+        guideSpotlight.classList.add("hidden");
+      }, 320);
+    }
+
+    function maybeShowGuideSpotlight() {
+      let seen = false;
+      try {
+        seen = localStorage.getItem(GUIDE_TIP_KEY) === "1";
+      } catch {}
+      if (seen || !guideCard || !guideSpotlight) return;
+
+      setTimeout(() => {
+        if (portalView.classList.contains("hidden")) return;
+        const targetY = Math.max(0, window.scrollY + guideCard.getBoundingClientRect().top - 220);
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }, 360);
+
+      setTimeout(() => {
+        if (portalView.classList.contains("hidden")) return;
+        guideSpotlight.classList.remove("hidden");
+        positionSpotlight();
+        requestAnimationFrame(() => {
+          guideSpotlight.classList.add("visible");
+        });
+        window.addEventListener("scroll", positionSpotlight, { passive: true });
+        window.addEventListener("resize", positionSpotlight);
+      }, 650);
+    }
+
+    function setView(mode) {
+      introView.classList.toggle("hidden", mode !== "intro");
+      loadingView.classList.toggle("hidden", mode !== "loading");
+      lockView.classList.toggle("hidden", mode !== "lock");
+      portalView.classList.toggle("hidden", mode !== "portal");
+      logoutBtn.classList.toggle("hidden", mode !== "portal");
+      replayIntroBtn.classList.toggle("hidden", mode !== "lock" && mode !== "portal");
+      if (mode === "portal") {
+        maybeShowGuideSpotlight();
+      } else if (!guideSpotlight.classList.contains("hidden")) {
+        guideSpotlight.classList.remove("visible");
+        guideSpotlight.classList.add("hidden");
+        window.removeEventListener("scroll", positionSpotlight);
+        window.removeEventListener("resize", positionSpotlight);
+      }
+    }
+
+    function finishIntro() {
+      try {
+        sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+      } catch {}
+      if (resolvedTargetView) {
+        setView(resolvedTargetView);
+      } else {
+        waitingForIntroExit = true;
+        setView("loading");
+      }
+    }
+
+    function openEnvelopeSequence() {
+      if (isOpeningEnvelope || !introStage2.classList.contains("hidden")) return;
+      isOpeningEnvelope = true;
+      openEnvelopeBtn.disabled = true;
+
+      const sealEl = document.getElementById("waxSealEl");
+      const rect = sealEl ? sealEl.getBoundingClientRect() : null;
+      const ox = rect ? rect.left + rect.width / 2 : window.innerWidth * 0.5;
+      const oy = rect ? rect.top + rect.height / 2 : window.innerHeight * 0.44;
+
+      // Step 1: pause float in place with zero jump, lift & fade wax seal, emit stardust
+      envelopeStage.classList.add("active-open", "unsealing");
+      emitSkyBurst(ox, oy);
+
+      // Step 2: rotate two-sided 3D SVG flap smoothly open
+      setTimeout(() => {
+        envelopeStage.classList.add("opening");
+      }, 150);
+
+      // Step 3: once flap has completely finished opening, tuck behind & glide letter out
+      setTimeout(() => {
+        envelopeStage.classList.add("flap-behind", "letter-rise");
+      }, 730);
+
+      // Step 4: transition cleanly into Stage 2 warm letter reveal
+      setTimeout(() => {
+        introStage1.classList.add("leaving");
+        setTimeout(() => {
+          introStage1.classList.add("hidden");
+          introStage1.classList.remove("leaving");
+          introStage2.classList.remove("hidden");
+          isOpeningEnvelope = false;
+        }, 360);
+      }, 1320);
+    }
+
+    function replayIntro() {
+      isOpeningEnvelope = false;
+      openEnvelopeBtn.disabled = false;
+      envelopeStage.classList.remove("active-open", "unsealing", "opening", "flap-behind", "letter-rise");
+      envelopeStage.style.setProperty("--tilt-x", "0deg");
+      envelopeStage.style.setProperty("--tilt-y", "0deg");
+      introStage2.classList.add("hidden");
+      introStage1.classList.remove("hidden", "leaving");
+      setView("intro");
+    }
+
+    // Subtle physical 3D tilt parallax on envelope wrap
+    (function initEnvelopeTilt() {
+      const wrap = document.getElementById("envelopeWrap");
+      if (!wrap || !envelopeStage) return;
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) return;
+
+      wrap.addEventListener("pointermove", (e) => {
+        if (isOpeningEnvelope || envelopeStage.classList.contains("opening")) return;
+        const rect = wrap.getBoundingClientRect();
+        const nx = (e.clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+        const ny = (e.clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+        const tiltY = Math.max(-6, Math.min(6, nx * 6));
+        const tiltX = Math.max(-6, Math.min(6, -ny * 6));
+        envelopeStage.style.setProperty("--tilt-x", `${tiltX.toFixed(2)}deg`);
+        envelopeStage.style.setProperty("--tilt-y", `${tiltY.toFixed(2)}deg`);
+      });
+
+      wrap.addEventListener("pointerleave", () => {
+        envelopeStage.style.setProperty("--tilt-x", "0deg");
+        envelopeStage.style.setProperty("--tilt-y", "0deg");
+      });
+    })();
+
+    function setSubmitting(submitting) {
+      unlockBtn.disabled = submitting;
+      unlockSpinner.classList.toggle("hidden", !submitting);
+    }
+
+    function triggerShake() {
+      pwGroup.classList.remove("shake");
+      void pwGroup.offsetWidth;
+      pwGroup.classList.add("shake");
+    }
+
+    async function loadRelease() {
+      const res = await fetch(`/api/release?t=${Date.now()}`, { cache: "no-store" });
+      if (res.status === 401) {
+        setView("lock");
+        showError("session", true);
+        return false;
+      }
+      if (!res.ok) return false;
+      releaseData = await res.json();
+      document.getElementById("metaVersion").textContent = releaseData.versionDisplay || releaseData.version;
+      document.getElementById("metaSize").textContent = releaseData.sizeDisplay;
+      document.getElementById("metaDate").textContent =
+        currentLang === "ar" ? releaseData.releaseDateAr : releaseData.releaseDateEn;
+      document.getElementById("downloadBtn").href = releaseData.downloadUrl || "/api/download";
+      return true;
+    }
+
+    async function checkSession() {
+      const params = new URLSearchParams(window.location.search);
+      const authRequired = params.get("auth") === "required";
+      if (authRequired) {
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+
+      let introSeen = false;
+      try {
+        introSeen = sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+      } catch {}
+
+      const showIntroNow = !introSeen && !authRequired;
+      resolvedTargetView = null;
+      waitingForIntroExit = false;
+
+      if (showIntroNow) {
+        setView("intro");
+      } else {
+        setView("loading");
+      }
+
+      try {
+        const res = await fetch(`/api/session?t=${Date.now()}`, { cache: "no-store" });
+        const data = await res.json();
+        if (!data.configured) {
+          resolvedTargetView = "lock";
+          showError("unavailable", true);
+          if (!showIntroNow || waitingForIntroExit) setView("lock");
+          return;
+        }
+        if (data.authenticated) {
+          const ok = await loadRelease();
+          if (ok) {
+            clearAlert();
+            resolvedTargetView = "portal";
+            if (!showIntroNow || waitingForIntroExit) setView("portal");
+            return;
+          }
+        }
+        resolvedTargetView = "lock";
+        if (authRequired) {
+          showError("session", true);
+        }
+        if (!showIntroNow || waitingForIntroExit) setView("lock");
+      } catch {
+        resolvedTargetView = "lock";
+        showError("network", false);
+        if (!showIntroNow || waitingForIntroExit) setView("lock");
+      }
+    }
+
+    // Photorealistic astronomical sky: 3-layer parallax scintillation, hero diffraction spikes,
+    // curved meteors with shedding sparks, soft radial bokeh, and wax-seal stardust physics
+    (function initSkyCanvas() {
+      const canvas = document.getElementById("skyCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const stellarTemps = ["#FFF7EA", "#DDE9FF", "#E6DCFF", "#FAD9E6", "#FFE7BD"];
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let stars = [];
+      let heroStars = [];
+      let motes = [];
+      let meteors = [];
+      let sparks = [];
+      let bursts = [];
+      let nextMeteorAt = 0;
+      let lastTs = 0;
+      let rafId = null;
+
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "");
+        const num = parseInt(clean, 16);
+        return `${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}`;
+      }
+
+      function spawnBurst(originX, originY) {
+        if (reducedMotion) return;
+        const cx = typeof originX === "number" ? originX : width * 0.5;
+        const cy = typeof originY === "number" ? originY : height * 0.44;
+        const colors = ["#FFFDF7", "#E6DCFF", "#F5C6D6", "#FFD584"];
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.34;
+          const speed = 75 + Math.random() * 215; // px/sec
+          const col = colors[Math.floor(Math.random() * colors.length)];
+          bursts.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 35,
+            r: 1.2 + Math.random() * 2.5,
+            drag: 0.958 + Math.random() * 0.025,
+            gravity: 34 + Math.random() * 38,
+            life: 1,
+            decay: 0.58 + Math.random() * 0.48,
+            phase: Math.random() * Math.PI * 2,
+            rgb: hexToRgb(col),
+          });
+        }
+      }
+      emitSkyBurst = spawnBurst;
+
+      function seedScene() {
+        stars = [];
+        // Far field (~65 ultra-fine stars)
+        for (let i = 0; i < 65; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.45 + Math.random() * 0.45,
+            alpha: 0.25 + Math.random() * 0.45,
+            f1: 0.0007 + Math.random() * 0.0012,
+            f2: 0.0018 + Math.random() * 0.0019,
+            p1: Math.random() * Math.PI * 2,
+            p2: Math.random() * Math.PI * 2,
+            driftX: 1.2 + Math.random() * 1.4,
+            rgb: hexToRgb(stellarTemps[Math.floor(Math.random() * stellarTemps.length)]),
+          });
+        }
+        // Mid field (~38 crisp stars)
+        for (let i = 0; i < 38; i++) {
+          stars.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.9 + Math.random() * 0.65,
+            alpha: 0.42 + Math.random() * 0.45,
+            f1: 0.001 + Math.random() * 0.0016,
+            f2: 0.0024 + Math.random() * 0.0024,
+            p1: Math.random() * Math.PI * 2,
+            p2: Math.random() * Math.PI * 2,
+            driftX: 2.6 + Math.random() * 2.0,
+            rgb: hexToRgb(stellarTemps[Math.floor(Math.random() * stellarTemps.length)]),
+          });
+        }
+        // Hero bright stars (~10 with optical diffraction spikes)
+        heroStars = Array.from({ length: 10 }, () => ({
+          x: width * (0.06 + Math.random() * 0.88),
+          y: height * (0.06 + Math.random() * 0.82),
+          r: 1.5 + Math.random() * 0.9,
+          spike: 7 + Math.random() * 7,
+          alpha: 0.68 + Math.random() * 0.28,
+          f1: 0.0009 + Math.random() * 0.001,
+          p1: Math.random() * Math.PI * 2,
+          rgb: hexToRgb(stellarTemps[Math.floor(Math.random() * stellarTemps.length)]),
+        }));
+
+        // Depth-of-field radial bokeh orbs
+        motes = Array.from({ length: 14 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: 5 + Math.random() * 9,
+          vy: 10 + Math.random() * 14,
+          swayAmp: 12 + Math.random() * 18,
+          f1: 0.00035 + Math.random() * 0.0003,
+          f2: 0.00075 + Math.random() * 0.00045,
+          p1: Math.random() * Math.PI * 2,
+          p2: Math.random() * Math.PI * 2,
+          alpha: 0.06 + Math.random() * 0.08,
+        }));
+      }
+
+      function drawHeroStar(h, alpha) {
+        const glow = ctx.createRadialGradient(h.x, h.y, 0, h.x, h.y, h.spike * 1.35);
+        glow.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+        glow.addColorStop(0.28, `rgba(${h.rgb}, ${alpha * 0.42})`);
+        glow.addColorStop(1, `rgba(${h.rgb}, 0)`);
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.spike * 1.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Delicate 4-point optical diffraction spikes
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.55})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(h.x - h.spike, h.y);
+        ctx.lineTo(h.x + h.spike, h.y);
+        ctx.moveTo(h.x, h.y - h.spike);
+        ctx.lineTo(h.x, h.y + h.spike);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, alpha + 0.15)})`;
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function drawStatic() {
+        ctx.clearRect(0, 0, width, height);
+        for (const s of stars) {
+          ctx.fillStyle = `rgba(${s.rgb}, ${s.alpha})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (const h of heroStars) {
+          drawHeroStar(h, h.alpha);
+        }
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = `${width}px`;
+        canvas.style.height = `${height}px`;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seedScene();
+        if (reducedMotion) drawStatic();
+      }
+
+      function spawnMeteor(now) {
+        const startX = width * (0.12 + Math.random() * 0.72);
+        const startY = Math.random() * height * 0.28;
+        const angle = (Math.PI / 5.2) + Math.random() * 0.24;
+        const speed = 340 + Math.random() * 190; // px/sec
+        meteors.push({
+          x: startX,
+          y: startY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          curve: 26 + Math.random() * 20, // subtle gravity arc
+          len: 95 + Math.random() * 75,
+          life: 1,
+          decay: 0.78 + Math.random() * 0.36,
+          sparkAcc: 0,
+        });
+        nextMeteorAt = now + 3800 + Math.random() * 3400;
+      }
+
+      function frame(now) {
+        if (document.hidden) {
+          rafId = null;
+          return;
+        }
+        const dt = lastTs ? Math.min(0.04, (now - lastTs) / 1000) : 0.016;
+        lastTs = now;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Dual-frequency organic scintillation stars + gentle parallax drift
+        for (const s of stars) {
+          s.x += s.driftX * dt * 0.35;
+          if (s.x > width + 4) s.x = -4;
+          const sc1 = 0.5 + 0.5 * Math.sin(now * s.f1 + s.p1);
+          const sc2 = 0.5 + 0.5 * Math.sin(now * s.f2 + s.p2);
+          const alpha = s.alpha * (0.42 + 0.58 * (sc1 * 0.65 + sc2 * 0.35));
+          ctx.fillStyle = `rgba(${s.rgb}, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Hero bright stars with optical diffraction spikes
+        for (const h of heroStars) {
+          const twinkle = 0.68 + 0.32 * Math.sin(now * h.f1 + h.p1);
+          drawHeroStar(h, h.alpha * twinkle);
+        }
+
+        // Soft depth-of-field radial bokeh orbs
+        const moteRgb = currentTheme === "velvet" ? "245, 198, 214" : "215, 203, 251";
+        for (const m of motes) {
+          m.y -= m.vy * dt;
+          const sway = Math.sin(now * m.f1 + m.p1) * m.swayAmp * dt * 0.7;
+          m.x += sway;
+          if (m.y < -m.r * 2) {
+            m.y = height + m.r * 2;
+            m.x = Math.random() * width;
+          }
+          const breath = 0.62 + 0.38 * Math.sin(now * m.f2 + m.p2);
+          const a = m.alpha * breath;
+          const orb = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r);
+          orb.addColorStop(0, `rgba(${moteRgb}, ${a.toFixed(3)})`);
+          orb.addColorStop(0.45, `rgba(${moteRgb}, ${(a * 0.4).toFixed(3)})`);
+          orb.addColorStop(1, `rgba(${moteRgb}, 0)`);
+          ctx.fillStyle = orb;
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Photorealistic curved shooting stars with incandescent head + shedding sparks
+        if (now >= nextMeteorAt) {
+          spawnMeteor(now);
+        }
+        const coronaRgb = currentTheme === "velvet" ? "245, 198, 214" : "215, 203, 251";
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const mt = meteors[i];
+          mt.vy += mt.curve * dt;
+          mt.x += mt.vx * dt;
+          mt.y += mt.vy * dt;
+          mt.life -= mt.decay * dt;
+          if (mt.life <= 0) {
+            meteors.splice(i, 1);
+            continue;
+          }
+
+          mt.sparkAcc += dt;
+          if (mt.sparkAcc >= 0.025) {
+            mt.sparkAcc = 0;
+            sparks.push({
+              x: mt.x + (Math.random() - 0.5) * 2.5,
+              y: mt.y + (Math.random() - 0.5) * 2.5,
+              vx: -mt.vx * 0.04 + (Math.random() - 0.5) * 18,
+              vy: -mt.vy * 0.04 + (Math.random() - 0.5) * 18,
+              r: 0.7 + Math.random() * 1.1,
+              life: 0.85 * mt.life,
+              decay: 1.4 + Math.random() * 0.8,
+            });
+          }
+
+          const mag = Math.hypot(mt.vx, mt.vy) || 1;
+          const tailX = mt.x - (mt.vx / mag) * mt.len;
+          const tailY = mt.y - (mt.vy / mag) * mt.len;
+
+          // Outer soft corona streak
+          const streak = ctx.createLinearGradient(mt.x, mt.y, tailX, tailY);
+          streak.addColorStop(0, `rgba(255, 252, 244, ${(0.92 * mt.life).toFixed(3)})`);
+          streak.addColorStop(0.22, `rgba(${coronaRgb}, ${(0.48 * mt.life).toFixed(3)})`);
+          streak.addColorStop(1, `rgba(${coronaRgb}, 0)`);
+          ctx.strokeStyle = streak;
+          ctx.lineWidth = 2.2;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(mt.x, mt.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+
+          // Incandescent head glow
+          const headGlow = ctx.createRadialGradient(mt.x, mt.y, 0, mt.x, mt.y, 11);
+          headGlow.addColorStop(0, `rgba(255, 255, 255, ${(0.95 * mt.life).toFixed(3)})`);
+          headGlow.addColorStop(0.35, `rgba(${coronaRgb}, ${(0.45 * mt.life).toFixed(3)})`);
+          headGlow.addColorStop(1, `rgba(${coronaRgb}, 0)`);
+          ctx.fillStyle = headGlow;
+          ctx.beginPath();
+          ctx.arc(mt.x, mt.y, 11, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Trailing meteor micro-sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vx *= 0.94;
+          sp.vy *= 0.94;
+          sp.life -= sp.decay * dt;
+          if (sp.life <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.fillStyle = `rgba(255, 238, 210, ${Math.max(0, sp.life).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Physically simulated wax-seal stardust burst
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const p = bursts[i];
+          const dragPow = Math.pow(p.drag, dt * 60);
+          p.vx *= dragPow;
+          p.vy = p.vy * dragPow + p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.life -= p.decay * dt;
+          if (p.life <= 0) {
+            bursts.splice(i, 1);
+            continue;
+          }
+          const shimmer = 0.65 + 0.35 * Math.sin(now * 0.018 + p.phase);
+          const a = Math.max(0, p.life) * shimmer;
+          const halo = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.1);
+          halo.addColorStop(0, `rgba(255, 255, 255, ${a.toFixed(3)})`);
+          halo.addColorStop(0.4, `rgba(${p.rgb}, ${(a * 0.55).toFixed(3)})`);
+          halo.addColorStop(1, `rgba(${p.rgb}, 0)`);
+          ctx.fillStyle = halo;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 3.1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        rafId = requestAnimationFrame(frame);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+        } else if (!reducedMotion && rafId === null) {
+          lastTs = 0;
+          nextMeteorAt = performance.now() + 1800;
+          rafId = requestAnimationFrame(frame);
+        }
+      });
+
+      window.addEventListener("resize", resize);
+      resize();
+      if (!reducedMotion) {
+        nextMeteorAt = performance.now() + 1600;
+        rafId = requestAnimationFrame(frame);
+      }
+    })();
+
+    envelopeStage.addEventListener("click", openEnvelopeSequence);
+    openEnvelopeBtn.addEventListener("click", openEnvelopeSequence);
+    enterSpaceBtn.addEventListener("click", finishIntro);
+    skipIntroBtn.addEventListener("click", finishIntro);
+    replayIntroBtn.addEventListener("click", replayIntro);
+    spotlightDismissBtn.addEventListener("click", dismissGuideSpotlight);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && guideSpotlight.classList.contains("visible")) {
+        dismissGuideSpotlight();
+      }
+    });
+
+    passwordInput.addEventListener("input", () => {
+      if (activeError && (activeError.key === "empty" || activeError.key === "invalid")) {
+        clearAlert();
+      }
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      applyTheme(currentTheme === "twilight" ? "velvet" : "twilight");
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      applyLanguage(currentLang === "ar" ? "en" : "ar");
+    });
+
+    document.getElementById("togglePwBtn").addEventListener("click", () => {
+      const isHidden = passwordInput.type === "password";
+      passwordInput.type = isHidden ? "text" : "password";
+      document.getElementById("eyeIcon").innerHTML = isHidden
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/>'
+        : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+      const password = passwordInput.value;
+      if (!password) {
+        triggerShake();
+        showError("empty", false);
+        return;
+      }
+
+      setSubmitting(true);
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password }),
+        });
+
+        if (res.status === 503) {
+          showError("unavailable", true);
+          return;
+        }
+        if (!res.ok) {
+          triggerShake();
+          showError("invalid", false);
+          passwordInput.select();
+          return;
+        }
+
+        passwordInput.value = "";
+        const ok = await loadRelease();
+        if (ok) {
+          setView("portal");
+        } else {
+          showError("release", false);
+        }
+      } catch {
+        showError("network", false);
+      } finally {
+        setSubmitting(false);
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      try {
+        await fetch("/api/logout", { method: "POST" });
+      } catch {}
+      releaseData = null;
+      passwordInput.value = "";
+      clearAlert();
+      setView("lock");
+    });
+
+    applyTheme(currentTheme);
+    applyLanguage(currentLang);
+    checkSession();
+  </script>
+</body>
+</html>
