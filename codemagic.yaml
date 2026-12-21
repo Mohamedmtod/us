@@ -5,8 +5,9 @@
 #   2. BetweenUs-with-widget-unsigned.ipa (main app + WidgetKit V2 — 2 App IDs, best-effort)
 #
 # Triggering:
-#   Runs ONLY on tags matching `ios-*` (e.g. `ios-v1.0.0+2`) or manual dashboard
-#   start so normal commits/pushes do NOT consume the 500 free min/month.
+#   Runs ONLY on tags matching `ios-v*` (e.g. `ios-v1.0.0+2`) or manual dashboard
+#   start so normal commits/pushes (and the rolling `ios-latest` release tag) do
+#   NOT consume the 500 free min/month.
 #
 # Secrets (Codemagic variable group `between_us_env`, mark all as Secure):
 #   SUPABASE_URL       — from local .env
@@ -34,7 +35,7 @@ workflows:
       events:
         - tag
       tag_patterns:
-        - pattern: 'ios-*'
+        - pattern: 'ios-v*'
           include: true
       cancel_previous_builds: true
     scripts:
@@ -87,26 +88,34 @@ workflows:
           exit 0
       - name: Remove .env
         script: rm -f .env
-      - name: Publish IPA(s) to GitHub Releases
+      - name: Publish IPA(s) to fixed rolling GitHub Release (ios-latest)
         script: |
           set -e
           if [ -z "$GH_RELEASE_TOKEN" ]; then
             echo "GH_RELEASE_TOKEN not set — IPAs remain available in Codemagic Artifacts."
             exit 0
           fi
-          TAG="${CM_TAG:-ios-build-${CM_BUILD_ID}}"
-          NOTES="Unsigned iOS IPA(s) for SideStore sideloading (free Apple ID). Install BetweenUs-with-widget-unsigned.ipa for Home Screen WidgetKit V2 support, or BetweenUs-unsigned.ipa if you hit SideStore's 3-App-ID limit. Note: iOS remains unverified until tested on device."
+          RELEASE_TAG="ios-latest"
+          BUILD_LABEL="${CM_TAG:-build-${CM_BUILD_ID}}"
+          NOTES="Latest unsigned iOS IPA(s) for SideStore sideloading (free Apple ID). This single rolling release is replaced in-place on every build so iOS Shortcuts URLs never change. Current build: $BUILD_LABEL. Install BetweenUs-with-widget-unsigned.ipa for Home Screen WidgetKit V2 support, or BetweenUs-unsigned.ipa if you hit SideStore's 3-App-ID limit. Note: iOS remains unverified until tested on device."
           export GH_TOKEN="$GH_RELEASE_TOKEN"
           if ! command -v gh >/dev/null 2>&1; then
             echo "WARN: gh CLI not installed — installing via Homebrew..."
             brew install gh
           fi
-          if gh release view "$TAG" --repo Mohamedmtod/us >/dev/null 2>&1; then
-            gh release upload "$TAG" build/ios/ipa/*.ipa --repo Mohamedmtod/us --clobber
+          if gh release view "$RELEASE_TAG" --repo Mohamedmtod/us >/dev/null 2>&1; then
+            gh release delete-asset "$RELEASE_TAG" BetweenUs-unsigned.ipa --repo Mohamedmtod/us --yes 2>/dev/null || true
+            gh release delete-asset "$RELEASE_TAG" BetweenUs-with-widget-unsigned.ipa --repo Mohamedmtod/us --yes 2>/dev/null || true
+            gh release upload "$RELEASE_TAG" build/ios/ipa/*.ipa --repo Mohamedmtod/us --clobber
+            gh release edit "$RELEASE_TAG" --repo Mohamedmtod/us \
+              --target "${CM_COMMIT:-main}" \
+              --title "Between Us iOS (Latest — $BUILD_LABEL)" \
+              --notes "$NOTES"
           else
-            gh release create "$TAG" build/ios/ipa/*.ipa \
+            gh release create "$RELEASE_TAG" build/ios/ipa/*.ipa \
               --repo Mohamedmtod/us \
-              --title "Between Us iOS ($TAG)" \
+              --target "${CM_COMMIT:-main}" \
+              --title "Between Us iOS (Latest — $BUILD_LABEL)" \
               --notes "$NOTES"
           fi
     artifacts:

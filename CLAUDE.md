@@ -222,8 +222,10 @@ Wait for explicit approval before executing the deployment workflow. If the user
 - **Full Guide:** [docs/IOS_CODEMAGIC_WIDGET_PLAN.md](docs/IOS_CODEMAGIC_WIDGET_PLAN.md)
 - **Workflow Config:** [codemagic.yaml](codemagic.yaml) (`ios-unsigned-ipa-release`)
 - **Widget Target Script (macOS/Codemagic only):** [tool/add_ios_widget_target.rb](tool/add_ios_widget_target.rb) — never hand-edit `ios/Runner.xcodeproj/project.pbxproj` on Windows.
-- **Trigger Rule:** Builds run **only** when pushing an `ios-*` tag (e.g., `git tag ios-v1.0.0+2 && git push origin ios-v1.0.0+2`) or manually starting a build in Codemagic — **never** auto-triggered on normal pushes to preserve Codemagic's 500 free min/month.
-- **Outputs:** Codemagic builds `BetweenUs-unsigned.ipa` (main app, 1 App ID) and best-effort `BetweenUs-with-widget-unsigned.ipa` (main app + WidgetKit V2, 2 App IDs) and publishes them to GitHub Releases on `Mohamedmtod/us` for SideStore sideloading.
+- **Trigger Rule:** Builds run **only** when pushing an `ios-v*` tag (e.g., `git tag ios-v1.0.0+2 && git push origin ios-v1.0.0+2`) or manually starting a build in Codemagic — **never** auto-triggered on normal pushes or on the rolling `ios-latest` release tag, to preserve Codemagic's 500 free min/month.
+- **Rolling Release (Fixed Shortcut URLs):** Every build updates the **single fixed GitHub Release `ios-latest`** (deletes old `.ipa` assets and uploads fresh ones in-place — never creates duplicate releases) so iOS Shortcuts always download from the exact same URLs:
+  - `https://github.com/Mohamedmtod/us/releases/download/ios-latest/BetweenUs-with-widget-unsigned.ipa`
+  - `https://github.com/Mohamedmtod/us/releases/download/ios-latest/BetweenUs-unsigned.ipa`
 - **Honesty Status:** iOS app and WidgetKit V2 remain **`unverified`** until built on Codemagic and tested on Mohamed's physical iPhone.
 
 ---
