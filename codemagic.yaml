@@ -1,38 +1,41 @@
 # Between Us — Codemagic (Free tier, no credit card; ADR-ENV-10 / ADR-ENV-12)
 #
-# Produces an UNSIGNED iOS IPA for SideStore/AltStore sideloading with a free
-# Apple ID (the app is re-signed on the device). No Apple credentials are used
-# or stored here.
+# Produces UNSIGNED iOS IPA(s) for SideStore sideloading with a free Apple ID:
+#   1. BetweenUs-unsigned.ipa             (main app only — 1 App ID, guaranteed fallback)
+#   2. BetweenUs-with-widget-unsigned.ipa (main app + WidgetKit V2 — 2 App IDs, best-effort)
 #
-# Secrets: create a Codemagic variable group named `between_us_env` with
-#   SUPABASE_URL, SUPABASE_ANON_KEY   (mark as secure)
-# The script below writes them to `.env` (git-ignored) for
-# `--dart-define-from-file=.env`. Never commit real values.
+# Triggering:
+#   Runs ONLY on tags matching `ios-*` (e.g. `ios-v1.0.0+2`) or manual dashboard
+#   start so normal commits/pushes do NOT consume the 500 free min/month.
 #
-# UNVERIFIED (no Mac / no Codemagic run from this environment):
-# - the `xcode:` version below must exist in Codemagic's current image list;
-#   if the build fails at "Xcode version", pick a listed version (pin it, do
-#   not use `latest`).
-# - the iOS build itself has never been executed. See RELEASE_CHECKLIST.md.
+# Secrets (Codemagic variable group `between_us_env`, mark all as Secure):
+#   SUPABASE_URL       — from local .env
+#   SUPABASE_ANON_KEY  — from local .env
+#   GH_RELEASE_TOKEN   — GitHub fine-grained PAT with Contents: Read & Write on Mohamedmtod/us
+#
+# Full guide: docs/IOS_CODEMAGIC_WIDGET_PLAN.md
+#
+# UNVERIFIED (no Mac / no Codemagic run yet):
+# - Confirm `xcode: 16.4` is listed in Codemagic's current image list.
+# - iOS app + WidgetKit V2 remain unverified until tested on Mohamed's iPhone.
 
 workflows:
-  ios-unsigned-ipa:
-    name: iOS unsigned IPA (sideload)
+  ios-unsigned-ipa-release:
+    name: iOS unsigned IPA -> GitHub Release
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
       groups:
         - between_us_env
       flutter: 3.47.7 # ADR-ENV-04 environment lock
-      xcode: 16.4 # pinned; UNVERIFIED against Codemagic's current images
+      xcode: 16.4 # pinned; verify against Codemagic image list on first run
       cocoapods: default
     triggering:
       events:
-        - push
-      branch_patterns:
-        - pattern: main
+        - tag
+      tag_patterns:
+        - pattern: 'ios-*'
           include: true
-          source: true
       cancel_previous_builds: true
     scripts:
       - name: Write .env from secure variables
@@ -49,20 +52,62 @@ workflows:
         script: flutter analyze
       - name: Unit and widget tests
         script: flutter test test/unit test/widget_test.dart test/widget
-      - name: Build unsigned iOS app
+      - name: Build 1 — Main app unsigned IPA (1 App ID)
         script: |
           set -e
           flutter build ios --release --no-codesign --dart-define-from-file=.env
-      - name: Package unsigned IPA
-        script: |
-          set -e
           APP=build/ios/iphoneos/Runner.app
           test -d "$APP"
           rm -rf build/ios/ipa && mkdir -p build/ios/ipa/Payload
           cp -R "$APP" build/ios/ipa/Payload/
           (cd build/ios/ipa && zip -qry BetweenUs-unsigned.ipa Payload)
           rm -rf build/ios/ipa/Payload
+          ls -lh build/ios/ipa/BetweenUs-unsigned.ipa
+      - name: Build 2 — Main app + WidgetKit V2 unsigned IPA (2 App IDs, best-effort)
+        script: |
+          set +e
+          ruby tool/add_ios_widget_target.rb
+          if [ $? -ne 0 ]; then
+            echo "WARN: add_ios_widget_target.rb failed — skipping widget IPA so Build 1 still ships."
+            exit 0
+          fi
+          flutter build ios --release --no-codesign --dart-define-from-file=.env
+          if [ $? -ne 0 ]; then
+            echo "WARN: Widget IPA build failed — Build 1 (BetweenUs-unsigned.ipa) will still be published."
+            exit 0
+          fi
+          APP=build/ios/iphoneos/Runner.app
+          if [ -d "$APP" ]; then
+            mkdir -p build/ios/ipa/Payload
+            cp -R "$APP" build/ios/ipa/Payload/
+            (cd build/ios/ipa && zip -qry BetweenUs-with-widget-unsigned.ipa Payload)
+            rm -rf build/ios/ipa/Payload
+            ls -lh build/ios/ipa/BetweenUs-with-widget-unsigned.ipa
+          fi
+          exit 0
       - name: Remove .env
         script: rm -f .env
+      - name: Publish IPA(s) to GitHub Releases
+        script: |
+          set -e
+          if [ -z "$GH_RELEASE_TOKEN" ]; then
+            echo "GH_RELEASE_TOKEN not set — IPAs remain available in Codemagic Artifacts."
+            exit 0
+          fi
+          TAG="${CM_TAG:-ios-build-${CM_BUILD_ID}}"
+          NOTES="Unsigned iOS IPA(s) for SideStore sideloading (free Apple ID). Install BetweenUs-with-widget-unsigned.ipa for Home Screen WidgetKit V2 support, or BetweenUs-unsigned.ipa if you hit SideStore's 3-App-ID limit. Note: iOS remains unverified until tested on device."
+          export GH_TOKEN="$GH_RELEASE_TOKEN"
+          if ! command -v gh >/dev/null 2>&1; then
+            echo "WARN: gh CLI not installed — installing via Homebrew..."
+            brew install gh
+          fi
+          if gh release view "$TAG" --repo Mohamedmtod/us >/dev/null 2>&1; then
+            gh release upload "$TAG" build/ios/ipa/*.ipa --repo Mohamedmtod/us --clobber
+          else
+            gh release create "$TAG" build/ios/ipa/*.ipa \
+              --repo Mohamedmtod/us \
+              --title "Between Us iOS ($TAG)" \
+              --notes "$NOTES"
+          fi
     artifacts:
       - build/ios/ipa/*.ipa

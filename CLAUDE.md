@@ -145,6 +145,89 @@ F:\dev\us\
 
 ---
 
+## Deployment, Release & Cloudflare Hosting Rules (Permanent)
+
+### 1. Permanent Cloudflare Hosting Architecture
+- **Landing Page (Permanent QR Destination):** `https://between-us-mt.pages.dev`
+- **Protected APK Download Endpoint:** `https://between-us-mt.pages.dev/api/download` (streamed via private R2 binding `APK_BUCKET` after session authentication)
+- **Cloudflare Pages Project:** `between-us-mt` *(replaces the deleted `between-us` / `between-us-90l.pages.dev` project)*
+- **Cloudflare R2 Bucket:** `between-us-releases` (`Standard` storage class; public `r2.dev` access is disabled)
+- **R2 Object Key:** `downloads/between-us.apk`
+- **Android Application ID:** `com.betweenus.between_us`
+- **Current Published APK:** `1.0.0+2` (`76,791,769` bytes / `~73.2 MB`)
+- **Permanent QR Code Files:** `deploy/qr/between-us-qr.png` and `deploy/qr/between-us-qr.svg`
+- The permanent QR code encodes `https://between-us-mt.pages.dev` (NOT a version-specific APK URL) and must never need to change when publishing new releases.
+
+### 2. APK Signing & Identity Rules — CRITICAL
+- Every future production APK must use the exact same Android `applicationId` (`com.betweenus.between_us`) as the currently distributed application.
+- **Actual Current Signing Reality (Verified `2026-12-20`):** `android/key.properties` does not exist in this repo. The live production APK (`1.0.0+2`, deployed `2026-12-20`, `77,887,279` bytes, SHA-256 `61906A1CF252AA2B1AA3EAB18038894FE5AFF2C2008C0EC9C54E9B515927C13E`) installed on Tasbeeh's phone is signed with this PC's Android debug keystore (`C:\Users\Mohamed Alaa\.android\debug.keystore`).
+- **Seamless In-Place Android Update Rules (Mandatory for every future release):**
+  1. **Never change, replace, or regenerate the signing keystore.** Do **NOT** create a new `android/key.properties` / `upload-keystore.jks` without explicit user approval, because switching certificates breaks Android in-place updates and forces an uninstall + re-login.
+  2. **Always increment `versionCode`** (the `+<build>` number in `pubspec.yaml`, currently `1.0.0+2` → next `+3`, `+4`, …) for every new release.
+  3. **Keep `applicationId` frozen** (`com.betweenus.between_us`).
+  4. **Keep DB migrations & `SharedPreferences` strictly backward-compatible/additive** (never drop/wipe user tables or rename existing auth/prefs keys).
+- **Never** modify, overwrite, delete, or regenerate existing signing credentials.
+- **Never** expose Keystore passwords, signing credentials, or private keys in logs, agent instructions, Git commits, or reports.
+- Before building or publishing an update, verify the signing configuration (`android/app/build.gradle.kts` and `android/key.properties`) and confirm compatibility with the currently distributed APK.
+- If the active signing key is missing or its configuration cannot be verified, **STOP and ask the user**. Never attempt to fix it by generating another key.
+
+### 3. Cloudflare Cost & Billing Rules
+- Hosting must remain strictly on Cloudflare Free plans and included free quotas (Pages Free + R2 Free monthly allowance: 10 GB Standard storage, 1M Class A ops, 10M Class B ops, $0 egress).
+- **Do not** upgrade to paid plans, purchase a custom domain, activate paid services/add-ons, use Infrequent Access storage, or authorize billing changes.
+- Monitor R2 storage and operations against current free allowances. **Do not** assume exceeding a free allowance is automatically blocked (R2 has no $0 hard spending cap on standard accounts).
+- Cloudflare's free quotas and pricing policies are not guaranteed forever and can change.
+- If a payment method, billing activation, or paid feature is required, **STOP and ask the user first**.
+
+### 4. Download Access & Privacy
+- **Actual Current State:** Public `r2.dev` access on `between-us-releases` is **disabled**. The download portal is password-protected via Cloudflare Pages Functions using the Cloudflare Secret `PORTAL_PASSWORD` (never hardcoded or committed) and serves the APK through `/api/download` via the private `APK_BUCKET` R2 binding.
+- Always describe access state truthfully — if access is ever switched to a public `r2.dev` URL, anyone with that URL can download the APK and it must never be described as password-protected or private.
+- **Do not** change public-access, R2 exposure, or password-protection settings without explicit user approval.
+
+### 5. Future APK Update Procedure
+- Designated update script: `deploy/update-release.ps1`.
+- Always inspect `deploy/update-release.ps1` before running it. Do not silently modify it or replace the established workflow.
+- After a new production APK has been built, verified, and **explicitly approved for deployment**, `deploy/update-release.ps1`:
+  1. Reads the current version from `pubspec.yaml`.
+  2. Verifies `build/app/outputs/flutter-apk/app-release.apk` exists.
+  3. Calculates its file size and SHA-256 checksum.
+  4. Uploads the APK to `between-us-releases/downloads/between-us.apk` with `Cache-Control: no-cache, no-store, must-revalidate`.
+  5. Updates private release metadata (`deploy/cloudflare-pages/lib/release-meta.json`).
+  6. Redeploys `deploy/cloudflare-pages/public` (with Pages Functions and R2 binding) to `between-us-mt`.
+  7. Verifies live portal health (`/api/session`) — follow up with authenticated download verification to confirm the new APK is served.
+  8. Preserves `https://between-us-mt.pages.dev` and the QR codes in `deploy/qr/`.
+
+### 6. MANDATORY AUTHORIZATION RULE — NEVER DEPLOY AUTOMATICALLY
+This rule applies permanently to every future conversation and task in this project.
+
+**You must NEVER deploy automatically.** This applies to:
+- Cloudflare R2 APK uploads or replacing the currently published APK.
+- Updating production release metadata.
+- Cloudflare Pages production deployments.
+- Running `deploy/update-release.ps1`.
+- Any other action that changes the live production download or Cloudflare resources.
+
+After completing development, bug fixes, testing, and APK building, proactively ask the user:
+
+> "تم الانتهاء من التعديلات والاختبارات وبناء نسخة APK الجديدة. هل تريدني أن أنشر الإصدار الجديد على Cloudflare وأحدّث رابط التحميل الحالي؟"
+
+Wait for explicit approval before executing the deployment workflow. If the user declines, continue local work if requested and leave production untouched.
+
+- Building an APK locally is **NOT** deployment approval.
+- Passing all tests is **NOT** deployment approval.
+- Completing a feature is **NOT** deployment approval.
+- A previous deployment approval does **NOT** authorize future deployments.
+- Never interpret silence or ambiguous responses as approval.
+
+### 7. iOS Build & GitHub Release Pipeline (Codemagic Free + SideStore)
+- **Full Guide:** [docs/IOS_CODEMAGIC_WIDGET_PLAN.md](docs/IOS_CODEMAGIC_WIDGET_PLAN.md)
+- **Workflow Config:** [codemagic.yaml](codemagic.yaml) (`ios-unsigned-ipa-release`)
+- **Widget Target Script (macOS/Codemagic only):** [tool/add_ios_widget_target.rb](tool/add_ios_widget_target.rb) — never hand-edit `ios/Runner.xcodeproj/project.pbxproj` on Windows.
+- **Trigger Rule:** Builds run **only** when pushing an `ios-*` tag (e.g., `git tag ios-v1.0.0+2 && git push origin ios-v1.0.0+2`) or manually starting a build in Codemagic — **never** auto-triggered on normal pushes to preserve Codemagic's 500 free min/month.
+- **Outputs:** Codemagic builds `BetweenUs-unsigned.ipa` (main app, 1 App ID) and best-effort `BetweenUs-with-widget-unsigned.ipa` (main app + WidgetKit V2, 2 App IDs) and publishes them to GitHub Releases on `Mohamedmtod/us` for SideStore sideloading.
+- **Honesty Status:** iOS app and WidgetKit V2 remain **`unverified`** until built on Codemagic and tested on Mohamed's physical iPhone.
+
+---
+
 ## Questions?
 
 - **Contract question?** Check [docs/CONTRACTS.md](docs/CONTRACTS.md), then [docs/DECISIONS.md](docs/DECISIONS.md).
