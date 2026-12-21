@@ -29,7 +29,7 @@ workflows:
       groups:
         - between_us_env
       flutter: 3.47.7 # ADR-ENV-04 environment lock
-      xcode: 16.4 # pinned; verify against Codemagic image list on first run
+      xcode: latest # required for firebase-ios-sdk 13.x (Swift tools 6.2)
       cocoapods: default
     triggering:
       events:
